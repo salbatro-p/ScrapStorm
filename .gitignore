@@ -1,0 +1,10 @@
+local.properties
+gradle.properties
+.gradle/
+app/build/
+build/
+debug.keystore
+build-local/
+ScrapStorm.apk
+app/src/main/assets/
+*.idsig

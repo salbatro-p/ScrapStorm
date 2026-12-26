@@ -1,0 +1,43 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.7'}
+      - name: Download CC0 3D assets (KayKit City Builder Bits)
+        run: |
+          git clone --depth 1 https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0 /tmp/kk
+          D=app/src/main/assets/city; mkdir -p $D
+          find /tmp/kk -iname '*.obj' -exec cp {} $D/ \;
+          T=$(find /tmp/kk -iname '*texture*.png' | head -n 1)
+          [ -n "$T" ] || T=$(find /tmp/kk -ipath '*obj*' -iname '*.png' | head -n 1)
+          cp "$T" $D/atlas.png
+          ls $D
+          git clone --depth 1 https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0 /tmp/hw || true
+          H=app/src/main/assets/spooky; mkdir -p $H
+          if [ -d /tmp/hw ]; then
+            find /tmp/hw -iname '*.obj' -exec cp {} $H/ \;
+            T=$(find /tmp/hw -iname '*texture*.png' | head -n 1)
+            [ -z "$T" ] || cp "$T" $H/atlas.png
+          fi
+          ls $H
+          git clone --depth 1 https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0 /tmp/sk || true
+          git clone --depth 1 https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0 /tmp/adv || true
+          mkdir -p app/src/main/assets/actors
+          find /tmp/sk /tmp/adv -type f \( -iname '*.glb' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*.png' \) -exec cp -n {} app/src/main/assets/actors/ \; || true
+          ls app/src/main/assets/actors | grep -iE 'minion|knight' || echo "::warning::no 3D character files found"
+          ls app/src/main/assets/actors
+      - name: Download KayKit Space Base Bits (CC0)
+        run: |
+          git clone --depth 1 https://github.com/KayKit-Game-Assets/KayKit-Space-Base-Bits-1.0 /tmp/sp
+          mkdir -p app/src/main/assets/space
+          find /tmp/sp -iname '*.obj' -exec cp {} app/src/main/assets/space/ \;
+          cp $(find /tmp/sp -iname '*texture*.png' | head -n 1) app/src/main/assets/space/atlas.png
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: {name: ScrapStorm-apk, path: app/build/outputs/apk/debug/app-debug.apk}

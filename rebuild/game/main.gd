@@ -1,5 +1,8 @@
 extends Node3D
 const Campaign=preload("res://gameplay/campaign.gd")
+const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
+const FieldRecord=preload("res://gameplay/field_record.gd")
+const BasinTerrain=preload("res://world/afterlight_design.gd")
 const Player=preload("res://gameplay/player.gd")
 const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
@@ -170,6 +173,10 @@ func _set_state(s:String)->void:
   else:_sync_live_processing(live.get_instance_id())
  if is_instance_valid(player):
   player.active=is_active
+  # A pause requested from a physics callback may defer scene process-mode
+  # changes until the boundary. Enemy timers must freeze immediately, without
+  # treating an ordinary menu as a player defeat.
+  player.set_meta("simulation_suspended",s in ["pause","shop","settings","archive","chapter","cinematic"])
   if not is_active:_cancel_thread(false)
   if not is_active and is_instance_valid(player.camera):
    _screen_shake=0.0
@@ -279,6 +286,16 @@ func _populate_mission(index:int)->void:
   if not campaign.echoes.has(echo_id):
    var pos:Vector3=positions[3]
    var echo:=_waypoint(pos,"ARCHIVE ECHO","صدى الأرشيف",Color("#b8a0ff"));echo.set_meta("echo_id",echo_id);echo.set_meta("echo_sector",index);bonus_markers.append(echo)
+  # Local, tangible discoveries remain optional; no additional main objectives.
+  for spec:Dictionary in FieldRecords.available(index,campaign.chapter):
+   if campaign.field_records.has(spec.id):continue
+   var point:Vector2=spec.point
+   var height:=BasinTerrain.height_at(point) if index==5 else (.15 if index==6 else 0.0)
+   var artifact:=FieldRecord.new()
+   artifact.set_meta("field_record_id",spec.id);artifact.set_meta("field_sector",index)
+   _set_marker_caption(artifact,spec.title,spec.ar)
+   live.add_child(artifact);artifact.global_position=Vector3(point.x,height+.035,point.y)
+   bonus_markers.append(artifact)
  if campaign.mode in ["challenge","terror"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
@@ -400,7 +417,7 @@ func _enemy_defeated(enemy:Node3D,reward:int)->void:
   elif campaign.mission().task=="kill" and String(enemy.kind)=="erased":campaign.record("kill")
 
 func _hurt(_amount:float)->void:
- _screen_shake=0.16
+ _screen_shake=0.0 if campaign.reduced_motion else 0.16
  if is_instance_valid(_shield_mesh):_shield_flash=0.20
  _notice("Integrity damaged","تضرر الهيكل",1.0)
  fx.sound("warning",player.global_position)
@@ -457,9 +474,16 @@ func _nearest_interaction()->Node3D:
  for marker in bonus_markers:
   if is_instance_valid(marker) and not marker.completed:
    var dist:float=player.global_position.distance_to(marker.global_position)
+   if marker.has_meta("field_record_id") and (dist>2.6 or not _field_record_visible(marker)):continue
    if dist<d:best=marker;d=dist
  if is_instance_valid(nora) and not nora_spoken and player.global_position.distance_to(nora.global_position)<d:best=nora
  return best
+
+func _field_record_visible(marker:Node3D)->bool:
+ if not is_instance_valid(player) or not is_instance_valid(marker):return false
+ var q:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*.86,marker.global_position+Vector3.UP*.48,1,[player.get_rid()])
+ q.collide_with_areas=false
+ return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 func _interact()->void:
  var marker:=_nearest_interaction()
@@ -480,6 +504,14 @@ func _interact()->void:
    marker.mark_done();campaign.add_scrap(8)
    _speak("HARBOR LOG","سجل المرفأ","Crossing verified. The material ledger records a postponed evacuation.","تم التحقق من المعبر. يسجل سجل المواد تأجيل الإجلاء.",5.5)
    fx.sound("relay",marker.global_position);_notice("Crossing verified · +8 scrap","تم التحقق من المعبر · +٨ خردة")
+  return
+ if marker.has_meta("field_record_id"):
+  var spec:=FieldRecords.find(str(marker.get_meta("field_record_id")))
+  if not spec.is_empty() and campaign.discover_field_record(spec.id):
+   marker.mark_done()
+   _speak(spec.title,spec.ar,spec.body,spec.body_ar,8.0)
+   fx.sound("relay",marker.global_position);fx.ring(marker.global_position,.82,Color("#c7b4ff"))
+   _notice("Field record recovered · +%d scrap"%int(spec.reward),"استُعيد السجل الميداني · +%d خردة"%int(spec.reward),2.8)
   return
  if marker.has_meta("echo_id"):
   if campaign.discover_echo(str(marker.get_meta("echo_id"))):
@@ -661,6 +693,12 @@ func _action(name:String,value:Variant=null)->void:
    if value is float or value is int:campaign.volume=clampi(int(value),0,100);_apply_runtime_preferences();campaign.save_settings()
   "haptics":
    if value is bool:campaign.haptics=value;campaign.save_settings()
+  "reduced_motion":
+   if value is bool:
+    campaign.reduced_motion=value;_apply_comfort_preferences();campaign.save_settings()
+  "reticle":
+   if str(value) in ["standard","focus","contrast"]:
+    campaign.reticle_style=str(value);_apply_comfort_preferences();campaign.save_settings()
   "challenge":_start_challenge(str(value) if str(value) in ["free","terror"] else "challenge")
   "free_play","free":_start_challenge("free")
   "shop":
@@ -746,6 +784,7 @@ func _apply_runtime_preferences()->void:
  AudioServer.set_bus_volume_db(0,linear_to_db(maxf(ratio,0.001)))
  if player:
   player.look_multiplier={"low":0.70,"normal":1.0,"high":1.4}.get(campaign.sensitivity,1.0)
+  player.reduced_motion=campaign.reduced_motion
   player.set_meta("graphics_preset",campaign.graphics)
  var viewport:=get_viewport()
  # Bilinear scales only 3D; HUD keeps original resolution.
@@ -766,6 +805,13 @@ func _apply_runtime_preferences()->void:
   if is_instance_valid(actor):Budget.set_actor_profile(actor,campaign.graphics=="performance")
  for actor in get_tree().get_nodes_in_group("enemy"):
   if is_instance_valid(actor) and actor.has_method("set_render_budget"):actor.set_render_budget(campaign.graphics=="performance")
+ if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
+
+func _apply_comfort_preferences()->void:
+ if is_instance_valid(player):
+  player.reduced_motion=campaign.reduced_motion
+  if campaign.reduced_motion and is_instance_valid(player.camera):
+   _screen_shake=0.0;player.camera.h_offset=0.0
  if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
 
 func _create_ambience(index:int)->void:
@@ -1196,6 +1242,7 @@ func _refresh_hud()->void:
   if interaction==exit_marker:prompt=local("Enter extraction","ادخل بوابة العبور")
   elif interaction==nora:prompt=local("Talk with Nora","تحدث مع نورا")
   elif interaction.has_meta("forge_id"):prompt=local("Verify crossing","تحقق من المعبر") if bool(interaction.get_meta("forge_survey",false)) else local("Aim and use Lattice Forge","صوّب واستعمل نسج الشبكة")
+  elif interaction.has_meta("field_record_id"):prompt=local("Read field record","اقرأ السجل الميداني")
   elif interaction.has_meta("echo_id"):prompt=local("Recover memory","استعد الذاكرة")
   elif bool(interaction.get_meta("relay_locked",false)):
    if str(interaction.get_meta("relay_mode"))=="resonance":
@@ -1213,6 +1260,8 @@ func _refresh_hud()->void:
  var boss_hp:=0.0;var boss_name:="";var boss_max:=1.0
  if is_instance_valid(active_boss):
   boss_hp=float(active_boss.health);boss_max=maxf(1.0,float(active_boss.max_health));boss_name=_enemy_label(active_boss)
+  if str(active_boss.get("attack_style"))=="sweep" and active_boss.state in [2,3]:
+   boss_name+=local(" · TIDAL SWEEP"," · مسح المد")
   var guard:=str(active_boss.get("guard_status"))
   match guard:
    "resonant_shell":boss_name += local(" · VERIFICATION SHELL"," · قشرة التحقق")
@@ -1234,7 +1283,7 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)

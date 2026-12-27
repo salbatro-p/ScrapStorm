@@ -24,6 +24,7 @@ var camera_target:=0.0
 const CAMERA_TRANSITION_SECONDS:=0.38
 var input_lock:=false
 var look_multiplier:=1.0
+var reduced_motion:=false
 var touch_move:=Vector2.ZERO
 var touch_sprint:=false
 var shield_left:=0.0
@@ -301,7 +302,8 @@ func _physics_process(dt:float)->void:
   var query:=PhysicsRayQueryParameters3D.create(from,from+direction*0.85,1,[get_rid()])
   var hit:=get_world_3d().direct_space_state.intersect_ray(query)
   if not hit.is_empty():retract=clampf(0.85-from.distance_to(hit.position),0.0,0.38)
-  first_person_gear.position=gear_base+Vector3(sin(footsteps)*0.012,-retract*0.38+absf(cos(footsteps))*0.010,attack_motion*0.25+retract)
+  var bob:=0.0 if reduced_motion else 1.0
+  first_person_gear.position=gear_base+Vector3(sin(footsteps)*0.012*bob,-retract*0.38+absf(cos(footsteps))*0.010*bob,attack_motion*0.25+retract)
   first_person_gear.rotation.x=(0.12 if gear_authored else 0.0)-attack_motion*0.65
   first_person_gear.rotation.y=0.27 if gear_authored else 0.0
  _moving=moving

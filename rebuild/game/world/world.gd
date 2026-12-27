@@ -17,6 +17,7 @@ const HULL_SHAFT = preload("res://assets/environment/hull_light_shaft.gdshader")
 const FORGE_SYSTEM=preload("res://world/lattice_forge_system.gd")
 const HARBOR=preload("res://world/folded_harbor_design.gd")
 const AFTERLIGHT = preload("res://world/afterlight_design.gd")
+const SpatialPartition=preload("res://world/spatial_batch_partition.gd")
 const SECTOR_NAMES = [
 	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin", "Folded Harbor"
 ]
@@ -54,6 +55,7 @@ var _counts := {}
 ## Last building report is diagnostic metadata, not game state.
 var build_report: Dictionary = {}
 var graphics_profile: String = "balanced"
+var experimental_spatial_batches:bool="--qa-spatial-batches" in OS.get_cmdline_user_args()
 var _floor_material: ShaderMaterial
 var _render_batch_nodes: Array[MultiMeshInstance3D] = []
 var _profile_applied := ""
@@ -442,7 +444,28 @@ func _performance_mesh(group:String,source:Mesh)->Mesh:
 	_performance_meshes[group]=result
 	return result
 
+func set_spatial_batch_experiment(enabled:bool)->void:
+	if experimental_spatial_batches==enabled:return
+	experimental_spatial_batches=enabled
+	if _sector==5 and graphics_profile=="performance" and is_instance_valid(_generated):
+		_flush_batches()
+		if not build_report.is_empty():build_report["render_batches"]=_render_batch_nodes.size()
+
 func _add_render_batch(key:String,mesh:Mesh,material:Material,transforms:Array,colors:Array)->void:
+	if experimental_spatial_batches and _sector==5 and graphics_profile=="performance":
+		var groups:=SpatialPartition.cells(mesh,transforms)
+		if not groups.is_empty():
+			for cell in groups:
+				var poses:Array=[]
+				var tints:Array=[]
+				for i in groups[cell]:
+					poses.append(transforms[i])
+					if not colors.is_empty():tints.append(colors[i])
+				_make_render_batch(key+":"+str(cell),mesh,material,poses,tints)
+			return
+	_make_render_batch(key,mesh,material,transforms,colors)
+
+func _make_render_batch(key:String,mesh:Mesh,material:Material,transforms:Array,colors:Array)->void:
 	var multimesh=MultiMesh.new()
 	multimesh.transform_format=MultiMesh.TRANSFORM_3D
 	multimesh.use_colors=not colors.is_empty()

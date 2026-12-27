@@ -1,5 +1,6 @@
 extends RefCounted
 ## Data-driven progression. Old Java saves are never read or overwritten.
+const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
 const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor"]
 const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي"]
 const BASE_LAST_CHAPTER := 9
@@ -21,7 +22,7 @@ const CHAPTERS := [
  {"title":"The Three Signatures","ar":"البصمات الثلاث","sector":5,"task":"relay","relay_mode":"resonance","goal":3,"body":"Asterion receives a reply from the valley beneath its hull. Three ancient instruments record the consequences of a choice, not its words. Tune the instruments, then weave their witness records with your new Echo Thread.","body_ar":"تتلقى أستيريون رداً من الوادي أسفل هيكلها. تسجل ثلاث آلات قديمة نتائج القرار لا كلماته. اضبط الآلات ثم انسج سجلاتها بقدرتك الجديدة، خيط الصدى.","objective":"Recover three distinct witness signatures","objective_ar":"استعد بصمات الشهود الثلاث المختلفة"},
  {"title":"The First Witness","ar":"الشاهد الأول","sector":5,"task":"boss","goal":1,"boss":"witness","body":"The records prove a physical imprint older than the ark's launch. At the sanctuary, a guardian tests whether Saqr can distinguish protection from obedience. Survive its verification and choose how much truth to release.","body_ar":"تثبت السجلات وجود أثر مادي أقدم من إطلاق السفينة. في المزار يختبر حارس قدرة صقر على التمييز بين الحماية والطاعة. اجتز اختباره وقرر مقدار الحقيقة التي ستكشفها.","objective":"Defeat the Witness, then decide","objective_ar":"اهزم الشاهد ثم اتخذ القرار"},
  {"title":"The Broken Harbor","ar":"المرفأ المكسور","sector":6,"task":"forge","goal":2,"body":"Beyond the basin lies a harbor whose gates recognize Saqr as an engineering credential. Two flooded channels divide the abandoned terraces. Use Lattice Forge at the illuminated sockets, cross the rebuilt spans and verify the old ledger.","body_ar":"وراء الحوض مرفأ تتعرف بواباته على صقر كتصريح هندسي. تقسم قناتان مغمورتان المصاطب المهجورة. استعمل نسج الشبكة عند المقابس المضيئة، واعبر الجسرين المستعادين وتحقق من السجل.","objective":"Forge and verify two real crossings","objective_ar":"أعد بناء معبرين وتحقق منهما"},
- {"title":"A Debt in the Flood","ar":"دين في الطوفان","sector":6,"task":"boss","goal":1,"boss":"tidewarden","body":"The maintenance authority calls the evacuated people an accounting error. The Tide Warden holds the final admission ledger. Reconstruct cover at the optional sockets and recover the choice that stranded the harbor.","body_ar":"تسمّي سلطة الصيانة السكان الذين أُجلوا خطأ محاسبياً. يحتفظ حارس المد بالسجل النهائي. أعد بناء الغطاء في المقابس الاختيارية واستعد القرار الذي ترك المرفأ عالقاً.","objective":"Defeat the Tide Warden and open the ledger","objective_ar":"اهزم حارس المد وافتح السجل"}
+ {"title":"A Debt in the Flood","ar":"دين في الطوفان","sector":6,"task":"boss","goal":1,"boss":"tidewarden","body":"The maintenance authority calls the evacuated people an accounting error. The Tide Warden holds the final admission ledger. Watch the amber sweep warning; reconstruct physical cover at marked sockets. Recover the choice that stranded the harbor.","body_ar":"تسمّي سلطة الصيانة السكان الذين أُجلوا خطأ محاسبياً. يحتفظ حارس المد بالسجل النهائي. راقب إنذار المسح الكهرماني وانسج غطاءً مادياً عند المقابس المحددة. استعد القرار الذي ترك المرفأ عالقاً.","objective":"Defeat the Tide Warden and open the ledger","objective_ar":"اهزم حارس المد وافتح السجل"}
 ]
 ## Short actionable field tips separate the task from the narrative.
 const FIRST_TOUCH_TIP := ["Left thumb: move · drag right: look · aim at a gold lock and hold STRIKE.","الإبهام الأيسر للحركة · اسحب يميناً للنظر · صوّب نحو قفل ذهبي واضغط مطولاً على اضرب."]
@@ -40,7 +41,7 @@ const FIELD_TIPS := [
  ["Tune with Pulse, Magnet or Shield. Aim Echo Thread to weave; activate.","اضبط الجهاز بالنبضة أو المغناطيس أو الدرع. صوّب خيط الصدى ثم فعّل."],
  ["Avoid the verification wave. Strike during the exposed recovery.","تفادَ موجة التحقق. اضرب في فترة التعافي المكشوفة."],
  ["Aim Forge at a socket. Wait for the rail to open; cross and verify.","صوّب النسج نحو المقبس. انتظر فتح الحاجز ثم اعبر وتحقق."],
- ["Forge physical cover at marked sockets. Use the Warden recovery.","انسج غطاءً مادياً عند المقابس المحددة. استغل تعافي الحارس."]
+ ["Forge cover at marked sockets; avoid the amber sweep.","انسج غطاءً عند المقابس المحددة؛ تجنب المسح الكهرماني."]
 ]
 const UPGRADES := {
  "armor":{"title":"Titanium lattice","ar":"هيكل تيتانيوم","description":"+20 maximum integrity","desc_ar":"٢٠ نقطة إضافية للسلامة","cost":18,"limit":3},
@@ -61,6 +62,7 @@ var progress := 0
 var scrap := 0
 var upgrades: Dictionary = {}
 var echoes: Dictionary = {}
+var field_records:Dictionary={}
 var language := "en"
 var difficulty := 1
 var camera_mode := "fpp"
@@ -68,6 +70,8 @@ var graphics := "balanced"
 var sensitivity := "normal"
 var volume := 100
 var haptics := true
+var reduced_motion:=false
+var reticle_style:="standard"
 var ending := ""
 var afterlight_decision := ""
 var harbor_decision:=""
@@ -79,7 +83,7 @@ func restart() -> void:
  chapter = 0
  progress = 0
  scrap = 0
- upgrades.clear();echoes.clear()
+ upgrades.clear();echoes.clear();field_records.clear()
  ending = ""
  afterlight_decision = ""
  harbor_decision=""
@@ -161,6 +165,13 @@ func discover_echo(id:String)->bool:
  add_scrap(7)
  return true
 
+func discover_field_record(id:String)->bool:
+ if mode!="story" or field_records.has(id):return false
+ var spec:=FieldRecords.find(id)
+ if spec.is_empty() or int(spec.sector)!=int(mission().sector) or chapter<int(spec.chapter):return false
+ field_records[id]=true;add_scrap(int(spec.reward))
+ return true
+
 func localized(record:Dictionary,en_key:String,ar_key:String) -> String:
  return String(record.get(ar_key,record.get(en_key,""))) if language=="ar" else String(record.get(en_key,""))
 
@@ -174,6 +185,9 @@ func archive_entries(echo_catalog:Array)->Array:
  for i in range(echo_catalog.size()):
   if not echoes.has("%d:signal"%i):continue
   rows.append({"category":"echo","title":("صدى %02d"%(i+1)) if language=="ar" else ("ARCHIVE ECHO %02d"%(i+1)),"body":echo_catalog[i][1] if language=="ar" else echo_catalog[i][0],"subtitle":SECTORS_AR[i] if language=="ar" else SECTORS[i]})
+ for spec:Dictionary in FieldRecords.RECORDS:
+  if not field_records.has(spec.id):continue
+  rows.append({"category":"echo","title":localized(spec,"title","ar"),"body":localized(spec,"body","body_ar"),"subtitle":SECTORS_AR[spec.sector] if language=="ar" else SECTORS[spec.sector]})
  if not ending.is_empty():
   rows.append({"category":"decision","title":"قرار السفينة" if language=="ar" else "THE ARK DECISION","body":("أيقظت الركاب." if ending=="awaken" else "حافظت على الحجر وبثثت الأدلة.") if language=="ar" else ("You awakened the sleepers." if ending=="awaken" else "You maintained quarantine and broadcast the evidence."),"subtitle":"القوس الأول" if language=="ar" else "ARC I"})
  if chapter>=AFTERLIGHT_FIRST:
@@ -187,7 +201,7 @@ func archive_entries(echo_catalog:Array)->Array:
  return rows
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -238,6 +252,11 @@ func restore(data:Dictionary) -> bool:
  if read_echoes is Dictionary:
   for key in read_echoes:
    if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal","6:signal"] and read_echoes[key]==true:echoes[str(key)]=true
+ field_records.clear()
+ var raw_records:Variant=data.get("field_records",{})
+ if raw_records is Dictionary:
+  for spec:Dictionary in FieldRecords.RECORDS:
+   if idx>=int(spec.chapter) and raw_records.get(spec.id,false)==true:field_records[spec.id]=true
  progress=0; elapsed=0; mode="story"
  return true
 
@@ -274,7 +293,7 @@ func load_at(path:String=SAVE) -> bool:
  return false
 
 func _settings_snapshot()->Dictionary:
- return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics}
+ return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style}
 
 func _valid_settings(data:Variant)->bool:
  return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION
@@ -299,6 +318,9 @@ func _restore_runtime_preferences(data:Dictionary)->void:
  var pv:Variant=data.get("volume",100)
  volume=_integer(pv,0,100,100)
  haptics=bool(data.get("haptics",true)) if data.get("haptics",true) is bool else true
+ reduced_motion=bool(data.get("reduced_motion",false)) if data.get("reduced_motion",false) is bool else false
+ var style:=str(data.get("reticle","standard"))
+ reticle_style=style if style in ["standard","focus","contrast"] else "standard"
 
 func runtime_preferences()->Dictionary:
- return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics}
+ return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style}

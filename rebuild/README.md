@@ -1,3 +1,7 @@
+# ScrapStorm: The Last Spark — v21.7 (v37) QA
+
+See [V37 QA checkpoint](docs/V37-COMFORT-DISCOVERY-QA.md). Candidate only; 47 exact local gates and four full autonomous routes succeeded. Physical FPS acceptance remains open. Experimental spatial batching disabled by default.
+
 # ScrapStorm: The Last Spark — v21.3 QA candidate
 
 [Performance and three-sector gate](docs/V33-PERFORMANCE-REVIEW.md). Exact native functional gate 337/338, sole failure 30 FPS on virtual ARM; physical device pending. Three arcs, 14 chapters, 7 sectors. Original main not changed.

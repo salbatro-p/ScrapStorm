@@ -206,6 +206,13 @@ func _layout_cases(size: Vector2i, lang: String, mobile := true) -> void:
 	await process_frame
 	_check_layout(pfx + "/settings-display-selected", mobile)
 	ui.set_runtime_preferences({"graphics": "balanced", "sensitivity": "normal", "volume": 100, "haptics": true})
+	ui._dispatch("settings_comfort",null)
+	await process_frame
+	_check_layout(pfx+"/settings-comfort",mobile)
+	ui.set_runtime_preferences({"reduced_motion":true,"reticle":"contrast"})
+	await process_frame
+	_check_layout(pfx+"/settings-comfort-selected",mobile)
+	ui.set_runtime_preferences({"reduced_motion":false,"reticle":"standard"})
 	ui.show_chapter(1, "الإرسال الأول" if lang == "ar" else "THE FIRST TRANSMISSION", "ثلاثة قرون من العزلة. محيت إحدى عشرة ذاكرة. الآن يستيقظ صقر ويعثر على الإرسال المجهول داخل السفينة." if lang == "ar" else "Three centuries beneath a sealed hull. Eleven memories have been erased. Saqr awakens to an unknown signal inside the ship.")
 	await process_frame
 	_check_layout(pfx + "/chapter", mobile)
@@ -339,6 +346,19 @@ func _input_cases() -> void:
 	action_log.clear()
 	ui.set_runtime_preferences({"graphics": "performance", "sensitivity": "low", "volume": 0, "haptics": true})
 	check(action_log.is_empty() and ui.graphics_mode == "performance" and ui.sensitivity_mode == "low" and ui.master_volume == 0 and ui.haptics_enabled, "restoring runtime preferences does not emit")
+	await _tap("settings_comfort")
+	check(ui._settings_page=="comfort" and action_log.is_empty(),"comfort tab UI-only navigation")
+	await _tap("reduced_motion",true,true)
+	check(ui.reduced_motion and action_log==[["reduced_motion",true]],"reduced motion actual touch event")
+	action_log.clear()
+	await _tap("reticle","focus",true)
+	check(ui.reticle_style=="focus" and action_log==[["reticle","focus"]],"focus dot actual touch event")
+	action_log.clear()
+	await _tap("reticle","contrast",true)
+	check(ui.reticle_style=="contrast" and action_log==[["reticle","contrast"]],"contrast reticle actual touch event")
+	action_log.clear()
+	ui.set_runtime_preferences({"reduced_motion":false,"reticle":"standard"})
+	check(not ui.reduced_motion and ui.reticle_style=="standard" and action_log.is_empty(),"accessibility preferences restore without events")
 	await _tap("settings_general")
 	check(ui._settings_page == "general" and action_log.is_empty(), "general settings tab back")
 	ui.set_language("en")

@@ -32,6 +32,8 @@ var graphics_mode := "balanced"
 var sensitivity_mode := "normal"
 var master_volume := 100
 var haptics_enabled := true
+var reduced_motion:=false
+var reticle_style:="standard"
 var has_save := false
 var touch_enabled := false
 var _settings_origin := "menu"
@@ -88,6 +90,7 @@ class Reticle extends Control:
 	var accent := Color("#f4e9d6")
 	const BASE_TEXTURE=preload("res://assets/ui/performance/reticle.svg")
 	var compact_render:=false
+	var style:="standard"
 	var hit_kind := ""
 	var hit_time := 0.0
 	var threats:Array[Dictionary]=[]
@@ -129,7 +132,17 @@ class Reticle extends Control:
 		queue_redraw()
 	func _draw() -> void:
 		var c := size * 0.5
-		if compact_render:
+		if style=="focus":
+			# Stable high-contrast center reference, still shows damage/impact cues.
+			draw_circle(c,4.4,Color(0.015,0.025,0.03,0.96),true,-1,true)
+			draw_circle(c,2.5,Color.WHITE,true,-1,true)
+		elif style=="contrast":
+			draw_circle(c,3.5,Color.BLACK,true,-1,true)
+			draw_circle(c,1.8,Color.WHITE,true,-1,true)
+			for direction:Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+				draw_line(c+direction*6.0,c+direction*15.0,Color.BLACK,5.0,true)
+				draw_line(c+direction*7.0,c+direction*14.0,Color.WHITE,2.2,true)
+		elif compact_render:
 			draw_texture_rect(BASE_TEXTURE,Rect2(Vector2.ZERO,size),false)
 		else:
 			var col := accent
@@ -511,6 +524,16 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 			haptics_enabled = bool(event_value)
 			if screen == "settings":
 				_rebuild()
+		"reduced_motion":
+			reduced_motion=bool(event_value)
+			if screen=="settings":_rebuild()
+		"reticle":
+			if str(event_value) in ["standard","focus","contrast"]:reticle_style=str(event_value)
+			if screen=="settings":_rebuild()
+		"settings_comfort":
+			_settings_page="comfort"
+			_rebuild()
+			return
 		"settings_general":
 			_settings_page = "general"
 			_rebuild()
@@ -864,7 +887,7 @@ func set_language(code: String) -> void:
 
 func set_runtime_preferences(data: Dictionary) -> void:
 	## Restore persisted preferences without triggering game actions.
-	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled]
+	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style]
 	var code := str(data.get("language", language))
 	if code in ["en", "ar"]:
 		language = code
@@ -883,8 +906,11 @@ func set_runtime_preferences(data: Dictionary) -> void:
 	var incoming_volume := clampi(int(data.get("volume", master_volume)), 0, 100)
 	master_volume = 0 if incoming_volume < 25 else 50 if incoming_volume < 75 else 100
 	haptics_enabled = bool(data.get("haptics", haptics_enabled))
-	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled]
-	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and old[3]!=now[3])):
+	reduced_motion=bool(data.get("reduced_motion",reduced_motion))
+	var style:=str(data.get("reticle",reticle_style))
+	if style in ["standard","focus","contrast"]:reticle_style=style
+	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style]
+	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and (old[3]!=now[3] or old[8]!=now[8]))):
 		_rebuild()
 
 func set_touch_controls(enabled: bool) -> void:
@@ -1138,16 +1164,52 @@ func _selector_button(rect: Rect2, title: String, key: String, value: Variant, s
 	choice.accessibility_description = tr_ui("Selected", "محدد") if selected else tr_ui("Not selected", "غير محدد")
 
 func _settings_tabs() -> void:
-	var tabs_x := _virtual.x - 468.0
-	_button(_r(tabs_x, 34, 196, 86), tr_ui("GENERAL", "عام"), "settings_general", null, "", TEAL, _settings_page == "general", true, true, 18)
-	_button(_r(tabs_x + 208, 34, 206, 86), tr_ui("DISPLAY & INPUT", "العرض والتحكم"), "settings_display", null, "", TEAL, _settings_page == "display", true, true, 17)
+	# Three navigation targets above the page, never in the gameplay HUD.
+	var tabs_x:=_virtual.x-636.0
+	var tabs:=[["general",tr_ui("GENERAL","عام"),"settings_general"],["display",tr_ui("DISPLAY & INPUT","العرض والتحكم"),"settings_display"],["comfort",tr_ui("COMFORT","الراحة"),"settings_comfort"]]
+	for i in range(tabs.size()):
+		var row:Array=tabs[i]
+		var slot:=i if language=="en" else tabs.size()-1-i
+		_button(_r(tabs_x+slot*190,34,178,86),row[1],row[2],null,"",TEAL,_settings_page==row[0],true,true,17)
 
 func _build_settings() -> void:
-	if _settings_page == "display":
-		_build_runtime_settings()
-	else:
-		_build_general_settings()
+	match _settings_page:
+		"display":_build_runtime_settings()
+		"comfort":_build_comfort_settings()
+		_:_build_general_settings()
 	_settings_tabs()
+
+func _build_comfort_settings()->void:
+	_overlay_header(tr_ui("VISUAL COMFORT","الراحة البصرية"),tr_ui("Keep combat readable. Change the presentation, not the challenge.","اجعل القتال واضحاً. غيّر العرض لا التحدي."),"SETTINGS")
+	var width:=_virtual.x-116.0
+	var rows:=[
+		{"title":tr_ui("Motion effects","مؤثرات الحركة"),"subtitle":tr_ui("Reduce camera shake and hand bob","خفّف اهتزاز الكاميرا وحركة اليد"),"icon":"camera","key":"reduced_motion","selected":reduced_motion,"options":[[tr_ui("STANDARD","عادي"),false],[tr_ui("REDUCED","مخفف"),true]]},
+		{"title":tr_ui("Aim marker","علامة التصويب"),"subtitle":tr_ui("Persistent center reference","مرجع ثابت في وسط الشاشة"),"icon":"interact","key":"reticle","selected":reticle_style,"options":[[tr_ui("STANDARD","عادي"),"standard"],[tr_ui("FOCUS DOT","نقطة"),"focus"],[tr_ui("HIGH CONTRAST","تباين عال"),"contrast"]]}
+	]
+	for i in range(rows.size()):
+		var item:Dictionary=rows[i]
+		var y:=265.0+i*156.0
+		_panel(_r(58,y,width,144),Color(.06,.12,.14,.96),EDGE)
+		var label_w:=width*.35
+		var icon_x:=76.0 if language=="en" else 58+width-54
+		var label_x:=124.0 if language=="en" else 58+width-label_w
+		_texture(_r(icon_x,y+26,36,36),_icon(item.icon),AMBER)
+		_label(_r(label_x,y+14,label_w-75,40),item.title,26,BRIGHT,true)
+		_label(_r(label_x,y+56,label_w-75,66),item.subtitle,18,MUTED,false,-1,null,true)
+		var xs:=58+label_w if language=="en" else 70.0
+		var options:Array=item.options
+		var slot:=(width-label_w-20.0-10.0*(options.size()-1))/options.size()
+		for j in range(options.size()):
+			var opt:Array=options[j];var column:=j if language=="en" else options.size()-1-j
+			_selector_button(_r(xs+column*(slot+10.0),y+28,slot,86),str(opt[0]),str(item.key),opt[1],opt[1]==item.selected,18,false)
+	# Small real reticle preview against both bright and dark samples.
+	var mid:=_virtual.x*.5
+	_label(_r(mid-123,570,246,20),tr_ui("AIM MARKER PREVIEW","معاينة علامة التصويب"),15,MUTED,true,HORIZONTAL_ALIGNMENT_CENTER)
+	for k in 2:
+		var pos:=Vector2(mid-123+k*126,592)
+		_panel(Rect2(pos,Vector2(120,75)),Color("#c3d5c9") if k==0 else Color("#09131d"),EDGE,5)
+		var preview:=Reticle.new();preview.style=reticle_style;preview.compact_render=graphics_mode=="performance";preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;_frame.add_child(preview);_place(preview,Rect2(pos+Vector2(41,18),Vector2(38,38)))
+	_button(_r(_virtual.x-272,_virtual.y-102,214,86),tr_ui("BACK","رجوع"),"settings_back",null,"back",AMBER,false,true,true,22)
 
 func _build_general_settings() -> void:
 	_overlay_header(tr_ui("SYSTEM PREFERENCES", "إعدادات النظام"), tr_ui("Your experience. Your language. Your way.", "تجربتك ولغتك وطريقتك في اللعب."), "SETTINGS")
@@ -1494,6 +1556,7 @@ func _build_game() -> void:
 	_hud["boss_bar"] = _bar(_r(13, 44, 426, 10), RED, boss)
 	boss.hide()
 	var cross := Reticle.new()
+	cross.style=reticle_style
 	cross.compact_render=graphics_mode=="performance"
 	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(cross)

@@ -1,0 +1,22 @@
+{
+  "tide_charge": {
+    "sha256": "2d7321c0a5a707182d4ada083dd276a3b9e0b70d4b2ebb3256c58661535d63ce",
+    "duration": 1.48,
+    "sample_rate": 32000,
+    "peak_dbfs": -4.152166210034923,
+    "rms_dbfs": -21.278012799486415,
+    "clipped_samples": 0,
+    "boundary_step": 0,
+    "bytes": 94764
+  },
+  "tide_sweep": {
+    "sha256": "1088539561159c8c2d4991987aa27d646f7ffcdab733cac292b21d28c3d3afe7",
+    "duration": 1.05,
+    "sample_rate": 32000,
+    "peak_dbfs": -4.152166210034923,
+    "rms_dbfs": -18.046531796493586,
+    "clipped_samples": 0,
+    "boundary_step": 0,
+    "bytes": 67244
+  }
+}

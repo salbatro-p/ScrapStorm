@@ -17,6 +17,7 @@ static var _shared_ring_mesh: TorusMesh
 static var _shared_guide_mesh: CylinderMesh
 static var _shared_signal_mesh: SphereMesh
 static var _shared_cone_mesh: ArrayMesh
+static var _shared_sweep_cone_mesh: ArrayMesh
 static var _shared_lane_mesh: ArrayMesh
 
 enum State { SPAWNING, SEEK, WINDUP, ACTIVE, RECOVER, STAGGER, PHASE_SHIFT, DEAD }
@@ -80,6 +81,15 @@ var _ring: MeshInstance3D
 var _ring_mat: StandardMaterial3D
 var _guide: MeshInstance3D
 var _guide_mat: StandardMaterial3D
+var _sweep_core:MeshInstance3D
+var _sweep_core_mat:StandardMaterial3D
+var _sweep_voice:AudioStreamPlayer3D
+var _sweep_voice_rate:=1.0
+const TIDE_CHARGE_AUDIO="res://assets/audio/tide_charge.wav"
+const TIDE_SWEEP_AUDIO="res://assets/audio/tide_sweep.wav"
+var _sweep_prev_angle:=0.0
+var _sweep_sign:=1.0
+const SWEEP_HALF:=0.9272952180016122
 var _cone: MeshInstance3D
 var _lane: MeshInstance3D
 var _area_mat: StandardMaterial3D
@@ -144,7 +154,7 @@ func _setup() -> void:
 	safe_margin = 0.025
 	# Clamped models make spawn order independent. Important for hot testing and save reload.
 	if _initialized:
-		for old: Node in [_model, _collider, _ring, _guide, _cone, _lane, _impact, _light, _hurt, _chrono, _guard_shell, _echo_mark]:
+		for old: Node in [_model, _collider, _ring, _guide, _cone, _lane, _impact, _light, _hurt, _chrono, _guard_shell, _echo_mark, _sweep_core, _sweep_voice]:
 			if is_instance_valid(old):
 				remove_child(old)
 				old.queue_free()
@@ -175,6 +185,8 @@ func _setup() -> void:
 	_hurt_time = 0.0
 	_guard_shell = null
 	_echo_mark=null
+	_sweep_core=null
+	_sweep_voice=null
 	echo_exposed_left=0.0
 	_guard_flash_time = 0.0
 	_parry_remaining = 0.0
@@ -404,12 +416,12 @@ func _sync_attack_pose() -> void:
 		var duration := maxf(0.01,float(_attack["windup"])*(0.96 if phase == 3 else 1.0))
 		_set_attack_pose(0.5*(1.0-_remaining/duration))
 	elif state == State.ACTIVE:
-		var duration := float(_attack.get("active",0.14)) if attack_style == "charge" else 0.14
-		var final_pose := 0.82 if attack_style == "charge" else 0.62
+		var duration := float(_attack.get("active",0.14)) if attack_style in ["charge","sweep"] else 0.14
+		var final_pose := 0.82 if attack_style in ["charge","sweep"] else 0.62
 		_set_attack_pose(lerpf(0.5,final_pose,1.0-clampf(_remaining/duration,0.0,1.0)))
 	elif state == State.RECOVER:
 		var duration := maxf(0.01,float(_attack.get("recover",0.8)))
-		var first_pose := 0.82 if attack_style == "charge" else 0.62
+		var first_pose := 0.82 if attack_style in ["charge","sweep"] else 0.62
 		_set_attack_pose(lerpf(first_pose,1.0,1.0-clampf(_remaining/duration,0.0,1.0)))
 
 func _make_telegraphs() -> void:
@@ -439,14 +451,31 @@ func _make_telegraphs() -> void:
 	_cone = null
 	_lane = null
 	for attack: Dictionary in _profile["attacks"]:
-		if attack["style"]=="melee" and not is_instance_valid(_cone):
-			if not is_instance_valid(_shared_cone_mesh):
-				_shared_cone_mesh = _cone_mesh()
-			_cone = _make_marker("IncomingCone",_shared_cone_mesh,_area_mat)
+		if attack["style"] in ["melee","sweep"] and not is_instance_valid(_cone):
+			if kind=="tidewarden":
+				if not is_instance_valid(_shared_sweep_cone_mesh):
+					_shared_sweep_cone_mesh = _sweep_cone_mesh()
+				_cone = _make_marker("IncomingCone",_shared_sweep_cone_mesh,_area_mat)
+			else:
+				if not is_instance_valid(_shared_cone_mesh):
+					_shared_cone_mesh = _cone_mesh()
+				_cone = _make_marker("IncomingCone",_shared_cone_mesh,_area_mat)
 		if attack["style"]=="charge" and not is_instance_valid(_lane):
 			if not is_instance_valid(_shared_lane_mesh):
 				_shared_lane_mesh = _lane_mesh()
 			_lane = _make_marker("ChargeLane",_shared_lane_mesh,_area_mat)
+	if kind=="tidewarden":
+		_sweep_core_mat=_material(Color("#e1fff5"),true)
+		_sweep_core=_make_marker("TideSweepCore",_shared_guide_mesh,_sweep_core_mat)
+		# One cancellable spatial voice follows attack state, not generic effects.
+		_sweep_voice=AudioStreamPlayer3D.new()
+		_sweep_voice.name="TideSignatureVoice"
+		_sweep_voice.unit_size=7.0
+		_sweep_voice.max_distance=26.0
+		_sweep_voice.max_db=-6.0
+		_sweep_voice.volume_db=-3.0
+		_sweep_voice.position.y=float(_profile["height"])*.63
+		add_child(_sweep_voice)
 	_impact_mat = _material(tone, true)
 	_impact_mat.albedo_color.a = 0.85
 	_impact = _make_marker("AttackImpact",_shared_ring_mesh,_impact_mat)
@@ -510,6 +539,27 @@ func _cone_mesh() -> ArrayMesh:
 		var end := Vector3(sin(edge),0,-cos(edge))
 		var inward := Vector3(sin(edge-signf(edge)*0.045),0,-cos(edge-signf(edge)*0.045))
 		_append_tri(vertices,colors,Vector3.ZERO,end,inward,0.96)
+	return _ground_mesh(vertices,colors)
+
+# Distinct warning for the sweeping signature: three broken arcs make the
+# extent legible from a low first-person camera without another render pass.
+func _sweep_cone_mesh() -> ArrayMesh:
+	var vertices:=PackedVector3Array()
+	var colors:=PackedColorArray()
+	for i in range(24):
+		var a:=lerpf(-SWEEP_HALF,SWEEP_HALF,float(i)/24.0)
+		var b:=lerpf(-SWEEP_HALF,SWEEP_HALF,float(i+1)/24.0)
+		var da:=Vector3(sin(a),0,-cos(a))
+		var db:=Vector3(sin(b),0,-cos(b))
+		_append_tri(vertices,colors,Vector3.ZERO,da*.96,db*.96,.27)
+		_append_quad(vertices,colors,da*.96,da,db,db*.96,.98)
+		if i%3!=2:
+			for r in [.34,.65]:
+				_append_quad(vertices,colors,da*(r-.012),da*r,db*r,db*(r-.012),.82)
+	for edge:float in [-SWEEP_HALF,SWEEP_HALF]:
+		var end:=Vector3(sin(edge),0,-cos(edge))
+		var inner:=Vector3(sin(edge-signf(edge)*.025),0,-cos(edge-signf(edge)*.025))
+		_append_tri(vertices,colors,Vector3.ZERO,end,inner,.96)
 	return _ground_mesh(vertices,colors)
 
 func _lane_mesh() -> ArrayMesh:
@@ -709,6 +759,7 @@ func _make_marker(marker_name: String, mesh: Mesh, material: Material) -> MeshIn
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD or not _initialized or not is_instance_valid(player):
 		return
+	if bool(player.get_meta("simulation_suspended",false)):return
 	# Duration is real simulation seconds. AI clocks and locomotion use a local
 	# rate; the physics timestep/gravity/colliders remain global and unchanged.
 	echo_exposed_left=maxf(0.0,echo_exposed_left-delta)
@@ -760,6 +811,8 @@ func _physics_process(delta: float) -> void:
 			if attack_style == "charge":
 				desired = _attack_direction * float(_attack.get("speed",0.0))
 				_try_charge_hit()
+			elif attack_style=="sweep":
+				_update_sweep()
 			if _remaining <= 0.0:
 				_enter_recover()
 		State.RECOVER:
@@ -791,6 +844,9 @@ func _physics_process(delta: float) -> void:
 	_update_hurt_feedback(delta)
 	if slow_remaining <= 0.0:
 		slow_factor = 1.0
+	if is_instance_valid(_sweep_voice) and _sweep_voice.playing:
+		var rate:=_sweep_voice_rate*slow_factor
+		if not is_equal_approx(_sweep_voice.pitch_scale,rate):_sweep_voice.pitch_scale=rate
 	if is_instance_valid(_animation) and not _animation_locked:
 		_animation.speed_scale = _animation_rate * slow_factor
 	_update_chrono()
@@ -882,8 +938,9 @@ func _select_attack(distance: float) -> Dictionary:
 		for offset in available.size():
 			order.append((index+offset)%available.size())
 	else:
-		order = [0]
-	if phase >= 2 and kind in ["silence","captain","witness","tidewarden"] and distance < 3.8:
+		order = [0,1] if kind=="tidewarden" else [0]
+	if kind=="tidewarden" and phase>=2 and distance<3.8:order=[2,0,1,3]
+	elif phase >= 2 and kind in ["silence","captain","witness","tidewarden"] and distance < 3.8:
 		order = [1,0,2] if kind in ["captain","witness","tidewarden"] else [1,0]
 	# Bosses in phase one deliberately keep their signature move.
 	for index: int in order:
@@ -905,15 +962,31 @@ func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
 	_attack_origin.y = _ground_y(global_position)
 	_hit_committed = false
 	_attack_number += 1
+	if attack_style=="sweep":
+		_sweep_sign=1.0 if _attack_number%2==1 else -1.0
+		_sweep_prev_angle=-SWEEP_HALF*_sweep_sign
 	_remaining = float(_attack["windup"]) * (0.96 if phase == 3 else 1.0)
 	state = State.WINDUP
 	_set_attack_pose(0.0)
 	_face(_attack_direction,1.0)
 	_update_telegraph()
+	if attack_style=="sweep":_play_tide_voice(TIDE_CHARGE_AUDIO,_remaining)
+
+func _play_tide_voice(path:String,duration:float)->void:
+	if not is_instance_valid(_sweep_voice):return
+	var stream:=load(path) as AudioStream if ResourceLoader.exists(path) else null
+	if stream==null:return
+	_sweep_voice.stop()
+	_sweep_voice.stream=stream
+	_sweep_voice_rate=stream.get_length()/maxf(.01,duration)
+	_sweep_voice.pitch_scale=_sweep_voice_rate*slow_factor
+	_sweep_voice.play()
 
 func _commit_attack() -> void:
 	_clear_telegraph()
 	_set_attack_pose(0.5)
+	if attack_style=="sweep":
+		state=State.ACTIVE;_remaining=float(_attack.get("active",1.05));_play_tide_voice(TIDE_SWEEP_AUDIO,_remaining);_update_sweep();return
 	if attack_style == "charge":
 		state = State.ACTIVE
 		_remaining = float(_attack.get("active",0.55))
@@ -943,6 +1016,45 @@ func _commit_attack() -> void:
 	if attack_style == "pulse":
 		_show_line(global_position+Vector3.UP*float(_profile["height"])*0.65,_locked_target+Vector3.UP*0.10)
 		_guide.visible = true
+
+## An original committed angular sweep: warning cone and moving beam share
+## the same locked origin, direction, reach and half-angle. A physical wall
+## or forged cover blocks both the beam appearance and actual damage.
+func _update_sweep()->void:
+	if state!=State.ACTIVE or attack_style!="sweep":return
+	var span:=float(_attack.get("reach",15.5))
+	var active:=maxf(.01,float(_attack.get("active",1.05)))
+	var t:=clampf(1.0-_remaining/active,0.0,1.0)
+	var angle:=lerpf(-SWEEP_HALF,SWEEP_HALF,t)*_sweep_sign
+	var direction:=_attack_direction.rotated(Vector3.UP,angle)
+	var origin:=_attack_origin+Vector3.UP*(float(_profile["height"])*.63-.075)
+	var end:=origin+direction*span
+	var q:=PhysicsRayQueryParameters3D.create(origin,end,ENVIRONMENT,[get_rid()])
+	q.collide_with_areas=false
+	var wall:=get_world_3d().direct_space_state.intersect_ray(q)
+	if not wall.is_empty():end=wall.position
+	_guide_mat.albedo_color=Color(.41,.93,.82,.30);_guide_mat.emission=Color("#a0efe0")
+	var length:=origin.distance_to(end)
+	if length>.035:
+		var alignment:=Basis(Quaternion(Vector3.UP,origin.direction_to(end)))
+		_guide.global_transform=Transform3D(alignment*Basis.from_scale(Vector3(float(_attack["radius"])/.034,length,float(_attack["radius"])/.034)),(origin+end)*.5)
+		_guide.visible=true
+		if is_instance_valid(_sweep_core):
+			_sweep_core.global_transform=Transform3D(alignment*Basis.from_scale(Vector3(2.2,length,2.2)),(origin+end)*.5);_sweep_core.visible=true
+	else:
+		_guide.hide()
+		if is_instance_valid(_sweep_core):_sweep_core.hide()
+	# Include the swept angular interval rather than one instantaneous ray:
+	# a lower simulation/input frame rate cannot skip its contact window.
+	if not _hit_committed and is_instance_valid(player):
+		var offset:=_horizontal(player.global_position-_attack_origin)
+		var distance:=offset.length()
+		if distance<=span+.12 and absf(player.global_position.y-_attack_origin.y)<=1.45 and not _environment_ray(origin,player.global_position+Vector3.UP*.78):
+			var player_angle:=_attack_direction.signed_angle_to(offset.normalized(),Vector3.UP) if distance>.10 else angle
+			var tolerance:=asin(clampf(float(_attack["radius"])/maxf(distance,.10),0.0,1.0))
+			if player_angle>=minf(angle,_sweep_prev_angle)-tolerance and player_angle<=maxf(angle,_sweep_prev_angle)+tolerance and absf(player_angle)<=SWEEP_HALF+tolerance:
+				_deal_damage()
+	_sweep_prev_angle=angle
 
 func _try_charge_hit() -> void:
 	if _hit_committed or state != State.ACTIVE or attack_style != "charge":
@@ -1057,10 +1169,12 @@ func _face(direction: Vector3, delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y,goal,clampf(delta*float(_profile["turn"]),0.0,1.0))
 
 func _clear_telegraph() -> void:
+	if is_instance_valid(_sweep_voice):_sweep_voice.stop()
 	if is_instance_valid(_ring):
 		_ring.hide()
 	if is_instance_valid(_guide):
 		_guide.hide()
+		if is_instance_valid(_sweep_core):_sweep_core.hide()
 	if is_instance_valid(_cone):
 		_cone.hide()
 	if is_instance_valid(_lane):
@@ -1082,6 +1196,7 @@ func _update_telegraph() -> void:
 	var progress := clampf(1.0-_remaining/duration,0.0,1.0)
 	var tone: Color = _profile["telegraph"]
 	var alpha := 0.62 + 0.28*progress
+	_guide_mat.albedo_color=Color(tone.r,tone.g,tone.b,.82);_guide_mat.emission=tone
 	var radius := float(_attack["radius"])
 	var center := _attack_origin
 	if attack_style == "pulse":

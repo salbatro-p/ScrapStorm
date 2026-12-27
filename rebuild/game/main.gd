@@ -143,7 +143,11 @@ func _set_state(s:String)->void:
   # that inside the callback makes its following move_and_slide invalid.
   if Engine.is_in_physics_frame():call_deferred("_sync_live_processing",live.get_instance_id())
   else:_sync_live_processing(live.get_instance_id())
- if is_instance_valid(player):player.active=is_active
+ if is_instance_valid(player):
+  player.active=is_active
+  if not is_active and is_instance_valid(player.camera):
+   _screen_shake=0.0
+   player.camera.h_offset=0.0
  if is_instance_valid(ambience):
   var audible:=is_active or s=="cinematic"
   if audible and not ambience.playing:ambience.play()
@@ -193,7 +197,16 @@ func _load_sector(index:int,preview:bool=false)->void:
  _create_ambience(index)
  if player.lamp:player.lamp.visible=lamp_on
  player.hurt.connect(_hurt)
+ player.hurt_direction.connect(_hurt_direction)
  player.downed.connect(_downed)
+ var step_variant:=[0]
+ player.footfall.connect(func(_sprinting:bool):
+  if not is_instance_valid(fx) or not is_instance_valid(player):return
+  var variant:int=step_variant[0]%3
+  var played:bool=fx.sound("step_%d_%d"%[index,variant],player.global_position+Vector3.UP*.12)
+  _qa_event("footfall",{"sector":index,"variant":variant,"played":played})
+  step_variant[0]+=1
+ )
  has_loaded=true
  if not preview:_populate_mission(index)
  else:
@@ -310,6 +323,13 @@ func _hurt(_amount:float)->void:
  if is_instance_valid(_shield_mesh):_shield_flash=0.20
  _notice(local("Integrity damaged","تضرر الهيكل"),1.0)
  fx.sound("warning",player.global_position)
+
+func _hurt_direction(source:Vector3,shielded:bool)->void:
+ if not is_instance_valid(player) or hud==null or state!="play":return
+ var direction:Vector3=source-player.global_position
+ if Vector2(direction.x,direction.z).length_squared()<.01:return
+ var world_bearing:=atan2(-direction.x,-direction.z)
+ hud.confirm_incoming(world_bearing,player.yaw,shielded)
 
 func _downed()->void:
  _set_state("downed")
@@ -610,14 +630,14 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
   if actual<=0.0001:return false
   var kind:="break" if remaining<=0.0 else ("guard" if actual+0.001<minf(previous,amount) else "hit")
   if hud:hud.confirm_damage(kind)
-  fx.pop(impact,Color("#ffd58a") if kind!="guard" else Color("#a8e8ff"),0.27);fx.sound("impact",impact);return true
+  fx.pop(impact,Color("#ffd58a") if kind!="guard" else Color("#a8e8ff"),0.27);fx.sound("guard" if kind=="guard" else "impact",impact);return true
  if target.is_in_group("destructible"):
   if bool(target.get_meta("broken",false)):return false
   var hp:float=float(target.get_meta("hp",60))-amount
   target.set_meta("hp",hp)
   if hud:hud.confirm_damage("break" if hp<=0 else "hit")
   var indicator:Variant=demolition_markers.get(target.get_instance_id())
-  if is_instance_valid(indicator) and indicator.label!=null:indicator.label.text=local("LOCK","قفل")+"  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72)))
+  if is_instance_valid(indicator) and indicator.label!=null:indicator.set_caption(local("LOCK","قفل")+"  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72))))
   fx.pop(impact,Color("#ffab61"),0.42);fx.sound("impact",impact)
   if hp<=0 and not bool(target.get_meta("broken",false)):
    target.set_meta("broken",true);target.remove_from_group("destructible")
@@ -630,7 +650,7 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
     target.set_deferred("collision_layer",0)
     target.set_deferred("collision_mask",0)
    target.hide()
-   fx.shatter_from(target,pos);fx.ring(pos,4.0,Color("#ffb760"),0.55);fx.loot(pos,reward)
+   fx.shatter_from(target,pos);fx.sound("shatter",pos);fx.ring(pos,4.0,Color("#ffb760"),0.55);fx.loot(pos,reward)
    target.queue_free()
    if is_mission:campaign.record("demolish");_qa_event("mission_hit",{"kind":"roof_lock","progress":campaign.progress})
    challenge_score+=1
@@ -671,7 +691,7 @@ func _ability(kind:String)->void:
    if not is_instance_valid(marker) or not bool(marker.get_meta("relay_locked",false)) or str(marker.get_meta("relay_mode",""))!="frozen":continue
    if marker.global_position.distance_to(player.global_position)<=radius and _target_visible(marker,center,marker.global_position+Vector3.UP*0.8):
     marker.set_relay_visual("frozen",false,int(marker.get_meta("relay_index",0)))
-    marker.label.text=local("CONDUIT · OPEN","القناة · مفتوحة")
+    marker.set_caption(local("CONDUIT · OPEN","القناة · مفتوحة"))
     fx.ring(marker.global_position,1.8,Color("#9be9ff"),0.35);fx.sound("relay",marker.global_position)
     _notice(local("Ice shattered · Activate conduit","تكسر الجليد · فعّل القناة"))
  elif kind=="magnet":
@@ -685,7 +705,7 @@ func _ability(kind:String)->void:
   for e in get_tree().get_nodes_in_group("enemy"):
    if live.is_ancestor_of(e) and e.has_method("apply_slow") and player.global_position.distance_to(e.global_position)<18:
     e.apply_slow(5.0,0.45)
-  fx.signal_wave(player.global_position,10.0,COLORS.slow,"slow",0.88);fx.sound("shield",center)
+  fx.signal_wave(player.global_position,10.0,COLORS.slow,"slow",0.88);fx.sound("slow",center)
  elif kind=="meteor":
   var h:=_ray(origin,origin+forward*24.0);var end:Vector3=h.get("position",origin+forward*15)
   if h.is_empty():end.y=0.25
@@ -876,7 +896,7 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","unlocks":{"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","unlocks":{"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)

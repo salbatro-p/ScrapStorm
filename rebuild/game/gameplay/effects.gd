@@ -5,7 +5,13 @@ var scraps:Array[Node3D]=[]
 var fx_count:int=0
 var rng:=RandomNumberGenerator.new()
 var mats:Dictionary={}
-var audio_players:Dictionary={}
+const MAX_AUDIO_VOICES:=8
+const AUDIO_PRIORITY:={"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
+const AUDIO_GAIN:={"meteor":-8.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"collect":-12.0,"radio":-13.0}
+var audio_voices:Array[Dictionary]=[]
+var audio_streams:Dictionary={}
+var audio_sequence:=0
+var audio_rng:=RandomNumberGenerator.new()
 const SignalVFX=preload("res://gameplay/signal_vfx.gd")
 var signal_vfx:Node3D
 var graphics_profile:="balanced"
@@ -14,6 +20,7 @@ var magnetic_tether:MeshInstance3D
 
 func _ready()->void:
  rng.seed=0x5A4C
+ audio_rng.seed=0x3A771
  signal_vfx=SignalVFX.new();signal_vfx.profile=graphics_profile;add_child(signal_vfx)
  magnetic_tether=MeshInstance3D.new()
  magnetic_tether.name="MagneticTether"
@@ -122,15 +129,59 @@ func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0)->int:
    n.position.y=float(n.get_meta("base_y"))+sin(Time.get_ticks_msec()/300.0+float(n.get_meta("seed")))*0.08
  return collected
 
-func sound(key:String,at:Vector3)->void:
- var path:="res://assets/audio/"+key+".wav"
- if not ResourceLoader.exists(path):return
- var p:AudioStreamPlayer3D
- if audio_players.has(key) and is_instance_valid(audio_players[key]):
-  p=audio_players[key]
- else:
-  p=AudioStreamPlayer3D.new();p.stream=load(path);p.max_distance=42;p.volume_db=-9;p.unit_size=5;add_child(p);audio_players[key]=p
- p.global_position=at;p.pitch_scale=rng.randf_range(0.93,1.07);p.play()
+## Bounded spatial one-shot mixer. Voices are allocated lazily and reused.
+## Simultaneous impacts no longer restart the same playing source; critical
+## feedback can replace older low-priority ambience/step/collection sounds.
+func sound(key:String,at:Vector3)->bool:
+ var family:="step" if key.begins_with("step_") else key
+ var priority:int=int(AUDIO_PRIORITY.get(family,0))
+ var clip:=key
+ if key=="impact":
+  var v:=audio_rng.randi_range(0,2)
+  if v>0:clip+="_"+str(v)
+ var source:AudioStream=audio_streams.get(clip)
+ if source==null:
+  var path:="res://assets/audio/"+clip+".wav"
+  if not ResourceLoader.exists(path):return false
+  source=load(path)
+  if source==null:return false
+  audio_streams[clip]=source
+ var selected:Dictionary={}
+ var same:Array[Dictionary]=[]
+ for voice in audio_voices:
+  if not voice.node.playing and selected.is_empty():selected=voice
+  elif voice.node.playing and voice.family==family:same.append(voice)
+ var max_same:=1 if family=="step" else (3 if family=="impact" else 2)
+ if same.size()>=max_same:
+  # Do not pile many identical spatial one-shots on top of each other.
+  # Replace the oldest member of this family only, never a different alert.
+  selected=same[0]
+  for voice in same:
+   if int(voice.sequence)<int(selected.sequence):selected=voice
+ elif selected.is_empty() and audio_voices.size()<MAX_AUDIO_VOICES:
+  var node:=AudioStreamPlayer3D.new()
+  node.name="SfxVoice_%02d"%audio_voices.size();node.unit_size=4.0;node.max_distance=42.0;node.max_db=-5.0
+  add_child(node)
+  selected={"node":node,"family":"","priority":0,"sequence":0}
+  audio_voices.append(selected)
+ elif selected.is_empty():
+  var score:=INF
+  for voice in audio_voices:
+   if int(voice.priority)>priority:continue
+   var rank:=float(voice.priority)*1000000.0+float(voice.sequence)
+   if rank<score:score=rank;selected=voice
+ if selected.is_empty():return false
+ var p:AudioStreamPlayer3D=selected.node
+ if p.playing:p.stop()
+ audio_sequence+=1
+ selected.family=family;selected.priority=priority;selected.sequence=audio_sequence
+ p.stream=source
+ p.global_position=at
+ p.max_distance=14.0 if family=="step" else 42.0
+ p.volume_db=-12.0 if family=="step" else float(AUDIO_GAIN.get(family,-9.0))
+ p.pitch_scale=audio_rng.randf_range(.96,1.04) if family!="step" else audio_rng.randf_range(.91,1.06)
+ p.play()
+ return true
 
 func _mesh_descendants(node:Node,out:Array[MeshInstance3D])->void:
  if node is MeshInstance3D and node.mesh!=null:out.append(node)
@@ -175,6 +226,7 @@ func _cleanup_instance(id:int)->void:
  if is_instance_valid(node) and node is Node and not bool(node.get_meta("held",false)):node.queue_free()
 
 func _exit_tree()->void:
- for p in audio_players.values():
+ for voice in audio_voices:
+  var p:AudioStreamPlayer3D=voice.node
   if is_instance_valid(p):p.stop();p.stream=null
- audio_players.clear()
+ audio_voices.clear();audio_streams.clear()

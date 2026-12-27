@@ -1,0 +1,177 @@
+{
+  "method": "matched actual Godot WebGL frames on SwiftShader; quality profile; not mobile benchmark",
+  "stages": [
+    {
+      "stage": 0,
+      "camera": [
+        4.09999990463257,
+        3.40000009536743,
+        29
+      ],
+      "draw_before": 230,
+      "draw_after": 230,
+      "primitives_before": 60326,
+      "primitives_after": 60326,
+      "mean_absolute_rgb_delta": 1.351,
+      "white_clipped_before_percent": 0.0,
+      "white_clipped_after_percent": 0.0,
+      "any_clipped_before_percent": 0.721,
+      "any_clipped_after_percent": 0.752
+    },
+    {
+      "stage": 1,
+      "camera": [
+        5,
+        2.25,
+        22.7999992370605
+      ],
+      "draw_before": 211,
+      "draw_after": 211,
+      "primitives_before": 59266,
+      "primitives_after": 59266,
+      "mean_absolute_rgb_delta": 2.633,
+      "white_clipped_before_percent": 0.0,
+      "white_clipped_after_percent": 0.0,
+      "any_clipped_before_percent": 1.794,
+      "any_clipped_after_percent": 1.992
+    },
+    {
+      "stage": 2,
+      "camera": [
+        4.09999990463257,
+        3.40000009536743,
+        29
+      ],
+      "draw_before": 164,
+      "draw_after": 164,
+      "primitives_before": 69970,
+      "primitives_after": 69970,
+      "mean_absolute_rgb_delta": 1.336,
+      "white_clipped_before_percent": 0.0,
+      "white_clipped_after_percent": 0.0,
+      "any_clipped_before_percent": 0.643,
+      "any_clipped_after_percent": 0.647
+    },
+    {
+      "stage": 3,
+      "camera": [
+        -3.30000019073486,
+        2.25,
+        14
+      ],
+      "draw_before": 151,
+      "draw_after": 151,
+      "primitives_before": 69126,
+      "primitives_after": 69126,
+      "mean_absolute_rgb_delta": 2.537,
+      "white_clipped_before_percent": 0.0,
+      "white_clipped_after_percent": 0.0,
+      "any_clipped_before_percent": 1.278,
+      "any_clipped_after_percent": 1.384
+    },
+    {
+      "stage": 4,
+      "camera": [
+        4.09999990463257,
+        3.40000009536743,
+        29
+      ],
+      "draw_before": 148,
+      "draw_after": 148,
+      "primitives_before": 90492,
+      "primitives_after": 90492,
+      "mean_absolute_rgb_delta": 1.634,
+      "white_clipped_before_percent": 0.003,
+      "white_clipped_after_percent": 0.003,
+      "any_clipped_before_percent": 2.125,
+      "any_clipped_after_percent": 2.089
+    },
+    {
+      "stage": 5,
+      "camera": [
+        -2.5,
+        2.25,
+        15.1000003814697
+      ],
+      "draw_before": 142,
+      "draw_after": 142,
+      "primitives_before": 89592,
+      "primitives_after": 89592,
+      "mean_absolute_rgb_delta": 1.787,
+      "white_clipped_before_percent": 0.011,
+      "white_clipped_after_percent": 0.011,
+      "any_clipped_before_percent": 2.31,
+      "any_clipped_after_percent": 2.388
+    },
+    {
+      "stage": 6,
+      "camera": [
+        4.09999990463257,
+        3.40000009536743,
+        29
+      ],
+      "draw_before": 137,
+      "draw_after": 137,
+      "primitives_before": 58646,
+      "primitives_after": 58646,
+      "mean_absolute_rgb_delta": 1.307,
+      "white_clipped_before_percent": 0.0,
+      "white_clipped_after_percent": 0.0,
+      "any_clipped_before_percent": 0.576,
+      "any_clipped_after_percent": 0.581
+    },
+    {
+      "stage": 7,
+      "camera": [
+        -2.19999980926514,
+        2.25,
+        10.8000001907349
+      ],
+      "draw_before": 130,
+      "draw_after": 130,
+      "primitives_before": 58538,
+      "primitives_after": 58538,
+      "mean_absolute_rgb_delta": 1.649,
+      "white_clipped_before_percent": 0.0,
+      "white_clipped_after_percent": 0.0,
+      "any_clipped_before_percent": 1.318,
+      "any_clipped_after_percent": 1.445
+    },
+    {
+      "stage": 8,
+      "camera": [
+        4.09999990463257,
+        3.40000009536743,
+        29
+      ],
+      "draw_before": 149,
+      "draw_after": 149,
+      "primitives_before": 41934,
+      "primitives_after": 41934,
+      "mean_absolute_rgb_delta": 7.78,
+      "white_clipped_before_percent": 1.181,
+      "white_clipped_after_percent": 0.64,
+      "any_clipped_before_percent": 6.325,
+      "any_clipped_after_percent": 3.871
+    },
+    {
+      "stage": 9,
+      "camera": [
+        -3.09999990463257,
+        2.25,
+        13.6000003814697
+      ],
+      "draw_before": 146,
+      "draw_after": 146,
+      "primitives_before": 43754,
+      "primitives_after": 43754,
+      "mean_absolute_rgb_delta": 9.268,
+      "white_clipped_before_percent": 1.054,
+      "white_clipped_after_percent": 0.159,
+      "any_clipped_before_percent": 8.718,
+      "any_clipped_after_percent": 6.202
+    }
+  ],
+  "errors_baseline": [],
+  "errors_candidate": []
+}

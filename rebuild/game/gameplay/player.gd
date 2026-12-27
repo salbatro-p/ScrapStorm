@@ -1,7 +1,9 @@
 extends CharacterBody3D
 signal hurt(amount:float)
+signal hurt_direction(source:Vector3, shielded:bool)
 signal downed
 signal perspective_changed(mode:String)
+signal footfall(sprinting:bool)
 const HERO_PATH:="res://assets/characters/hero.glb"
 const WALK:=5.3
 const RUN:=8.0
@@ -39,7 +41,7 @@ var attack_motion:=0.0
 var impulse:=Vector3.ZERO
 var _moving:=false
 var footsteps:=0.0
-var audio:AudioStreamPlayer3D
+var _step_travel:=0.0
 
 func _ready()->void:
  collision_layer=2
@@ -89,7 +91,6 @@ func _ready()->void:
  if not gear_authored:
   # Isolated QA fallback; not an accepted production asset.
   gear_base=Vector3(0.43,-0.33,-0.72);first_person_gear.position=gear_base;_make_gear()
- audio=AudioStreamPlayer3D.new();audio.max_distance=15;add_child(audio)
  set_perspective(camera_mode)
 
 func _find_animation(n:Node)->AnimationPlayer:
@@ -183,6 +184,8 @@ func take_damage(amount:float,source:Vector3)->void:
  if actual<=0:return
  health=maxf(health-actual,0.0);invincible_left=0.3
  hurt.emit(actual)
+ if source.is_finite() and Vector2(source.x-global_position.x,source.z-global_position.z).length_squared()>.01:
+  hurt_direction.emit(source,shield_left>0.0)
  var push:=global_position-source;push.y=0
  if push.length_squared()>0.01:impulse+=push.normalized()*1.3
  if health<=0:
@@ -211,7 +214,7 @@ func _play_clip(names:Array)->bool:
 
 func _physics_process(dt:float)->void:
  if not active:
-  velocity=Vector3.ZERO;return
+  velocity=Vector3.ZERO;_step_travel=0.0;return
  _update_camera(dt)
  energy=minf(max_energy,energy+energy_recovery*dt)
  shield_left=maxf(0.0,shield_left-dt); invincible_left=maxf(0.0,invincible_left-dt)
@@ -226,8 +229,19 @@ func _physics_process(dt:float)->void:
  velocity.y=0.0 if is_on_floor() else maxf(-25.0,velocity.y-22.0*dt)
  if impulse.length_squared()>0.01:
   velocity.x+=impulse.x;velocity.z+=impulse.z;impulse=impulse.move_toward(Vector3.ZERO,dt*15)
+ var pre_move:=global_position
  move_and_slide()
  var moving:=input.length()>0.1
+ # Footsteps are tied to measured grounded displacement, not key state alone.
+ # Running in place against a collider or rotating the camera is silent.
+ var travel:=Vector2(global_position.x-pre_move.x,global_position.z-pre_move.z).length()
+ if moving and is_on_floor() and travel>0.0001 and travel<maxf(.30,RUN*dt*1.8):
+  _step_travel+=travel
+  var spacing:=2.5 if sprint else 1.95
+  if _step_travel>=spacing:
+   _step_travel=fmod(_step_travel,spacing)
+   footfall.emit(sprint)
+ elif not moving or not is_on_floor():_step_travel=0.0
  if attack_motion>0:
   attack_motion=maxf(0.0,attack_motion-dt)
  elif moving:

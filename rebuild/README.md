@@ -34,3 +34,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 20.6 Signal Forge candidate
 [Signal Forge effects, combat feedback and corrected native telemetry](docs/SIGNAL-FORGE-V26.md). Additional native engine gates: signal_vfx_gate.gd, combat_feedback_gate.gd, persistent_vfx_gate.gd and downed_physics_gate.gd. The visual fixture is isolated from the production entry point. Physical acceptance remains open.
+
+## 20.7 Industrial Finish candidate
+[Surface, audio and combat feedback](docs/INDUSTRIAL-FINISH-V27.md). Additional local gates: surface_finish_gate.gd, spatial_audio_gate.gd, incoming_feedback_gate.gd. Use generate_sfx_pro.py and materials/generate_finishes.py to reproduce the new authored media. Prior source and device evidence are preserved; physical Samsung acceptance remains outstanding.

@@ -7,6 +7,8 @@ var title:="Relay"
 var completed:=false
 var target_color:=Color("#51d9ce")
 const LABEL_PIXEL_SIZE:=0.006
+const ARABIC_FONT=preload("res://assets/ui/fonts/world_arabic.tres")
+
 
 func _ready()->void:
  var m:=StandardMaterial3D.new();m.albedo_color=target_color;m.emission_enabled=true;m.emission=target_color;m.emission_energy_multiplier=1.3;m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -17,7 +19,25 @@ func _ready()->void:
  var tube:=CylinderMesh.new();tube.top_radius=0.035;tube.bottom_radius=0.05;tube.height=4.0;tube.radial_segments=6
  beam=MeshInstance3D.new();beam.mesh=tube;var beam_mat:=StandardMaterial3D.new();beam_mat.albedo_color=Color(target_color,0.13);beam_mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;beam_mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
  beam.material_override=beam_mat;beam.position.y=2.0;add_child(beam)
- label=Label3D.new();label.text=title;label.font_size=32;label.outline_size=7;label.modulate=Color("#e8f6f4");label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=LABEL_PIXEL_SIZE;label.position.y=2.25;label.no_depth_test=false;add_child(label)
+ label=Label3D.new();set_caption(title);label.font_size=32;label.outline_size=7;label.modulate=Color("#e8f6f4");label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=LABEL_PIXEL_SIZE;label.position.y=2.25;label.no_depth_test=false;add_child(label)
+
+## World labels must use the same explicit bilingual font resources as HUD.
+## Avoid the platform default fallback (WebGL reported invalid font data on
+## dynamic Arabic damage labels). Select Arabic shaping for mixed captions.
+func set_caption(value:String)->void:
+ title=value
+ if label==null:return
+ var rtl:=false
+ for i in value.length():
+  var code:=value.unicode_at(i)
+  if code>=0x0600 and code<=0x08FF:rtl=true;break
+ # Keep the original successful Latin glyph metrics and only use the
+ # explicit bilingual fallback where Arabic shaping is required.
+ var desired:Font=ARABIC_FONT if rtl else null
+ if label.font!=desired:label.font=desired
+ var direction:=TextServer.DIRECTION_RTL if rtl else TextServer.DIRECTION_AUTO
+ if label.text_direction!=direction:label.text_direction=direction
+ if label.text!=value:label.text=value
 
 func _process(dt:float)->void:
  if completed:return

@@ -51,6 +51,11 @@ var graphics_profile: String = "balanced"
 var _floor_material: ShaderMaterial
 var _render_batch_nodes: Array[MultiMeshInstance3D] = []
 var _profile_applied := ""
+const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship"]
+const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar"]
+const FINISH_PATH := "res://assets/environment/finishes/"
+var _surface_maps:Dictionary = {}
+
 
 func build_sector(index: int) -> Dictionary:
 	if index < 0 or index >= SECTOR_NAMES.size():
@@ -66,6 +71,7 @@ func build_sector(index: int) -> Dictionary:
 	if _roof_tween!=null and _roof_tween.is_valid():
 		_roof_tween.kill()
 	_materials.clear()
+	_surface_maps.clear()
 	_batches.clear()
 	_render_batch_nodes.clear()
 	_profile_applied=""
@@ -329,6 +335,7 @@ func _arch(cx: float, z: float, radius: float, spring: float, material: String, 
 
 func _label(value: String, pos: Vector3, size: float, tint: String, yaw := 0.0) -> void:
 	var label = Label3D.new()
+	label.font=preload("res://assets/ui/fonts/world_latin.tres")
 	label.name = "Wayfinding"
 	label.text = value
 	label.position = pos
@@ -393,12 +400,46 @@ func _add_render_batch(key:String,mesh:Mesh,material:Material,transforms:Array,c
 	_visuals.add_child(node)
 	_render_batch_nodes.append(node)
 
+## One resource trio per active sector. Static collision geometry, material
+## identities, instance count and emissive wayfinding all remain unchanged.
+## The mobile performance path never binds these textures.
+func _apply_surface_finish(profile:String)->void:
+	var use_albedo:=profile!="performance"
+	var use_quality:=profile=="quality"
+	if use_albedo:
+		var prefix:String=FINISH_PREFIXES[_sector]
+		var required:=["albedo","normal","rough"] if use_quality else ["albedo"]
+		for suffix in required:
+			if _surface_maps.has(suffix):continue
+			var path:String=FINISH_PATH+prefix+"_"+suffix+".png"
+			if ResourceLoader.exists(path):
+				_surface_maps[suffix]=load(path)
+	for key in FINISH_KEYS:
+		var m:StandardMaterial3D=_materials.get(key)
+		if m==null:continue
+		m.albedo_texture=_surface_maps.get("albedo") if use_albedo else null
+		m.uv1_triplanar=use_albedo
+		m.uv1_world_triplanar=use_albedo
+		m.uv1_scale=Vector3.ONE*(0.70 if _sector!=4 else 1.1)
+		m.roughness_texture=_surface_maps.get("rough") if use_quality else null
+		m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+		m.normal_enabled=use_quality and _surface_maps.has("normal")
+		m.normal_texture=_surface_maps.get("normal") if use_quality else null
+		m.normal_scale=[.27,.48,.24,.35,.27][_sector]*(.62 if key in ["trim","burnished","light","solar"] else 1.0)
+		m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if not use_quality:
+		_surface_maps.erase("normal")
+		_surface_maps.erase("rough")
+	if not use_albedo:
+		_surface_maps.clear()
+
 func set_graphics_profile(profile:String)->void:
 	var next:String=profile if profile in ["performance","balanced","quality"] else "balanced"
 	var rebatch:=next!=graphics_profile
 	graphics_profile=next
 	if not is_instance_valid(_generated) or _profile_applied==next:return
 	var low:=next=="performance"
+	_apply_surface_finish(next)
 	if rebatch:_flush_batches()
 	for mat:StandardMaterial3D in _materials.values():
 		mat.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if low else BaseMaterial3D.SHADING_MODE_PER_PIXEL
@@ -418,6 +459,9 @@ func set_graphics_profile(profile:String)->void:
 		_sector_environment.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED if low else Environment.REFLECTION_SOURCE_BG
 	for light in _generated.find_children("*","DirectionalLight3D",true,false):
 		light.shadow_enabled=not low
+		# The bright exterior deck clipped too much white ceramic in the
+		# quality A/B frame. Keep mobile lighting unchanged for device parity.
+		if _sector==4:light.light_energy=1.15 if low else .88
 	for light in _generated.find_children("*","OmniLight3D",true,false):
 		light.visible=not low
 	for shaft in _generated.find_children("AtmosphereShaft","MeshInstance3D",true,false):
@@ -1058,6 +1102,7 @@ func _support(pos: Vector3, serial: int, sector: int, story_support: bool) -> vo
 			var off = Vector3(cos(a),0,sin(a))
 			_prop_part(body,"cube","solar",off*.73+Vector3(0,1.83,0),Vector3(.45,1.75,.20),Vector3(0,PI*.5-a,0),"Radiator%d"%k)
 	var label = Label3D.new()
+	label.font=preload("res://assets/ui/fonts/world_latin.tres")
 	label.name = "Identification"
 	label.position = Vector3(0,1.45,diameter*.51)
 	label.text = "LOCK %02d" % (serial+1) if story_support else "R-%02d" % (serial+1)

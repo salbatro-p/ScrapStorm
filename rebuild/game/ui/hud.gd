@@ -82,6 +82,8 @@ class Reticle extends Control:
 	var accent := Color("#f4e9d6")
 	var hit_kind := ""
 	var hit_time := 0.0
+	var threats:Array[Dictionary]=[]
+	var facing_yaw:=0.0
 	const DURATIONS := {"guard":0.30,"hit":0.23,"break":0.42}
 	const PRIORITIES := {"guard":1,"hit":2,"break":3}
 	func confirm(kind: String) -> void:
@@ -91,13 +93,31 @@ class Reticle extends Control:
 		hit_time = float(DURATIONS[kind])
 		set_process(true)
 		queue_redraw()
+	func register_incoming(world_bearing:float,yaw:float,shielded:bool) -> void:
+		if not is_finite(world_bearing) or not is_finite(yaw):return
+		facing_yaw=yaw
+		for entry in threats:
+			if absf(wrapf(world_bearing-float(entry.bearing),-PI,PI))<.35:
+				entry.bearing=world_bearing;entry.shielded=shielded;entry.left=.82
+				set_process(true);queue_redraw();return
+		if threats.size()>=3:threats.pop_front()
+		threats.append({"bearing":world_bearing,"shielded":shielded,"left":.82})
+		set_process(true);queue_redraw()
+	func set_facing(yaw:float)->void:
+		if not is_finite(yaw):return
+		facing_yaw=yaw
+		if not threats.is_empty():queue_redraw()
+	func relative_threat_angle(world_bearing:float)->float:
+		return wrapf(facing_yaw-world_bearing,-PI,PI)
 	func _ready() -> void:
 		set_process(false)
 	func _process(dt: float) -> void:
 		hit_time = maxf(0.0, hit_time - dt)
-		if hit_time <= 0.0:
-			hit_kind = ""
-			set_process(false)
+		if hit_time <= 0.0:hit_kind = ""
+		for i in range(threats.size()-1,-1,-1):
+			threats[i].left=maxf(0.0,float(threats[i].left)-dt)
+			if threats[i].left<=0.0:threats.remove_at(i)
+		if hit_time<=0.0 and threats.is_empty():set_process(false)
 		queue_redraw()
 	func _draw() -> void:
 		var c := size * 0.5
@@ -107,6 +127,19 @@ class Reticle extends Control:
 		for direction: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(c + direction * 5.5, c + direction * 11.5, Color(0.02, 0.05, 0.06, 0.78), 3.4, true)
 			draw_line(c + direction * 6.0, c + direction * 11.0, col, 1.4, true)
+		# Compact arc just beyond reticle, inside the 27-unit target-label gap.
+		# Bearing is world-anchored and updates as the player turns.
+		for entry in threats:
+			var bearing:=relative_threat_angle(float(entry.bearing))-PI*.5
+			var fade_in:=clampf(float(entry.left)/.28,0.0,1.0)
+			var tint_in:=Color("#82eaff") if bool(entry.shielded) else Color("#ff7775")
+			tint_in.a=fade_in
+			var spread:=.33
+			draw_arc(c,23.0,bearing-spread,bearing+spread,12,Color(0.05,0.02,0.04,fade_in),5.0,true)
+			draw_arc(c,23.0,bearing-spread,bearing+spread,12,tint_in,2.7,true)
+			if not bool(entry.shielded):
+				var d:=Vector2(cos(bearing),sin(bearing))
+				draw_line(c+d*21.5,c+d*25.0,tint_in,2.5,true)
 		if hit_time <= 0.0: return
 		var fade := clampf(hit_time / 0.12, 0.0, 1.0)
 		var tint := Color("#ffd18e") if hit_kind == "guard" else (Color("#85f5d9") if hit_kind == "break" else Color("#fff6e4"))
@@ -667,6 +700,11 @@ func confirm_damage(kind:String) -> void:
 	if screen != "game": return
 	var cross:Variant = _hud.get("crosshair")
 	if is_instance_valid(cross): cross.confirm(kind)
+
+func confirm_incoming(world_bearing:float, yaw:float, shielded:bool) -> void:
+	if screen != "game":return
+	var cross:Variant = _hud.get("crosshair")
+	if is_instance_valid(cross):cross.register_incoming(world_bearing,yaw,shielded)
 
 func show_game() -> void:
 	if screen == "game" and is_instance_valid(_frame) and not _hud.is_empty():
@@ -1374,6 +1412,8 @@ func _refresh_hud() -> void:
 	if live_camera in ["fpp", "tpp"]:
 		camera_mode = live_camera
 	_set_label("camera_mode", camera_mode.to_upper())
+	var cross:Variant=_hud.get("crosshair")
+	if is_instance_valid(cross):cross.set_facing(float(_data.get("camera_yaw",0.0)))
 	var transition := clampf(float(_data.get("camera_transition", 1.0)), 0.0, 1.0)
 	var moving := transition > 0.005 and transition < 0.995
 	var cam_progress: ProgressBar = _hud["camera_progress"]

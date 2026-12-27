@@ -213,6 +213,7 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     JSONArray start=f.getJSONArray("pos"),vp=f.getJSONArray("viewport");float[] dim=deviceSize();
     drag(dim[0]*.08f,dim[1]*.83f,0,-(float)(85*dim[1]/vp.getDouble(1)),320,2100);
     JSONObject after=awaitFrame(x->"play".equals(x.optString("state"))&&dist(x.getJSONArray("pos"),start)>2.5,18000,"actual locomotion");log("WALK_METERS",dist(start,after.getJSONArray("pos")));memoryWitness("after_walk");
+    awaitEvent("footfall","played","true",f.optLong("ms"),8000);
     log("CAMERA_TOUCH_BEGIN",SystemClock.elapsedRealtime());tap("camera",null);awaitFrame(x->"tpp".equals(x.optString("camera"))&&x.optDouble("blend",0)>.98&&x.optLong("ms")>lastActionMs,15000,"smooth switch TPP");shot("06_tpp");memoryWitness("tpp");
     double tppFPS=sampleFPS("tpp",5);
     tap("camera",null);awaitFrame(x->"fpp".equals(x.optString("camera"))&&x.optDouble("blend",1)<.02&&x.optLong("ms")>lastActionMs,15000,"switch FPP");shot("07_return_fpp");
@@ -223,6 +224,9 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     waitState("pause");require(true,"native system back opens pause without process death");
     tap("settings",null);waitScreen("settings");tap("language","ar");awaitFrame(x->"ar".equals(x.optString("lang"))&&"settings".equals(x.optString("screen")),15000,"Arabic settings");shot("08_ar_settings");
     tap("settings_back",null);waitState("pause");tap("resume",null);awaitFrame(x->"play".equals(x.optString("state"))&&"ar".equals(x.optString("lang")),15000,"Arabic resume");shot("09_ar_game");
+    tap("shield",null);waitAbility("shield",lastActionMs);
+    tap("attack",null);waitAbility("arc",lastActionMs);
+    shot("10_combat_after_arabic");
     // A successful interaction is not a performance pass. Enforce a 30 FPS
     // average minimum independently after collecting both perspective witnesses.
     log("PERFORMANCE_SCOPE","two 5-second real gameplay windows; not a sustained thermal benchmark");

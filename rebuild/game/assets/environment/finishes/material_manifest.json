@@ -1,0 +1,172 @@
+{
+  "iron_city": [
+    {
+      "file": "iron_city_albedo.png",
+      "sha256": "f4dc568c6d5c9ffd42c8c8c0ca2c5a3982264a16e1e5a2e7763a6c9eb290edae",
+      "bytes": 31371,
+      "min": 200,
+      "max": 249,
+      "mean": 240.28
+    },
+    {
+      "file": "iron_city_normal.png",
+      "sha256": "87918d9ff9bd8c344348a40a7dce5a97a5010c6ffcaef5646382acd8be6f2993",
+      "bytes": 104636,
+      "min": 62,
+      "max": 255,
+      "mean": 169.48
+    },
+    {
+      "file": "iron_city_rough.png",
+      "sha256": "e43bf14c0711be4212cd15c297cc1fe85b02c3496d2b520fc904994251e97473",
+      "bytes": 13721,
+      "min": 203,
+      "max": 241,
+      "mean": 209.1
+    },
+    {
+      "edge_neighbor_delta_x": 0.018666815747039475,
+      "edge_neighbor_delta_y": 0.0219444022059394,
+      "interior_dx_mean": 0.018828085183428492,
+      "interior_dy_mean": 0.020726034069883187,
+      "resolution": 256,
+      "seed": 170181
+    }
+  ],
+  "rust_desert": [
+    {
+      "file": "rust_desert_albedo.png",
+      "sha256": "7566b62bb3b7adbf0e7420f79dd20d5fbb2db929e08d6d0f83b8dc367d50fd6f",
+      "bytes": 71413,
+      "min": 188,
+      "max": 255,
+      "mean": 235.0
+    },
+    {
+      "file": "rust_desert_normal.png",
+      "sha256": "3454c840cbc0de2a52cf0953425cf881a59078ef4b7e0e4f5f43915ce1e0687e",
+      "bytes": 145001,
+      "min": 28,
+      "max": 255,
+      "mean": 168.23
+    },
+    {
+      "file": "rust_desert_rough.png",
+      "sha256": "c0e1f47eb28beae6994ad092a8f8c1fa3a53ffa1c8beca5dd0219039c7038160",
+      "bytes": 26623,
+      "min": 176,
+      "max": 251,
+      "mean": 206.39
+    },
+    {
+      "edge_neighbor_delta_x": 0.0313621820995503,
+      "edge_neighbor_delta_y": 0.034916302179854926,
+      "interior_dx_mean": 0.037466152860326805,
+      "interior_dy_mean": 0.03755116011991456,
+      "resolution": 256,
+      "seed": 171190
+    }
+  ],
+  "frost_garden": [
+    {
+      "file": "frost_garden_albedo.png",
+      "sha256": "3a0df0fd1d4fd4ee743da640d0e9196e8359cceeb75027d5e18c9d43455ab74d",
+      "bytes": 56946,
+      "min": 210,
+      "max": 253,
+      "mean": 248.69
+    },
+    {
+      "file": "frost_garden_normal.png",
+      "sha256": "f589a04593d1333a1b89316746858626cd234291ab7e66be495d1fd8c643a7bc",
+      "bytes": 118368,
+      "min": 66,
+      "max": 255,
+      "mean": 169.61
+    },
+    {
+      "file": "frost_garden_rough.png",
+      "sha256": "602c987f5eea52c8e2ed8acf678163f78b467158e7e4f3c30cba7aaed6556d00",
+      "bytes": 30593,
+      "min": 143,
+      "max": 240,
+      "mean": 158.49
+    },
+    {
+      "edge_neighbor_delta_x": 0.02305380377536367,
+      "edge_neighbor_delta_y": 0.028280505632188535,
+      "interior_dx_mean": 0.021578804229619816,
+      "interior_dy_mean": 0.02291705435595201,
+      "resolution": 256,
+      "seed": 172199
+    }
+  ],
+  "pressure_deep": [
+    {
+      "file": "pressure_deep_albedo.png",
+      "sha256": "773698d26740a425dc230f8cc68cdcbb4e887d962430117e4d615392809179d0",
+      "bytes": 46541,
+      "min": 208,
+      "max": 255,
+      "mean": 243.28
+    },
+    {
+      "file": "pressure_deep_normal.png",
+      "sha256": "867aaee098aa3b3197264e0acafa7ffa8e24c5eb182078ed33123298b6fd4f74",
+      "bytes": 131184,
+      "min": 47,
+      "max": 255,
+      "mean": 169.03
+    },
+    {
+      "file": "pressure_deep_rough.png",
+      "sha256": "cd6b0dc8d2f5fd5a1f37bdbef2d5584129004e57c0730b5a534bf635f18a8099",
+      "bytes": 29456,
+      "min": 135,
+      "max": 242,
+      "mean": 174.53
+    },
+    {
+      "edge_neighbor_delta_x": 0.0397161455450564,
+      "edge_neighbor_delta_y": 0.01856370837170098,
+      "interior_dx_mean": 0.030093391035636068,
+      "interior_dy_mean": 0.022782759941251472,
+      "resolution": 256,
+      "seed": 173208
+    }
+  ],
+  "edge_of_ship": [
+    {
+      "file": "edge_of_ship_albedo.png",
+      "sha256": "f6fb4c9e4361ecdaa2052b2788efb6d15b11dab4ab4fdc38776d4acbd012f123",
+      "bytes": 41744,
+      "min": 219,
+      "max": 251,
+      "mean": 245.03
+    },
+    {
+      "file": "edge_of_ship_normal.png",
+      "sha256": "6edbd8b6cfeb9e4342fac58a04a64b20940e071d780f761a782f33b4f4f88f0b",
+      "bytes": 26934,
+      "min": 86,
+      "max": 255,
+      "mean": 169.83
+    },
+    {
+      "file": "edge_of_ship_rough.png",
+      "sha256": "1e3ade7430ddf7719bcf3fc8ce3d960db320ce602efd8c50458aa8a35a6cd34f",
+      "bytes": 10056,
+      "min": 166,
+      "max": 234,
+      "mean": 173.83
+    },
+    {
+      "edge_neighbor_delta_x": 0.013555040016868605,
+      "edge_neighbor_delta_y": 0.011024012120197532,
+      "interior_dx_mean": 0.015212421351712073,
+      "interior_dy_mean": 0.015377136034893164,
+      "resolution": 256,
+      "seed": 174217
+    }
+  ]
+}

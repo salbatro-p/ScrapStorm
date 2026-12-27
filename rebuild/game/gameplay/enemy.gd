@@ -7,6 +7,7 @@ class_name ScrapEnemy
 signal defeated(enemy: Node3D, scrap: int)
 
 const Catalog = preload("res://gameplay/enemy_catalog.gd")
+const RenderBudget = preload("res://gameplay/render_budget.gd")
 const ENVIRONMENT := 1
 const PLAYER_LAYER := 2
 const ENEMY_LAYER := 4
@@ -105,6 +106,7 @@ var _repeat_window: float = 0.0
 var _repeat_count: int = 0
 var _last_repeat_direction := Vector3.ZERO
 var _visual_base_height: float = 0.0
+var _mobile_budget := false
 
 func configure(actor_kind: String, target_player: Node3D, level: float = 1.0) -> void:
 	kind = actor_kind if Catalog.valid_kind(actor_kind) else "patrol"
@@ -229,6 +231,11 @@ func _make_visual() -> void:
 	var lod_path := "res://assets/characters/lod1/%s.glb" % kind
 	if ResourceLoader.exists(lod_path, "PackedScene"):
 		_distance_pack = ResourceLoader.load(lod_path,"PackedScene") as PackedScene
+	set_render_budget(is_instance_valid(player) and str(player.get_meta("graphics_preset","balanced"))=="performance")
+
+func set_render_budget(low:bool)->void:
+	_mobile_budget=low
+	if is_instance_valid(_model):RenderBudget.apply_actor(_model,low)
 
 func _update_lod(distance:float,delta:float)->void:
 	if _distance_pack==null or _detail_pack==null or not is_instance_valid(_asset_instance) or state==State.DEAD:return
@@ -260,6 +267,7 @@ func _update_lod(distance:float,delta:float)->void:
 	var old:=_asset_instance
 	_model.remove_child(old);old.queue_free()
 	_model.add_child(instance);_asset_instance=instance;_animation=next_animation
+	RenderBudget.apply_actor(instance,_mobile_budget)
 	_clip_cache.clear()
 	if not clip.is_empty():
 		var animation_data:=_animation.get_animation(clip)

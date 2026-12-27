@@ -31,7 +31,7 @@ var spring:SpringArm3D
 var avatar:Node3D
 var first_person_gear:Node3D
 var lamp:SpotLight3D
-var gear_base:=Vector3(0.26,-0.20,-0.48)
+var gear_base:=Vector3(0.40,-0.33,-0.42)
 var gear_animation:AnimationPlayer
 var gear_authored:=false
 var animation:AnimationPlayer
@@ -79,7 +79,7 @@ func _ready()->void:
    var arm:=pack.instantiate()
    if arm is Node3D:
     first_person_gear.add_child(arm);gear_animation=_find_animation(arm);gear_authored=true
-    first_person_gear.rotation=Vector3(0.07,0.14,0)
+    first_person_gear.rotation=Vector3(0.12,0.27,-0.06)
     if gear_animation:
      for clip in gear_animation.get_animation_list():
       if str(clip).to_lower().ends_with("idle"):gear_animation.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
@@ -242,6 +242,6 @@ func _physics_process(dt:float)->void:
   var hit:=get_world_3d().direct_space_state.intersect_ray(query)
   if not hit.is_empty():retract=clampf(0.85-from.distance_to(hit.position),0.0,0.38)
   first_person_gear.position=gear_base+Vector3(sin(footsteps)*0.012,-retract*0.38+absf(cos(footsteps))*0.010,attack_motion*0.25+retract)
-  first_person_gear.rotation.x=(0.07 if gear_authored else 0.0)-attack_motion*0.65
-  first_person_gear.rotation.y=0.14 if gear_authored else 0.0
+  first_person_gear.rotation.x=(0.12 if gear_authored else 0.0)-attack_motion*0.65
+  first_person_gear.rotation.y=0.27 if gear_authored else 0.0
  _moving=moving

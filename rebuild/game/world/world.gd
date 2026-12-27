@@ -9,6 +9,8 @@ extends Node3D
 ## NOT batched, so it can be removed individually without visual ghosts.
 
 const FLOOR_SHADER = preload("res://assets/environment/sector_floor.gdshader")
+const FLOOR_MOBILE = preload("res://assets/environment/sector_floor_mobile.gdshader")
+const BATCH_MOBILE = preload("res://assets/environment/batch_mobile.gdshader")
 const ORBIT_SKY = preload("res://assets/environment/orbit_sky.gdshader")
 const ORBIT_PLANET = preload("res://assets/environment/orbit_planet.gdshader")
 const HULL_SHAFT = preload("res://assets/environment/hull_light_shaft.gdshader")
@@ -45,6 +47,10 @@ var _counts := {}
 
 ## Last building report is diagnostic metadata, not game state.
 var build_report: Dictionary = {}
+var graphics_profile: String = "balanced"
+var _floor_material: ShaderMaterial
+var _render_batch_nodes: Array[MultiMeshInstance3D] = []
+var _profile_applied := ""
 
 func build_sector(index: int) -> Dictionary:
 	if index < 0 or index >= SECTOR_NAMES.size():
@@ -61,6 +67,8 @@ func build_sector(index: int) -> Dictionary:
 		_roof_tween.kill()
 	_materials.clear()
 	_batches.clear()
+	_render_batch_nodes.clear()
+	_profile_applied=""
 	_counts = {"instances": 0, "colliders": 0, "labels": 0, "destructibles": 0}
 	_init_meshes()
 	_generated = Node3D.new()
@@ -94,8 +102,10 @@ func build_sector(index: int) -> Dictionary:
 	_salvage_caches(index)
 	_demolition_landmarks(index)
 	_flush_batches()
+	set_graphics_profile(graphics_profile)
 	build_report = _counts.duplicate()
 	build_report["batches"] = _batches.size()
+	build_report["render_batches"] = _render_batch_nodes.size()
 	build_report["sector"] = SECTOR_NAMES[index]
 	build_report["landmark"] = LANDMARKS[index]
 	# Different court ordering encourages different routes without teleporting.
@@ -333,22 +343,86 @@ func _label(value: String, pos: Vector3, size: float, tint: String, yaw := 0.0) 
 	_counts["labels"] += 1
 
 func _flush_batches() -> void:
+	for node in _render_batch_nodes:
+		if is_instance_valid(node):
+			_visuals.remove_child(node)
+			node.queue_free()
+	_render_batch_nodes.clear()
+	if graphics_profile=="performance":
+		var groups:Dictionary={}
+		for key in _batches:
+			var rec:Dictionary=_batches[key]
+			var mat:StandardMaterial3D=rec["material"]
+			# The open parabolic dish requires its two-sided material.
+			if mat.cull_mode==BaseMaterial3D.CULL_DISABLED:
+				_add_render_batch("special_"+str(key),rec["mesh"],rec["material"],rec["transforms"],[])
+				continue
+			var kind:String=str(key).get_slice(":",0)
+			var group:=kind+":glow" if mat.emission_enabled else kind+":opaque"
+			if not groups.has(group):groups[group]={"mesh":rec["mesh"],"transforms":[],"colors":[],"glow":mat.emission_enabled}
+			var data:Dictionary=groups[group]
+			data["transforms"].append_array(rec["transforms"])
+			for t in rec["transforms"]:data["colors"].append(mat.albedo_color)
+		for group in groups:
+			var rec:Dictionary=groups[group]
+			var mat:=ShaderMaterial.new();mat.shader=BATCH_MOBILE
+			mat.set_shader_parameter("glow",0.4 if rec["glow"] else 0.0)
+			_add_render_batch(str(group),rec["mesh"],mat,rec["transforms"],rec["colors"])
+		return
 	var names: Array = _batches.keys()
 	names.sort()
 	for key in names:
 		var record: Dictionary = _batches[key]
 		var transforms: Array = record["transforms"]
-		var multimesh = MultiMesh.new()
-		multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		multimesh.mesh = record["mesh"]
-		multimesh.instance_count = transforms.size()
-		for i in range(transforms.size()):
-			multimesh.set_instance_transform(i, transforms[i])
-		var node = MultiMeshInstance3D.new()
-		node.name = "Batch_%s" % String(key).replace(":", "_")
-		node.multimesh = multimesh
-		node.material_override = record["material"]
-		_visuals.add_child(node)
+		_add_render_batch(str(key),record["mesh"],record["material"],record["transforms"],[])
+
+func _add_render_batch(key:String,mesh:Mesh,material:Material,transforms:Array,colors:Array)->void:
+	var multimesh=MultiMesh.new()
+	multimesh.transform_format=MultiMesh.TRANSFORM_3D
+	multimesh.use_colors=not colors.is_empty()
+	multimesh.mesh=mesh
+	multimesh.instance_count=transforms.size()
+	for i in range(transforms.size()):
+		multimesh.set_instance_transform(i,transforms[i])
+		if multimesh.use_colors:multimesh.set_instance_color(i,colors[i])
+	var node=MultiMeshInstance3D.new()
+	node.name="Batch_"+key.replace(":","_")
+	node.multimesh=multimesh
+	node.material_override=material
+	if graphics_profile=="performance":node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_visuals.add_child(node)
+	_render_batch_nodes.append(node)
+
+func set_graphics_profile(profile:String)->void:
+	var next:String=profile if profile in ["performance","balanced","quality"] else "balanced"
+	var rebatch:=next!=graphics_profile
+	graphics_profile=next
+	if not is_instance_valid(_generated) or _profile_applied==next:return
+	var low:=next=="performance"
+	if rebatch:_flush_batches()
+	for mat:StandardMaterial3D in _materials.values():
+		mat.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if low else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+		mat.specular_mode=BaseMaterial3D.SPECULAR_DISABLED if low else BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	if _cache_body_material:
+		for mat in [_cache_body_material,_cache_mark_material]:
+			mat.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if low else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	if _floor_material:
+		# Keep original uniforms; both shader variants declare the identical set.
+		var params:Dictionary={}
+		for k in ["sector_style","base_color","accent_color","seam_color","tile_scale","roughness_value","metalness"]:
+			params[k]=_floor_material.get_shader_parameter(k)
+		_floor_material.shader=FLOOR_MOBILE if low else FLOOR_SHADER
+		for k in params:_floor_material.set_shader_parameter(k,params[k])
+	if _sector_environment:
+		_sector_environment.ambient_light_energy=([.40,.32,.38,.38,.43][_sector]+.18) if low else [.40,.32,.38,.38,.43][_sector]
+		_sector_environment.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED if low else Environment.REFLECTION_SOURCE_BG
+	for light in _generated.find_children("*","DirectionalLight3D",true,false):
+		light.shadow_enabled=not low
+	for light in _generated.find_children("*","OmniLight3D",true,false):
+		light.visible=not low
+	for shaft in _generated.find_children("AtmosphereShaft","MeshInstance3D",true,false):
+		shaft.visible=not low
+	_profile_applied=next
 
 func _floor(index: int) -> void:
 	var colors = [
@@ -359,7 +433,8 @@ func _floor(index: int) -> void:
 		["415560","8f9b9a","2a3945"]
 	]
 	var material = ShaderMaterial.new()
-	material.shader = FLOOR_SHADER
+	material.shader = FLOOR_MOBILE if graphics_profile=="performance" else FLOOR_SHADER
+	_floor_material=material
 	material.set_shader_parameter("sector_style",index)
 	material.set_shader_parameter("base_color", Color.html(colors[index][0]))
 	material.set_shader_parameter("accent_color", Color.html(colors[index][1]))

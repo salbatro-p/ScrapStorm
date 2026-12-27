@@ -31,6 +31,8 @@ func run()->void:
  game=Main.instantiate();root.add_child(game);await frames(10)
  check(game.state=="menu" and game.hud!=null,"real entry menu")
  check(game.world==null and game.player==null and not game.has_loaded,"title renders without loading a 3D sector")
+ game._action("settings");await frames(3);check(game.state=="settings","title settings opens without sector")
+ game._action("settings_back");await frames(3);check(game.state=="menu" and game.hud.screen=="menu" and not game.has_loaded,"settings back restores real title state without sector")
  game._action("new_game");await frames(6)
  if game.state=="cinematic":
   var cam:Vector3=game.cinematic_camera.global_position;await frames(24);check(game.cinematic_camera.global_position.distance_to(cam)>0.01,"actual opening camera moves");game._action("cinematic_skip");await frames(3)

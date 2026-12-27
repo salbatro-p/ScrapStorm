@@ -3,6 +3,7 @@ const Campaign=preload("res://gameplay/campaign.gd")
 const Player=preload("res://gameplay/player.gd")
 const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
+const Budget=preload("res://gameplay/render_budget.gd")
 const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff")}
 const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0}
 const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0}
@@ -167,7 +168,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  sprint_left=0.0
  if not ResourceLoader.exists("res://world/world.gd"):
   push_error("Missing production world.");return
- world=load("res://world/world.gd").new();live.add_child(world)
+ world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  sector_data=world.build_sector(index)
  if index==0 and campaign.chapter>=1 and not preview and world.has_method("set_roof_open"):world.set_roof_open(true)
  fx=Effects.new();live.add_child(fx)
@@ -195,7 +196,7 @@ func _actor(asset:String,position_:Vector3)->Node3D:
  if not ResourceLoader.exists(path):return null
  var n:Variant=load(path).instantiate()
  if not n is Node3D:return null
- live.add_child(n);n.global_position=position_
+ live.add_child(n);n.global_position=position_;Budget.apply_actor(n,campaign.graphics=="performance")
  return n
 
 func _populate_mission(index:int)->void:
@@ -398,10 +399,15 @@ func _start_chapter(with_intro:bool=false)->void:
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
+  await get_tree().create_timer(0.18).timeout
+  await RenderingServer.frame_post_draw
+ var load_begin:=Time.get_ticks_msec()
  _load_sector(int(campaign.mission().sector))
+ _qa_event("sector_cpu_ready",{"duration_ms":Time.get_ticks_msec()-load_begin})
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
+ _qa_event("sector_first_render_return",{"duration_ms":Time.get_ticks_msec()-load_begin})
  if with_intro and campaign.chapter==0 and hud and hud.has_method("show_cinematic"):
   _start_cinematic("opening")
   return
@@ -472,8 +478,11 @@ func _action(name:String,value:Variant=null)->void:
    return_state=state
    _set_state("settings");if hud:hud.show_settings()
   "settings_back","back":
-   if return_state=="pause":_set_state("pause");if hud:hud.show_pause()
-   else:_menu()
+   if return_state=="pause":
+    _set_state("pause")
+    if hud:hud.show_pause()
+   else:
+    _menu()
   "language":
    campaign.language="ar" if str(value)=="ar" else "en"
    if hud:hud.set_language(campaign.language);hud.show_settings()
@@ -540,11 +549,21 @@ func _apply_runtime_preferences()->void:
   player.look_multiplier={"low":0.70,"normal":1.0,"high":1.4}.get(campaign.sensitivity,1.0)
   player.set_meta("graphics_preset",campaign.graphics)
  var viewport:=get_viewport()
+ # Bilinear scales only 3D; HUD keeps original resolution.
+ viewport.scaling_3d_scale=0.65 if campaign.graphics=="performance" else 1.0
  viewport.msaa_3d=Viewport.MSAA_DISABLED if campaign.graphics=="performance" else (Viewport.MSAA_4X if campaign.graphics=="quality" else Viewport.MSAA_2X)
  if is_instance_valid(world):
+  world.set_graphics_profile(campaign.graphics)
   for light in world.find_children("*","DirectionalLight3D",true,false):
    light.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if campaign.graphics=="performance" else (DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if campaign.graphics=="quality" else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS)
    light.directional_shadow_max_distance=40.0 if campaign.graphics=="performance" else (82.0 if campaign.graphics=="quality" else 56.0)
+ if is_instance_valid(player):
+  Budget.apply_actor(player.avatar,campaign.graphics=="performance")
+  Budget.apply_actor(player.first_person_gear,campaign.graphics=="performance")
+ for actor in [nora,companion]:
+  if is_instance_valid(actor):Budget.apply_actor(actor,campaign.graphics=="performance")
+ for actor in get_tree().get_nodes_in_group("enemy"):
+  if is_instance_valid(actor) and actor.has_method("set_render_budget"):actor.set_render_budget(campaign.graphics=="performance")
  if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
 
 func _create_ambience(index:int)->void:
@@ -1022,4 +1041,4 @@ func _qa_tick(dt:float)->void:
    if not is_instance_valid(b) or not b.is_visible_in_tree():continue
    var pos:Vector2=b.get_global_transform_with_canvas()* (b.size*.5)
    buttons.append({"a":str(b.get_meta("action_name","")),"v":b.get_meta("action_value") if b.has_meta("action_value") else null,"x":snappedf(pos.x,.1),"y":snappedf(pos.y,.1),"d":b.disabled})
- _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

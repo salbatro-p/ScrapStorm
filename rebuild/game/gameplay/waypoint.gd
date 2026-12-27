@@ -20,6 +20,12 @@ func _ready()->void:
 
 func _process(dt:float)->void:
  if completed:return
+ # Preserve world anchored wayfinding while capping close-up screen size.
+ if label:
+  var cam:=get_viewport().get_camera_3d()
+  if is_instance_valid(cam):
+   var dist:=cam.global_position.distance_to(label.global_position)
+   label.pixel_size=clampf(dist*0.00112,0.0005,0.006)
  if orb:
   orb.rotate_y(dt*1.6);orb.position.y=1.26+sin(Time.get_ticks_msec()*0.0028)*0.12
 

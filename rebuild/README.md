@@ -19,3 +19,6 @@ Android export: configure your own local Android SDK, JDK and signing identity i
 - Legacy v19 assets and code are retained at the previous project location, not reused as new runtime geometry.
 
 The QA APK is a sizable playable stylized rebuild, not a certification of AAA or a production release. Human enjoyment, long-duration thermal performance, hardware diversity and independent full campaign evaluation require additional validation.
+
+## 20.2 mobile budget candidate
+See [Performance v22](docs/PERFORMANCE-V22.md) and [AAA engineering research](docs/AAA-ENGINEERING-RESEARCH-AR.md). Run the isolated `render_budget_gate.gd` and `camera_moving_gate.gd` tests as additional gates. Native device acceptance is pending; local/browser results are not a substitute.

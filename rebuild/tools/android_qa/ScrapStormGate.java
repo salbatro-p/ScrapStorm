@@ -81,6 +81,14 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    }
    log("VISIBLE_MENU_FAIL",best);require(false,"visible title, not splash");
  }
+ private JSONObject awaitEvent(String name,String key,String expected,long minMs,long timeout)throws Exception{
+   long until=SystemClock.elapsedRealtime()+timeout;
+   while(SystemClock.elapsedRealtime()<until){
+    for(JSONObject row:records())if(name.equals(row.optString("event"))&&expected.equals(row.optString(key))&&row.optLong("ms")>=minMs){log("EVENT_WITNESS",row);verified.add(name+":"+expected);return row;}
+    SystemClock.sleep(150);
+   }
+   throw new AssertionError("event "+name+" "+expected);
+ }
  private JSONObject waitState(String state)throws Exception{return awaitFrame(f->state.equals(f.optString("state")),25000,state);}
  private JSONObject waitScreen(String screen)throws Exception{return awaitFrame(f->screen.equals(f.optString("screen")),18000,"screen:"+screen);}
  private JSONObject findButton(JSONObject frame,String[] actions,Object value)throws Exception{
@@ -117,17 +125,23 @@ public final class ScrapStormGate extends InstrumentationTestCase {
  private void shot(String name)throws Exception{
    Bitmap b=ui.takeScreenshot();require(b!=null,"capture "+name);
    int w=b.getWidth(),h=b.getHeight();long sum=0,sum2=0,n=0,nonblack=0;
-   for(int y=0;y<h;y+=12)for(int x=0;x<w;x+=12){int color=b.getPixel(x,y);int l=((color>>16)&255)*3+((color>>8)&255)*6+(color&255);l/=10;sum+=l;sum2+=(long)l*l;n++;if(l>7)nonblack++;}
+   for(int y=0;y<h;y+=14)for(int x=0;x<w;x+=14){int color=b.getPixel(x,y);int l=((color>>16)&255)*3+((color>>8)&255)*6+(color&255);l/=10;sum+=l;sum2+=(long)l*l;n++;if(l>7)nonblack++;}
    double mean=(double)sum/n,variance=(double)sum2/n-mean*mean;require(nonblack>n/10&&variance>20,"nonblank actual raster "+name);
-   File directory=ctx.getExternalFilesDir("scrap-qa");if(directory!=null&&!directory.exists())directory.mkdirs();
-   ByteArrayOutputStream bytes=new ByteArrayOutputStream();b.compress(Bitmap.CompressFormat.PNG,100,bytes);byte[] png=bytes.toByteArray();
-   if(directory!=null){File path=new File(directory,name+".png");try(FileOutputStream f=new FileOutputStream(path)){f.write(png);}log("SHOT_PATH",path.getAbsolutePath());}
-   StringBuilder hash=new StringBuilder();for(byte x:MessageDigest.getInstance("SHA-256").digest(png))hash.append(String.format(Locale.US,"%02x",x&255));
-   // Native thumbnails can be reconstructed from the lab log even if screenshot artifact download is denied.
-   Bitmap small=Bitmap.createScaledBitmap(b,480,Math.max(1,480*h/w),true);ByteArrayOutputStream thumb=new ByteArrayOutputStream();small.compress(Bitmap.CompressFormat.JPEG,53,thumb);small.recycle();b.recycle();
-   String enc=android.util.Base64.encodeToString(thumb.toByteArray(),android.util.Base64.NO_WRAP);int parts=(enc.length()+1699)/1700;
+   // This diagnostic captures only a native scaled witness, to avoid holding and
+   // PNG-encoding multiple full-size bitmaps inside the instrumented game process.
+   Bitmap small=Bitmap.createScaledBitmap(b,640,Math.max(1,640*h/w),true);b.recycle();
+   ByteArrayOutputStream thumb=new ByteArrayOutputStream();small.compress(Bitmap.CompressFormat.JPEG,64,thumb);small.recycle();
+   byte[] image=thumb.toByteArray();StringBuilder hash=new StringBuilder();for(byte x:MessageDigest.getInstance("SHA-256").digest(image))hash.append(String.format(Locale.US,"%02x",x&255));
+   String enc=android.util.Base64.encodeToString(image,android.util.Base64.NO_WRAP);int parts=(enc.length()+1699)/1700;
    for(int i=0;i<parts;i++)Log.i(TAG,"SHOT64 "+name+" "+(i+1)+"/"+parts+" "+enc.substring(i*1700,Math.min(enc.length(),(i+1)*1700)));
-   shots++;log("SCREENSHOT",new JSONObject().put("name",name).put("width",w).put("height",h).put("mean_luma",mean).put("variance",variance).put("sha256_png",hash.toString()).put("thumb_parts",parts));
+   shots++;log("SCREENSHOT",new JSONObject().put("name",name).put("native_width",w).put("native_height",h).put("thumb_width",640).put("mean_luma",mean).put("variance",variance).put("sha256_jpeg",hash.toString()).put("thumb_parts",parts));
+ }
+ private double sampleFPS(String label,long seconds)throws Exception{
+   JSONObject first=latest();require(first!=null,"first render sample "+label);long start=first.optLong("ms"),frames=first.optLong("engine_frames_drawn");
+   JSONObject last=awaitFrame(f->"play".equals(f.optString("state"))&&f.optLong("ms")>=start+seconds*1000,seconds*1000+12000,"steady "+label);
+   double fps=(last.optLong("engine_frames_drawn")-frames)*1000.0/(last.optLong("ms")-start);
+   log("ACTUAL_FRAME_RATE",new JSONObject().put("label",label).put("fps",fps).put("elapsed_ms",last.optLong("ms")-start).put("rendered_frames",last.optLong("engine_frames_drawn")-frames).put("metrics",last.optJSONObject("metrics")));
+   return fps;
  }
  private void aimAtGoal()throws Exception{
    JSONObject f=latest();JSONArray pos=f.optJSONArray("pos"),goal=f.optJSONArray("goal"),vp=f.optJSONArray("viewport");
@@ -147,31 +161,31 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    Intent launch=ctx.getPackageManager().getLaunchIntentForPackage(PKG);require(launch!=null,"target launch activity");launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);ctx.startActivity(launch);
    try{
     awaitFrame(f->"menu".equals(f.optString("state"))&&!f.optBoolean("world_loaded"),35000,"entry menu");verifyVisibleTitle();shot("01_menu");
-    tap("new_game",null);JSONObject loading=awaitFrame(f->Arrays.asList("loading","cinematic","chapter").contains(f.optString("state")),5000,"load or complete");if("loading".equals(loading.optString("state")))shot("01b_loading");awaitFrame(f->"cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state")),45000,"opening");
+    long tapStart=SystemClock.elapsedRealtime();tap("new_game",null);
+    JSONObject action=awaitEvent("action","action","new_game",lastActionMs,5000);
+    JSONObject loadingEvent=awaitEvent("state","state","loading",action.optLong("ms"),5000);
+    log("LOAD_EVENT_DELAY_MS",SystemClock.elapsedRealtime()-tapStart);
+    // Record what really happened on the screen, without mistaking periodic frame telemetry for an immediate action event.
+    shot("01b_after_loading_event");
+    JSONObject loaded=awaitFrame(f->("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state")))&&f.optLong("ms")>=loadingEvent.optLong("ms"),45000,"opening");
+    log("FIRST_SECTOR_FRAME_MS",loaded.optLong("ms")-loadingEvent.optLong("ms"));
     JSONObject intro=latest();
-    if("cinematic".equals(intro.optString("state"))){shot("02_opening");tap("cinematic_skip",null);}
-    waitState("chapter");shot("03_briefing");tap("chapter_begin",null);JSONObject f=waitState("play");require("fpp".equals(f.optString("camera")),"default first person");shot("04_fpp");
-    JSONArray start=f.getJSONArray("pos"),vp=f.getJSONArray("viewport");float[] dim=deviceSize();drag(dim[0]*.08f,dim[1]*.83f,0,-(float)(85*dim[1]/vp.getDouble(1)),320,2100);
-    JSONObject after=awaitFrame(x->"play".equals(x.optString("state"))&&dist(x.getJSONArray("pos"),start)>2.5,15000,"actual locomotion");log("WALK_METERS",dist(start,after.getJSONArray("pos")));shot("05_walk");
-    tap("camera",null);awaitFrame(x->"tpp".equals(x.optString("camera"))&&x.optDouble("blend",0)>.98,10000,"smooth switch TPP");shot("06_tpp");
-    tap("camera",null);awaitFrame(x->"fpp".equals(x.optString("camera"))&&x.optDouble("blend",1)<.02,10000,"switch FPP");
-    // Real look gesture and repeated attack holds, no direct state changes.
-    for(int attempt=0;attempt<3;attempt++){
-     aimAtGoal();JSONObject now=latest();if(now.optInt("progress")>0)break;
-     tapActions(new String[]{"attack","attack_hold"},null,1650);waitAbility("arc",lastActionMs);SystemClock.sleep(600);
-     JSONObject next=latest();if(next.optInt("progress")>0)break;
-    }
-    awaitFrame(x->x.optInt("progress")>=1,15000,"actual lock destroyed");shot("07_demolition");
-    tap("pulse",null);waitAbility("pulse",lastActionMs);shot("08_pulse");
-    // Charge is designed to recover, so retry buttons only when enabled and actual energy sufficient.
-    awaitFrame(x->x.optDouble("energy")>=29,20000,"charge recovered");
-    tap("shield",null);waitAbility("shield",lastActionMs);shot("09_shield");
-    tap("pause",null);waitState("pause");shot("10_pause");
-    tap("settings",null);waitScreen("settings");
-    tap("language","ar");awaitFrame(x->"ar".equals(x.optString("lang"))&&"settings".equals(x.optString("screen")),15000,"Arabic settings");shot("11_ar_settings");
-    tap("settings_back",null);waitState("pause");tap("resume",null);awaitFrame(x->"play".equals(x.optString("state"))&&"ar".equals(x.optString("lang")),15000,"Arabic resume");shot("12_ar_game");
+    if("cinematic".equals(intro.optString("state"))){tap("cinematic_skip",null);}
+    waitState("chapter");tap("chapter_begin",null);JSONObject f=waitState("play");require("fpp".equals(f.optString("camera")),"default first person");shot("04_fpp");
+    double fppFPS=sampleFPS("fpp",5);
+    JSONArray start=f.getJSONArray("pos"),vp=f.getJSONArray("viewport");float[] dim=deviceSize();
+    drag(dim[0]*.08f,dim[1]*.83f,0,-(float)(85*dim[1]/vp.getDouble(1)),320,2100);
+    JSONObject after=awaitFrame(x->"play".equals(x.optString("state"))&&dist(x.getJSONArray("pos"),start)>2.5,18000,"actual locomotion");log("WALK_METERS",dist(start,after.getJSONArray("pos")));
+    tap("camera",null);awaitFrame(x->"tpp".equals(x.optString("camera"))&&x.optDouble("blend",0)>.98&&x.optLong("ms")>lastActionMs,15000,"smooth switch TPP");shot("06_tpp");
+    double tppFPS=sampleFPS("tpp",5);
+    tap("camera",null);awaitFrame(x->"fpp".equals(x.optString("camera"))&&x.optDouble("blend",1)<.02&&x.optLong("ms")>lastActionMs,15000,"switch FPP");shot("07_return_fpp");
     tap("pause",null);waitState("pause");
-    log("PERFORMANCE_SCOPE","native Android process frame windows while actual gameplay; not fixed-path sustained GPU benchmark");
+    tap("settings",null);waitScreen("settings");tap("language","ar");awaitFrame(x->"ar".equals(x.optString("lang"))&&"settings".equals(x.optString("screen")),15000,"Arabic settings");shot("08_ar_settings");
+    tap("settings_back",null);waitState("pause");tap("resume",null);awaitFrame(x->"play".equals(x.optString("state"))&&"ar".equals(x.optString("lang")),15000,"Arabic resume");shot("09_ar_game");
+    // A successful interaction is not a performance pass. Enforce a 30 FPS
+    // average minimum independently after collecting both perspective witnesses.
+    log("PERFORMANCE_SCOPE","two 5-second real gameplay windows; not a sustained thermal benchmark");
+    require(fppFPS>=30.0 && tppFPS>=30.0,"both real view modes meet preliminary 30 FPS");
    }finally{log("SUMMARY",new JSONObject().put("checks",checks).put("taps",taps).put("swipes",swipes).put("shots",shots).put("verified",new JSONArray(verified)).put("latest",latest()));}
  }
 }

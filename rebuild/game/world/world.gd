@@ -1,0 +1,1608 @@
+extends Node3D
+## Original metric environments for ScrapStorm — The Last Spark.
+##
+## This builder owns only environment children. Rebuilding a sector replaces
+## generated geography, not the player, progression, HUD, or save files.
+## Roads and open courts deliberately share a flat collision datum (Y=0);
+## elevated architecture is either blocked by real collision or decorative.
+## Repeated surfaces are batched by mesh/material; interactive salvage is
+## NOT batched, so it can be removed individually without visual ghosts.
+
+const FLOOR_SHADER = preload("res://assets/environment/sector_floor.gdshader")
+const ORBIT_SKY = preload("res://assets/environment/orbit_sky.gdshader")
+const ORBIT_PLANET = preload("res://assets/environment/orbit_planet.gdshader")
+const HULL_SHAFT = preload("res://assets/environment/hull_light_shaft.gdshader")
+const SECTOR_NAMES = [
+	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship"
+]
+const LANDMARKS = [
+	"Lock 01 — Foundry Gate", "Lock 02 — Cinder Exchange",
+	"Lock 03 — Seed Archive", "Lock 04 — Pressure Sanctum",
+	"Lock 05 — Helm Observatory"
+]
+const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05"]
+const BOUNDS = Rect2(-40.0, -40.0, 80.0, 80.0)
+const ACCESS_LAYER = 1
+
+var _generated: Node3D
+var _static: StaticBody3D
+var _visuals: Node3D
+var _props: Node3D
+var _meshes: Dictionary = {}
+var _materials: Dictionary = {}
+var _batches: Dictionary = {}
+var _sector := -1
+var _roof_shutters: Array[Node3D] = []
+var _rotating_fixtures: Array[Dictionary] = []
+var _cache_meshes: Array[Mesh] = []
+var _cache_body_material: StandardMaterial3D
+var _cache_mark_material: StandardMaterial3D
+var _roof_tween: Tween
+var _sector_environment: Environment
+var _closed_sky: Sky
+var _closed_fog_sky_affect := 1.0
+var _counts := {}
+
+## Last building report is diagnostic metadata, not game state.
+var build_report: Dictionary = {}
+
+func build_sector(index: int) -> Dictionary:
+	if index < 0 or index >= SECTOR_NAMES.size():
+		push_warning("ScrapStorm: invalid sector index %s; world left unchanged." % index)
+		return {}
+	if is_instance_valid(_generated):
+		remove_child(_generated)
+		_generated.queue_free()
+	_sector = index
+	_roof_shutters.clear()
+	_rotating_fixtures.clear()
+	_cache_meshes.clear()
+	if _roof_tween!=null and _roof_tween.is_valid():
+		_roof_tween.kill()
+	_materials.clear()
+	_batches.clear()
+	_counts = {"instances": 0, "colliders": 0, "labels": 0, "destructibles": 0}
+	_init_meshes()
+	_generated = Node3D.new()
+	_generated.name = "Sector_%02d" % (index + 1)
+	add_child(_generated)
+	_visuals = Node3D.new()
+	_visuals.name = "StaticVisuals"
+	_generated.add_child(_visuals)
+	_static = StaticBody3D.new()
+	_static.name = "WorldSolids"
+	_static.collision_layer = ACCESS_LAYER
+	_static.collision_mask = 0
+	_generated.add_child(_static)
+	_props = Node3D.new()
+	_props.name = "InteractiveSalvage"
+	_generated.add_child(_props)
+	_make_palette(index)
+	_lighting(index)
+	_floor(index)
+	_perimeter(index)
+	_ship_canopy(index)
+	_pack_canopy()
+	_route_markings(index)
+	match index:
+		0: _iron_city()
+		1: _rust_desert()
+		2: _frost_garden()
+		3: _pressure_deep()
+		4: _edge_of_ship()
+	# A different resource distribution per sector, on clear side courts.
+	_salvage_caches(index)
+	_demolition_landmarks(index)
+	_flush_batches()
+	build_report = _counts.duplicate()
+	build_report["batches"] = _batches.size()
+	build_report["sector"] = SECTOR_NAMES[index]
+	build_report["landmark"] = LANDMARKS[index]
+	# Different court ordering encourages different routes without teleporting.
+	var objective_routes = [
+		[Vector2(0,19),Vector2(-14,10),Vector2(14,-1),Vector2(-13.5,-13),Vector2(0,-25.5)],
+		[Vector2(-3,20),Vector2(15,12),Vector2(-16,-2),Vector2(14,-16),Vector2(0,-24)],
+		[Vector2(0,22),Vector2(15,14),Vector2(14,-4),Vector2(-13,-17),Vector2(0,-23.5)],
+		[Vector2(3,22),Vector2(-13,13),Vector2(13,1),Vector2(-13,-13),Vector2(0,-24.5)],
+		[Vector2(-4,20),Vector2(14,15),Vector2(-14,-2),Vector2(12,-16),Vector2(0,-24)]
+	]
+	var objective_positions: Array[Vector3] = []
+	for p: Vector2 in objective_routes[index]:
+		objective_positions.append(Vector3(p.x,.15,p.y))
+	var enemy_positions: Array[Vector3] = [
+		Vector3(-6.0, 0.15, 14.0),
+		Vector3(7.5, 0.15, 11.0),
+		Vector3(-13.5, 0.15, -1.5),
+		Vector3(14.5, 0.15, -13.5),
+		Vector3(-5.0, 0.15, -20.5),
+		Vector3(5.0, 0.15, -23.0)
+	]
+	return {
+		"spawn": Vector3(0.0, 0.15, 32.0),
+		"objective_positions": objective_positions,
+		"enemy_positions": enemy_positions,
+		"landmark": LANDMARKS[index],
+		"bounds": BOUNDS,
+		"sector_name": SECTOR_NAMES[index],
+		"sector_code": WORLD_CODES[index],
+		"build_report": build_report.duplicate()
+	}
+
+func _make_mat(key: String, rgb: String, roughness_value: float, metallic_value := 0.0, emission_value := 0.0) -> void:
+	var mat = StandardMaterial3D.new()
+	mat.resource_name = "%s_%s" % [WORLD_CODES[_sector], key]
+	mat.albedo_color = Color.html(rgb)
+	mat.roughness = roughness_value
+	mat.metallic = metallic_value
+	if emission_value > 0.0:
+		mat.emission_enabled = true
+		mat.emission = mat.albedo_color
+		mat.emission_energy_multiplier = emission_value
+	_materials[key] = mat
+
+func _make_palette(index: int) -> void:
+	# Hull, structure, trims and luminous wayfinding form a consistent four-level
+	# value hierarchy. The hues and finish belong to each sector.
+	var palettes = [
+		["0d202e","30475a","536978","192f44","d88f43","52aac3","8198a0","53423f","be653d","3a566b"],
+		["352b2b","644c3d","947653","3c3840","d39148","5598a1","958e80","634236","b45b40","786350"],
+		["1b303d","3b5b69","77989e","234452","84c5d0","58b7be","91adad","485b73","bd8063","66828a"],
+		["20282d","3c4d54","657981","1c363c","d2a674","69cbd1","8a9fa0","514351","d16b62","516b72"],
+		["253642","657780","b6c0bc","344c5a","f1cc8d","74cbe5","b4ced1","58656f","d47557","829aa1"]
+	]
+	var p: Array = palettes[index]
+	_make_mat("dark", p[0], 0.84, 0.15)
+	_make_mat("body", p[1], 0.76, 0.18)
+	_make_mat("trim", p[2], 0.64, 0.32)
+	_make_mat("inset", p[3], 0.78, 0.25)
+	_make_mat("warm", p[4], 0.47, 0.18, [0.42,0.34,0.38,0.49,0.49][index])
+	_make_mat("cool", p[5], 0.41, 0.15, [0.47,0.41,0.39,0.49,0.49][index])
+	_make_mat("light", p[6], 0.74, 0.12)
+	_make_mat("organic", p[7], 0.92, 0.01)
+	_make_mat("danger", p[8], 0.61, 0.12, 0.18)
+	_make_mat("secondary", p[9], 0.83, 0.10)
+	_make_mat("windowdark", "111f25", 0.42, 0.36)
+	_make_mat("symbol", "e1c59c", 0.73, 0.03, 0.2)
+	_make_mat("roof", ["102635","463b32","385865","182d3b","253642"][index], .88, .12)
+	_make_mat("oxide", ["775043","95633f","547483","674f55","676e74"][index], .86, .11)
+	_make_mat("burnished", ["c18c59","ba8c57","78afb6","8e8a83","a8a69c"][index], .62, .36)
+	_cache_body_material=StandardMaterial3D.new()
+	_cache_body_material.resource_name="PackedSalvageBody"
+	_cache_body_material.vertex_color_use_as_albedo=true
+	_cache_body_material.vertex_color_is_srgb=true
+	_cache_body_material.roughness=.76
+	_cache_body_material.metallic=.18
+	_cache_mark_material=_cache_body_material.duplicate()
+	_cache_mark_material.resource_name="PackedSalvageMarking"
+	_cache_mark_material.emission_enabled=true
+	_cache_mark_material.emission=Color("#b76f37")
+	_cache_mark_material.emission_energy_multiplier=.24
+	if index == 2:
+		_make_mat("crystal", "4d98a8", 0.40, 0.08, 0.08)
+		_make_mat("crystal_tip", "92bec3", 0.38, 0.05, 0.07)
+	elif index == 3:
+		_make_mat("water", "286478", 0.24, 0.3, 0.04)
+	elif index == 4:
+		_make_mat("solar", "254d69", 0.32, 0.3)
+		_make_mat("solarline", "91adba", 0.41, 0.32)
+		_make_mat("dish","a9bec7",0.47,0.4)
+		(_materials["dish"] as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+
+func _init_meshes() -> void:
+	if not _meshes.is_empty():
+		return
+	var cube = BoxMesh.new()
+	cube.size = Vector3.ONE
+	_meshes["cube"] = cube
+	var cylinder = CylinderMesh.new()
+	cylinder.top_radius = 0.5
+	cylinder.bottom_radius = 0.5
+	cylinder.height = 1.0
+	cylinder.radial_segments = 12
+	cylinder.rings = 0
+	_meshes["cylinder"] = cylinder
+	var octagon = CylinderMesh.new()
+	octagon.top_radius = 0.5
+	octagon.bottom_radius = 0.5
+	octagon.height = 1.0
+	octagon.radial_segments = 8
+	octagon.rings = 0
+	_meshes["octagon"] = octagon
+	var hexagon = CylinderMesh.new()
+	hexagon.top_radius = 0.5
+	hexagon.bottom_radius = 0.5
+	hexagon.height = 1.0
+	hexagon.radial_segments = 6
+	hexagon.rings = 0
+	_meshes["hexagon"] = hexagon
+	var tapered = CylinderMesh.new()
+	tapered.top_radius = 0.34
+	tapered.bottom_radius = 0.5
+	tapered.height = 1.0
+	tapered.radial_segments = 12
+	tapered.rings = 0
+	_meshes["tapered"] = tapered
+	var cone = CylinderMesh.new()
+	cone.top_radius = 0.0
+	cone.bottom_radius = 0.5
+	cone.height = 1.0
+	cone.radial_segments = 6
+	cone.rings = 0
+	_meshes["cone"] = cone
+	var ring = TorusMesh.new()
+	ring.inner_radius = 0.37
+	ring.outer_radius = 0.5
+	ring.rings = 24
+	ring.ring_segments = 6
+	_meshes["ring"] = ring
+	var thin_ring = TorusMesh.new()
+	thin_ring.inner_radius = .47
+	thin_ring.outer_radius = .5
+	thin_ring.rings = 32
+	thin_ring.ring_segments = 6
+	_meshes["thin_ring"] = thin_ring
+	_meshes["dish"] = _parabolic_mesh()
+	var ball = SphereMesh.new()
+	ball.radius = 0.5
+	ball.height = 1.0
+	ball.radial_segments = 20
+	ball.rings = 10
+	_meshes["sphere"] = ball
+
+func _xf(pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> Transform3D:
+	return Transform3D(Basis.from_euler(rot) * Basis.from_scale(size), pos)
+
+func _record(kind: String, mat: String, xf: Transform3D) -> void:
+	var id = kind + ":" + mat
+	if not _batches.has(id):
+		_batches[id] = {"mesh": _meshes[kind], "material": _materials[mat], "transforms": []}
+	_batches[id]["transforms"].append(xf)
+	_counts["instances"] += 1
+
+func _include(kind: String, pos: Vector3, size: Vector3, mat: String, rot := Vector3.ZERO) -> void:
+	_record(kind, mat, _xf(pos, size, rot))
+
+func _box(pos: Vector3, size: Vector3, mat: String, solid := false, rot := Vector3.ZERO) -> void:
+	_include("cube", pos, size, mat, rot)
+	if solid:
+		_box_collision(pos, size, rot)
+
+func _box_collision(pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> void:
+	# Collision transforms remain unscaled, with exact shape size.
+	var shape = BoxShape3D.new()
+	shape.size = size
+	var node = CollisionShape3D.new()
+	node.shape = shape
+	node.position = pos
+	node.rotation = rot
+	_static.add_child(node)
+	_counts["colliders"] += 1
+
+func _cyl_collision(pos: Vector3, diameter: float, height: float) -> void:
+	var shape = CylinderShape3D.new()
+	shape.radius = diameter * 0.5
+	shape.height = height
+	var n = CollisionShape3D.new()
+	n.shape = shape
+	n.position = pos
+	_static.add_child(n)
+	_counts["colliders"] += 1
+
+func _column(pos: Vector3, diameter: float, height: float, mat: String, solid := false, kind := "cylinder") -> void:
+	_include(kind, pos, Vector3(diameter, height, diameter), mat)
+	if solid:
+		_cyl_collision(pos, diameter, height)
+
+func _beam(a: Vector3, b: Vector3, width: float, mat: String, kind := "cube", depth := -1.0) -> void:
+	var d = b - a
+	if d.length_squared() < 0.00001:
+		return
+	var thickness = width if depth < 0.0 else depth
+	var basis = Basis(Quaternion(Vector3.UP, d.normalized())) * Basis.from_scale(Vector3(width, d.length(), thickness))
+	_record(kind, mat, Transform3D(basis, (a+b)*0.5))
+
+func _ring(pos: Vector3, diameter: float, mat: String, vertical := true, rot_y := 0.0) -> void:
+	_include("ring", pos, Vector3(diameter, diameter, diameter), mat,
+		Vector3(PI*0.5 if vertical else 0.0, rot_y, 0.0))
+
+func _arch(cx: float, z: float, radius: float, spring: float, material: String, thickness: float, solid_legs: bool) -> void:
+	var a = Vector3(cx+radius, spring, z)
+	for i in range(1, 13):
+		var theta = float(i) * PI / 12.0
+		var b = Vector3(cx+cos(theta)*radius, spring+sin(theta)*radius, z)
+		_beam(a,b,thickness,material,"cube",thickness*1.3)
+		a = b
+	for side in [-1,1]:
+		var x = cx + radius*side
+		_box(Vector3(x,spring*.5,z), Vector3(thickness,spring,thickness*1.3), material, solid_legs)
+		_box(Vector3(x,0.42,z),Vector3(thickness*1.75,.84,thickness*1.75),"dark",solid_legs)
+
+func _label(value: String, pos: Vector3, size: float, tint: String, yaw := 0.0) -> void:
+	var label = Label3D.new()
+	label.name = "Wayfinding"
+	label.text = value
+	label.position = pos
+	label.rotation.y = yaw
+	label.font_size = 60
+	label.outline_size = 8
+	label.pixel_size = size / 60.0
+	label.modulate = (_materials[tint] as StandardMaterial3D).albedo_color
+	label.outline_modulate = Color(0.016,0.022,0.028,1.0)
+	label.double_sided = false
+	_visuals.add_child(label)
+	_counts["labels"] += 1
+
+func _flush_batches() -> void:
+	var names: Array = _batches.keys()
+	names.sort()
+	for key in names:
+		var record: Dictionary = _batches[key]
+		var transforms: Array = record["transforms"]
+		var multimesh = MultiMesh.new()
+		multimesh.transform_format = MultiMesh.TRANSFORM_3D
+		multimesh.mesh = record["mesh"]
+		multimesh.instance_count = transforms.size()
+		for i in range(transforms.size()):
+			multimesh.set_instance_transform(i, transforms[i])
+		var node = MultiMeshInstance3D.new()
+		node.name = "Batch_%s" % String(key).replace(":", "_")
+		node.multimesh = multimesh
+		node.material_override = record["material"]
+		_visuals.add_child(node)
+
+func _floor(index: int) -> void:
+	var colors = [
+		["182b38","354c5a","10202b"],
+		["554332","84694b","35291e"],
+		["294859","4b7782","1f3f50"],
+		["253a42","4b686c","16262c"],
+		["415560","8f9b9a","2a3945"]
+	]
+	var material = ShaderMaterial.new()
+	material.shader = FLOOR_SHADER
+	material.set_shader_parameter("sector_style",index)
+	material.set_shader_parameter("base_color", Color.html(colors[index][0]))
+	material.set_shader_parameter("accent_color", Color.html(colors[index][1]))
+	material.set_shader_parameter("seam_color", Color.html(colors[index][2]))
+	material.set_shader_parameter("tile_scale", [1.85,2.5,3.7,2.2,3.1][index])
+	material.set_shader_parameter("roughness_value", [.83,.94,.52,.65,.6][index])
+	material.set_shader_parameter("metalness",[.23,.02,.08,.26,.32][index])
+	var plane = PlaneMesh.new()
+	plane.size = Vector2(80.0,80.0)
+	var ground = MeshInstance3D.new()
+	ground.name = "MetricalSurface"
+	ground.mesh = plane
+	ground.material_override = material
+	_visuals.add_child(ground)
+	_box_collision(Vector3(0,-0.3,0),Vector3(80.0,0.6,80.0))
+	# Framed avenue, cross courts and sightline toward the main Lock.
+	for side in [-1,1]:
+		_box(Vector3(side*7.0,.011,0.0),Vector3(.18,.02,73.0),"secondary")
+		_box(Vector3(side*7.33,.016,0.0),Vector3(.07,.03,73.0),
+			"cool" if index in [2,3,4] else "warm")
+	for z in [-19.0,1.0,19.0]:
+		for side in [-1,1]:
+			_box(Vector3(side*15.7,.018,z+3.9),Vector3(15.5,.03,.10),"secondary")
+			_box(Vector3(side*15.7,.018,z-3.9),Vector3(15.5,.03,.10),"secondary")
+	for z in range(-31, 32, 8):
+		_waymark(Vector3(0.0,.033,float(z)), "cool" if index in [2,3,4] else "symbol")
+
+func _waymark(pos: Vector3, tint: String) -> void:
+	# Inlaid chevron facing toward the destination (-Z).
+	_box(pos + Vector3(-.30,0,.12), Vector3(.14,.025,.73), tint,false,Vector3(0,-.62,0))
+	_box(pos + Vector3(.30,0,.12), Vector3(.14,.025,.73), tint,false,Vector3(0,.62,0))
+	_box(pos + Vector3(0,0,.63),Vector3(.95,.025,.07),tint)
+
+func _lighting(index: int) -> void:
+	var env = Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky = Sky.new()
+	if index == 4:
+		var sky_mat = ShaderMaterial.new()
+		sky_mat.shader = ORBIT_SKY
+		sky.sky_material = sky_mat
+	else:
+		var sky_mat = ProceduralSkyMaterial.new()
+		sky_mat.sky_top_color = Color.html(["101f34","3f352f","29485c","0e2133"][index])
+		sky_mat.sky_horizon_color = Color.html(["24384d","675142","4e6b7b","31495d"][index])
+		sky_mat.ground_bottom_color = Color.html(["10202b","342b25","243a48","152832"][index])
+		sky_mat.ground_horizon_color = Color.html(["24384d","675142","4e6b7b","31495d"][index])
+		sky_mat.sun_angle_max = 0.0
+		sky.sky_material = sky_mat
+	env.sky = sky
+	_closed_sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color.html(["91afc8","c3b4a6","b1cbd6","88b6cb","b4c4de"][index])
+	env.ambient_light_energy = [.40,.32,.38,.38,.43][index]
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.0
+	env.fog_enabled = index != 4
+	env.fog_light_color = Color.html(["243e54","594230","3c596a","254155","4a6470"][index])
+	env.fog_density = [.006,.0065,.006,.010,0.0][index]
+	_closed_fog_sky_affect=env.fog_sky_affect
+	_sector_environment = env
+	var world_environment = WorldEnvironment.new()
+	world_environment.name = "SectorAtmosphere"
+	world_environment.environment = env
+	_generated.add_child(world_environment)
+	var key = DirectionalLight3D.new()
+	key.name = "DirectionalLight3D"
+	key.rotation_degrees = Vector3(-48.0,-28.0 if index != 1 else 48.0,0.0)
+	key.light_color = Color.html(["ffdfb4","f6e3cc","dfedf6","a6d6df","cae4ff"][index])
+	key.light_energy = [.73,.68,.70,.75,1.15][index]
+	key.shadow_enabled = true
+	key.directional_shadow_max_distance = 65.0
+	key.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_generated.add_child(key)
+	# Two localized low-energy practicals, no shadow-map multiplication.
+	_practical(Vector3(-10,4,-15), "cool", 11.0, 1.0)
+	_practical(Vector3(8,4,16), "warm", 11.0, 1.1)
+	if index == 0:
+		_practical(Vector3(-4.8,3.6,25), "warm", 9.2, 1.5)
+		_practical(Vector3(4.5,4.0,5.5), "cool", 8.7, 1.25)
+		_practical(Vector3(0,5.1,-28.5), "warm", 11.0, 1.5)
+		_visual_shaft(Vector3(-5.4,6.5,15.0),13.0,8.5,Color("#d28e42"),.072)
+		_visual_shaft(Vector3(5.4,6.5,-5.0),13.0,8.0,Color("#4a9ac8"),.064)
+	elif index == 3:
+		_visual_shaft(Vector3(-5.4,6.3,15.0),12.5,5.5,Color("#427eaa"),.058)
+		_visual_shaft(Vector3(5.4,6.3,-5.0),12.5,5.5,Color("#9f566f"),.050)
+
+func _practical(pos: Vector3, color_key: String, range_value: float, energy: float) -> void:
+	var light = OmniLight3D.new()
+	light.position = pos
+	light.light_color = (_materials[color_key] as StandardMaterial3D).albedo_color
+	light.omni_range = range_value
+	light.light_energy = energy
+	light.shadow_enabled = false
+	_generated.add_child(light)
+
+func _perimeter(index: int) -> void:
+	# Clearly visible physical boundaries. The Deck's north boundary is a
+	# transparent-to-vision rail with an actual collision, not an invisible wall.
+	var wall_height: float = [8.0,6.0,7.3,9.0,3.0][index]
+	for side in [-1,1]:
+		var x = side*39.0
+		_box(Vector3(x,wall_height*.5,0),Vector3(2.0,wall_height,80.0),"dark",true)
+		_box(Vector3(x-side*1.2,.7,0),Vector3(.45,1.4,79.0),"trim")
+		for z in range(-35,36,10):
+			var h = wall_height + (2.0 if int(z/10.0)%2 == 0 else 0.5)
+			_box(Vector3(x-side*.35,h*.5,float(z)),Vector3(2.0,h,2.5),"body")
+			_box(Vector3(x-side*1.43,1.75,float(z)),Vector3(.12,.55,1.3),"cool")
+			_box(Vector3(x-side*.8,wall_height-.65,float(z)+3.5),Vector3(.5,.28,7.0),"secondary")
+	# Behind spawn and beyond the Lock; Deck remains visually open to orbit.
+	var back_height: float = 5.0 if index != 4 else 2.25
+	_box(Vector3(0,back_height*.5,39.0),Vector3(80.0,back_height,2.0),"dark",true)
+	_box(Vector3(0,back_height-.15,37.7),Vector3(79.0,.3,.52),"trim")
+	var front_height: float = 6.0 if index != 4 else 2.10
+	if index == 4:
+		_box_collision(Vector3(0,front_height*.5,-39.0),Vector3(80.0,front_height,1.25))
+		_box(Vector3(0,.28,-39.0),Vector3(80.0,.56,1.2),"dark")
+		_box(Vector3(0,1.85,-39.0),Vector3(80.0,.28,.38),"trim")
+		for x in range(-38,39,4):
+			_box(Vector3(float(x),1.15,-39.0),Vector3(.32,1.7,.70),"body")
+	else:
+		_box(Vector3(0,front_height*.5,-39.0),Vector3(80.0,front_height,2.0),"dark",true)
+		_box(Vector3(0,front_height-.15,-37.7),Vector3(79.0,.3,.52),"trim")
+		for x in range(-34,35,8):
+			_box(Vector3(float(x),3.2,-37.65),Vector3(1.5,4.8,.8),"body")
+			_box(Vector3(float(x),2.4,-37.16),Vector3(.55,1.2,.14),"warm")
+	# Overhead structure gives every interior sector the scale of a ship.
+	if index < 4:
+		for z in [-29.0,-9.0,11.0]:
+			var h: float = [20.0,23.0,19.0,17.0][index]
+			_beam(Vector3(-39,h*.43,z),Vector3(-27,h,z),1.0,"body")
+			_beam(Vector3(27,h,z),Vector3(39,h*.43,z),1.0,"body")
+			_beam(Vector3(-27,h,z),Vector3(27,h,z),1.2,"dark", "cube",1.2)
+			_beam(Vector3(-27,h-1.9,z),Vector3(27,h-1.9,z),.44,"trim")
+			for x in range(-24,25,8):
+				_beam(Vector3(float(x)-3.5,h-1.9,z),Vector3(float(x)+3.5,h,z),.28,"body")
+			_box(Vector3(0,h-2.15,z),Vector3(13,.18,.64),"warm" if index in [0,1] else "cool")
+	# Entry identifier visible when turning back toward access.
+	_label(WORLD_CODES[index],Vector3(0,2.1,37.52),0.48,"symbol",PI)
+
+func _street_lamp(x: float, z: float, height: float, tint: String) -> void:
+	_box(Vector3(x,.24,z),Vector3(.9,.48,.9),"dark",true)
+	_column(Vector3(x,height*.5,z),.28,height,"trim",true,"octagon")
+	_beam(Vector3(x,height-.2,z),Vector3(x-signf(x)*1.45,height-.2,z),.22,"body")
+	_box(Vector3(x-signf(x)*1.32,height-.32,z),Vector3(1.0,.32,.65),"dark")
+	_box(Vector3(x-signf(x)*1.32,height-.52,z),Vector3(.84,.15,.49),tint)
+
+func _iron_city() -> void:
+	_city_foundry(Vector3(-28,0,24.0),16.0,0)
+	_city_archive(Vector3(-28,0,3.8),21.5,-1)
+	_city_crane(Vector3(-28,0,-19.5),19.0,-1)
+	_city_habitat(Vector3(28,0,24.5))
+	_city_foundry(Vector3(29,0,2.8),22.5,1)
+	_city_archive(Vector3(28,0,-19.0),15.5,1)
+	for side in [-1,1]:
+		for z in [28.0,9.0,-9.0,-24.0]:
+			_street_lamp(side*9.7,z,4.6,"warm")
+		# Over-the-street railway mounted on exterior supports, above the combat path.
+		_box(Vector3(side*24,8.2,0),Vector3(2.4,.75,66),"dark")
+		_box(Vector3(side*24,8.63,0),Vector3(2.1,.18,66),"trim")
+		for z in [-27.0,-5.0,17.0,31.0]:
+			_box(Vector3(side*24,4.0,z),Vector3(1.05,8,1.05),"body",true)
+			_box(Vector3(side*24,2.0,z),Vector3(1.3,1.6,1.3),"inset")
+	# Foundry Lock: layered blast door and a large suspended ring.
+	_gate_base("FOUNDRY / 01", "warm", 11.5, 12.0, -33.0)
+	_box(Vector3(0,5.2,-35.4),Vector3(8.1,10.4,2.9),"dark",true)
+	_ring(Vector3(0,6.9,-33.8),10.2,"body")
+	_ring(Vector3(0,6.9,-33.4),8.8,"warm")
+	_ring(Vector3(0,6.9,-33.2),6.8,"inset")
+	for x in [-6.2,6.2]:
+		_beam(Vector3(x,2,-33.1),Vector3(x*.62,10.9,-33.1),.8,"trim")
+		_box(Vector3(x,1.4,-32.2),Vector3(2.1,2.8,2.1),"body",true)
+	_box(Vector3(0,3.2,-32.0),Vector3(1.55,.72,.26),"cool")
+	_label("LOCK  0 1",Vector3(0,12.2,-32.2),.62,"symbol")
+	# Large radial pin housings and angular crown break a generic glowing circle.
+	for k in range(10):
+		var a = TAU*float(k)/10.0
+		var pos = Vector3(cos(a)*5.0,6.9+sin(a)*5.0,-32.65)
+		_box(pos,Vector3(.70,.92,.64),"oxide",false,Vector3(0,0,a+PI*.5))
+		_box(pos+Vector3(0,0,.40),Vector3(.38,.43,.18),"burnished",false,Vector3(0,0,a+PI*.5))
+	for side in [-1,1]:
+		_beam(Vector3(side*8.3,1.2,-33.1),Vector3(side*5.6,13.1,-34.05),1.38,"dark")
+		_beam(Vector3(side*8.3,1.2,-32.78),Vector3(side*5.6,13.1,-33.73),.26,"burnished")
+		_box(Vector3(side*8.3,.67,-33.1),Vector3(2.6,1.34,2.7),"oxide",true)
+	_box(Vector3(0,6.9,-30.95),Vector3(4.1,.32,.32),"burnished",false,Vector3(0,0,.785))
+	_box(Vector3(0,6.9,-30.95),Vector3(4.1,.32,.32),"burnished",false,Vector3(0,0,-.785))
+	_label("SUSPENDED  SKY",Vector3(0,2.45,-31.8),.28,"symbol")
+	_city_service_cart(Vector3(-19.1,0,30.3), -.18)
+	_city_service_cart(Vector3(19.3,0,-7.2), .35)
+	_cover_barrier(Vector3(-9.55,0,6.1),-.24)
+	_cover_barrier(Vector3(9.55,0,-11.7),.22)
+	for side in [-1,1]:
+		_maintenance_bundle(Vector3(side*18.8,0,-28.1),side)
+		_maintenance_bundle(Vector3(side*19.4,0,19.3),-side)
+
+func _gate_base(title: String, tint: String, width: float, height: float, z: float) -> void:
+	for side in [-1,1]:
+		var x = side*width*.53
+		_box(Vector3(x,.56,z),Vector3(3.25,1.12,5.3),"dark",true)
+		_box(Vector3(x,height*.47,z-1),Vector3(2.6,height*.94,3.5),"body",true)
+		_box(Vector3(x,height*.45,z+.84),Vector3(1.65,height*.73,.32),"inset")
+		_box(Vector3(x,height*.56,z+1.04),Vector3(.48,height*.49,.16),tint)
+	_box(Vector3(0,height,z-1.3),Vector3(width+3.0,1.2,3.0),"trim")
+	_box(Vector3(0,height,z+.32),Vector3(width,0.63,.35),"dark")
+	_label(title, Vector3(0,height,z+.62),.42,"symbol")
+
+func _rust_desert() -> void:
+	for side in [-1,1]:
+		for j in range(3):
+			var z = [23.8,3.0,-19.5][j]
+			var h = [10.6,15.3,12.5][j]+(1.9 if side>0 else 0.0)
+			if side < 0 and j == 0:
+				_rust_excavator(Vector3(side*28,0,z))
+			else:
+				_refinery(Vector3(side*28,0,z),h,j)
+		for z in [30.0,7.0,-15.0,-25.0]:
+			# Dust lamps and cargo bollards.
+			_street_lamp(side*11.0,z,4.3,"warm")
+		# Rust Desert sediment dunes are at the far edge, behind structural
+		# boundaries. Their physical base keeps the player out of geometry.
+		for j in range(4):
+			var z = -31.0 + j*20.0
+			_include("sphere",Vector3(side*34.9,-.35,z),Vector3(7.0,3.5,14.8),"secondary")
+			_box_collision(Vector3(side*35.9,.7,z),Vector3(5.4,1.4,13.0))
+		# Conduit follows the exterior bank, not the cross courts.
+		for z in [-27.0,-4.0,18.0]:
+			_box(Vector3(side*26,3.8,z),Vector3(.95,7.6,.95),"dark",true)
+		_beam(Vector3(side*26,7.3,-34),Vector3(side*26,7.3,33),.78,"body","cylinder")
+		_beam(Vector3(side*24.5,8.45,-34),Vector3(side*24.5,8.45,33),.42,"trim","cylinder")
+	# Massive slanted ore exchange furnace at the north end.
+	_gate_base("CINDER EXCHANGE", "warm", 12.0, 13.0, -33.5)
+	_column(Vector3(0,5.4,-35.8),10.0,10.8,"inset",true)
+	_include("tapered",Vector3(0,12.8,-35.8),Vector3(10,3.0,10),"body")
+	_include("ring",Vector3(0,8.3,-35.8),Vector3(10.5,2.0,10.5),"warm")
+	_ring(Vector3(0,5.5,-30.4),7.7,"trim")
+	_ring(Vector3(0,5.5,-30.2),6.5,"warm")
+	_column(Vector3(0,15.2,-35.8),4.4,2.8,"body")
+	_ring(Vector3(0,16.45,-35.8),4.9,"dark",false)
+	_label("KILN  02",Vector3(0,11.2,-30.3),.48,"symbol")
+	for x in [-5.8,5.8]:
+		_beam(Vector3(x,2.1,-31.2),Vector3(x,8.6,-33.5),.62,"body","cylinder")
+
+func _refinery(base: Vector3, h: float, j: int) -> void:
+	var x = base.x
+	var z = base.z
+	_column(Vector3(x,.52,z),11,1.04,"dark",true,"octagon")
+	_column(Vector3(x,h*.5+.5,z),7.5,h,"body",true)
+	_include("tapered",Vector3(x,h+1.6,z),Vector3(7.5,2.2,7.5),"trim")
+	_column(Vector3(x,h+3.7,z),2.6,3.3,"dark")
+	for y in [2.0,h*.43,h*.75,h+.3]:
+		_include("ring",Vector3(x,y,z),Vector3(8.0,1.75,8.0),"dark")
+		for k in range(8):
+			var a = float(k)*TAU/8.0
+			_box(Vector3(x+cos(a)*3.8,y,z+sin(a)*3.8),Vector3(.46,.53,.46),"trim")
+	for k in range(6):
+		var a = float(k)*TAU/6.0
+		var off = Vector3(cos(a)*4.0,0,sin(a)*4.0)
+		_beam(base+off+Vector3(0,1.0,0),base+off*.83+Vector3(0,h*.72,0),.39,"trim")
+	_box(Vector3(x,2.0,z+4.0),Vector3(3.1,3.0,.42),"inset")
+	_box(Vector3(x,2.7,z+4.27),Vector3(2.4,.48,.11),"warm")
+	_label("ORE-%d" % (j+1),Vector3(x,3.65,z+4.05),.40,"symbol")
+	# A separate pressure vessel with flange and elbow, rather than tower clones.
+	var x2: float = x + signf(x)*6.3
+	_column(Vector3(x2,3.0,z+2.7),3.4,6.0,"inset",true)
+	_include("sphere",Vector3(x2,5.8,z+2.7),Vector3(3.4,2.5,3.4),"body")
+	_beam(Vector3(x2,5.6,z+2.7),Vector3(x,5.6,z+2.7),.62,"trim","cylinder")
+	_column(Vector3(x2,1.75,z+2.7),3.7,.38,"trim")
+
+func _frost_garden() -> void:
+	for side in [-1,1]:
+		for z in [21.5,-15.0]:
+			if side > 0 and z > 0:
+				_frost_conservatory(side*26.1,z)
+			else:
+				_greenhouse(side*26.1,z)
+		for z in [29,-7,-26]:
+			_street_lamp(side*10.25,float(z),4.65,"cool")
+		# Cryogenic planted islands; thick hexagonal ceramic rims provide collision.
+		for z in [5.0,-25.3]:
+			var x = side*25.5
+			_column(Vector3(x,.65,z),10.1,1.3,"dark",true,"hexagon")
+			_column(Vector3(x,1.25,z),9.25,.2,"light",false,"hexagon")
+			for i in range(7):
+				var a = float(i)*TAU/7.0
+				var p = Vector3(x+cos(a)*2.8,1.43,z+sin(a)*2.8)
+				_crystal_tree(p,.78+float(i%3)*.21, i)
+		# Cold looping mainline above grows in a different silhouette than refinery.
+		_beam(Vector3(side*34,6.3,34),Vector3(side*34,6.3,-35),.44,"trim","cylinder")
+		_beam(Vector3(side*33.3,6.7,34),Vector3(side*33.3,6.7,-35),.28,"cool","cylinder")
+	# Seed archive dome, radial ribs and a crystalline spire.
+	_gate_base("SEED  ARCHIVE", "cool", 13.0, 10.4, -34.0)
+	_include("sphere",Vector3(0,5.45,-36.3),Vector3(13.6,11.2,13.6),"inset")
+	_box_collision(Vector3(0,4.0,-35.9),Vector3(11.5,8.0,7.4))
+	_ring(Vector3(0,5.65,-30.5),8.4,"trim")
+	_ring(Vector3(0,5.65,-30.3),7.4,"cool")
+	for i in range(8):
+		var a = TAU*float(i)/8.0
+		_beam(Vector3(cos(a)*6.0,2.2,-36.3+sin(a)*6.0),Vector3(cos(a)*3.4,10.1,-36.3+sin(a)*3.4),.38,"light")
+	_include("cone",Vector3(0,13.8,-36.3),Vector3(2.15,5.5,2.15),"crystal")
+	_label("DORMANCY  / 03",Vector3(0,8.3,-30.5),.44,"symbol")
+
+func _greenhouse(cx: float, z: float) -> void:
+	# Open rib greenhouse with opaque raised planters. No misleading glass
+	# invisible collisions. The plants are decorative inside the planters.
+	_box(Vector3(cx,.54,z),Vector3(12.8,1.08,14.8),"body",true)
+	_box(Vector3(cx,1.13,z),Vector3(12.2,.14,14.2),"dark")
+	for zz in [-6.5,-2.15,2.15,6.5]:
+		_arch(cx,z+zz,5.8,4.7,"trim",.32,false)
+		# Vertical posts begin on the raised, colliding planter only.
+		for ss in [-1,1]:
+			_box(Vector3(cx+ss*5.8,1.2,z+zz),Vector3(.75,.7,.75),"light")
+	_beam(Vector3(cx,10.45,z-6.5),Vector3(cx,10.45,z+6.5),.38,"light")
+	for xoff in [-4.4,4.4]:
+		_beam(Vector3(cx+xoff,8.5,z-6.5),Vector3(cx+xoff,8.5,z+6.5),.23,"light")
+	for j in range(5):
+		var p = Vector3(cx + (-2.65 if j%2 == 0 else 2.65),1.24,z-5.0+float(j)*2.5)
+		_crystal_tree(p, 1.0+float(j%3)*.20,j)
+	_box(Vector3(cx,2.2,z+7.3),Vector3(5.5,.75,.25),"dark")
+	_label("BIO / %02d" % (1 if cx < 0 else 2),Vector3(cx,2.2,z+7.48),.44,"symbol")
+	_box(Vector3(cx,1.46,z+7.3),Vector3(8.4,.14,.22),"cool")
+
+func _crystal_tree(origin: Vector3, scale_value: float, variant: int) -> void:
+	var s = scale_value
+	_column(origin+Vector3(0,1.12*s,0),.33*s,2.22*s,"organic",false,"hexagon")
+	_include("cone", origin+Vector3(0,2.42*s,0),Vector3(1.26*s,2.5*s,1.26*s),"crystal")
+	_include("cone", origin+Vector3(0,3.54*s,0),Vector3(.76*s,1.72*s,.76*s),"crystal_tip")
+	for k in range(5):
+		var a = float(k)*TAU/5.0+variant*.51
+		var direction = Vector3(cos(a),0,sin(a))
+		var from = origin+Vector3(0,1.32*s+float(k%2)*.35*s,0)
+		var to = origin+direction*1.4*s+Vector3(0,2.73*s+float(k%2)*.3*s,0)
+		_beam(from,to,.22*s,"crystal","cylinder")
+		var basis = Basis(Quaternion(Vector3.UP, (to-from).normalized())) * Basis.from_scale(Vector3(.68*s,1.40*s,.68*s))
+		_record("cone","crystal_tip",Transform3D(basis,to))
+
+func _pressure_deep() -> void:
+	for side in [-1,1]:
+		for z in [24.0,-17.5]:
+			if side > 0 and z > 0:
+				_deep_intake(Vector3(side*26.0,0,z))
+			else:
+				_reservoir(side*26.0,z)
+		_pressure_tank(Vector3(side*27,0,3.6),16.8+(2.2 if side > 0 else 0.0),9.4)
+		for z in [31,-6,-27]:
+			_street_lamp(side*10.1,float(z),4.5,"cool")
+		# Twin elevated pressurized pipes and descending conduits.
+		_beam(Vector3(side*18,10.5,33),Vector3(side*18,10.5,-35),1.3,"body","cylinder")
+		_beam(Vector3(side*19.6,12.0,33),Vector3(side*19.6,12.0,-35),.7,"trim","cylinder")
+		for z in [-29,-4,20]:
+			_ring(Vector3(side*18,10.5,float(z)),1.62,"trim")
+			_box(Vector3(side*18.5,5.0,float(z)),Vector3(1.15,10.0,1.15),"dark",true)
+			_box(Vector3(side*18.5,2.15,float(z)),Vector3(.6,.5,1.3),"danger")
+	# Pressure sanctum: nested circular pressure seals, massive transfer pipes.
+	_gate_base("PRESSURE SANCTUM", "cool", 13.5, 11.8, -34.0)
+	_column(Vector3(0,5.9,-35.7),11.8,11.8,"body",true,"octagon")
+	_ring(Vector3(0,6.1,-29.52),9.8,"dark")
+	_ring(Vector3(0,6.1,-29.25),8.6,"trim")
+	_ring(Vector3(0,6.1,-28.99),7.4,"cool")
+	_ring(Vector3(0,6.1,-28.8),5.8,"inset")
+	_box(Vector3(0,6.1,-28.5),Vector3(.33,4.2,.32),"danger")
+	_box(Vector3(0,6.1,-28.5),Vector3(4.2,.33,.32),"danger")
+	for side in [-1,1]:
+		_beam(Vector3(side*8.1,9.2,-32.7),Vector3(side*15.3,9.2,-31.0),1.15,"trim","cylinder")
+		_beam(Vector3(side*8.1,9.2,-32.7),Vector3(side*6.7,6.9,-35.9),1.15,"body","cylinder")
+	_label("AIRLOCK / 04",Vector3(0,11.2,-32.45),.43,"symbol")
+
+func _pressure_tank(base: Vector3, h: float, diameter: float) -> void:
+	_column(base+Vector3(0,.55,0),diameter+1.5,1.1,"dark",true,"octagon")
+	_column(base+Vector3(0,h*.5+.55,0),diameter,h,"body",true)
+	_include("sphere",base+Vector3(0,h+.55,0),Vector3(diameter,diameter*.45,diameter),"trim")
+	for y in [1.3,h*.38,h*.68,h+.3]:
+		_include("ring",base+Vector3(0,y,0),Vector3(diameter+.6,1.1,diameter+.6),"dark")
+		_include("ring",base+Vector3(0,y+.32,0),Vector3(diameter+.4,.65,diameter+.4),"cool")
+	for i in range(4):
+		var a = float(i)*TAU/4+PI*.25
+		var pos = base + Vector3(cos(a)*(diameter*.45),h*.45,sin(a)*(diameter*.45))
+		_box(pos,Vector3(.68,h*.76,.68),"trim")
+	_box(base+Vector3(0,2.8,diameter*.51),Vector3(3.4,3.7,.46),"inset")
+	_box(base+Vector3(0,3.3,diameter*.51+.3),Vector3(2.2,.46,.1),"danger")
+	_label("N2 / SEALED",base+Vector3(0,4.8,diameter*.51+.25),.40,"symbol")
+
+func _reservoir(cx: float, z: float) -> void:
+	# Water is a scenic sealed coolant reservoir with continuous raised collision,
+	# not an unimplemented swimming area. The visible rails explain the boundary.
+	_box(Vector3(cx,.28,z),Vector3(13.6,.56,14.9),"dark",true)
+	_box(Vector3(cx,.65,z),Vector3(11.9,.18,13.3),"water")
+	for side in [-1,1]:
+		_box(Vector3(cx+side*6.6,.78,z),Vector3(.6,1.56,15.0),"body",true)
+		_box(Vector3(cx, .78,z+side*7.2),Vector3(13.6,1.56,.62),"body",true)
+		_box(Vector3(cx+side*6.6,1.88,z),Vector3(.18,.18,15.0),"trim")
+		_box(Vector3(cx,1.88,z+side*7.2),Vector3(13.6,.18,.18),"trim")
+		for k in range(-5,6,3):
+			_box(Vector3(cx+side*6.6,1.48,z+float(k)),Vector3(.16,.94,.16),"trim")
+			_box(Vector3(cx+float(k),1.48,z+side*7.2),Vector3(.16,.94,.16),"trim")
+	for rz in [-3.5,3.5]:
+		_column(Vector3(cx,1.05,z+rz),2.5,.62,"inset")
+		_include("ring",Vector3(cx,1.4,z+rz),Vector3(2.52,.65,2.52),"cool")
+	for j in range(5):
+		_box(Vector3(cx,.77,z-5.6+j*2.8),Vector3(11.6,.025,.075),"cool")
+
+func _edge_of_ship() -> void:
+	# Real distant planet visible above the observation rail. No collider:
+	# intentionally celestial scenery, far beyond the 80m navigation bounds.
+	var planet = MeshInstance3D.new()
+	planet.name = "FictionalBluePlanet"
+	var globe = SphereMesh.new()
+	globe.radial_segments = 48
+	globe.rings = 24
+	globe.radius = 34.0
+	globe.height = 68.0
+	planet.mesh = globe
+	var mat = ShaderMaterial.new()
+	mat.shader = ORBIT_PLANET
+	planet.material_override = mat
+	planet.position = Vector3(46,53,-132)
+	planet.rotation_degrees.z = 18.0
+	_generated.add_child(planet)
+	# Angular solar wings and telescope/service modules around the deck.
+	for side in [-1,1]:
+		for z in [24.0,4.4,-18.0]:
+			if side<0 and z>0 and z<10:
+				_observatory_dish(Vector3(side*26,0,z))
+			else:
+				_solar_bank(Vector3(side*26,0,z),side)
+		for z in [30.0,7.0,-20.0]:
+			_street_lamp(side*11.6,z,4.0,"cool")
+		for z in [-30.5,31.4]:
+			_column(Vector3(side*30.5,3.0,z),3.4,6.0,"dark",true,"octagon")
+			_include("tapered",Vector3(side*30.5,8.8,z),Vector3(3.3,5.6,3.3),"light")
+			_column(Vector3(side*30.5,12.6,z),.53,2.2,"trim")
+			_box(Vector3(side*30.5,13.9,z),Vector3(.65,.42,.65),"danger")
+	# Orbital observation helm; white ceramic and blue emissive rings.
+	_gate_base("HELM / OBSERVATORY", "cool", 14.4, 12.9, -34.5)
+	_box(Vector3(0,3.5,-36.5),Vector3(10.0,7.0,4.4),"dark",true)
+	_ring(Vector3(0,6.65,-33.9),11.5,"light")
+	_ring(Vector3(0,6.65,-33.58),10.1,"cool")
+	_ring(Vector3(0,6.65,-33.35),8.6,"body")
+	_ring(Vector3(0,6.65,-33.1),7.0,"inset")
+	for side in [-1,1]:
+		_beam(Vector3(side*6.9,1.6,-34.0),Vector3(side*10.0,9.0,-34.0),.82,"light")
+		_beam(Vector3(side*6.9,1.6,-34.0),Vector3(side*10.0,1.6,-34.0),.55,"trim")
+	_label("NAV  05",Vector3(0,12.0,-32.8),.56,"symbol")
+
+func _solar_bank(base: Vector3, side: int) -> void:
+	var x = base.x
+	var z = base.z
+	_box(Vector3(x,1.1,z),Vector3(10.4,2.2,8.4),"dark",true)
+	_box(Vector3(x,2.37,z),Vector3(10.0,.37,8.0),"light")
+	_column(Vector3(x,3.8,z),2.2,2.85,"body")
+	_include("octagon",Vector3(x,5.18,z),Vector3(3.2,.55,3.2),"trim")
+	# Twin independent tilted planar solar matrices with actual cells and
+	# narrow conductor lines, supported above the inaccessible plinth.
+	var ang = -0.32 * side
+	var rot = Vector3(0,0,ang)
+	var basis = Basis.from_euler(rot)
+	for branch in [-1,1]:
+		var center = Vector3(x+float(branch)*4.1,6.4,z)
+		_beam(Vector3(x,5.15,z),center,0.32,"body")
+		_box(center,Vector3(7.6,.32,9.5),"trim",false,rot)
+		_box(center+basis*Vector3(0,.235,0),Vector3(7.35,.16,9.25),"solar",false,rot)
+		for i in range(-2,3):
+			for j in range(-3,4):
+				var local_pos = Vector3(float(i)*1.38,.345,float(j)*1.27)
+				_box(center+basis*local_pos,Vector3(1.30,.07,1.19),"solar",false,rot)
+		for i in range(-2,3):
+			_box(center+basis*Vector3(float(i)*1.38+.69,.395,0),Vector3(.043,.028,9.0),"solarline",false,rot)
+		for j in range(-3,4):
+			_box(center+basis*Vector3(0,.395,float(j)*1.27+.635),Vector3(7.1,.028,.042),"solarline",false,rot)
+	_box(Vector3(x,1.45,z+4.25),Vector3(3.4,1.0,.18),"inset")
+	_box(Vector3(x,1.68,z+4.38),Vector3(1.7,.20,.07),"cool")
+	_label("SUN-6",Vector3(x,2.72,z+4.19),.43,"symbol")
+
+func _salvage_caches(index: int) -> void:
+	# Each cache is reachable from a side court, but never occupies the objective,
+	# enemy or start positions returned by build_sector. Room behind and around it.
+	var places: Array[Vector3] = [
+		Vector3(-14,0,27),Vector3(14,0,26),
+		Vector3(-18.2,0,16.4),Vector3(18.0,0,8.0),
+		Vector3(-18.6,0,-8.0),Vector3(17.0,0,-20.5),
+		Vector3(-13.0,0,-29.0),Vector3(13.0,0,-29.0)
+	]
+	for i in range(places.size()):
+		_cache(places[i], i, index)
+
+func _prop_part(parent: Node3D, kind: String, mat: String, pos: Vector3, scale_value: Vector3, rot := Vector3.ZERO, part_name := "") -> void:
+	var instance = MeshInstance3D.new()
+	if not part_name.is_empty():
+		instance.name = part_name
+	instance.mesh = _meshes[kind]
+	instance.material_override = _materials[mat]
+	instance.transform = _xf(pos,scale_value,rot)
+	parent.add_child(instance)
+
+func _cache(pos: Vector3, i: int, index: int) -> void:
+	var body = StaticBody3D.new()
+	body.name = "Salvage_%02d" % (i+1)
+	body.collision_layer = ACCESS_LAYER
+	body.collision_mask = 0
+	body.position = pos
+	body.rotation.y = [-.08,.13,.28,-.17][i%4]
+	body.set_meta("hp",48 + index*6)
+	body.set_meta("max_hp",48 + index*6)
+	body.set_meta("salvage",13 + index*3)
+	body.set_meta("is_salvage_cache",true)
+	body.set_meta("sector",index)
+	body.add_to_group("destructible")
+	_props.add_child(body)
+	var collision = CollisionShape3D.new()
+	var shape = BoxShape3D.new()
+	shape.size = Vector3(1.55,1.25,1.2)
+	collision.shape = shape
+	collision.position = Vector3(0,.625,0)
+	body.add_child(collision)
+	# Salvage containers have an inner casing, gripping ribs, top hatch and
+	# hazard marks. Distinct shape from static scenery, no naked placeholder box.
+	_prop_part(body,"cube","dark",Vector3(0,.625,0),Vector3(1.55,1.25,1.2))
+	_prop_part(body,"cube","body",Vector3(0,.64,0),Vector3(1.38,1.01,1.11))
+	_prop_part(body,"cube","trim",Vector3(0,1.226,0),Vector3(1.48,.056,1.12))
+	_prop_part(body,"cube","inset",Vector3(0,.69,.605),Vector3(1.12,.73,.065))
+	for side in [-1,1]:
+		_prop_part(body,"cube","secondary",Vector3(side*.61,.65,0),Vector3(.19,1.13,1.21))
+		_prop_part(body,"cube","trim",Vector3(side*.36,1.255,0),Vector3(.14,.04,1.04))
+	_prop_part(body,"cube","warm",Vector3(0,.88,.652),Vector3(.72,.11,.035))
+	_prop_part(body,"cube","body",Vector3(0,.41,.658),Vector3(.34,.18,.08))
+	for j in range(3):
+		_prop_part(body,"cube","symbol",Vector3(-.29+j*.29,.57,.661),Vector3(.10,.23,.022),Vector3(0,0,.49))
+	_pack_cache_visuals(body)
+	_counts["colliders"] += 1
+	_counts["destructibles"] += 1
+
+
+func _demolition_landmarks(index: int) -> void:
+	# The Promise breaks three actual roof-lock supports, not storage crates.
+	# Other sectors contain distinctive optional destructible machinery. They
+	# use the same damage/drop contract and can produce their own debris.
+	if index == 0:
+		_support(Vector3(3.0,0,19.0),0,index, true)
+		_support(Vector3(-17.0,0,10.0),1,index, true)
+		_support(Vector3(17.0,0,-1.0),2,index, true)
+	else:
+		for i in range(2):
+			var positions = [
+				[Vector3(-5.3,0,10.2),Vector3(5.4,0,-13.2)],
+				[Vector3(-4.5,0,11.3),Vector3(4.5,0,-12.4)],
+				[Vector3(-4.2,0,7.0),Vector3(4.1,0,-10.5)],
+				[Vector3(-5.1,0,9.8),Vector3(5.2,0,-10.8)]
+			]
+			_support(positions[index-1][i],i,index,false)
+
+func _support(pos: Vector3, serial: int, sector: int, story_support: bool) -> void:
+	var body = StaticBody3D.new()
+	var family = ["RoofLockSupport","CinderGovernor","CryoConduit","PressureRegulator","ThermalRelay"][sector]
+	body.name = "%s_%02d" % [family,serial+1]
+	body.position = pos
+	body.collision_layer = ACCESS_LAYER
+	body.collision_mask = 0
+	var h: float = [5.1,4.3,3.9,4.2,4.5][sector]
+	var diameter: float = [2.18,2.20,2.1,2.2,2.05][sector]
+	body.set_meta("hp",72 if story_support else 65+sector*8)
+	body.set_meta("max_hp",72 if story_support else 65+sector*8)
+	body.set_meta("salvage",22+sector*3)
+	body.set_meta("story_support",story_support)
+	body.set_meta("destructible_family",family)
+	body.set_meta("demolition_scale",3.1 if story_support else 2.6)
+	body.set_meta("collision_height",h)
+	body.set_meta("sector",sector)
+	body.add_to_group("destructible")
+	_props.add_child(body)
+	var shape = CylinderShape3D.new()
+	shape.radius = diameter*.5
+	shape.height = h
+	var col = CollisionShape3D.new()
+	col.name = "SolidSupport"
+	col.position.y = h*.5
+	col.shape = shape
+	body.add_child(col)
+	# Split into actual named mesh parts, so the game's debris system may
+	# extract them (do not change the static batched world on destruction).
+	_prop_part(body,"octagon","dark",Vector3(0,.22,0),Vector3(diameter,.44,diameter),Vector3.ZERO,"AnchorFoot")
+	_prop_part(body,"octagon","trim",Vector3(0,.52,0),Vector3(diameter*.82,.2,diameter*.82),Vector3.ZERO,"BaseFlange")
+	if sector == 0:
+		_prop_part(body,"octagon","body",Vector3(0,2.58,0),Vector3(1.15,4.0,1.15),Vector3.ZERO,"MainLoadColumn")
+		_prop_part(body,"cylinder","inset",Vector3(0,2.9,0),Vector3(1.4,1.75,1.4),Vector3.ZERO,"MagneticJacket")
+		for k in range(4):
+			var a = float(k)*TAU/4.0 + PI*.25
+			var local = Vector3(cos(a),0,sin(a))
+			_prop_beam(body,local*.84+Vector3(0,.57,0),local*.46+Vector3(0,h-.65,0),.22,"trim","LoadBrace_%d"%k)
+			_prop_part(body,"cube","warm",local*.66+Vector3(0,2.75,0),Vector3(.18,1.28,.18),Vector3(0,-a,0),"LockStatus_%d"%k)
+		_prop_part(body,"octagon","dark",Vector3(0,h-.36,0),Vector3(diameter,.55,diameter),Vector3.ZERO,"Crown")
+		_prop_part(body,"ring","warm",Vector3(0,h-.17,0),Vector3(1.83,.64,1.83),Vector3.ZERO,"CrownEnergyRing")
+	elif sector == 1:
+		_prop_part(body,"cylinder","body",Vector3(0,1.85,0),Vector3(1.65,2.7,1.65),Vector3.ZERO,"CinderPressureCore")
+		for y in [1.1,2.2,3.0]:
+			_prop_part(body,"ring","trim",Vector3(0,y,0),Vector3(1.93,.8,1.93),Vector3.ZERO,"CoolingRing")
+		_prop_part(body,"tapered","dark",Vector3(0,3.43,0),Vector3(1.72,1.1,1.72),Vector3.ZERO,"PressureHat")
+		_prop_part(body,"cylinder","warm",Vector3(0,4.05,0),Vector3(.78,.45,.78),Vector3.ZERO,"CinderCore")
+		for side in [-1,1]:
+			_prop_beam(body,Vector3(side*.83,.8,0),Vector3(side*.83,3.0,0),.26,"inset","Pipe_%d"%side)
+	elif sector == 2:
+		_prop_part(body,"hexagon","inset",Vector3(0,1.63,0),Vector3(1.53,2.05,1.53),Vector3.ZERO,"CryoBuffer")
+		_prop_part(body,"cone","crystal",Vector3(0,2.72,0),Vector3(1.12,2.17,1.12),Vector3.ZERO,"FrozenCore")
+		_prop_part(body,"cone","crystal_tip",Vector3(0,3.23,0),Vector3(.61,1.30,.61),Vector3.ZERO,"CrystalCrown")
+		for k in range(3):
+			var a = float(k)*TAU/3.0
+			var off = Vector3(cos(a),0,sin(a))
+			_prop_beam(body,off*.80+Vector3(0,.68,0),off*.71+Vector3(0,2.3,0),.25,"trim","CryoClamp%d"%k)
+		_prop_part(body,"ring","cool",Vector3(0,1.95,0),Vector3(1.72,.8,1.72),Vector3.ZERO,"CryoSeal")
+	elif sector == 3:
+		_prop_part(body,"octagon","body",Vector3(0,1.96,0),Vector3(1.68,2.72,1.68),Vector3.ZERO,"PressureBody")
+		_prop_part(body,"sphere","trim",Vector3(0,3.32,0),Vector3(1.51,1.22,1.51),Vector3.ZERO,"UpperVessel")
+		_prop_part(body,"cylinder","dark",Vector3(0,3.84,0),Vector3(.65,.64,.65),Vector3.ZERO,"ReliefValve")
+		_prop_part(body,"ring","danger",Vector3(0,2.0,0),Vector3(1.60,1.6,1.60),Vector3(PI*.5,0,0),"PressureDial")
+		_prop_part(body,"cube","cool",Vector3(0,1.85,.88),Vector3(.93,.18,.08),Vector3.ZERO,"Gauge")
+	else:
+		_prop_part(body,"octagon","light",Vector3(0,1.85,0),Vector3(1.4,2.64,1.4),Vector3.ZERO,"CeramicHousing")
+		_prop_part(body,"octagon","body",Vector3(0,3.33,0),Vector3(1.68,.49,1.68),Vector3.ZERO,"ThermalCollar")
+		_prop_part(body,"cylinder","cool",Vector3(0,3.92,0),Vector3(.78,.82,.78),Vector3.ZERO,"CoolantCore")
+		_prop_part(body,"tapered","trim",Vector3(0,4.29,0),Vector3(1.26,.36,1.26),Vector3.ZERO,"RelayCrown")
+		for k in range(4):
+			var a = float(k)*TAU/4.0
+			var off = Vector3(cos(a),0,sin(a))
+			_prop_part(body,"cube","solar",off*.73+Vector3(0,1.83,0),Vector3(.45,1.75,.20),Vector3(0,PI*.5-a,0),"Radiator%d"%k)
+	var label = Label3D.new()
+	label.name = "Identification"
+	label.position = Vector3(0,1.45,diameter*.51)
+	label.text = "LOCK %02d" % (serial+1) if story_support else "R-%02d" % (serial+1)
+	label.pixel_size = .45/60.0
+	label.font_size = 60
+	label.outline_size = 8
+	label.modulate = Color("#ffe3a2")
+	label.double_sided = false
+	body.add_child(label)
+	_counts["destructibles"] += 1
+	_counts["colliders"] += 1
+	_counts["labels"] += 1
+
+func _prop_beam(body: Node3D, a: Vector3, b: Vector3, width: float, mat: String, part_name: String) -> void:
+	var node = MeshInstance3D.new()
+	node.name = part_name
+	node.mesh = _meshes["cube"]
+	node.material_override = _materials[mat]
+	var d = b-a
+	node.transform = Transform3D(Basis(Quaternion(Vector3.UP,d.normalized()))*Basis.from_scale(Vector3(width,d.length(),width)),(a+b)*.5)
+	body.add_child(node)
+
+
+## The huge ship roof is represented by opaque overhead metal plates, not a skybox
+## named "roof". A central shutter can reveal a real sky slit after the supports.
+## Distant roof plates do not cast shadows, because the directional key
+## represents the ship's large internal lighting installation under the roof.
+func _roof_part(parent: Node3D, name_: String, pos: Vector3, size: Vector3, mat: String, rotation_ := Vector3.ZERO) -> MeshInstance3D:
+	var n = MeshInstance3D.new()
+	n.name = name_
+	n.mesh = _meshes["cube"]
+	n.material_override = _materials[mat]
+	n.transform = _xf(pos,size,rotation_)
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(n)
+	return n
+
+func _ship_canopy(index: int) -> void:
+	if index == 4:
+		return
+	var roof = Node3D.new()
+	roof.name = "OverheadHull"
+	_generated.add_child(roof)
+	var h: float = [25.2,27.4,23.0,19.5][index]
+	var central_gap: float = [14.0,12.0,11.0,10.0][index]
+	for side in [-1,1]:
+		var width = 40.0-central_gap*.5
+		var center = side*(central_gap*.5+width*.5)
+		for j in range(5):
+			var z = -32.0+j*16.0
+			var tilt: float = (-.08 if side<0 else .08) if index==2 else 0.0
+			_roof_part(roof,"HullBay_%d_%d"%[side,j],Vector3(center,h+float(j%2)*.21,z),
+				Vector3(width,.65,15.65),"roof",Vector3(0,0,tilt))
+			_roof_part(roof,"TravelRail_%d_%d"%[side,j],Vector3(side*(central_gap*.5+1.3),h-.58,z),
+				Vector3(2.0,.68,15.8),"dark")
+			_roof_part(roof,"CeilingStrip_%d_%d"%[side,j],Vector3(side*(central_gap*.5+.55),h-.96,z),
+				Vector3(.22,.12,12.2),"warm" if index<2 else "cool")
+	# Sliding central plates are separate visible pieces. Each side stacks over
+	# the adjacent bay when opened. They never affect the walking collision.
+	for side in [-1,1]:
+		var shutter = Node3D.new()
+		shutter.name = "SkyShutterLeft" if side<0 else "SkyShutterRight"
+		shutter.position.x = side*central_gap*.25
+		shutter.set_meta("closed_x",shutter.position.x)
+		shutter.set_meta("side",side)
+		shutter.set_meta("travel",central_gap*.42)
+		roof.add_child(shutter)
+		_roof_shutters.append(shutter)
+		for j in range(5):
+			var z = -32.0+j*16.0
+			_roof_part(shutter,"ShutterPlate_%d"%j,Vector3(0,h-.55,z),
+				Vector3(central_gap*.5-.08,.58,15.78),"inset")
+			_roof_part(shutter,"UndersideRib_%d"%j,Vector3(0,h-.92,z+6.2),
+				Vector3(central_gap*.5,.30,.85),"trim")
+			_roof_part(shutter,"AmberPanel_%d"%j,Vector3(side*.9,h-1.10,z),
+				Vector3(1.28,.12,5.6),"warm" if index<2 else "cool")
+	# Suspended load-transfer frames, lower than the hull proper, give the
+	# corridor near the hero a huge but legible industrial enclosure.
+	for z in [-25.0,-5.0,15.0,31.0]:
+		var lower: float = [14.0,18.4,14.7,13.8][index]
+		for side in [-1,1]:
+			_beam(Vector3(side*20,h-1.1,z), Vector3(side*10.5,lower,z), .58,"roof")
+			_beam(Vector3(side*20,h-1.5,z), Vector3(side*11,lower-.65,z),.31,"oxide")
+		_beam(Vector3(-11,lower,z),Vector3(11,lower,z),.95,"dark")
+		_beam(Vector3(-11,lower-.52,z),Vector3(11,lower-.52,z),.34,"trim")
+		for x in [-5.4,0,5.4]:
+			_box(Vector3(x,lower-.7,z),Vector3(3.4,.24,.7),"warm" if index<2 else "cool")
+
+## Story can call this after the three lock supports have fallen.
+func set_roof_open(open: bool, animate := false) -> void:
+	if _sector!=0 or not is_instance_valid(_generated):
+		return
+	if _roof_tween!=null and _roof_tween.is_valid():
+		_roof_tween.kill()
+	if animate:
+		_roof_tween=create_tween().set_parallel(true)
+	for n in _roof_shutters:
+		var shift = float(n.get_meta("side"))*float(n.get_meta("travel")) if open else 0.0
+		var destination = float(n.get_meta("closed_x"))+shift
+		if animate:
+			_roof_tween.tween_property(n,"position:x",destination,1.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		else:
+			n.position.x = destination
+	if open and is_instance_valid(_sector_environment):
+		var sky = Sky.new()
+		var sm = ShaderMaterial.new()
+		sm.shader = ORBIT_SKY
+		sm.set_shader_parameter("horizon",Vector3(.021,.032,.065))
+		sm.set_shader_parameter("zenith",Vector3(.002,.007,.021))
+		sm.set_shader_parameter("focal_star_strength",1.7)
+		sky.sky_material = sm
+		_sector_environment.sky = sky
+		_sector_environment.fog_sky_affect=0.0
+	elif is_instance_valid(_sector_environment) and _closed_sky != null:
+		_sector_environment.sky = _closed_sky
+		_sector_environment.fog_sky_affect=_closed_fog_sky_affect
+
+func _route_markings(index: int) -> void:
+	# Inlaid rather than colliding; distinct routes and surface affordances.
+	match index:
+		0:
+			for z in [25.8,5.4,-15.0]:
+				for side in [-1,1]:
+					for j in range(4):
+						_box(Vector3(side*(8.05+j*.68),.024,z),Vector3(.38,.028,2.20),"oxide",false,Vector3(0,0.64*side,0))
+			for p in [Vector3(3,.038,19),Vector3(-17,.038,10),Vector3(17,.038,-1)]:
+				_include("ring",p,Vector3(3.52,.06,3.52),"burnished")
+				# Two interruptions and side brackets point toward the real support.
+				for side in [-1,1]:
+					_box(p+Vector3(side*1.95,0,0),Vector3(.26,.025,.95),"danger")
+			# Recessed tracks visual: long metal edges, accent grooves, not rails
+			# protruding into player motion.
+			for x in [-1.9,1.9]:
+				_box(Vector3(x,.013,0),Vector3(.065,.026,71),"body")
+				for z in range(-30,31,6):
+					_box(Vector3(x,.022,float(z)),Vector3(.20,.035,.46),"trim")
+		1:
+			for side in [-1,1]:
+				for x in [5.3,6.1]:
+					_box(Vector3(side*x,.012,0),Vector3(.12,.022,69),"trim")
+				for z in range(-31,32,4):
+					_box(Vector3(side*5.7,.022,float(z)),Vector3(1.05,.035,.19),"secondary")
+		2:
+			for z in [-24,-10,4,18,29]:
+				_include("ring",Vector3(0,.03,float(z)),Vector3(3.15,.055,3.15),"cool")
+				_box(Vector3(0,.035,float(z)),Vector3(.14,.032,2.5),"light")
+		3:
+			for z in range(-32,33,3):
+				for side in [-1,1]:
+					_box(Vector3(side*5.0,.026,float(z)),Vector3(2.6,.035,.075),"trim")
+					_box(Vector3(side*3.4,.025,float(z)),Vector3(.12,.032,.35),"cool")
+		4:
+			for z in [-23.0,0.0,23.0]:
+				for side in [-1,1]:
+					_box(Vector3(side*2.4,.029,z),Vector3(.12,.030,4.2),"symbol")
+					_box(Vector3(side*1.95,.029,z-2.1),Vector3(1.0,.030,.12),"symbol")
+					_box(Vector3(side*1.95,.029,z+2.1),Vector3(1.0,.030,.12),"symbol")
+
+func _city_foundry(base: Vector3, h: float, variant: int) -> void:
+	# Opposing foundries are different installations: a low double casting
+	# furnace near arrival and a tall triple pressure-column stack mid-sector.
+	var x = base.x
+	var z = base.z
+	var sgn = signf(x)
+	_box(Vector3(x,1.18,z),Vector3(13.0,2.36,12),"dark",true)
+	_box(Vector3(x,2.42,z),Vector3(12.6,.18,11.6),"oxide")
+	var count = 2 if variant==0 else 3
+	for i in range(count):
+		var p = Vector3(x+float(i-(count-1)*.5)*3.75,0,z-1.2+float(i%2)*1.65)
+		var th = h*(.67+float(i%2)*.24)
+		var d = 5.0 if variant==0 else 4.0
+		_column(p+Vector3(0,2.5+th*.5,0),d,th,"inset",true)
+		_include("tapered",p+Vector3(0,3.45+th,0),Vector3(d,1.9,d),"oxide")
+		_column(p+Vector3(0,5.1+th,0),d*.39,2.1,"dark")
+		_include("ring",p+Vector3(0,3.0,0),Vector3(d*1.06,1.5,d*1.06),"trim")
+		_include("ring",p+Vector3(0,2.7+th*.60,0),Vector3(d*1.1,1.5,d*1.1),"burnished")
+		for k in range(4):
+			var a = TAU*float(k)/4.0+PI*.25
+			var off = Vector3(cos(a),0,sin(a))*d*.47
+			_beam(p+off+Vector3(0,3.1,0),p+off*.94+Vector3(0,th*.8+2.6,0),.30,"trim")
+		_box(p+Vector3(0,4.8,d*.53),Vector3(d*.58,1.65,.18),"dark")
+		_box(p+Vector3(0,4.95,d*.55),Vector3(d*.42,.54,.08),"warm")
+		_beam(p+Vector3(0,th+1.4,0),Vector3(x-sgn*5.2,th+1.4,z+2.8),.52,"oxide","cylinder")
+	# Foundry front casting mouth and angled load support.
+	_box(Vector3(x,3.1,z+5.6),Vector3(7.6,4.25,2.1),"body",true)
+	_box(Vector3(x,3.3,z+6.72),Vector3(6.5,3.0,.22),"dark")
+	_box(Vector3(x,3.64,z+6.86),Vector3(5.45,1.26,.1),"warm")
+	for j in range(5):
+		_box(Vector3(x-2.35+j*1.17,3.64,z+6.98),Vector3(.18,1.45,.17),"trim")
+	_arch(x,z+6.9,4.65,3.8,"oxide",.42,false)
+	_label("CAST / %02d"%(variant+1),Vector3(x,5.65,z+7.05),.46,"symbol")
+	_animated_fan(Vector3(x,8.0,z+6.80),3.0,.32 if variant==0 else -.51,"burnished")
+	# Cross-venting crowned manifold and segmented pipe run.
+	_beam(Vector3(x-5.3,h*.64+2.85,z+2.6),Vector3(x+5.3,h*.64+2.85,z+2.6),.82,"burnished","cylinder")
+	for j in range(3):
+		_ring(Vector3(x-3.6+float(j)*3.6,h*.64+2.85,z+2.6),1.10,"dark",true,PI*.5)
+	_beam(Vector3(x-sgn*5.7,3.0,z+4.8),Vector3(x-sgn*6.3,h*.63,z+1.0),.52,"body")
+	_box(Vector3(x-sgn*6.1,2.1,z+4.8),Vector3(.81,2.2,1.26),"dark",true)
+
+func _city_archive(base: Vector3, h: float, side: int) -> void:
+	# Armored staggered archive. Broad sloped fins and uneven levels, horizontal
+	# observation bands instead of the repeated apartment window grid.
+	var x = base.x
+	var z = base.z
+	_box(Vector3(x,1.45,z),Vector3(13,2.9,13),"dark",true)
+	for i in range(3):
+		var width = 11.5-float(i)*1.6
+		var height = h*.27 if i<2 else h*.28
+		var level = 2.9+float(i)*h*.27
+		var center = Vector3(x+float(side*i)*.48,level+height*.5,z-float(i)*.76)
+		_box(center,Vector3(width,height,width*.88),"body",true)
+		_box(center+Vector3(0,height*.5-.17,0),Vector3(width+.63,.35,width*.88+.63),"oxide")
+		var front = center.z + width*.44+.05
+		_box(Vector3(center.x,center.y+.17,front),Vector3(width*.73,height*.34,.18),"windowdark")
+		_box(Vector3(center.x,center.y+.23,front+.10),Vector3(width*.67,height*.21,.09),"secondary")
+		for k in range(4):
+			var xx = center.x-width*.36+width*.24*float(k)
+			_box(Vector3(xx,center.y+.18,front+.22),Vector3(.24,height*.38,.28),"trim")
+		_box(Vector3(center.x-side*(width*.5+.13),center.y,center.z),Vector3(.31,height*.7,width*.73),"dark")
+		for j in [-1,1]:
+			_box(Vector3(center.x+float(j)*width*.45,center.y,front+.27),Vector3(.45,height*.90,.62),"trim")
+	# Outer tapered armor ribs and narrow bright entrance.
+	for sgn in [-1,1]:
+		_beam(Vector3(x+sgn*5.8,1.0,z+5.6),Vector3(x+sgn*3.5,h*.84,z+3.7),.84,"oxide")
+		_beam(Vector3(x+sgn*5.8,1.0,z+5.91),Vector3(x+sgn*3.5,h*.84,z+4.01),.19,"burnished")
+	_box(Vector3(x,1.44,z+6.62),Vector3(5.7,2.7,.22),"windowdark")
+	_box(Vector3(x,2.68,z+6.76),Vector3(4.7,.15,.16),"cool")
+	_label("ARCHIVE / A" if side<0 else "MEMORY / C",Vector3(x,3.35,z+6.75),.46,"symbol")
+	_include("tapered",Vector3(x+side*.7,h+1.05,z-1.8),Vector3(3.9,2.15,3.9),"dark")
+	_column(Vector3(x+side*.7,h+2.6,z-1.8),.32,2.0,"trim")
+	_box(Vector3(x+side*.7,h+3.7,z-1.8),Vector3(.53,.34,.53),"cool")
+
+func _city_habitat(base: Vector3) -> void:
+	# Nora's neighborhood: modular stacked rooms, an elevated landing and
+	# genuinely different stepped silhouette from the foundry on the left.
+	var x = base.x
+	var z = base.z
+	_box(Vector3(x,1.25,z),Vector3(13.2,2.5,12.8),"dark",true)
+	var units = [
+		[Vector3(x,4.6,z),Vector3(11.5,4.0,10.2)],
+		[Vector3(x+2.1,8.8,z-.9),Vector3(7.4,4.25,9.5)],
+		[Vector3(x-2.3,8.4,z+1.1),Vector3(5.1,3.4,7.9)],
+		[Vector3(x+1.35,12.25,z-1.5),Vector3(6.2,2.75,6.8)]
+	]
+	for j in range(units.size()):
+		var p: Vector3 = units[j][0]
+		var size: Vector3 = units[j][1]
+		_box(p,size,"body",true)
+		_box(p+Vector3(0,size.y*.5,0),Vector3(size.x+.45,.32,size.z+.38),"oxide")
+		_box(p+Vector3(0,.1,size.z*.5+.1),Vector3(size.x*.78,size.y*.55,.23),"dark")
+		for i in range(3):
+			var wx = -size.x*.28+float(i)*size.x*.28
+			_box(p+Vector3(wx,.17,size.z*.5+.24),Vector3(size.x*.18,size.y*.31,.10),"warm" if (i+j)%3!=1 else "secondary")
+			_box(p+Vector3(wx,-.42,size.z*.5+.30),Vector3(size.x*.22,.16,.34),"trim")
+	# Side landing, service strips and rail.
+	_box(Vector3(x-4.8,6.9,z-2.1),Vector3(4.6,.36,9.0),"burnished")
+	_beam(Vector3(x-7.0,7.2,z-6.6),Vector3(x-7.0,7.2,z+2.4),.15,"trim")
+	_beam(Vector3(x-7.0,8.2,z-6.6),Vector3(x-7.0,8.2,z+2.4),.14,"trim")
+	for j in range(4):
+		var zz=z-6.6+float(j)*3.0
+		_beam(Vector3(x-7.0,7.0,zz),Vector3(x-7.0,8.2,zz),.13,"trim")
+		_beam(Vector3(x-4.9,1.5,zz),Vector3(x-4.9,6.7,zz),.30,"dark")
+	_box(Vector3(x,1.75,z+6.58),Vector3(6.5,2.8,.23),"windowdark")
+	_box(Vector3(x-1.4,2.0,z+6.74),Vector3(2.6,.9,.11),"warm")
+	_box(Vector3(x+1.4,2.0,z+6.74),Vector3(2.6,.9,.11),"secondary")
+	_label("RESIDENCE / N",Vector3(x,3.45,z+6.7),.44,"symbol")
+	for j in range(3):
+		var dx = float(j-1)*1.8
+		_beam(Vector3(x+dx,14.0,z-2.0),Vector3(x+dx+.6,15.9,z-2.0),.21,"trim")
+		_box(Vector3(x+dx+.6,15.96,z-2.0),Vector3(.9,.15,.55),"cool")
+
+func _city_crane(base: Vector3, h: float, side: int) -> void:
+	# Interrupted old salvage crane creates a monumental non-building silhouette.
+	var x=base.x
+	var z=base.z
+	_box(Vector3(x,1.25,z),Vector3(13,2.5,12),"dark",true)
+	for sx in [-1,1]:
+		for sz in [-1,1]:
+			var a=Vector3(x+sx*4.4,2.5,z+sz*4.4)
+			var b=Vector3(x+sx*2.45,h,z+sz*2.25)
+			_beam(a,b,1.0,"body")
+			_beam(a+Vector3(.3,0,0),b+Vector3(.3,0,0),.24,"oxide")
+	_box(Vector3(x,3.8,z),Vector3(9.5,2.6,8.7),"inset",true)
+	for y in [6.2,10.2,14.2]:
+		_box(Vector3(x,y,z),Vector3(10.6,.42,1.0),"trim")
+		_beam(Vector3(x-3.5,y-2.6,z+4.1),Vector3(x+3.5,y+1.2,z+3.4),.44,"oxide")
+		_beam(Vector3(x+3.5,y-2.6,z+4.1),Vector3(x-3.5,y+1.2,z+3.4),.44,"body")
+	_include("octagon",Vector3(x,h+.45,z),Vector3(5.7,1.2,5.7),"dark")
+	# Long broken girder reaches inward high above the playable avenue.
+	var boom_tip=Vector3(x-side*13.0,h+3.7,z-1.0)
+	var boom_root=Vector3(x,h+1.2,z)
+	_beam(boom_root,boom_tip,.72,"oxide")
+	_beam(boom_root+Vector3(0,-1.15,0),boom_tip+Vector3(0,-1.15,0),.44,"trim")
+	for i in range(5):
+		var f=float(i)/5.0
+		_beam(boom_root.lerp(boom_tip,f), (boom_root+Vector3(0,-1.15,0)).lerp(boom_tip+Vector3(0,-1.15,0),minf(1.0,f+.18)),.29,"body")
+	_beam(boom_tip,boom_tip-Vector3(0,6.0,0),.16,"trim","cylinder")
+	_ring(boom_tip-Vector3(0,6.7,0),1.38,"danger")
+	_box(Vector3(x,2.2,z+6.15),Vector3(6,.63,.2),"oxide")
+	_label("SALVAGE / 07",Vector3(x,2.26,z+6.28),.43,"symbol")
+
+
+func _visual_shaft(pos: Vector3, height: float, diameter: float, tint: Color, intensity: float) -> void:
+	var shaft = MeshInstance3D.new()
+	shaft.name = "AtmosphereShaft"
+	var cone = CylinderMesh.new()
+	cone.radial_segments = 18
+	cone.rings = 1
+	cone.top_radius = .24
+	cone.bottom_radius = diameter*.5
+	cone.height = height
+	cone.cap_top = false
+	cone.cap_bottom = false
+	shaft.mesh = cone
+	shaft.position = pos
+	shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat = ShaderMaterial.new()
+	mat.shader = HULL_SHAFT
+	mat.set_shader_parameter("light_tint",tint)
+	mat.set_shader_parameter("strength",intensity)
+	shaft.material_override = mat
+	_visuals.add_child(shaft)
+
+func _parabolic_mesh() -> ArrayMesh:
+	# Concave, open 24-segment reflector with a true parabolic cross section.
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings = 6
+	var seg = 24
+	for r in range(rings):
+		for k in range(seg):
+			var a = TAU*float(k)/float(seg)
+			var b = TAU*float(k+1)/float(seg)
+			var low = float(r)/float(rings)*.5
+			var hi = float(r+1)/float(rings)*.5
+			var p = _dish_point(low,a)
+			var q = _dish_point(hi,a)
+			var e = _dish_point(hi,b)
+			var f = _dish_point(low,b)
+			_dish_vertex(st,p); _dish_vertex(st,q); _dish_vertex(st,e)
+			if r>0:
+				_dish_vertex(st,p); _dish_vertex(st,e); _dish_vertex(st,f)
+	return st.commit()
+
+func _dish_point(radius: float, a: float) -> Vector3:
+	return Vector3(cos(a)*radius,.95*radius*radius,sin(a)*radius)
+
+func _dish_vertex(st: SurfaceTool, pos: Vector3) -> void:
+	st.set_normal(Vector3(-1.9*pos.x,1.0,-1.9*pos.z).normalized())
+	st.set_uv(Vector2(pos.x+.5,pos.z+.5))
+	st.add_vertex(pos)
+
+func _rust_excavator(base: Vector3) -> void:
+	# A rail-mounted ore extractor with asymmetrical boom and scoop, not a
+	# second series of faceless towers. The base/cabin occupies a solid podium.
+	var x=base.x
+	var z=base.z
+	_box(Vector3(x,.86,z),Vector3(13.8,1.72,12.8),"dark",true)
+	for side in [-1,1]:
+		var sx = x+float(side)*4.8
+		_box(Vector3(sx,1.2,z),Vector3(2.75,1.85,12.0),"inset")
+		for k in range(6):
+			_column(Vector3(sx,1.12,z-4.85+float(k)*1.95),1.42,1.65,"oxide")
+	_box(Vector3(x,2.6,z),Vector3(9.8,1.7,7.8),"body",true)
+	_include("octagon",Vector3(x,3.7,z),Vector3(7.4,.66,7.4),"burnished")
+	_box(Vector3(x,5.65,z-1.2),Vector3(5.6,3.5,5.7),"body",true)
+	_box(Vector3(x,6.18,z+1.76),Vector3(4.85,1.74,.23),"windowdark")
+	_box(Vector3(x,6.83,z+1.88),Vector3(4.4,.16,.10),"warm")
+	# Boom arcs upward and inward but remains above shoulder height in the
+	# walkable bank; no invisible obstruction under it.
+	var a=Vector3(x+1.6,6.2,z)
+	var b=Vector3(x+7.0,12.0,z-3.4)
+	var c=Vector3(x+10.4,8.2,z-6.5)
+	_beam(a,b,1.7,"oxide");_beam(b,c,1.22,"body")
+	_beam(a+Vector3(0,.63,0),b+Vector3(0,.63,0),.38,"burnished")
+	_beam(a+Vector3(-1.3,-1,0),b+Vector3(-.7,-1.5,0),.47,"trim","cylinder")
+	_beam(b+Vector3(0,-1.05,0),c+Vector3(0,.5,0),.45,"trim","cylinder")
+	_include("cube",c+Vector3(.7,-1.0,-.25),Vector3(3.1,2.5,3.0),"inset",Vector3(.32,0,-.50))
+	for k in range(4):
+		_beam(c+Vector3(-.3+float(k)*.75,-1.5,.8),c+Vector3(.5+float(k)*.75,-2.1,1.2),.32,"burnished")
+	_label("ORE EXTRACTOR",Vector3(x,7.85,z+1.8),.48,"symbol")
+	_animated_fan(Vector3(x,4.6,z+2.05),1.65,.82,"warm")
+
+func _frost_conservatory(cx: float,z: float) -> void:
+	# Radial botanical archive; open rib dome and giant gem-tree. The entire
+	# shallow ceramic basin is solid, so decorative shards are not walk-through.
+	_column(Vector3(cx,.62,z),13.7,1.24,"dark",true,"hexagon")
+	_column(Vector3(cx,1.27,z),12.65,.23,"light",false,"hexagon")
+	for j in range(6):
+		var a = TAU*float(j)/6.0
+		var off=Vector3(cos(a)*5.3,0,sin(a)*5.3)
+		_box(Vector3(cx+off.x,2.5,z+off.z),Vector3(.55,2.5,.55),"trim")
+		for k in range(5):
+			var t0=float(k)/5.0
+			var t1=float(k+1)/5.0
+			var a0=Vector3(cx+off.x*(1.0-t0),3.7+sin(t0*PI*.5)*6.7,z+off.z*(1.0-t0))
+			var a1=Vector3(cx+off.x*(1.0-t1),3.7+sin(t1*PI*.5)*6.7,z+off.z*(1.0-t1))
+			_beam(a0,a1,.38,"light")
+		_crystal_tree(Vector3(cx+off.x*.73,1.41,z+off.z*.73),.82,j)
+	_ring(Vector3(cx,5.8,z),10.6,"trim",false)
+	_include("octagon",Vector3(cx,2.9,z),Vector3(1.4,3.1,1.4),"organic")
+	_include("sphere",Vector3(cx,6.1,z),Vector3(5.5,5.8,5.5),"crystal")
+	_include("cone",Vector3(cx,9.1,z),Vector3(2.8,3.65,2.8),"crystal_tip")
+	for j in range(9):
+		var a=TAU*float(j)/9.0
+		var off=Vector3(cos(a),0,sin(a))
+		_beam(Vector3(cx,3.5,z),Vector3(cx+off.x*2.65,6.3+float(j%2)*.75,z+off.z*2.65),.45,"trim")
+	_label("SEED VAULT / N",Vector3(cx,2.2,z+6.9),.42,"symbol")
+
+func _deep_intake(base: Vector3) -> void:
+	# Offset turbine and filter shed across a sealed coolant trough, industrial
+	# silhouette distinct from circular pressure tanks and other reservoirs.
+	var x=base.x
+	var z=base.z
+	_box(Vector3(x,.54,z),Vector3(13.6,1.08,14.9),"dark",true)
+	_box(Vector3(x,.99,z),Vector3(12.8,.15,13.8),"water")
+	_box(Vector3(x-2.5,4.2,z-1),Vector3(6.1,6.25,10.9),"body",true)
+	_box(Vector3(x-2.5,7.45,z-1),Vector3(6.4,.48,11.3),"trim")
+	var center=Vector3(x-2.5,4.4,z+4.6)
+	_ring(center,5.3,"dark")
+	_ring(center+Vector3(0,0,.32),4.8,"cool")
+	_animated_fan(center+Vector3(0,0,.5),4.3,.68,"cool")
+	_column(Vector3(x+3.5,3.7,z),3.5,5.2,"inset",true)
+	_include("sphere",Vector3(x+3.5,6.19,z),Vector3(3.5,2.95,3.5),"trim")
+	_beam(Vector3(x+3.5,6.1,z),Vector3(x-2.5,6.1,z),.67,"oxide","cylinder")
+	for side in [-1,1]:
+		_box(Vector3(x+side*6.6,1.15,z),Vector3(.45,1.15,15.0),"trim",true)
+		_box(Vector3(x,1.15,z+side*7.25),Vector3(13.6,1.15,.45),"trim",true)
+		_box(Vector3(x+side*6.6,2.04,z),Vector3(.19,.18,14.8),"cool")
+		for i in range(5):
+			_box(Vector3(x+side*6.6,1.70,z-6.1+float(i)*3.05),Vector3(.17,1.05,.17),"body")
+	_label("INTAKE / PURGE",Vector3(x-2.5,7.9,z+4.8),.42,"symbol")
+
+func _observatory_dish(base: Vector3) -> void:
+	var x=base.x
+	var z=base.z
+	_column(Vector3(x,.9,z),11.8,1.8,"dark",true,"octagon")
+	_column(Vector3(x,2.12,z),8.6,.64,"light",true,"octagon")
+	_column(Vector3(x,4.1,z),4.6,3.6,"body",true)
+	_ring(Vector3(x,4.4,z),5.15,"trim",false)
+	for j in range(4):
+		var a=TAU*float(j)/4.0+PI*.25
+		var p=Vector3(x+cos(a)*3.7,2.1,z+sin(a)*3.7)
+		var q=Vector3(x+cos(a)*1.1,6.6,z+sin(a)*1.1)
+		_beam(p,q,.57,"trim")
+	_include("sphere",Vector3(x,6.6,z),Vector3(2.1,2.1,2.1),"dark")
+	var center=Vector3(x,8.0,z)
+	var rotation_=Vector3(-.38,0,.53)
+	var basis=Basis.from_euler(rotation_)
+	_include("dish",center,Vector3(13.6,12.0,13.6),"dish",rotation_)
+	_include("thin_ring",center+basis*Vector3(0,.95*12.0*.25,0),Vector3(13.68,13.68,13.68),"trim",rotation_)
+	# Eight radial ribs conform to the paraboloid, plus a focused antenna feed
+	# on rigid triangulated supports above its concave opening.
+	for j in range(8):
+		var a=TAU*float(j)/8.0
+		for k in range(5):
+			var rp=float(k)/5.0*.5
+			var rq=float(k+1)/5.0*.5
+			var p0=_dish_point(rp,a)*Vector3(13.6,12.0,13.6)
+			var p1=_dish_point(rq,a)*Vector3(13.6,12.0,13.6)
+			_beam(center+basis*p0,center+basis*p1,.14,"body")
+	var focus = center+basis*Vector3(0,5.30,0)
+	_include("sphere",focus,Vector3(.79,.79,.79),"cool")
+	for j in range(3):
+		var a=TAU*float(j)/3.0
+		var rp = _dish_point(.43,a)*Vector3(13.6,12.0,13.6)
+		_beam(center+basis*rp,focus,.19,"trim")
+	_box(Vector3(x,1.45,z+5.94),Vector3(4.6,.90,.19),"inset")
+	_box(Vector3(x,1.52,z+6.06),Vector3(2.70,.16,.09),"cool")
+	_label("FAR-SIDE ARRAY",Vector3(x,2.65,z+5.8),.42,"symbol")
+
+
+func _process(delta: float) -> void:
+	# A handful of mechanical rotors animate, not thousands of per-prop scripts.
+	for item in _rotating_fixtures:
+		var rotor: Node3D = item["node"]
+		if is_instance_valid(rotor):
+			rotor.rotate_z(float(item["speed"])*delta)
+
+func _animated_fan(pos: Vector3, diameter: float, speed: float, trim: String) -> void:
+	# Original six-blade axial fan above or inside inaccessible machinery.
+	var mount = Node3D.new()
+	mount.name = "AxialVent"
+	mount.position = pos
+	_visuals.add_child(mount)
+	_prop_part(mount,"ring","dark",Vector3.ZERO,Vector3(diameter*1.13,diameter*1.13,diameter*1.13),Vector3(PI*.5,0,0),"Stator")
+	_prop_part(mount,"thin_ring",trim,Vector3(0,0,.19),Vector3(diameter*1.12,diameter*1.12,diameter*1.12),Vector3(PI*.5,0,0),"Rim")
+	var rotor = Node3D.new()
+	rotor.name = "Rotor"
+	mount.add_child(rotor)
+	for k in range(6):
+		var a = TAU*float(k)/6.0
+		_prop_part(rotor,"cube","trim",Vector3(cos(a)*diameter*.25,sin(a)*diameter*.25,.10),
+			Vector3(diameter*.44,diameter*.105,.16),Vector3(0,0,a+.27),"Blade%d"%k)
+	_prop_part(rotor,"cylinder","oxide",Vector3(0,0,.21),Vector3(diameter*.24,.37,diameter*.24),Vector3(PI*.5,0,0),"MotorHub")
+	_rotating_fixtures.append({"node":rotor,"speed":speed})
+
+func _city_service_cart(pos: Vector3, yaw: float) -> void:
+	# Abandoned compact maintenance tug (not a drivable vehicle). Distinct
+	# industrial form, fully colliding chassis in the margin of the avenue.
+	var basis = Basis.from_euler(Vector3(0,yaw,0))
+	var size = Vector3(2.4,1.45,3.8)
+	_box(pos+basis*Vector3(0,.72,0),size,"dark",true,Vector3(0,yaw,0))
+	_box(pos+basis*Vector3(0,1.0,-.38),Vector3(2.2,1.08,2.8),"oxide",false,Vector3(0,yaw,0))
+	_box(pos+basis*Vector3(0,1.71,.58),Vector3(1.95,.42,1.45),"trim",false,Vector3(0,yaw,0))
+	_box_collision(pos+basis*Vector3(0,1.68,.58),Vector3(1.95,.60,1.45),Vector3(0,yaw,0))
+	for side in [-1,1]:
+		for zoff in [-1.25,1.25]:
+			var p = pos+basis*Vector3(side*1.17,.55,zoff)
+			_record("cylinder","inset",Transform3D(basis*Basis.from_euler(Vector3(0,0,PI*.5))*Basis.from_scale(Vector3(.95,.52,.95)),p))
+			_record("cylinder","trim",Transform3D(basis*Basis.from_euler(Vector3(0,0,PI*.5))*Basis.from_scale(Vector3(.48,.62,.48)),p))
+		_box(pos+basis*Vector3(side*.69,1.05,1.98),Vector3(.55,.31,.14),"warm",false,Vector3(0,yaw,0))
+	_box(pos+basis*Vector3(0,.46,2.03),Vector3(2.2,.35,.25),"burnished",false,Vector3(0,yaw,0))
+	_box(pos+basis*Vector3(0,1.6,.99),Vector3(1.66,.46,.10),"windowdark",false,Vector3(0,yaw,0))
+
+func _cover_barrier(pos: Vector3, yaw: float) -> void:
+	var b=Basis.from_euler(Vector3(0,yaw,0))
+	_box(pos+Vector3(0,.52,0),Vector3(2.7,1.04,.9),"dark",true,Vector3(0,yaw,0))
+	_box(pos+Vector3(0,.75,0),Vector3(2.58,.4,.96),"oxide",false,Vector3(0,yaw,0))
+	_box(pos+Vector3(0,1.05,0),Vector3(2.5,.16,.81),"trim",false,Vector3(0,yaw,0))
+	for j in range(4):
+		var p=pos+b*Vector3(-.90+float(j)*.60,.76,.48)
+		_box(p,Vector3(.18,.47,.04),"burnished",false,Vector3(0,yaw,.55))
+
+func _maintenance_bundle(pos: Vector3, side: int) -> void:
+	# Small service cabinet and coiled conduit. Position behind avenues,
+	# not on any target/anchor. Low massing adds readable tactical cover.
+	_box(pos+Vector3(0,.62,0),Vector3(1.75,1.24,1.6),"dark",true)
+	_box(pos+Vector3(0,.68,.85),Vector3(1.55,.84,.13),"body")
+	_box(pos+Vector3(0,.90,.94),Vector3(1.05,.20,.06),"warm")
+	_box(pos+Vector3(0,1.22,0),Vector3(1.65,.16,1.5),"trim")
+	_include("thin_ring",pos+Vector3(float(side)*1.23,.40,0),Vector3(1.82,1.82,1.82),"oxide",Vector3(PI*.5,0,PI*.5))
+	_box_collision(pos+Vector3(float(side)*1.23,.5,0),Vector3(.47,1.0,1.75))
+
+
+## Pack repeated non-interactive roof plates per parent/material. This reduces
+## dozens of overhead mesh submissions to roughly three material batches per
+## roof and shutter while leaving each shutter free to move independently.
+func _pack_canopy() -> void:
+	var canopy: Node3D = _generated.get_node_or_null("OverheadHull")
+	if canopy == null:
+		return
+	var parents: Array[Node3D] = [canopy]
+	parents.append_array(_roof_shutters)
+	for parent in parents:
+		var groups: Dictionary = {}
+		for child in parent.get_children():
+			if child is MeshInstance3D:
+				var id = child.material_override.get_instance_id()
+				if not groups.has(id):
+					groups[id] = []
+				groups[id].append(child)
+		var j = 0
+		for id in groups:
+			var parts: Array = groups[id]
+			var material: Material = parts[0].material_override
+			var merged = MeshInstance3D.new()
+			merged.name = "PackedHullMaterial_%d" % j
+			merged.mesh = _join_mesh_parts(parts,false)
+			merged.material_override = material
+			merged.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			for part in parts:
+				parent.remove_child(part)
+				part.queue_free()
+			parent.add_child(merged)
+			j += 1
+
+## Each cache now has two colored mesh draws instead of 13 small parts.
+## Already packed meshes share immutable geometry across all eight caches,
+## yet each collision root and its two visuals are destroyed independently.
+## Tall story-support components stay named and individually separate.
+func _pack_cache_visuals(body: StaticBody3D) -> void:
+	var opaque: Array = []
+	var marks: Array = []
+	for child in body.get_children():
+		if child is MeshInstance3D:
+			var m = child.material_override as StandardMaterial3D
+			if m.emission_enabled:
+				marks.append(child)
+			else:
+				opaque.append(child)
+	if _cache_meshes.is_empty():
+		_cache_meshes.append(_join_mesh_parts(opaque,true))
+		_cache_meshes.append(_join_mesh_parts(marks,true))
+	for part in opaque+marks:
+		body.remove_child(part)
+		part.queue_free()
+	var shell = MeshInstance3D.new()
+	shell.name = "PackedCacheCasing"
+	shell.mesh = _cache_meshes[0]
+	shell.material_override = _cache_body_material
+	body.add_child(shell)
+	var glyphs = MeshInstance3D.new()
+	glyphs.name = "PackedCacheMarkings"
+	glyphs.mesh = _cache_meshes[1]
+	glyphs.material_override = _cache_mark_material
+	body.add_child(glyphs)
+
+func _join_mesh_parts(parts: Array, vertex_tint: bool) -> ArrayMesh:
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for node: MeshInstance3D in parts:
+		var xf: Transform3D = node.transform
+		var normal_xf: Basis = xf.basis.inverse().transposed()
+		var material = node.material_override as StandardMaterial3D
+		for surface in range(node.mesh.get_surface_count()):
+			var arrays: Array = node.mesh.surface_get_arrays(surface)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var normals = arrays[Mesh.ARRAY_NORMAL]
+			var uv = arrays[Mesh.ARRAY_TEX_UV]
+			var indices = arrays[Mesh.ARRAY_INDEX]
+			var count: int = points.size() if indices==null or indices.size()==0 else indices.size()
+			for j in range(count):
+				var k: int = j if indices==null or indices.size()==0 else indices[j]
+				if normals!=null and normals.size()==points.size():
+					st.set_normal((normal_xf*normals[k]).normalized())
+				if uv!=null and uv.size()==points.size():
+					st.set_uv(uv[k])
+				if vertex_tint:
+					st.set_color(material.albedo_color)
+				st.add_vertex(xf*points[k])
+	st.index()
+	return st.commit()

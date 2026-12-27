@@ -1,0 +1,1268 @@
+## ScrapStorm: the Locks. Finite-state enemy simulation, authored attack tells,
+## capsule/world physics and cover checks. Attack geometry is locked at windup.
+## API is stable for the orchestrator; helper methods remain private.
+extends CharacterBody3D
+class_name ScrapEnemy
+
+signal defeated(enemy: Node3D, scrap: int)
+
+const Catalog = preload("res://gameplay/enemy_catalog.gd")
+const ENVIRONMENT := 1
+const PLAYER_LAYER := 2
+const ENEMY_LAYER := 4
+const GRAVITY := 21.0
+# All actors share immutable tell geometry; alpha/tone remain per-instance.
+static var _shared_ring_mesh: TorusMesh
+static var _shared_guide_mesh: CylinderMesh
+static var _shared_signal_mesh: SphereMesh
+static var _shared_cone_mesh: ArrayMesh
+static var _shared_lane_mesh: ArrayMesh
+
+enum State { SPAWNING, SEEK, WINDUP, ACTIVE, RECOVER, STAGGER, PHASE_SHIFT, DEAD }
+
+var kind: String = "patrol"
+var display_name: String = "Surveyor · 08"
+var max_health: float = 30.0
+var health: float = 30.0
+var state: State = State.SPAWNING
+var phase: int = 1
+var attack_style: String = ""
+var is_boss: bool = false
+## True while a visible defensive mechanism is active, false in vulnerable windows.
+var guarded: bool = false
+## Stable machine key for localized HUD: memory_barrier, frontal_bulwark,
+## counter_warning, counter_guard, exposed (or empty for non-defenders).
+var guard_status: String = ""
+## Exact integrity loss from the most recent accepted hit (after guard scaling).
+var last_damage_applied: float = 0.0
+var visual_source: String = ""
+var player: Node3D
+var difficulty: float = 1.0
+## Chronometer changes this actor's local simulation rate, never Engine.time_scale.
+var slow_remaining: float = 0.0
+var slow_factor: float = 1.0
+
+var _profile: Dictionary = {}
+var _attack: Dictionary = {}
+var _initialized: bool = false
+var _remaining: float = 0.0
+var _cooldown: float = 0.0
+var _attack_number: int = 0
+var _attack_direction: Vector3 = Vector3.FORWARD
+var _locked_target: Vector3 = Vector3.ZERO
+var _attack_origin: Vector3 = Vector3.ZERO
+var _hit_committed: bool = false
+var _elapsed: float = 0.0
+var _orbit_sign: float = 1.0
+var _obstacle_clock: float = 0.0
+var _visibility_clock: float = 0.0
+var _cached_visibility: bool = true
+var _steer_bias: Vector3 = Vector3.ZERO
+var _knockback: Vector3 = Vector3.ZERO
+var _death_signaled: bool = false
+var _animation: AnimationPlayer
+var _clip_cache: Dictionary = {}
+var _animation_clip: StringName
+var _animation_rate: float = 1.0
+var _animation_locked: bool = false
+var _model: Node3D
+var _asset_instance: Node3D
+var _detail_pack: PackedScene
+var _distance_pack: PackedScene
+var lod_level: int = 0
+var lod_switches: int = 0
+var _lod_clock: float = 0.0
+var _collider: CollisionShape3D
+var _ring: MeshInstance3D
+var _ring_mat: StandardMaterial3D
+var _guide: MeshInstance3D
+var _guide_mat: StandardMaterial3D
+var _cone: MeshInstance3D
+var _lane: MeshInstance3D
+var _area_mat: StandardMaterial3D
+var _impact: MeshInstance3D
+var _impact_mat: StandardMaterial3D
+var _impact_time: float = 0.0
+var _impact_center: Vector3
+var _impact_radius: float = 1.0
+var _light: MeshInstance3D
+var _light_mat: StandardMaterial3D
+var _hurt: MeshInstance3D
+var _hurt_mat: StandardMaterial3D
+var _hurt_time: float = 0.0
+var _chrono: MeshInstance3D
+var _chrono_mat: StandardMaterial3D
+var _guard_shell: Node3D
+var _guard_fill: StandardMaterial3D
+var _guard_bands: StandardMaterial3D
+var _guard_flash_time: float = 0.0
+var _guard_tone: Color = Color("#82dfff")
+var _parry_remaining: float = 0.0
+var _parry_pending: bool = false
+var _parry_delay: float = 0.0
+var _parry_rearm_clock: float = 0.0
+var _repeat_window: float = 0.0
+var _repeat_count: int = 0
+var _last_repeat_direction := Vector3.ZERO
+var _visual_base_height: float = 0.0
+
+func configure(actor_kind: String, target_player: Node3D, level: float = 1.0) -> void:
+	kind = actor_kind if Catalog.valid_kind(actor_kind) else "patrol"
+	player = target_player
+	difficulty = clampf(level if is_finite(level) else 1.0, 0.6, 1.8)
+	_profile = Catalog.get_profile(kind)
+	display_name = String(_profile["name"])
+	is_boss = bool(_profile["boss"])
+	max_health = float(_profile["health"]) * lerpf(1.0, difficulty, 0.75)
+	health = max_health
+	phase = 1
+	_death_signaled = false
+	if is_inside_tree() and is_node_ready():
+		_setup()
+
+func _ready() -> void:
+	if _profile.is_empty():
+		_profile = Catalog.get_profile(kind)
+		if not is_instance_valid(player):
+			# Allows the scene to be added first, then configure() called.
+			set_physics_process(false)
+			return
+	_setup()
+
+func _setup() -> void:
+	if not is_in_group("enemy"):
+		add_to_group("enemy")
+	collision_layer = ENEMY_LAYER
+	collision_mask = ENVIRONMENT | PLAYER_LAYER | ENEMY_LAYER
+	floor_snap_length = 0.35
+	floor_max_angle = deg_to_rad(50)
+	max_slides = 4
+	safe_margin = 0.025
+	# Clamped models make spawn order independent. Important for hot testing and save reload.
+	if _initialized:
+		for old: Node in [_model, _collider, _ring, _guide, _cone, _lane, _impact, _light, _hurt, _chrono, _guard_shell]:
+			if is_instance_valid(old):
+				remove_child(old)
+				old.queue_free()
+	_initialized = true
+	_animation = null
+	_asset_instance = null
+	_detail_pack = null
+	_distance_pack = null
+	lod_level = 0
+	lod_switches = 0
+	_lod_clock = float(get_instance_id()%7)*0.045
+	_clip_cache.clear()
+	_animation_clip = &""
+	_animation_rate = 1.0
+	_animation_locked = false
+	slow_remaining = 0.0
+	slow_factor = 1.0
+	velocity = Vector3.ZERO
+	_knockback = Vector3.ZERO
+	_attack_number = 0
+	_obstacle_clock = 0.0
+	_visibility_clock = 0.0
+	_cached_visibility = true
+	_steer_bias = Vector3.ZERO
+	_attack.clear()
+	attack_style = ""
+	_impact_time = 0.0
+	_hurt_time = 0.0
+	_guard_shell = null
+	_guard_flash_time = 0.0
+	_parry_remaining = 0.0
+	_parry_pending = false
+	_parry_delay = 0.0
+	_parry_rearm_clock = 0.0
+	_repeat_window = 0.0
+	_repeat_count = 0
+	_last_repeat_direction = Vector3.ZERO
+	guarded = false
+	guard_status = ""
+	last_damage_applied = 0.0
+	_release_attack_slot()
+	_hit_committed = false
+	_orbit_sign = -1.0 if get_instance_id() % 2 == 0 else 1.0
+	_collider = CollisionShape3D.new()
+	_collider.name = "WorldCapsule"
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = float(_profile["radius"])
+	capsule.height = maxf(float(_profile["height"]), capsule.radius * 2.0 + 0.01)
+	_collider.shape = capsule
+	_collider.position.y = capsule.height * 0.5
+	add_child(_collider)
+	_make_visual()
+	_make_telegraphs()
+	_make_guard()
+	_elapsed = 0.0
+	_remaining = 1.10 if is_boss else 1.0
+	_cooldown = 0.45 + float(get_instance_id() % 4) * 0.14
+	state = State.SPAWNING
+	_update_guard(0.0)
+	_play_animation("Idle")
+	set_physics_process(true)
+
+func _make_visual() -> void:
+	_model = Node3D.new()
+	_model.name = "ActorVisual"
+	add_child(_model)
+	var scene_path := "res://assets/characters/%s.glb" % kind
+	visual_source = ""
+	if ResourceLoader.exists(scene_path, "PackedScene"):
+		_detail_pack = ResourceLoader.load(scene_path, "PackedScene") as PackedScene
+		if _detail_pack:
+			var instance := _detail_pack.instantiate()
+			if instance is Node3D:
+				_model.add_child(instance)
+				_asset_instance = instance
+				_animation = _search_animation(instance)
+				visual_source = scene_path
+			else:
+				instance.free()
+	if visual_source.is_empty():
+		# QA-safe fallback only; shipped characters should use actual original GLBs.
+		_visual_base_height = 0.0
+		_make_fallback()
+		visual_source = "fallback"
+	_visual_base_height = _model.position.y
+	var lod_path := "res://assets/characters/lod1/%s.glb" % kind
+	if ResourceLoader.exists(lod_path, "PackedScene"):
+		_distance_pack = ResourceLoader.load(lod_path,"PackedScene") as PackedScene
+
+func _update_lod(distance:float,delta:float)->void:
+	if _distance_pack==null or _detail_pack==null or not is_instance_valid(_asset_instance) or state==State.DEAD:return
+	_lod_clock-=delta
+	if _lod_clock>0.0:return
+	_lod_clock=0.34
+	var preset:=str(player.get_meta("graphics_preset","balanced"))
+	var far_threshold:float=16.0 if preset=="performance" else (29.0 if preset=="quality" else 22.0)
+	if is_boss:far_threshold+=8.0
+	var next:=lod_level
+	if lod_level==0 and distance>far_threshold:next=1
+	elif lod_level==1 and distance<far_threshold-4.0:next=0
+	if next==lod_level:return
+	# Preserve animation phase, custom torso offsets, collision and AI state.
+	# Swapping the child only never moves the actor or modifies its capsule.
+	var pack:=_distance_pack if next==1 else _detail_pack
+	var instance:=pack.instantiate()
+	if not instance is Node3D:instance.free();return
+	var next_animation:=_search_animation(instance)
+	if next_animation==null:instance.free();return
+	var clip:=_animation_clip
+	var normalized:=0.0
+	var old_active:=true
+	if is_instance_valid(_animation):
+		old_active=_animation.active
+		if _animation.current_animation_length>0.0:normalized=clampf(_animation.current_animation_position/_animation.current_animation_length,0.0,1.0)
+		if not _animation.current_animation.is_empty():clip=StringName(_animation.current_animation)
+		if not clip.is_empty() and not next_animation.has_animation(clip):instance.free();return
+	var old:=_asset_instance
+	_model.remove_child(old);old.queue_free()
+	_model.add_child(instance);_asset_instance=instance;_animation=next_animation
+	_clip_cache.clear()
+	if not clip.is_empty():
+		var animation_data:=_animation.get_animation(clip)
+		if animation_data and (str(clip).to_lower().ends_with("idle") or str(clip).to_lower().ends_with("walk")):animation_data.loop_mode=Animation.LOOP_LINEAR
+		_animation.play(clip,0.0,1.0)
+		_animation.seek(normalized*_animation.current_animation_length,true)
+		_animation_clip=clip
+	_animation.speed_scale=0.0 if _animation_locked else _animation_rate*slow_factor
+	_animation.active=old_active
+	lod_level=next;lod_switches+=1
+	visual_source="res://assets/characters/%s%s.glb"%["lod1/" if next==1 else "",kind]
+
+func _make_fallback() -> void:
+	var h := float(_profile["height"])
+	var r := float(_profile["radius"])
+	var tone: Color = _profile["tone"]
+	var armor := _material(tone.darkened(0.48), false)
+	var metal := _material(tone, false)
+	var core := _material(tone.lightened(0.6), true)
+	# Different test silhouettes preserve visible actors while authored models are imported.
+	if kind == "patrol":
+		_piece(SphereMesh.new(), Vector3(0, h*0.63, 0), Vector3(r*1.8, h*0.53, r*1.4), armor)
+		_piece(BoxMesh.new(), Vector3(0,h*0.65,-r*0.76), Vector3(r*1.45, h*0.15, 0.08), core)
+		for side: float in [-1.0, 1.0]:
+			_piece(BoxMesh.new(), Vector3(side*r*0.94,h*0.62,0), Vector3(r*0.5,h*0.24,r*1.75), metal)
+	elif kind == "beast":
+		_piece(BoxMesh.new(), Vector3(0,h*0.73,0),Vector3(r*1.2,h*0.46,r*2.55), armor)
+		_piece(SphereMesh.new(),Vector3(0,h*0.66,-r*1.36),Vector3(r,h*0.45,r*1.2),metal)
+		_piece(BoxMesh.new(),Vector3(0,h*0.68,-r*1.9),Vector3(r*0.74,h*0.14,0.08),core)
+		for side: float in [-1.0,1.0]:
+			for back: float in [-1.0,1.0]:
+				_piece(BoxMesh.new(),Vector3(side*r*0.62,h*0.26,back*r*0.7),Vector3(r*0.35,h*0.52,r*0.42),metal)
+	else:
+		_piece(BoxMesh.new(),Vector3(0,h*0.62,0),Vector3(r*1.36,h*0.33,r*0.83),armor)
+		_piece(SphereMesh.new(),Vector3(0,h*0.87,0),Vector3(r*1.05,h*0.18,r*0.88),metal)
+		_piece(BoxMesh.new(),Vector3(0,h*0.86,-r*0.43),Vector3(r*0.72,h*0.045,0.04),core)
+		_piece(SphereMesh.new(),Vector3(0,h*0.67,-r*0.43),Vector3(r*0.76,h*0.12,0.15),core)
+		for side: float in [-1.0,1.0]:
+			_piece(BoxMesh.new(),Vector3(side*r*0.93,h*0.62,0),Vector3(r*0.44,h*0.32,r*0.53),metal)
+			_piece(BoxMesh.new(),Vector3(side*r*0.45,h*0.22,0),Vector3(r*0.42,h*0.44,r*0.63),armor)
+
+func _piece(mesh: PrimitiveMesh, at: Vector3, size: Vector3, material: Material) -> void:
+	var piece := MeshInstance3D.new()
+	piece.mesh = mesh
+	piece.material_override = material
+	piece.scale = size
+	piece.position = at
+	_model.add_child(piece)
+
+func _material(tone: Color, luminous: bool) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = tone
+	if luminous:
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.emission_enabled = true
+		m.emission = Color(tone.r,tone.g,tone.b,1)
+		m.emission_energy_multiplier = 1.35
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	else:
+		m.metallic = 0.42
+		m.roughness = 0.58
+	return m
+
+func _search_animation(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child: Node in node.get_children():
+		var found := _search_animation(child)
+		if found != null:
+			return found
+	return null
+
+func _find_clip(wanted: String) -> StringName:
+	if not is_instance_valid(_animation):
+		return &""
+	var goal := wanted.to_lower()
+	if _clip_cache.has(goal):
+		return StringName(_clip_cache[goal])
+	for clip: StringName in _animation.get_animation_list():
+		var key := String(clip).to_lower()
+		if key == goal or key.ends_with("/" + goal) or key.ends_with("|" + goal):
+			_clip_cache[goal] = clip
+			return clip
+	for clip: StringName in _animation.get_animation_list():
+		if String(clip).to_lower().contains(goal):
+			_clip_cache[goal] = clip
+			return clip
+	_clip_cache[goal] = &""
+	return &""
+
+func _play_animation(wanted: String, speed: float = 1.0) -> bool:
+	var found := _find_clip(wanted)
+	if found == &"":
+		return false
+	var goal := wanted.to_lower()
+	if _animation_clip != found or _animation_locked:
+		var data := _animation.get_animation(found)
+		if data != null:
+			data.loop_mode = Animation.LOOP_LINEAR if goal in ["idle","walk"] else Animation.LOOP_NONE
+		_animation.play(found,0.12,1.0)
+		_animation_clip = found
+	_animation_locked = false
+	_animation_rate = speed
+	_animation.speed_scale = _animation_rate * slow_factor
+	return true
+
+func _set_attack_pose(progress: float) -> void:
+	var found := _find_clip("Attack")
+	if found == &"":
+		return
+	var data := _animation.get_animation(found)
+	if _animation_clip != found or not _animation_locked:
+		data.loop_mode = Animation.LOOP_NONE
+		_animation.play(found,0.0,1.0)
+		_animation_clip = found
+	_animation_locked = true
+	_animation.speed_scale = 0.0
+	# Character artists authored strike apex at the 0.5 phase. Drive that pose
+	# from the actual combat state, not independent clip playback. Slow-time
+	# naturally stretches the pose because state timers are local clocks.
+	_animation.seek(clampf(progress,0.0,1.0)*data.length,true)
+
+func _sync_attack_pose() -> void:
+	if state == State.WINDUP:
+		var duration := maxf(0.01,float(_attack["windup"])*(0.96 if phase == 3 else 1.0))
+		_set_attack_pose(0.5*(1.0-_remaining/duration))
+	elif state == State.ACTIVE:
+		var duration := float(_attack.get("active",0.14)) if attack_style == "charge" else 0.14
+		var final_pose := 0.82 if attack_style == "charge" else 0.62
+		_set_attack_pose(lerpf(0.5,final_pose,1.0-clampf(_remaining/duration,0.0,1.0)))
+	elif state == State.RECOVER:
+		var duration := maxf(0.01,float(_attack.get("recover",0.8)))
+		var first_pose := 0.82 if attack_style == "charge" else 0.62
+		_set_attack_pose(lerpf(first_pose,1.0,1.0-clampf(_remaining/duration,0.0,1.0)))
+
+func _make_telegraphs() -> void:
+	var tone: Color = _profile["telegraph"]
+	if not is_instance_valid(_shared_ring_mesh):
+		_shared_ring_mesh = TorusMesh.new()
+		_shared_ring_mesh.inner_radius = 0.88
+		_shared_ring_mesh.outer_radius = 1.0
+		_shared_ring_mesh.rings = 24
+		_shared_ring_mesh.ring_segments = 8
+	if not is_instance_valid(_shared_guide_mesh):
+		_shared_guide_mesh = CylinderMesh.new()
+		_shared_guide_mesh.top_radius = 0.034
+		_shared_guide_mesh.bottom_radius = 0.034
+		_shared_guide_mesh.height = 1.0
+		_shared_guide_mesh.radial_segments = 6
+	_ring_mat = _material(tone, true)
+	_ring_mat.albedo_color.a = 0.8
+	_ring = _make_marker("IncomingArea",_shared_ring_mesh,_ring_mat)
+	_guide_mat = _material(tone, true)
+	_guide_mat.albedo_color.a = 0.82
+	_guide = _make_marker("AttackDirection",_shared_guide_mesh,_guide_mat)
+	_area_mat = _material(tone,true)
+	_area_mat.vertex_color_use_as_albedo = true
+	_area_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Border and light interior share one authored geometry/vertex-alpha surface.
+	_cone = null
+	_lane = null
+	for attack: Dictionary in _profile["attacks"]:
+		if attack["style"]=="melee" and not is_instance_valid(_cone):
+			if not is_instance_valid(_shared_cone_mesh):
+				_shared_cone_mesh = _cone_mesh()
+			_cone = _make_marker("IncomingCone",_shared_cone_mesh,_area_mat)
+		if attack["style"]=="charge" and not is_instance_valid(_lane):
+			if not is_instance_valid(_shared_lane_mesh):
+				_shared_lane_mesh = _lane_mesh()
+			_lane = _make_marker("ChargeLane",_shared_lane_mesh,_area_mat)
+	_impact_mat = _material(tone, true)
+	_impact_mat.albedo_color.a = 0.85
+	_impact = _make_marker("AttackImpact",_shared_ring_mesh,_impact_mat)
+	if not is_instance_valid(_shared_signal_mesh):
+		_shared_signal_mesh = SphereMesh.new()
+		_shared_signal_mesh.radius = 0.12
+		_shared_signal_mesh.height = 0.24
+		_shared_signal_mesh.radial_segments = 8
+		_shared_signal_mesh.rings = 4
+	_light_mat = _material(tone, true)
+	_light_mat.albedo_color.a = 0.96
+	_light = MeshInstance3D.new()
+	_light.name = "EnemySignal"
+	_light.mesh = _shared_signal_mesh
+	_light.material_override = _light_mat
+	_light.position.y = float(_profile["height"]) + 0.14
+	_light.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_light)
+	_light.visible = false
+	_hurt_mat = _material(Color("#fff1cc"),true)
+	_hurt_mat.albedo_color.a = 0.88
+	_hurt = _make_marker("DamageFeedback",_shared_ring_mesh,_hurt_mat)
+	_chrono_mat = _material(Color("#78d7ff"),true)
+	_chrono_mat.albedo_color.a = 0.72
+	_chrono = _make_marker("ChronometerField",_shared_ring_mesh,_chrono_mat)
+
+# Ground tell shapes encode the actual test geometry, not a decorative radius.
+# These unit meshes are created once on actor setup; state uses only transforms.
+func _append_tri(vertices: PackedVector3Array, colors: PackedColorArray, a: Vector3, b: Vector3, c: Vector3, alpha: float) -> void:
+	vertices.append(a)
+	vertices.append(b)
+	vertices.append(c)
+	for i in 3:
+		colors.append(Color(1,1,1,alpha))
+
+func _append_quad(vertices: PackedVector3Array, colors: PackedColorArray, a: Vector3,b: Vector3,c: Vector3,d: Vector3,alpha: float) -> void:
+	_append_tri(vertices,colors,a,b,c,alpha)
+	_append_tri(vertices,colors,a,c,d,alpha)
+
+func _ground_mesh(vertices: PackedVector3Array, colors: PackedColorArray) -> ArrayMesh:
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var surface := ArrayMesh.new()
+	surface.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return surface
+
+func _cone_mesh() -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var colors := PackedColorArray()
+	var half_angle := acos(0.60) # exactly the committed directional hit test
+	for i in range(18):
+		var a := lerpf(-half_angle,half_angle,float(i)/18.0)
+		var b := lerpf(-half_angle,half_angle,float(i+1)/18.0)
+		var da := Vector3(sin(a),0,-cos(a))
+		var db := Vector3(sin(b),0,-cos(b))
+		_append_tri(vertices,colors,Vector3.ZERO,da*0.945,db*0.945,0.13)
+		_append_quad(vertices,colors,da*0.945,da,db,db*0.945,0.96)
+	for edge: float in [-half_angle,half_angle]:
+		var end := Vector3(sin(edge),0,-cos(edge))
+		var inward := Vector3(sin(edge-signf(edge)*0.045),0,-cos(edge-signf(edge)*0.045))
+		_append_tri(vertices,colors,Vector3.ZERO,end,inward,0.96)
+	return _ground_mesh(vertices,colors)
+
+func _lane_mesh() -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var colors := PackedColorArray()
+	_append_quad(vertices,colors,Vector3(-0.92,0,0),Vector3(0.92,0,0),Vector3(0.92,0,-1),Vector3(-0.92,0,-1),0.13)
+	for edge: float in [-1.0,1.0]:
+		var inner := edge*0.92
+		_append_quad(vertices,colors,Vector3(edge,0,0),Vector3(inner,0,0),Vector3(inner,0,-1),Vector3(edge,0,-1),0.96)
+	_append_quad(vertices,colors,Vector3(-0.92,0,0),Vector3(0.92,0,0),Vector3(0.92,0,-0.025),Vector3(-0.92,0,-0.025),0.78)
+	return _ground_mesh(vertices,colors)
+
+func _make_guard() -> void:
+	if kind not in ["silence","rust","zero"]:
+		return
+	_guard_shell = Node3D.new()
+	_guard_shell.name = "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else "CounterGuard")
+	add_child(_guard_shell)
+	var radius := float(_profile["radius"])
+	var height := float(_profile["height"])
+	_guard_tone = Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind=="rust" else Color("#d5b4ff"))
+	_guard_fill = _material(_guard_tone,true)
+	_guard_fill.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,0.09)
+	_guard_fill.emission_energy_multiplier = 0.15
+	_guard_fill.cull_mode = BaseMaterial3D.CULL_BACK
+	_guard_bands = _material(_guard_tone,true)
+	_guard_bands.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,0.70)
+	var hoop := TorusMesh.new()
+	hoop.inner_radius = 0.947
+	hoop.outer_radius = 1.0
+	hoop.rings = 24 if kind=="silence" else 6
+	hoop.ring_segments = 8
+	if kind=="silence":
+		# Soft cyan bubble plus three readable outline bands: the only omnidirectional barrier.
+		var shell := MeshInstance3D.new()
+		var dome := SphereMesh.new()
+		dome.radius = 1.0
+		dome.height = 2.0
+		dome.radial_segments = 24
+		dome.rings = 12
+		shell.mesh = dome
+		shell.scale = Vector3(radius*1.65,height*0.54,radius*1.65)
+		shell.position.y = height*0.53
+		shell.material_override = _guard_fill
+		shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_guard_shell.add_child(shell)
+		for level: float in [0.30,0.78]:
+			_guard_band(hoop,Vector3(0,height*level,0),Vector3(radius*1.49,0.24,radius*1.49),Vector3.ZERO)
+		_guard_band(hoop,Vector3(0,height*0.53,0),Vector3(radius*1.65,0.17,height*0.54),Vector3(PI*0.5,0,0))
+	elif kind=="rust":
+		# The planar copper hex is visibly frontal; no deceptive full-body shield.
+		var shield := MeshInstance3D.new()
+		var plate := CylinderMesh.new()
+		plate.radial_segments = 6
+		plate.top_radius = 1.0
+		plate.bottom_radius = 1.0
+		plate.height = 0.045
+		shield.mesh = plate
+		shield.material_override = _guard_fill
+		shield.position = Vector3(0,height*0.57,-radius*1.14)
+		shield.rotation.x = PI*0.5
+		shield.scale = Vector3(radius*1.26,1.0,height*0.41)
+		shield.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_guard_shell.add_child(shield)
+		_guard_band(hoop,shield.position+Vector3.FORWARD*0.03,Vector3(radius*1.26,0.22,height*0.41),Vector3(PI*0.5,0,0))
+	else:
+		# Brief defensive parry: crossed lilac braces, unlike Rust's hex or Silence's shell.
+		var brace_mesh := BoxMesh.new()
+		brace_mesh.size = Vector3(0.075,height*0.43,0.075)
+		for angle: float in [-PI*0.23,PI*0.23]:
+			var brace := MeshInstance3D.new()
+			brace.mesh = brace_mesh
+			brace.material_override = _guard_bands
+			brace.position = Vector3(0,height*0.62,-radius*1.1)
+			brace.rotation.z = angle
+			brace.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_guard_shell.add_child(brace)
+
+func _guard_band(mesh: TorusMesh, pos: Vector3, size: Vector3, angles: Vector3) -> void:
+	var band := MeshInstance3D.new()
+	band.mesh = mesh
+	band.material_override = _guard_bands
+	band.position = pos
+	band.rotation = angles
+	band.scale = size
+	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_guard_shell.add_child(band)
+
+func _update_guard(delta: float) -> void:
+	guarded = false
+	guard_status = ""
+	if kind=="silence":
+		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP,State.ACTIVE]
+		guard_status = "memory_barrier" if guarded else "exposed"
+	elif kind=="rust":
+		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP]
+		guard_status = "frontal_bulwark" if guarded else "exposed"
+	elif kind=="zero":
+		guarded = phase>=2 and state==State.SEEK and _parry_remaining>0.0
+		guard_status = "counter_guard" if guarded else ("counter_warning" if _parry_pending else "exposed")
+	if not is_instance_valid(_guard_shell):
+		return
+	# Violet warning braces pulse dimly BEFORE defense becomes effective.
+	var announced := kind=="zero" and _parry_pending and state!=State.DEAD
+	_guard_shell.visible = guarded or announced
+	_guard_flash_time = maxf(0.0,_guard_flash_time-delta)
+	if guarded:
+		var flash := clampf(_guard_flash_time/0.22,0.0,1.0)
+		_guard_fill.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,lerpf(0.09,0.19,flash))
+		var bright := _guard_tone.lerp(Color.WHITE,flash*0.65)
+		_guard_bands.albedo_color = Color(bright.r,bright.g,bright.b,0.68+0.24*flash)
+		_guard_bands.emission_energy_multiplier = 1.1+0.8*flash
+	elif announced:
+		_guard_bands.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,0.30+0.14*sin(_elapsed*14.0))
+		_guard_bands.emission_energy_multiplier = 0.65
+
+func _guard_scale(impulse: Vector3) -> float:
+	if not guarded:
+		return 1.0
+	if kind=="silence":
+		return 0.40
+	# Rust and Zero use directional guard. The existing take_damage impulse
+	# points away from the attacker; if absent/invalid, use full damage, not
+	# opaque invulnerability. Rear and side attacks remain full strength.
+	if not impulse.is_finite():
+		return 1.0
+	var horizontal := _horizontal(impulse)
+	if horizontal.length_squared()<0.001:
+		return 1.0
+	var incoming := -horizontal.normalized()
+	var forward := -_horizontal(global_transform.basis.z).normalized()
+	if incoming.dot(forward)<0.58:
+		return 1.0
+	return 0.65 if kind=="rust" else 0.55
+
+func _observe_zero_hit(impulse: Vector3) -> void:
+	# Three repeated frontal hits in phase two/three teach Zero a prediction.
+	# It never predicts from damage alone, never reflects damage, and always
+	# announces the temporary guard BEFORE applying resistance.
+	if kind!="zero" or phase<2 or state in [State.SPAWNING,State.PHASE_SHIFT,State.STAGGER,State.DEAD]:
+		return
+	if _parry_rearm_clock>0.0 or guarded or _parry_pending:
+		return
+	var horizontal := _horizontal(impulse) if impulse.is_finite() else Vector3.ZERO
+	if horizontal.length_squared()<0.001:
+		_repeat_count = 0
+		return
+	var incoming := -horizontal.normalized()
+	var local_direction := global_transform.basis.inverse()*incoming
+	if local_direction.dot(Vector3.FORWARD)<0.58:
+		_repeat_count = 0
+		return
+	if _repeat_window<=0.0 or _last_repeat_direction.dot(local_direction)<0.80:
+		_repeat_count = 0
+	_repeat_count += 1
+	_repeat_window = 1.8
+	_last_repeat_direction = local_direction
+	if _repeat_count>=3:
+		_parry_pending = true
+		_parry_delay = 0.32
+		_repeat_count = 0
+		_update_guard(0.0)
+
+func _update_prediction(delta: float) -> void:
+	_parry_remaining = maxf(0.0,_parry_remaining-delta)
+	_parry_rearm_clock = maxf(0.0,_parry_rearm_clock-delta)
+	_repeat_window = maxf(0.0,_repeat_window-delta)
+	if _parry_pending and state==State.SEEK:
+		_parry_delay = maxf(0.0,_parry_delay-delta)
+		if _parry_delay<=0.0:
+			_parry_pending = false
+			_parry_remaining = 0.52
+			_parry_rearm_clock = 2.6
+
+func _cancel_prediction() -> void:
+	_parry_remaining = 0.0
+	_parry_pending = false
+	_parry_delay = 0.0
+	_repeat_count = 0
+	_repeat_window = 0.0
+
+func _make_marker(marker_name: String, mesh: Mesh, material: Material) -> MeshInstance3D:
+	var marker := MeshInstance3D.new()
+	marker.name = marker_name
+	marker.mesh = mesh
+	marker.material_override = material
+	marker.top_level = true
+	marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(marker)
+	marker.hide()
+	return marker
+
+func _physics_process(delta: float) -> void:
+	if state == State.DEAD or not _initialized or not is_instance_valid(player):
+		return
+	# Duration is real simulation seconds. AI clocks and locomotion use a local
+	# rate; the physics timestep/gravity/colliders remain global and unchanged.
+	var local_rate := slow_factor
+	slow_remaining = maxf(0.0,slow_remaining-delta)
+	var local_delta := delta*local_rate
+	_elapsed += local_delta
+	_cooldown = maxf(0.0,_cooldown-local_delta)
+	_remaining = maxf(0.0,_remaining-local_delta)
+	_update_prediction(local_delta)
+	_knockback = _knockback.move_toward(Vector3.ZERO,delta*16.0)
+	var desired := Vector3.ZERO
+	var toward := _horizontal(player.global_position - global_position)
+	var distance := toward.length()
+	_update_lod(distance,delta)
+	if is_instance_valid(_animation):
+		# Pause idle imported skeletal/rigid-joint evaluation beyond the sector
+		# encounter radius. Static geometry remains visible; no silhouette LOD pop.
+		var should_animate := distance <= 42.0 or state not in [State.SEEK,State.SPAWNING]
+		if _animation.active != should_animate:
+			_animation.active = should_animate
+	if "active" in player and not bool(player.get("active")):
+		# Game-over/minimized play: no stale attack lock survives an inactive player.
+		if state != State.SPAWNING:
+			_cancel_prediction()
+			_enter_seek()
+			_cooldown = maxf(_cooldown,0.45)
+		_apply_movement(Vector3.ZERO,delta)
+		_update_guard(delta)
+		return
+	var direction := toward.normalized() if distance > 0.001 else -global_transform.basis.z
+	var next_phase := 3 if health <= max_health*0.23 else (2 if health <= max_health*0.56 else 1)
+	if is_boss and next_phase > phase and state != State.SPAWNING:
+		phase = next_phase
+		_enter_phase_shift()
+	if state == State.SPAWNING and _remaining <= 0.0:
+		_enter_seek()
+	match state:
+		State.SEEK:
+			desired = _seek(direction,distance,local_delta)
+		State.WINDUP:
+			_sync_attack_pose()
+			_update_telegraph()
+			if _remaining <= 0.0:
+				_commit_attack()
+		State.ACTIVE:
+			_sync_attack_pose()
+			if attack_style == "charge":
+				desired = _attack_direction * float(_attack.get("speed",0.0))
+				_try_charge_hit()
+			if _remaining <= 0.0:
+				_enter_recover()
+		State.RECOVER:
+			_sync_attack_pose()
+			if _remaining <= 0.0:
+				_enter_seek()
+		State.STAGGER:
+			_play_animation("Stagger")
+			if _remaining <= 0.0:
+				_enter_seek()
+		State.PHASE_SHIFT:
+			_play_animation("Idle")
+			_update_telegraph()
+			if _remaining <= 0.0:
+				_enter_seek()
+		_:
+			_play_animation("Idle")
+	_apply_movement(desired*local_rate,delta)
+	if state == State.ACTIVE and attack_style == "charge":
+		_try_charge_hit()
+		# Charging into architecture ends the dash, not through it.
+		for i in get_slide_collision_count():
+			var collision := get_slide_collision(i)
+			if collision.get_normal().dot(_attack_direction) < -0.52:
+				_enter_recover()
+				break
+	_update_visual(delta)
+	_update_impact(delta)
+	_update_hurt_feedback(delta)
+	if slow_remaining <= 0.0:
+		slow_factor = 1.0
+	if is_instance_valid(_animation) and not _animation_locked:
+		_animation.speed_scale = _animation_rate * slow_factor
+	_update_chrono()
+	_update_guard(delta)
+
+func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
+	if distance > float(_profile["range"]):
+		_play_animation("Idle")
+		return Vector3.ZERO
+	_face(direction,delta)
+	# Cache visibility only for steering. Attack lock and damage checks always
+	# receive fresh same-tick geometry validation.
+	_visibility_clock -= delta
+	if _visibility_clock <= 0.0:
+		_visibility_clock = 0.10 + float(get_instance_id()%6)*0.012
+		_cached_visibility = _line_of_sight(player.global_position)
+	var visible := _cached_visibility
+	var candidate: Dictionary = _select_attack(distance)
+	if _cooldown <= 0.0 and not _parry_pending and _parry_remaining<=0.0 and not candidate.is_empty() and _same_floor(player.global_position) and _line_of_sight(player.global_position):
+		if _reserve_attack_slot():
+			_begin_attack(candidate,direction)
+			return Vector3.ZERO
+		# Attack arbitration prevents a whole crowd from delivering a burst in the
+		# same instant; cooldown after an attack allows later actors a fair turn.
+		_cooldown = 0.14 + float(get_instance_id()%5)*0.037
+	var preferred := float(_profile["preferred"])
+	var speed := float(_profile["speed"]) * (1.0 + float(phase-1)*0.07)
+	var side := Vector3(-direction.z,0,direction.x) * _orbit_sign
+	var intended := Vector3.ZERO
+	if not visible or distance > preferred+0.9:
+		intended = direction
+		if kind == "erased" and distance > 3.1:
+			intended = (direction + side*(0.2 + 0.14*sin(_elapsed*3.4))).normalized()
+	elif distance < preferred-0.6 and kind in ["patrol","silence","captain"]:
+		intended = (-direction + side*0.45).normalized()
+	elif kind in ["patrol","silence","captain","zero"] or not candidate.is_empty():
+		intended = (side + direction*0.12).normalized() * 0.55
+	elif distance > preferred+0.05:
+		intended = direction*0.65
+	if intended.length_squared() > 0.01:
+		# Stagger sensor sampling: at most three short environment rays per 0.2 s,
+		# no per-enemy global neighbor search. Capsule collisions keep actors apart.
+		_obstacle_clock -= delta
+		if _obstacle_clock <= 0.0:
+			_obstacle_clock = 0.19 + float(get_instance_id()%7)*0.012
+			_steer_bias = _wall_avoidance(intended.normalized())
+		if _steer_bias.length_squared() > 0.01:
+			intended = (intended.normalized()+_steer_bias*0.95).normalized()
+		_play_animation("Walk",clampf(speed/3.2,0.65,1.6))
+	else:
+		_play_animation("Idle")
+	return intended*speed
+
+# Concurrency gates count only active locks targeting the same player.
+# A boss may join an existing normal pair, but normals reserve at most two slots.
+func _reserve_attack_slot() -> bool:
+	if is_in_group("enemy_attackers"):
+		return true
+	var normal_locks := 0
+	var boss_locks := 0
+	for attacker: Node in get_tree().get_nodes_in_group("enemy_attackers"):
+		if not is_instance_valid(attacker) or attacker == self:
+			continue
+		if attacker is ScrapEnemy and attacker.player == player:
+			if attacker.is_boss:
+				boss_locks += 1
+			else:
+				normal_locks += 1
+	if is_boss:
+		if boss_locks >= 1:
+			return false
+	elif normal_locks >= (1 if boss_locks > 0 else 2):
+		return false
+	add_to_group("enemy_attackers")
+	return true
+
+func _release_attack_slot() -> void:
+	if is_in_group("enemy_attackers"):
+		remove_from_group("enemy_attackers")
+
+func _select_attack(distance: float) -> Dictionary:
+	var available: Array = _profile["attacks"]
+	# Phase changes select a new pattern without removing the original dodge windows.
+	var order: Array = []
+	if kind == "beast":
+		order = [1,0] if distance <= 2.5 else [0,1]
+	elif is_boss and phase >= 2:
+		var index := (_attack_number+phase-1)%available.size()
+		for offset in available.size():
+			order.append((index+offset)%available.size())
+	else:
+		order = [0]
+	if phase >= 2 and kind in ["silence","captain"] and distance < 3.8:
+		order = [1,0,2] if kind == "captain" else [1,0]
+	# Bosses in phase one deliberately keep their signature move.
+	for index: int in order:
+		if index >= available.size():
+			continue
+		var entry: Dictionary = available[index]
+		if distance <= float(entry["reach"]):
+			return entry
+	return {}
+
+func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
+	_parry_remaining = 0.0
+	_attack = candidate.duplicate(true)
+	attack_style = String(_attack["style"])
+	_attack_direction = direction.normalized() if direction.length_squared() > 0.01 else Vector3.FORWARD
+	_locked_target = player.global_position
+	_locked_target.y = _ground_y(_locked_target)
+	_attack_origin = global_position
+	_attack_origin.y = _ground_y(global_position)
+	_hit_committed = false
+	_attack_number += 1
+	_remaining = float(_attack["windup"]) * (0.96 if phase == 3 else 1.0)
+	state = State.WINDUP
+	_set_attack_pose(0.0)
+	_face(_attack_direction,1.0)
+	_update_telegraph()
+
+func _commit_attack() -> void:
+	_clear_telegraph()
+	_set_attack_pose(0.5)
+	if attack_style == "charge":
+		state = State.ACTIVE
+		_remaining = float(_attack.get("active",0.55))
+		_show_impact(global_position,float(_attack["radius"]),0.20)
+		return
+	state = State.ACTIVE
+	_remaining = 0.14
+	var center := _attack_origin
+	if attack_style == "pulse":
+		center = _locked_target
+	elif attack_style == "melee":
+		center += _attack_direction*float(_attack["reach"])*0.55
+	_show_impact(center,float(_attack["radius"]),0.32)
+	var hit := false
+	var player_pos := player.global_position
+	var offset := _horizontal(player_pos - global_position)
+	if attack_style == "pulse":
+		# A marked target position is fixed before the effect, not tracked.
+		hit = _horizontal(player_pos-_locked_target).length() <= float(_attack["radius"])
+		hit = hit and _horizontal(player_pos-global_position).length() <= float(_attack["reach"])+1.1
+	elif attack_style == "shock":
+		hit = _horizontal(player_pos-_attack_origin).length() <= float(_attack["radius"])
+	else:
+		hit = offset.length() <= float(_attack["reach"]) and (offset.length() < 0.2 or offset.normalized().dot(_attack_direction) >= 0.60)
+	if hit and _same_floor(player_pos) and _line_of_sight(player_pos):
+		_deal_damage()
+	if attack_style == "pulse":
+		_show_line(global_position+Vector3.UP*float(_profile["height"])*0.65,_locked_target+Vector3.UP*0.10)
+		_guide.visible = true
+
+func _try_charge_hit() -> void:
+	if _hit_committed or state != State.ACTIVE or attack_style != "charge":
+		return
+	var offset := _horizontal(player.global_position-global_position)
+	var reach := float(_attack["radius"]) + 0.20
+	if offset.length() <= reach and (offset.length() <= 0.15 or offset.normalized().dot(_attack_direction)>=0.20) and _same_floor(player.global_position) and _line_of_sight(player.global_position):
+		_deal_damage()
+
+func _deal_damage() -> void:
+	if _hit_committed or not is_instance_valid(player):
+		return
+	_hit_committed = true
+	if player.has_method("take_damage"):
+		var amount := float(_attack["damage"]) * clampf(difficulty,0.68,1.55) * (1.0 + float(phase-1)*0.06)
+		player.call("take_damage", amount, global_position)
+
+func _enter_seek() -> void:
+	_release_attack_slot()
+	_parry_remaining = 0.0
+	state = State.SEEK
+	_remaining = 0.0
+	_attack.clear()
+	attack_style = ""
+	_clear_telegraph()
+
+func _enter_recover() -> void:
+	if state != State.ACTIVE:
+		return
+	_release_attack_slot()
+	state = State.RECOVER
+	_remaining = float(_attack.get("recover",0.8))
+	_cooldown = float(_profile["cooldown"])*(0.82 if phase==3 else (0.88 if phase==2 else 1.0)) + _remaining
+	_clear_telegraph()
+
+func _enter_phase_shift() -> void:
+	_cancel_prediction()
+	_release_attack_slot()
+	state = State.PHASE_SHIFT
+	_remaining = 0.85
+	_cooldown = 1.18
+	_attack.clear()
+	attack_style = "phase_shift"
+	_attack_origin = global_position
+	_attack_origin.y = _ground_y(global_position)
+	_hit_committed = true
+	_clear_telegraph()
+
+func _apply_movement(desired: Vector3, delta: float) -> void:
+	var acceleration := 12.0 if state != State.ACTIVE else 34.0
+	var motion := desired + _knockback
+	velocity.x = move_toward(velocity.x,motion.x,delta*acceleration)
+	velocity.z = move_toward(velocity.z,motion.z,delta*acceleration)
+	if is_on_floor():
+		velocity.y = minf(velocity.y,0.0)
+	else:
+		velocity.y -= GRAVITY*delta
+	velocity.y = maxf(velocity.y,-22.0)
+	move_and_slide()
+
+func _wall_avoidance(direction: Vector3) -> Vector3:
+	if not is_inside_tree() or not get_world_3d():
+		return Vector3.ZERO
+	var origin := global_position+Vector3.UP*minf(0.60,float(_profile["height"])*0.42)
+	var span := float(_profile["radius"])+1.1
+	if not _environment_ray(origin,origin+direction*span):
+		return Vector3.ZERO
+	var left := direction.rotated(Vector3.UP,0.92)
+	var right := direction.rotated(Vector3.UP,-0.92)
+	var left_hit := _environment_ray(origin,origin+left*span)
+	var right_hit := _environment_ray(origin,origin+right*span)
+	if not left_hit and right_hit:
+		return left
+	if not right_hit and left_hit:
+		return right
+	return left if _orbit_sign < 0.0 else right
+
+func _environment_ray(a: Vector3, b: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(a,b,ENVIRONMENT,[get_rid()])
+	query.collide_with_areas = false
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func _line_of_sight(target: Vector3) -> bool:
+	if not is_inside_tree() or not get_world_3d():
+		return false
+	var from := global_position+Vector3.UP*clampf(float(_profile["height"])*0.63,0.52,1.75)
+	var to := target+Vector3.UP*0.78
+	return not _environment_ray(from,to)
+
+func _same_floor(target: Vector3) -> bool:
+	return absf(target.y-global_position.y) <= 1.45
+
+func _ground_y(at: Vector3) -> float:
+	if not is_inside_tree() or not get_world_3d():
+		return at.y+0.08
+	var q := PhysicsRayQueryParameters3D.create(at+Vector3.UP*0.8,at-Vector3.UP*3.0,ENVIRONMENT,[get_rid()])
+	q.collide_with_areas = false
+	var result := get_world_3d().direct_space_state.intersect_ray(q)
+	if not result.is_empty():
+		var surface: Vector3 = result["position"]
+		var normal: Vector3 = result["normal"]
+		if normal.y > 0.45:
+			return surface.y+0.075
+	return at.y+0.075
+
+func _horizontal(v: Vector3) -> Vector3:
+	return Vector3(v.x,0.0,v.z)
+
+func _face(direction: Vector3, delta: float) -> void:
+	if direction.length_squared() > 0.001:
+		var goal := atan2(-direction.x,-direction.z)
+		rotation.y = lerp_angle(rotation.y,goal,clampf(delta*float(_profile["turn"]),0.0,1.0))
+
+func _clear_telegraph() -> void:
+	if is_instance_valid(_ring):
+		_ring.hide()
+	if is_instance_valid(_guide):
+		_guide.hide()
+	if is_instance_valid(_cone):
+		_cone.hide()
+	if is_instance_valid(_lane):
+		_lane.hide()
+	if is_instance_valid(_light):
+		_light.hide()
+
+func _update_telegraph() -> void:
+	if not is_instance_valid(_ring):
+		return
+	_light.show()
+	if state == State.PHASE_SHIFT:
+		var wave := 1.5 + (1.0-_remaining/0.85)*3.5
+		_set_ring(_attack_origin,wave,Color("#b5cfff"),0.64)
+		_guide.hide()
+		_light_mat.albedo_color = Color("#b5cfff")
+		return
+	var duration := maxf(0.01,float(_attack["windup"]))
+	var progress := clampf(1.0-_remaining/duration,0.0,1.0)
+	var tone: Color = _profile["telegraph"]
+	var alpha := 0.62 + 0.28*progress
+	var radius := float(_attack["radius"])
+	var center := _attack_origin
+	if attack_style == "pulse":
+		center = _locked_target
+		_set_ring(center,radius,tone,alpha)
+		_show_line(global_position+Vector3.UP*float(_profile["height"])*0.67,center+Vector3.UP*0.1)
+	elif attack_style == "shock":
+		_set_ring(center,radius,tone,alpha)
+		_guide.hide()
+	elif attack_style == "charge":
+		var dash_length := float(_attack.get("speed",9.0))*float(_attack.get("active",0.55))
+		var dash_end := _attack_origin + _attack_direction*dash_length
+		dash_end.y = _ground_y(dash_end)
+		var hit_radius := radius+0.20 # exactly _try_charge_hit
+		_set_ring(dash_end,hit_radius,tone,alpha)
+		_show_ground_area(_lane,hit_radius,dash_length,tone,alpha)
+		_show_line(_attack_origin+Vector3.UP*0.1,dash_end+Vector3.UP*0.1)
+	else:
+		_ring.hide()
+		_show_ground_area(_cone,float(_attack["reach"]),float(_attack["reach"]),tone,alpha)
+		_guide.hide()
+	_light_mat.albedo_color = Color(tone.r,tone.g,tone.b,1.0)
+	_light.scale = Vector3.ONE * (0.8+progress*0.8)
+
+func _show_ground_area(marker: MeshInstance3D,width: float,length: float,color: Color,alpha: float) -> void:
+	marker.global_position = _attack_origin
+	marker.global_rotation = Vector3(0,atan2(-_attack_direction.x,-_attack_direction.z),0)
+	marker.scale = Vector3(width,1.0,length)
+	_area_mat.albedo_color = Color(color.r,color.g,color.b,alpha)
+	_area_mat.emission = color
+	marker.show()
+
+func _set_ring(center: Vector3, radius: float, color: Color, alpha: float) -> void:
+	_ring.global_position = center
+	_ring.scale = Vector3(radius,0.12,radius)
+	_ring_mat.albedo_color = Color(color.r,color.g,color.b,alpha)
+	_ring_mat.emission = color
+	_ring.show()
+
+func _show_line(a: Vector3,b: Vector3) -> void:
+	var segment := b-a
+	var length := segment.length()
+	if length < 0.03:
+		_guide.hide()
+		return
+	var alignment := Basis(Quaternion(Vector3.UP,segment.normalized()))
+	_guide.global_transform = Transform3D(alignment*Basis.from_scale(Vector3(1.0,length,1.0)),a+segment*0.5)
+	_guide.show()
+
+func _show_impact(center: Vector3,radius: float, duration: float) -> void:
+	_impact_center = center
+	_impact_center.y = _ground_y(center)
+	_impact_radius = radius
+	_impact_time = duration
+	_impact.show()
+
+func _update_impact(delta: float) -> void:
+	if _impact_time <= 0.0:
+		_impact.hide()
+		return
+	_impact_time = maxf(0.0,_impact_time-delta)
+	var fade := clampf(_impact_time/0.32,0.0,1.0)
+	_impact.global_position = _impact_center
+	var radius := _impact_radius * lerpf(1.14,0.86,fade)
+	_impact.scale = Vector3(radius,0.16,radius)
+	var tone: Color = _profile["telegraph"]
+	_impact_mat.albedo_color = Color(tone.r,tone.g,tone.b,fade*0.95)
+
+func _update_hurt_feedback(delta: float) -> void:
+	if _hurt_time <= 0.0:
+		_hurt.hide()
+		return
+	_hurt_time = maxf(0.0,_hurt_time-delta)
+	var strength := clampf(_hurt_time/0.20,0.0,1.0)
+	_hurt.global_position = global_position+Vector3.UP*float(_profile["height"])*0.56
+	var radius := float(_profile["radius"])*lerpf(1.8,1.0,strength)
+	_hurt.scale = Vector3(radius,0.16,radius)
+	_hurt_mat.albedo_color = Color(1.0,0.94,0.78,strength)
+	_hurt.visible = strength>0.0
+
+func _update_chrono() -> void:
+	_chrono.visible = slow_remaining>0.0
+	if not _chrono.visible:
+		return
+	var radius := float(_profile["radius"]) + 0.22
+	_chrono.global_position = global_position+Vector3.UP*0.095
+	_chrono.scale = Vector3(radius,0.12,radius)
+	_chrono_mat.albedo_color = Color(0.47,0.84,1.0,0.54+0.12*sin(_elapsed*5.0))
+
+func _update_visual(delta: float) -> void:
+	if not is_instance_valid(_model):
+		return
+	# Actors use imported animation if available; motion here gives readability even
+	# on rigid modular models, while leaving the physics body upright.
+	var run := clampf(_horizontal(velocity).length()/4.0,0.0,1.0)
+	var wave := 0.035*sin(_elapsed*8.0)*run
+	if kind == "patrol":
+		wave += 0.095*sin(_elapsed*3.6)+0.08
+	var squeeze := 1.0
+	var lean := 0.0
+	if state == State.WINDUP:
+		squeeze = 0.95
+		lean = -0.10 if attack_style == "charge" else -0.035
+	elif state == State.ACTIVE and attack_style == "charge":
+		lean = 0.14
+	elif state == State.STAGGER:
+		lean = 0.10*sin(_elapsed*16.0)
+	if _hurt_time>0.0:
+		lean += 0.07 * _hurt_time/0.20
+	_model.position.y = lerpf(_model.position.y,_visual_base_height+wave,clampf(delta*10.0,0.0,1.0))
+	_model.rotation.x = lerpf(_model.rotation.x,lean,clampf(delta*10.0,0.0,1.0))
+	_model.scale.y = lerpf(_model.scale.y,squeeze,clampf(delta*8.0,0.0,1.0))
+
+func take_damage(amount: float, impulse: Vector3 = Vector3.ZERO) -> void:
+	if state == State.DEAD or not _initialized or not is_finite(amount) or amount <= 0.0:
+		return
+	_update_guard(0.0)
+	var scale_factor := _guard_scale(impulse)
+	var actual: float = amount * scale_factor
+	last_damage_applied = minf(health,actual)
+	health = maxf(0.0,health-last_damage_applied)
+	_hurt_time = 0.20
+	if scale_factor<1.0:
+		_guard_flash_time = 0.22
+		_update_guard(0.0)
+	if health <= 0.0:
+		_die()
+		return
+	_observe_zero_hit(impulse)
+	if impulse.is_finite():
+		var limit := 3.0 if is_boss else 6.0
+		_knockback = (_knockback + _horizontal(impulse)*scale_factor).limit_length(limit)
+	# Heavy single attacks can interrupt normal foes; boss stagger is explicit.
+	if not is_boss and amount >= max_health*0.28:
+		stagger(0.28)
+
+## Local slow-time ability. Reapplications extend/retain the strongest slow,
+## never multiply rates or change player, world or physics-clock behavior.
+func apply_slow(seconds: float, factor: float = 0.45) -> void:
+	if state == State.DEAD or not _initialized or not is_finite(seconds) or not is_finite(factor) or seconds <= 0.0 or factor >= 1.0:
+		return
+	slow_remaining = maxf(slow_remaining,clampf(seconds,0.1,8.0))
+	slow_factor = minf(slow_factor,clampf(factor,0.25,0.95))
+	if is_instance_valid(_animation) and not _animation_locked:
+		_animation.speed_scale = _animation_rate * slow_factor
+	_update_chrono()
+
+func stagger(seconds: float) -> void:
+	if state == State.DEAD or state == State.SPAWNING or not _initialized or not is_finite(seconds) or seconds <= 0.0:
+		return
+	if state == State.PHASE_SHIFT:
+		return
+	var duration := clampf(seconds,0.1,0.95 if is_boss else 2.5)
+	var previous_remaining := _remaining if state == State.STAGGER else 0.0
+	_cancel_prediction()
+	_release_attack_slot()
+	state = State.STAGGER
+	_remaining = maxf(previous_remaining,duration)
+	_cooldown = maxf(_cooldown,_remaining+0.45)
+	_attack.clear()
+	attack_style = ""
+	_hit_committed = true
+	_clear_telegraph()
+	_update_guard(0.0)
+
+func _die() -> void:
+	if _death_signaled:
+		return
+	_death_signaled = true
+	_release_attack_slot()
+	state = State.DEAD
+	_cancel_prediction()
+	_update_guard(0.0)
+	health = 0.0
+	velocity = Vector3.ZERO
+	_clear_telegraph()
+	if is_instance_valid(_impact):
+		_impact.hide()
+	if is_instance_valid(_hurt):
+		_hurt.hide()
+	if is_instance_valid(_chrono):
+		_chrono.hide()
+	if is_in_group("enemy"):
+		remove_from_group("enemy")
+	_collider.set_deferred("disabled",true)
+	set_deferred("collision_layer",0)
+	set_deferred("collision_mask",0)
+	set_physics_process(false)
+	# Caller receives exact location and reward before the visual disappears.
+	defeated.emit(self,int(_profile["scrap"]))
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	slow_remaining = 0.0
+	slow_factor = 1.0
+	if _play_animation("Death"):
+		var duration := _animation.get_animation(_animation_clip).length
+		var authored := create_tween()
+		# Keep authored slump visible briefly. The actor already left collision
+		# and the enemy group, and the caller already received the reward.
+		authored.tween_interval(clampf(duration+0.08,0.4,2.0))
+		authored.tween_callback(queue_free)
+	else:
+		var tween := create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(_model,"rotation:z",0.92,0.30).set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(_model,"scale",Vector3.ONE*0.12,0.42).set_trans(Tween.TRANS_QUAD)
+		tween.chain().tween_callback(queue_free)

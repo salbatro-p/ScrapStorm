@@ -1,0 +1,524 @@
+{
+  "scope": "actual glTF binary geometry, rest pivot/clip and material parity. No actual mobile FPS claimed.",
+  "actors": [
+    {
+      "name": "patrol",
+      "near": {
+        "bytes": 415964,
+        "sha256": "5bb05ae8dd57a92925021ac7e0b4ce4235266cf358424f3a0b62ca28ce006aa7",
+        "triangles": 6424,
+        "mesh_nodes": 4,
+        "surfaces": 8,
+        "materials": 2,
+        "images": 1,
+        "min_xyz_m": [
+          -0.9196,
+          0.0106,
+          -0.3739
+        ],
+        "max_xyz_m": [
+          0.9196,
+          1.0822,
+          0.3116
+        ],
+        "uv_degenerate_triangles": 13,
+        "uv_triangles": 6424,
+        "emissive_palette_tiles": [],
+        "joint_count": 5,
+        "clip_channels": {
+          "Idle": 5,
+          "Walk": 4,
+          "Attack": 4,
+          "Stagger": 4,
+          "Death": 4
+        }
+      },
+      "lod1": {
+        "bytes": 162312,
+        "sha256": "e5b088c6ffa441ee5c89e316fe0b85a6c49e5eaf8cc530e45c37e1f664c048fd",
+        "triangles": 1954,
+        "mesh_nodes": 4,
+        "surfaces": 4,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.9196,
+          0.0106,
+          -0.3739
+        ],
+        "max_xyz_m": [
+          0.9169,
+          1.0822,
+          0.3116
+        ],
+        "uv_degenerate_triangles": 0,
+        "uv_triangles": 1954,
+        "emissive_palette_tiles": [
+          0,
+          5
+        ],
+        "joint_count": 5,
+        "clip_channels": {
+          "Idle": 5,
+          "Walk": 4,
+          "Attack": 4,
+          "Stagger": 4,
+          "Death": 4
+        }
+      },
+      "triangle_reduction_percent": 69.58,
+      "surface_reduction_percent": 50.0,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 21,
+      "max_bound_edge_error_m": 0.00268,
+      "height_difference_m": 0.0,
+      "bound_tolerance_m": 0.03751
+    },
+    {
+      "name": "erased",
+      "near": {
+        "bytes": 1495864,
+        "sha256": "9f4736e26a9e9d22818dbeb7aa3344baefae4a092d5dc96c1489787c556c7c9a",
+        "triangles": 25086,
+        "mesh_nodes": 15,
+        "surfaces": 39,
+        "materials": 4,
+        "images": 3,
+        "min_xyz_m": [
+          -0.3599,
+          0.0,
+          -0.2079
+        ],
+        "max_xyz_m": [
+          0.3579,
+          2.0783,
+          0.2768
+        ],
+        "uv_degenerate_triangles": 264,
+        "uv_triangles": 25086,
+        "emissive_palette_tiles": [],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 7,
+          "Attack": 5,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "lod1": {
+        "bytes": 562384,
+        "sha256": "350f3b3a6ba9a38c0c0893c7db573a37e935f82fb571b19ec1a3532d015936bc",
+        "triangles": 7624,
+        "mesh_nodes": 15,
+        "surfaces": 15,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.36,
+          0.0371,
+          -0.2035
+        ],
+        "max_xyz_m": [
+          0.3579,
+          2.0782,
+          0.2735
+        ],
+        "uv_degenerate_triangles": 285,
+        "uv_triangles": 7624,
+        "emissive_palette_tiles": [
+          0,
+          4
+        ],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 7,
+          "Attack": 5,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "triangle_reduction_percent": 69.61,
+      "surface_reduction_percent": 61.54,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 37,
+      "max_bound_edge_error_m": 0.0371,
+      "height_difference_m": 0.03718,
+      "bound_tolerance_m": 0.07274
+    },
+    {
+      "name": "beast",
+      "near": {
+        "bytes": 874200,
+        "sha256": "feeb8d093ada58ede3853f4e8a74471a2607d0ebd18f291a9ff1629cfa0177ed",
+        "triangles": 14672,
+        "mesh_nodes": 16,
+        "surfaces": 22,
+        "materials": 4,
+        "images": 3,
+        "min_xyz_m": [
+          -0.555,
+          0.016,
+          -1.057
+        ],
+        "max_xyz_m": [
+          0.555,
+          1.2917,
+          1.1639
+        ],
+        "uv_degenerate_triangles": 113,
+        "uv_triangles": 14672,
+        "emissive_palette_tiles": [],
+        "joint_count": 17,
+        "clip_channels": {
+          "Idle": 9,
+          "Walk": 9,
+          "Attack": 6,
+          "Stagger": 8,
+          "Death": 8
+        }
+      },
+      "lod1": {
+        "bytes": 362460,
+        "sha256": "e279e1df7dac1cba2b342e2b5d0cf3041c73dc4e0db7d4f9b7217da610f6e8ba",
+        "triangles": 5004,
+        "mesh_nodes": 16,
+        "surfaces": 16,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.555,
+          0.016,
+          -1.0557
+        ],
+        "max_xyz_m": [
+          0.555,
+          1.2914,
+          1.165
+        ],
+        "uv_degenerate_triangles": 132,
+        "uv_triangles": 5004,
+        "emissive_palette_tiles": [
+          0,
+          5
+        ],
+        "joint_count": 17,
+        "clip_channels": {
+          "Idle": 9,
+          "Walk": 9,
+          "Attack": 6,
+          "Stagger": 8,
+          "Death": 8
+        }
+      },
+      "triangle_reduction_percent": 65.89,
+      "surface_reduction_percent": 27.27,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 40,
+      "max_bound_edge_error_m": 0.00138,
+      "height_difference_m": 0.0003,
+      "bound_tolerance_m": 0.04465
+    },
+    {
+      "name": "rust",
+      "near": {
+        "bytes": 1733128,
+        "sha256": "542b2c395db1048901eaf32b2e494d9449ebed7af396cc6210fce4720f7edcca",
+        "triangles": 28972,
+        "mesh_nodes": 15,
+        "surfaces": 28,
+        "materials": 4,
+        "images": 2,
+        "min_xyz_m": [
+          -0.8118,
+          0.0,
+          -0.4216
+        ],
+        "max_xyz_m": [
+          0.8118,
+          2.8779,
+          0.4698
+        ],
+        "uv_degenerate_triangles": 179,
+        "uv_triangles": 28972,
+        "emissive_palette_tiles": [],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 8,
+          "Attack": 6,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "lod1": {
+        "bytes": 680592,
+        "sha256": "bf43b809e0ad6c2d374249a797efb42670777be23b43d60132fffd4d2cac5336",
+        "triangles": 8722,
+        "mesh_nodes": 15,
+        "surfaces": 15,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.8116,
+          0.0,
+          -0.4216
+        ],
+        "max_xyz_m": [
+          0.8116,
+          2.8779,
+          0.4234
+        ],
+        "uv_degenerate_triangles": 206,
+        "uv_triangles": 8722,
+        "emissive_palette_tiles": [
+          0,
+          5
+        ],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 8,
+          "Attack": 6,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "triangle_reduction_percent": 69.9,
+      "surface_reduction_percent": 46.43,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 39,
+      "max_bound_edge_error_m": 0.04648,
+      "height_difference_m": 0.0,
+      "bound_tolerance_m": 0.10073
+    },
+    {
+      "name": "silence",
+      "near": {
+        "bytes": 1211184,
+        "sha256": "4890ec0dbc5111171e110754fd38bea1827909f63aa52c9399cfb21367be94d8",
+        "triangles": 19928,
+        "mesh_nodes": 15,
+        "surfaces": 39,
+        "materials": 4,
+        "images": 3,
+        "min_xyz_m": [
+          -0.5597,
+          0.0,
+          -0.2214
+        ],
+        "max_xyz_m": [
+          0.5597,
+          2.5124,
+          0.3161
+        ],
+        "uv_degenerate_triangles": 143,
+        "uv_triangles": 19928,
+        "emissive_palette_tiles": [],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 8,
+          "Attack": 6,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "lod1": {
+        "bytes": 488772,
+        "sha256": "1c82c35eb90ebeea9b6ab10cba8c2ec470ac33eb7a3b76e529e6a5b10388566f",
+        "triangles": 6532,
+        "mesh_nodes": 15,
+        "surfaces": 15,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.5597,
+          0.0459,
+          -0.2214
+        ],
+        "max_xyz_m": [
+          0.5553,
+          2.513,
+          0.3161
+        ],
+        "uv_degenerate_triangles": 294,
+        "uv_triangles": 6532,
+        "emissive_palette_tiles": [
+          0,
+          3
+        ],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 8,
+          "Attack": 6,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "triangle_reduction_percent": 67.22,
+      "surface_reduction_percent": 61.54,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 39,
+      "max_bound_edge_error_m": 0.04585,
+      "height_difference_m": 0.04526,
+      "bound_tolerance_m": 0.08793
+    },
+    {
+      "name": "zero",
+      "near": {
+        "bytes": 1720364,
+        "sha256": "9ec40b13f703bbbb4dab579897c01ee539db77ccf2fca884af1aab590453869e",
+        "triangles": 29028,
+        "mesh_nodes": 15,
+        "surfaces": 31,
+        "materials": 6,
+        "images": 3,
+        "min_xyz_m": [
+          -0.9247,
+          0.0,
+          -0.3853
+        ],
+        "max_xyz_m": [
+          0.77,
+          3.1042,
+          0.5713
+        ],
+        "uv_degenerate_triangles": 169,
+        "uv_triangles": 29028,
+        "emissive_palette_tiles": [],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 7,
+          "Attack": 5,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "lod1": {
+        "bytes": 617044,
+        "sha256": "07c8ff108d470152389c4f3ec16109cf974039eba9cf198df5f7d6c8d916b353",
+        "triangles": 8012,
+        "mesh_nodes": 15,
+        "surfaces": 15,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.9249,
+          0.0,
+          -0.3853
+        ],
+        "max_xyz_m": [
+          0.7694,
+          3.1044,
+          0.5703
+        ],
+        "uv_degenerate_triangles": 190,
+        "uv_triangles": 8012,
+        "emissive_palette_tiles": [
+          0,
+          4,
+          5
+        ],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 7,
+          "Attack": 5,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "triangle_reduction_percent": 72.4,
+      "surface_reduction_percent": 51.61,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 37,
+      "max_bound_edge_error_m": 0.00097,
+      "height_difference_m": 0.00023,
+      "bound_tolerance_m": 0.10865
+    },
+    {
+      "name": "captain",
+      "near": {
+        "bytes": 1491732,
+        "sha256": "a235b61bb80826e1fdb8e37e6bbb6ad984d9d0b85f07729e2a916fc7e16d7ee0",
+        "triangles": 23804,
+        "mesh_nodes": 15,
+        "surfaces": 30,
+        "materials": 5,
+        "images": 3,
+        "min_xyz_m": [
+          -0.9352,
+          0.0,
+          -0.3878
+        ],
+        "max_xyz_m": [
+          0.9352,
+          3.3345,
+          0.7615
+        ],
+        "uv_degenerate_triangles": 215,
+        "uv_triangles": 23804,
+        "emissive_palette_tiles": [],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 8,
+          "Attack": 5,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "lod1": {
+        "bytes": 586732,
+        "sha256": "9a83b6807e1947dfe0de25b310d51ce6e3098703fc9fa4a9e6a6c4a96e1998c4",
+        "triangles": 7546,
+        "mesh_nodes": 15,
+        "surfaces": 15,
+        "materials": 1,
+        "images": 1,
+        "min_xyz_m": [
+          -0.9354,
+          0.0,
+          -0.3878
+        ],
+        "max_xyz_m": [
+          0.9354,
+          3.3347,
+          0.756
+        ],
+        "uv_degenerate_triangles": 205,
+        "uv_triangles": 7546,
+        "emissive_palette_tiles": [
+          0,
+          2
+        ],
+        "joint_count": 15,
+        "clip_channels": {
+          "Idle": 8,
+          "Attack": 5,
+          "Stagger": 8,
+          "Death": 8,
+          "Walk": 9
+        }
+      },
+      "triangle_reduction_percent": 68.3,
+      "surface_reduction_percent": 50.0,
+      "max_joint_error": 0.0,
+      "max_clip_value_error": 0.0,
+      "identical_clip_channels": 38,
+      "max_bound_edge_error_m": 0.00556,
+      "height_difference_m": 0.00023,
+      "bound_tolerance_m": 0.11671
+    }
+  ]
+}

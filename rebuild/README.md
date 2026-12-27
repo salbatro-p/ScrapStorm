@@ -1,0 +1,21 @@
+# ScrapStorm: The Last Spark — v20 rebuild candidate
+
+This is the new Godot 4.8 Compatibility project, staged beside the original v19 Android source. The original app and save data are preserved; this independent QA package uses com.scrapstorm.rebuild.qa. Do not replace the official main project or publish this build before the owner accepts the gameplay and device gate.
+
+## Open and run
+1. Install Godot 4.8 with Android/Web export templates if building exports.
+2. Open `game/project.godot`, allow the initial asset import, then Run Project.
+3. FPP is default. Use the perspective button or V to toggle a smoothly animated third-person camera. Desktop WASD/mouse and mobile joystick/look drag are supported.
+4. Start New Story, skip or watch the opening, then follow the chapter briefing. English and Arabic settings are available. All play is offline.
+
+## Reproducible verification
+From this directory: `godot --headless --editor --path game --import`. Use distinct XDG_DATA_HOME directories for each test to isolate saves. Run `godot --headless --path game --script res://tests/camera_gate.gd`, and repeat with campaign_gate.gd, campaign_playthrough.gd, mechanics_gate.gd, integration_gate.gd, lod_gate.gd and stability_gate.gd. See docs and tests for the specialized asset and interface gates.
+
+Android export: configure your own local Android SDK, JDK and signing identity in Godot. Export the Android QA preset; debug-signed APKs are for evaluation. The private signing key is intentionally not included. No credentials or personal files are included. Browser screenshots are from actual Godot WebGL and are not evidence of Android GPU performance.
+
+## Asset provenance
+- Original geometry, PBR materials, character animation, shaders, title art, interface artwork and non-musical sound effects produced for this rebuild with included source/generators. Refer to docs/characters.md and docs/environment.md. GLBs include textures; initial Godot import generates derived texture sidecars.
+- Fonts: Jost and Noto Sans Arabic, distributed under SIL Open Font License with corresponding notices in game/assets/ui/fonts. No externally sourced game music is embedded.
+- Legacy v19 assets and code are retained at the previous project location, not reused as new runtime geometry.
+
+The QA APK is a sizable playable stylized rebuild, not a certification of AAA or a production release. Human enjoyment, long-duration thermal performance, hardware diversity and independent full campaign evaluation require additional validation.

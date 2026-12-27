@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+  <linearGradient id="shade" x1="0" x2="1"><stop stop-color="#080d13" stop-opacity=".99"/><stop offset=".42" stop-color="#0b141a" stop-opacity=".94"/><stop offset=".74" stop-color="#0b1b22" stop-opacity=".28"/><stop offset="1" stop-color="#071014" stop-opacity=".63"/></linearGradient>
+  <radialGradient id="glow" cx=".71" cy=".39" r=".48"><stop stop-color="#bb6b3e" stop-opacity=".2"/><stop offset=".47" stop-color="#397b76" stop-opacity=".08"/><stop offset="1" stop-color="#0a1319" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" stroke="#9fb6b6" stroke-width="1" opacity=".09" fill="none"/><circle cx="0" cy="0" r="1.5" fill="#93b1ae" opacity=".14"/></pattern>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#081014" stop-opacity=".2"/><stop offset=".35" stop-color="#081014" stop-opacity="0"/><stop offset="1" stop-color="#081014" stop-opacity=".7"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#shade)"/>
+<rect width="1280" height="720" fill="url(#glow)"/>
+<rect width="1280" height="720" fill="url(#grid)"/>
+<rect width="1280" height="720" fill="url(#edge)"/>
+<g fill="none" stroke="#b8b9a3" opacity=".16" stroke-width="1">
+<circle cx="955" cy="307" r="223"/><circle cx="955" cy="307" r="249" stroke-dasharray="2 13"/><circle cx="955" cy="307" r="196" stroke-dasharray="25 7 2 7"/>
+<path d="M955 43V571 M691 307h528 M782 134 1128 480M1128 134 782 480"/>
+<path d="M1280 112h-106l-44 44M1280 505h-140l-43-43M610 104h125l37 36M643 529h140l42-42"/>
+</g>
+<g fill="none" stroke="#d39b5d" stroke-width="2" opacity=".58">
+<path d="M725 42h60M725 42v29M1207 42h45v29M1207 682h45v-29M725 682h60M725 682v-29"/>
+<path d="M955 62v12M955 540v12M710 307h12M1188 307h12"/>
+</g>
+<path d="M536 23v653" stroke="#c6a477" opacity=".24"/>
+<path d="M12 30H12V690" stroke="#dc9e56" opacity=".65" stroke-width="3"/>
+<path d="M23 54V666M30 23H1250M30 697H1250" stroke="#88a49d" opacity=".125"/>
+</svg>

@@ -1,0 +1,275 @@
+{
+  "source": "Original Blender-generated geometry; validation of actual binary glTF payload",
+  "actors": [
+    {
+      "name": "hero",
+      "sha256": "b464b4aed83170ba4f6abd589537978010c24966f0a409da75b479ccca0954c2",
+      "bytes": 1577420,
+      "triangles": 27064,
+      "mesh_instances": 15,
+      "draw_surfaces": 39,
+      "materials": 4,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.4042,
+        0.0,
+        -0.227
+      ],
+      "maximum_xyz_m": [
+        0.4056,
+        1.805,
+        0.287
+      ],
+      "animation_channels": {
+        "Idle": 8,
+        "Attack": 5,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    },
+    {
+      "name": "nora",
+      "sha256": "226e9a7f5ff077e0e99155c20ffdff0853102d212d890085fb12c961f7a3f374",
+      "bytes": 1232128,
+      "triangles": 25990,
+      "mesh_instances": 15,
+      "draw_surfaces": 27,
+      "materials": 5,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.2665,
+        0.0,
+        -0.156
+      ],
+      "maximum_xyz_m": [
+        0.2702,
+        1.6759,
+        0.212
+      ],
+      "animation_channels": {
+        "Idle": 8,
+        "Attack": 6,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    },
+    {
+      "name": "zez",
+      "sha256": "5317bfa33ebd89503be8928d92350f5780081a1a715d5355e9fefe8b964192f4",
+      "bytes": 450904,
+      "triangles": 7344,
+      "mesh_instances": 4,
+      "draw_surfaces": 11,
+      "materials": 3,
+      "embedded_images": 2,
+      "minimum_xyz_m": [
+        -0.4845,
+        0.007,
+        -0.246
+      ],
+      "maximum_xyz_m": [
+        0.4845,
+        0.712,
+        0.205
+      ],
+      "animation_channels": {
+        "Idle": 5,
+        "Walk": 4,
+        "Attack": 4,
+        "Stagger": 4,
+        "Death": 4
+      }
+    },
+    {
+      "name": "patrol",
+      "sha256": "5bb05ae8dd57a92925021ac7e0b4ce4235266cf358424f3a0b62ca28ce006aa7",
+      "bytes": 415964,
+      "triangles": 6424,
+      "mesh_instances": 4,
+      "draw_surfaces": 8,
+      "materials": 2,
+      "embedded_images": 1,
+      "minimum_xyz_m": [
+        -0.9196,
+        0.0106,
+        -0.3739
+      ],
+      "maximum_xyz_m": [
+        0.9196,
+        1.0822,
+        0.3116
+      ],
+      "animation_channels": {
+        "Idle": 5,
+        "Walk": 4,
+        "Attack": 4,
+        "Stagger": 4,
+        "Death": 4
+      }
+    },
+    {
+      "name": "erased",
+      "sha256": "9f4736e26a9e9d22818dbeb7aa3344baefae4a092d5dc96c1489787c556c7c9a",
+      "bytes": 1495864,
+      "triangles": 25086,
+      "mesh_instances": 15,
+      "draw_surfaces": 39,
+      "materials": 4,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.3599,
+        0.0,
+        -0.2079
+      ],
+      "maximum_xyz_m": [
+        0.3579,
+        2.0783,
+        0.2768
+      ],
+      "animation_channels": {
+        "Idle": 7,
+        "Attack": 5,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    },
+    {
+      "name": "beast",
+      "sha256": "feeb8d093ada58ede3853f4e8a74471a2607d0ebd18f291a9ff1629cfa0177ed",
+      "bytes": 874200,
+      "triangles": 14672,
+      "mesh_instances": 16,
+      "draw_surfaces": 22,
+      "materials": 4,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.555,
+        0.016,
+        -1.057
+      ],
+      "maximum_xyz_m": [
+        0.555,
+        1.2917,
+        1.1639
+      ],
+      "animation_channels": {
+        "Idle": 9,
+        "Walk": 9,
+        "Attack": 6,
+        "Stagger": 8,
+        "Death": 8
+      }
+    },
+    {
+      "name": "rust",
+      "sha256": "542b2c395db1048901eaf32b2e494d9449ebed7af396cc6210fce4720f7edcca",
+      "bytes": 1733128,
+      "triangles": 28972,
+      "mesh_instances": 15,
+      "draw_surfaces": 28,
+      "materials": 4,
+      "embedded_images": 2,
+      "minimum_xyz_m": [
+        -0.8118,
+        0.0,
+        -0.4216
+      ],
+      "maximum_xyz_m": [
+        0.8118,
+        2.8779,
+        0.4698
+      ],
+      "animation_channels": {
+        "Idle": 8,
+        "Attack": 6,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    },
+    {
+      "name": "silence",
+      "sha256": "4890ec0dbc5111171e110754fd38bea1827909f63aa52c9399cfb21367be94d8",
+      "bytes": 1211184,
+      "triangles": 19928,
+      "mesh_instances": 15,
+      "draw_surfaces": 39,
+      "materials": 4,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.5597,
+        0.0,
+        -0.2214
+      ],
+      "maximum_xyz_m": [
+        0.5597,
+        2.5124,
+        0.3161
+      ],
+      "animation_channels": {
+        "Idle": 8,
+        "Attack": 6,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    },
+    {
+      "name": "zero",
+      "sha256": "9ec40b13f703bbbb4dab579897c01ee539db77ccf2fca884af1aab590453869e",
+      "bytes": 1720364,
+      "triangles": 29028,
+      "mesh_instances": 15,
+      "draw_surfaces": 31,
+      "materials": 6,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.9247,
+        0.0,
+        -0.3853
+      ],
+      "maximum_xyz_m": [
+        0.77,
+        3.1042,
+        0.5713
+      ],
+      "animation_channels": {
+        "Idle": 7,
+        "Attack": 5,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    },
+    {
+      "name": "captain",
+      "sha256": "a235b61bb80826e1fdb8e37e6bbb6ad984d9d0b85f07729e2a916fc7e16d7ee0",
+      "bytes": 1491732,
+      "triangles": 23804,
+      "mesh_instances": 15,
+      "draw_surfaces": 30,
+      "materials": 5,
+      "embedded_images": 3,
+      "minimum_xyz_m": [
+        -0.9352,
+        0.0,
+        -0.3878
+      ],
+      "maximum_xyz_m": [
+        0.9352,
+        3.3345,
+        0.7615
+      ],
+      "animation_channels": {
+        "Idle": 8,
+        "Attack": 5,
+        "Stagger": 8,
+        "Death": 8,
+        "Walk": 9
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "scope": "matched alpha masks from actual Blender-imported GLBs at 12 m; no geometry scaling, camera positions identical for each pair; image crop only, not Godot FPS.",
+  "views": [
+    {
+      "actor": "patrol",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 3635,
+      "lod1_mask_pixels": 3618,
+      "iou": 0.99423,
+      "area_ratio": 0.99532,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 20.086
+    },
+    {
+      "actor": "patrol",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 1931,
+      "lod1_mask_pixels": 1910,
+      "iou": 0.98912,
+      "area_ratio": 0.98912,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 18.638
+    },
+    {
+      "actor": "erased",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 3024,
+      "lod1_mask_pixels": 2939,
+      "iou": 0.96994,
+      "area_ratio": 0.97189,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 12.166
+    },
+    {
+      "actor": "erased",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 2040,
+      "lod1_mask_pixels": 1971,
+      "iou": 0.96618,
+      "area_ratio": 0.96618,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 11.041
+    },
+    {
+      "actor": "beast",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 4121,
+      "lod1_mask_pixels": 4073,
+      "iou": 0.98835,
+      "area_ratio": 0.98835,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 17.182
+    },
+    {
+      "actor": "beast",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 5187,
+      "lod1_mask_pixels": 5136,
+      "iou": 0.9894,
+      "area_ratio": 0.99017,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 16.173
+    },
+    {
+      "actor": "rust",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 9457,
+      "lod1_mask_pixels": 9384,
+      "iou": 0.99207,
+      "area_ratio": 0.99228,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 20.176
+    },
+    {
+      "actor": "rust",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 6076,
+      "lod1_mask_pixels": 6012,
+      "iou": 0.98848,
+      "area_ratio": 0.98947,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 16.009
+    },
+    {
+      "actor": "silence",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 4929,
+      "lod1_mask_pixels": 4800,
+      "iou": 0.96784,
+      "area_ratio": 0.97383,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 10.306
+    },
+    {
+      "actor": "silence",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 3397,
+      "lod1_mask_pixels": 3299,
+      "iou": 0.96825,
+      "area_ratio": 0.97115,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 9.439
+    },
+    {
+      "actor": "zero",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 10129,
+      "lod1_mask_pixels": 10051,
+      "iou": 0.99053,
+      "area_ratio": 0.9923,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 19.582
+    },
+    {
+      "actor": "zero",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 6799,
+      "lod1_mask_pixels": 6735,
+      "iou": 0.98942,
+      "area_ratio": 0.99059,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 14.287
+    },
+    {
+      "actor": "captain",
+      "view": "front",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 12656,
+      "lod1_mask_pixels": 12565,
+      "iou": 0.99249,
+      "area_ratio": 0.99281,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 19.284
+    },
+    {
+      "actor": "captain",
+      "view": "side",
+      "camera_distance_m": 12,
+      "resolution": [
+        960,
+        540
+      ],
+      "near_mask_pixels": 8686,
+      "lod1_mask_pixels": 8610,
+      "iou": 0.98965,
+      "area_ratio": 0.99125,
+      "mean_rgb_abs_difference_on_mask_overlap_0_to_255": 12.456
+    }
+  ]
+}

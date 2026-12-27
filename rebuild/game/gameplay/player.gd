@@ -1,0 +1,247 @@
+extends CharacterBody3D
+signal hurt(amount:float)
+signal downed
+signal perspective_changed(mode:String)
+const HERO_PATH:="res://assets/characters/hero.glb"
+const WALK:=5.3
+const RUN:=8.0
+var health:=100.0
+var max_health:=100.0
+var energy:=100.0
+var max_energy:=100.0
+var energy_recovery:=11.0
+var active:=false
+var camera_mode:="fpp"
+var camera_blend:=0.0
+var camera_transition:=1.0
+var camera_from:=0.0
+var camera_target:=0.0
+const CAMERA_TRANSITION_SECONDS:=0.38
+var input_lock:=false
+var look_multiplier:=1.0
+var touch_move:=Vector2.ZERO
+var touch_sprint:=false
+var shield_left:=0.0
+var invincible_left:=0.0
+var yaw:=0.0
+var pitch:=-0.10
+var camera:Camera3D
+var camera_pivot:Node3D
+var spring:SpringArm3D
+var avatar:Node3D
+var first_person_gear:Node3D
+var lamp:SpotLight3D
+var gear_base:=Vector3(0.26,-0.20,-0.48)
+var gear_animation:AnimationPlayer
+var gear_authored:=false
+var animation:AnimationPlayer
+var attack_motion:=0.0
+var impulse:=Vector3.ZERO
+var _moving:=false
+var footsteps:=0.0
+var audio:AudioStreamPlayer3D
+
+func _ready()->void:
+ collision_layer=2
+ collision_mask=1|4
+ floor_snap_length=0.35
+ floor_max_angle=deg_to_rad(50)
+ safe_margin=0.025
+ var collider:=CollisionShape3D.new()
+ var capsule:=CapsuleShape3D.new()
+ capsule.radius=0.38; capsule.height=1.75
+ collider.position.y=0.875; collider.shape=capsule; add_child(collider)
+ avatar=Node3D.new(); avatar.name="Avatar"; add_child(avatar)
+ if ResourceLoader.exists(HERO_PATH):
+  var scene:Variant=load(HERO_PATH)
+  if scene is PackedScene:
+   var body:Node=scene.instantiate(); avatar.add_child(body)
+   animation=_find_animation(body)
+   if animation:
+    for clip:String in animation.get_animation_list():
+     var lower:=clip.to_lower()
+     if lower.ends_with("walk") or lower.ends_with("idle") or lower.ends_with("run"):animation.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
+ else:
+  # QA-only visible geometry, rejected by final asset gate.
+  var fallback:=MeshInstance3D.new(); var mesh:=CapsuleMesh.new(); mesh.height=1.8;mesh.radius=0.36
+  fallback.mesh=mesh;fallback.position.y=0.9;avatar.add_child(fallback)
+ camera_pivot=Node3D.new(); camera_pivot.name="CameraPivot"; camera_pivot.position=Vector3(0,1.53,0);add_child(camera_pivot)
+ spring=SpringArm3D.new();spring.name="CollisionArm";spring.collision_mask=1; spring.spring_length=4.3;spring.margin=0.15
+ var shape:=SphereShape3D.new();shape.radius=0.17;spring.shape=shape;camera_pivot.add_child(spring)
+ spring.add_excluded_object(get_rid())
+ camera=Camera3D.new(); camera.fov=72;camera.near=0.08;camera.far=160;camera.current=true;spring.add_child(camera)
+ lamp=SpotLight3D.new();lamp.name="WristSignalLamp";lamp.light_color=Color("#a6e1ee");lamp.light_energy=1.9;lamp.spot_range=14.0;lamp.spot_angle=22;lamp.spot_angle_attenuation=1.6;lamp.shadow_enabled=false;camera.add_child(lamp);lamp.position=Vector3(0.22,0.06,0);lamp.visible=false
+ first_person_gear=Node3D.new(); first_person_gear.name="SparkGauntlet";camera.add_child(first_person_gear); first_person_gear.position=gear_base
+ var gear_path:="res://assets/characters/hero_gauntlet.glb"
+ if ResourceLoader.exists(gear_path,"PackedScene"):
+  var pack:=load(gear_path) as PackedScene
+  if pack:
+   var arm:=pack.instantiate()
+   if arm is Node3D:
+    first_person_gear.add_child(arm);gear_animation=_find_animation(arm);gear_authored=true
+    first_person_gear.rotation=Vector3(0.07,0.14,0)
+    if gear_animation:
+     for clip in gear_animation.get_animation_list():
+      if str(clip).to_lower().ends_with("idle"):gear_animation.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
+     gear_animation.animation_finished.connect(func(_clip:StringName):_play_gear("Idle"))
+     _play_gear("Idle")
+   else:arm.free()
+ if not gear_authored:
+  # Isolated QA fallback; not an accepted production asset.
+  gear_base=Vector3(0.43,-0.33,-0.72);first_person_gear.position=gear_base;_make_gear()
+ audio=AudioStreamPlayer3D.new();audio.max_distance=15;add_child(audio)
+ set_perspective(camera_mode)
+
+func _find_animation(n:Node)->AnimationPlayer:
+ if n is AnimationPlayer: return n
+ for c in n.get_children():
+  var found:=_find_animation(c)
+  if found: return found
+ return null
+
+func _gear_mesh(mesh:Mesh,pos:Vector3,scale_:Vector3,color:Color,metal:float=0.4,emission:Color=Color.BLACK)->MeshInstance3D:
+ var item:=MeshInstance3D.new();item.mesh=mesh;item.position=pos;item.scale=scale_
+ var m:=StandardMaterial3D.new();m.albedo_color=color;m.metallic=metal;m.roughness=0.5
+ if emission!=Color.BLACK: m.emission_enabled=true;m.emission=emission;m.emission_energy_multiplier=1.7
+ item.material_override=m;first_person_gear.add_child(item);return item
+
+func _make_gear()->void:
+ var base:=CylinderMesh.new();base.top_radius=0.16;base.bottom_radius=0.12;base.height=0.62;base.radial_segments=12
+ var a:=_gear_mesh(base,Vector3(0,-0.045,0.04),Vector3.ONE,Color("#27363f"),0.84);a.rotation.x=PI/2
+ var plate:=BoxMesh.new();plate.size=Vector3(0.30,0.13,0.29)
+ var p:=_gear_mesh(plate,Vector3(0,0.07,-0.02),Vector3.ONE,Color("#b17c52"));p.rotation.z=0.07
+ var lens:=SphereMesh.new();lens.radius=0.15;lens.height=0.3;lens.radial_segments=16;lens.rings=8
+ _gear_mesh(lens,Vector3(0,0,-0.31),Vector3(0.78,0.8,0.4),Color("#f6b75f"),0.2,Color("#d57d24"))
+ for i in range(3):
+  var ring:=TorusMesh.new();ring.inner_radius=0.12;ring.outer_radius=0.16;ring.rings=12;ring.ring_segments=8
+  var v:=_gear_mesh(ring,Vector3(0,-0.02,-0.22+0.14*i),Vector3.ONE,Color("#476773"),0.6);v.rotation.x=PI/2
+ for i in [-1,1]:
+  var strip:=BoxMesh.new();strip.size=Vector3(0.026,0.03,0.24)
+  _gear_mesh(strip,Vector3(0.09*i,0.115,0.015),Vector3.ONE,Color("#f0cc85"),0.0,Color("#e7a33e"))
+
+func set_perspective(mode:String)->void:
+ var desired:="fpp" if mode=="fpp" else "tpp"
+ var target:=0.0 if desired=="fpp" else 1.0
+ if desired==camera_mode and is_equal_approx(camera_target,target) and camera_transition<1.0:return
+ camera_mode=desired
+ camera_from=camera_blend
+ camera_target=target
+ if camera==null:return
+ if active and absf(camera_from-camera_target)>0.001:
+  camera_transition=0.0
+ else:
+  camera_transition=1.0
+  camera_blend=camera_target
+  _camera_geometry()
+ perspective_changed.emit(camera_mode)
+
+func _camera_geometry()->void:
+ if camera==null:return
+ spring.spring_length=3.65*camera_blend
+ camera_pivot.position=Vector3(0,1.62,0).lerp(Vector3(0.38,1.72,0),camera_blend)
+ camera.fov=lerpf(78.0,68.0,camera_blend)
+ # The physical spring arm may compress against scenery. Avoid rendering the
+ # hero from inside its mesh even if the requested perspective is third person.
+ var actual_distance:=spring.get_hit_length()
+ var hero_clear:=actual_distance>0.82 or (not active and camera_blend>0.99)
+ avatar.visible=camera_blend>0.32 and hero_clear
+ first_person_gear.visible=camera_blend<0.25
+ first_person_gear.scale=Vector3.ONE*clampf(1.0-smoothstep(0.0,0.25,camera_blend),0.05,1.0)
+ if camera_blend<0.001:camera.position.y=0.045
+ else:camera.position.y=0.0
+
+func _update_camera(dt:float)->void:
+ if camera_transition<1.0:
+  camera_transition=minf(1.0,camera_transition+dt/CAMERA_TRANSITION_SECONDS)
+  var ease:=smoothstep(0.0,1.0,camera_transition)
+  camera_blend=lerpf(camera_from,camera_target,ease)
+ _camera_geometry()
+
+func look(delta:Vector2)->void:
+ if not active or input_lock:return
+ yaw=wrapf(yaw-delta.x*0.003*look_multiplier,-PI,PI)
+ pitch=clampf(pitch-delta.y*0.003*look_multiplier,-1.1,0.85)
+ rotation.y=yaw; camera_pivot.rotation.x=pitch
+
+func restore_stats(armor_level:int,fill:bool=true,battery_level:int=0)->void:
+ max_health=100.0+20*armor_level
+ max_energy=100.0+15.0*battery_level;energy_recovery=11.0+1.2*battery_level
+ if fill: health=max_health;energy=max_energy
+ else: health=minf(health,max_health);energy=minf(energy,max_energy)
+
+func pay_energy(cost:float)->bool:
+ if energy+0.001<cost:return false
+ energy=clampf(energy-cost,0.0,max_energy);return true
+
+func give_shield(duration:float)->void:
+ shield_left=maxf(shield_left,duration)
+
+func take_damage(amount:float,source:Vector3)->void:
+ if not active or health<=0 or invincible_left>0:return
+ var actual:=maxf(amount,0.0)
+ if shield_left>0: actual*=0.2
+ if actual<=0:return
+ health=maxf(health-actual,0.0);invincible_left=0.3
+ hurt.emit(actual)
+ var push:=global_position-source;push.y=0
+ if push.length_squared()>0.01:impulse+=push.normalized()*1.3
+ if health<=0:
+  active=false;downed.emit()
+
+func _play_gear(wanted:String)->void:
+ if not gear_animation:return
+ for clip in gear_animation.get_animation_list():
+  if str(clip).to_lower().ends_with(wanted.to_lower()):
+   if gear_animation.current_animation!=clip or not gear_animation.is_playing():gear_animation.play(clip,0.03)
+   return
+
+func animate_attack(kind:String="arc")->void:
+ attack_motion=0.18
+ if animation: _play_clip(["Attack","attack","Hit"])
+ if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse"}.get(kind,"Strike"))
+
+func _play_clip(names:Array)->bool:
+ if not animation:return false
+ for name_:String in animation.get_animation_list():
+  for wanted:String in names:
+   if name_.to_lower().ends_with(wanted.to_lower()):
+    if animation.current_animation!=name_: animation.play(name_,0.15)
+    return true
+ return false
+
+func _physics_process(dt:float)->void:
+ if not active:
+  velocity=Vector3.ZERO;return
+ _update_camera(dt)
+ energy=minf(max_energy,energy+energy_recovery*dt)
+ shield_left=maxf(0.0,shield_left-dt); invincible_left=maxf(0.0,invincible_left-dt)
+ var input:=Vector2.ZERO
+ if not input_lock:
+  input=Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))+touch_move
+ input=input.limit_length(1.0)
+ var sprint:bool=Input.is_physical_key_pressed(KEY_SHIFT) or touch_sprint
+ var target:=global_transform.basis*Vector3(input.x,0,input.y)*(RUN if sprint else WALK)
+ var rate:float=20.0 if input.length()>0.02 else 28.0
+ velocity.x=move_toward(velocity.x,target.x,dt*rate);velocity.z=move_toward(velocity.z,target.z,dt*rate)
+ velocity.y=0.0 if is_on_floor() else maxf(-25.0,velocity.y-22.0*dt)
+ if impulse.length_squared()>0.01:
+  velocity.x+=impulse.x;velocity.z+=impulse.z;impulse=impulse.move_toward(Vector3.ZERO,dt*15)
+ move_and_slide()
+ var moving:=input.length()>0.1
+ if attack_motion>0:
+  attack_motion=maxf(0.0,attack_motion-dt)
+ elif moving:
+  _play_clip(["Run" if sprint else "Walk","Walk","Idle"])
+ else:
+  _play_clip(["Idle"])
+ if first_person_gear.visible:
+  footsteps+=dt*8.0*input.length()
+  var retract:=0.0
+  var from:Vector3=camera.global_position;var direction:Vector3=-camera.global_basis.z
+  var query:=PhysicsRayQueryParameters3D.create(from,from+direction*0.85,1,[get_rid()])
+  var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+  if not hit.is_empty():retract=clampf(0.85-from.distance_to(hit.position),0.0,0.38)
+  first_person_gear.position=gear_base+Vector3(sin(footsteps)*0.012,-retract*0.38+absf(cos(footsteps))*0.010,attack_motion*0.25+retract)
+  first_person_gear.rotation.x=(0.07 if gear_authored else 0.0)-attack_motion*0.65
+  first_person_gear.rotation.y=0.14 if gear_authored else 0.0
+ _moving=moving

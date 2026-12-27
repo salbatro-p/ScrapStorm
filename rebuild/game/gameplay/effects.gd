@@ -1,0 +1,156 @@
+extends Node3D
+## Original, budgeted visual feedback. No external assets.
+var debris:Array[RigidBody3D]=[]
+var scraps:Array[Node3D]=[]
+var fx_count:int=0
+var rng:=RandomNumberGenerator.new()
+var mats:Dictionary={}
+var audio_players:Dictionary={}
+
+func _ready()->void:
+ rng.seed=0x5A4C
+
+func mat(color:Color,glow:bool=false)->StandardMaterial3D:
+ var key:=str(color)+str(glow)
+ if mats.has(key):return mats[key]
+ var m:=StandardMaterial3D.new();m.albedo_color=color;m.metallic=0.55 if not glow else 0.1;m.roughness=0.64
+ if glow:
+  m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;m.emission_enabled=true;m.emission=color;m.emission_energy_multiplier=1.8
+ mats[key]=m;return m
+
+func piece(mesh:Mesh,position_:Vector3,color:Color,glow:bool,node:Node3D=null)->MeshInstance3D:
+ var x:=MeshInstance3D.new();x.mesh=mesh;x.material_override=mat(color,glow);(self if node==null else node).add_child(x);x.global_position=position_
+ return x
+
+func beam(a:Vector3,b:Vector3,radius:float,color:Color,duration:float=0.24)->void:
+ if a.distance_squared_to(b)<0.01 or fx_count>28:return
+ var root:=Node3D.new();add_child(root);root.global_position=a;root.look_at(b,Vector3.FORWARD if absf(a.direction_to(b).dot(Vector3.UP))>0.95 else Vector3.UP)
+ var length:float=a.distance_to(b)
+ var mesh:=CylinderMesh.new();mesh.top_radius=radius;mesh.bottom_radius=radius*0.6;mesh.height=length;mesh.radial_segments=10
+ var x:=MeshInstance3D.new();x.mesh=mesh;x.material_override=mat(color,true);root.add_child(x);x.rotation.x=PI/2;x.position.z=-length*0.5
+ var halo:=MeshInstance3D.new();halo.mesh=mesh;var m:=StandardMaterial3D.new();m.albedo_color=Color(color,0.23);m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+ halo.material_override=m;root.add_child(halo);halo.rotation.x=PI/2;halo.position.z=-length*0.5;halo.scale=Vector3(2.7,1,2.7)
+ fx_count+=1
+ var t:=root.create_tween();t.tween_property(x,"scale",Vector3(0.08,1,0.08),duration).set_trans(Tween.TRANS_CUBIC);t.parallel().tween_property(halo,"scale",Vector3(0.1,1,0.1),duration);t.tween_callback(func():fx_count=maxi(0,fx_count-1);root.queue_free())
+
+func arc(a:Vector3,b:Vector3,color:Color)->void:
+ # Narrow white-hot core plus noisy copper filaments and expanding spark ring.
+ beam(a,b,0.055,Color("#fff6ce"),0.17)
+ var delta:=b-a
+ var side:=delta.normalized().cross(Vector3.UP).normalized()
+ var last:=a
+ for i in range(1,7):
+  var v:=a+delta*i/6.0
+  if i<6:
+   v+=side*rng.randf_range(-0.15,0.15)+Vector3.UP*rng.randf_range(-0.11,0.11)
+  beam(last,v,0.035,color,0.19);last=v
+
+func ring(at:Vector3,radius:float,color:Color,duration:float=0.55)->void:
+ if fx_count>30:return
+ var mesh:=TorusMesh.new();mesh.inner_radius=0.89;mesh.outer_radius=1.0;mesh.rings=32;mesh.ring_segments=6
+ var node:=piece(mesh,at+Vector3.UP*0.12,color,true);node.scale=Vector3(0.3,0.3,0.3)
+ fx_count+=1
+ var t:=node.create_tween();t.tween_property(node,"scale",Vector3(radius,0.22,radius),duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);t.tween_callback(func():fx_count=maxi(0,fx_count-1);node.queue_free())
+
+func pop(at:Vector3,color:Color,size:float=0.60)->void:
+ if fx_count>35:return
+ var m:=SphereMesh.new();m.radius=0.5;m.height=1.0;m.radial_segments=10;m.rings=5
+ var n:=piece(m,at,color,true);n.scale=Vector3.ONE*size
+ fx_count+=1
+ var t:=n.create_tween();t.tween_property(n,"scale",Vector3.ONE*0.04,0.24);t.tween_callback(func():fx_count=maxi(0,fx_count-1);n.queue_free())
+
+func shatter(at:Vector3,size:float,color:Color,count:int=9)->void:
+ var active:Array[RigidBody3D]=[]
+ for b in debris:
+  if is_instance_valid(b) and not b.is_queued_for_deletion():active.append(b)
+ debris=active
+ var limit:=mini(count,42-debris.size())
+ for i in range(maxi(0,limit)):
+  var r:=RigidBody3D.new();r.mass=0.7;r.collision_layer=8;r.collision_mask=1;r.linear_damp=0.4;r.angular_damp=0.8;r.continuous_cd=true
+  var v:=Vector3(rng.randf_range(0.22,0.45),rng.randf_range(0.18,0.39),rng.randf_range(0.20,0.42))*clampf(size,0.5,1.8)
+  var c:=CollisionShape3D.new();var s:=BoxShape3D.new();s.size=v;c.shape=s;r.add_child(c)
+  var mesh:=BoxMesh.new();mesh.size=v;var model:=MeshInstance3D.new();model.mesh=mesh;model.material_override=mat(color.darkened(rng.randf_range(0,0.24)));r.add_child(model)
+  add_child(r);r.global_position=at+Vector3(rng.randf_range(-0.4,0.4),rng.randf_range(0.3,1.4),rng.randf_range(-0.4,0.4))
+  r.set_meta("magnet_size",float(v.length()));r.linear_velocity=Vector3(rng.randf_range(-3.0,3.0),rng.randf_range(2.1,4.4),rng.randf_range(-3.0,3.0));r.angular_velocity=Vector3(rng.randf_range(-5,5),rng.randf_range(-5,5),rng.randf_range(-5,5))
+  debris.append(r)
+  schedule_cleanup(r,12.0)
+
+func loot(at:Vector3,amount:int)->void:
+ if amount<=0:return
+ var n:=Node3D.new();add_child(n);n.global_position=at+Vector3.UP*0.65;n.set_meta("value",amount);n.set_meta("base_y",n.position.y);n.set_meta("seed",rng.randf_range(0,PI*2))
+ var mesh:=PrismMesh.new();mesh.size=Vector3(0.35,0.41,0.35);piece(mesh,n.global_position,Color("#e1ae55"),true,n)
+ var band:=TorusMesh.new();band.inner_radius=0.32;band.outer_radius=0.36;band.rings=16;band.ring_segments=6;piece(band,n.global_position,Color("#69d4d5"),true,n)
+ scraps.append(n)
+
+func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0)->int:
+ var collected:=0
+ for i in range(scraps.size()-1,-1,-1):
+  var n:=scraps[i]
+  if not is_instance_valid(n) or n.is_queued_for_deletion():scraps.remove_at(i);continue
+  var target:=player.global_position+Vector3.UP*0.8
+  var distance:=n.global_position.distance_to(target)
+  if distance<1.4:
+   collected+=int(n.get_meta("value",1));n.queue_free();scraps.remove_at(i)
+  elif magnetic and distance<range_:
+   n.global_position=n.global_position.move_toward(target,dt*(18+distance*0.35))
+  else:
+   n.rotate_y(dt*1.8)
+   n.position.y=float(n.get_meta("base_y"))+sin(Time.get_ticks_msec()/300.0+float(n.get_meta("seed")))*0.08
+ return collected
+
+func sound(key:String,at:Vector3)->void:
+ var path:="res://assets/audio/"+key+".wav"
+ if not ResourceLoader.exists(path):return
+ var p:AudioStreamPlayer3D
+ if audio_players.has(key) and is_instance_valid(audio_players[key]):
+  p=audio_players[key]
+ else:
+  p=AudioStreamPlayer3D.new();p.stream=load(path);p.max_distance=42;p.volume_db=-9;p.unit_size=5;add_child(p);audio_players[key]=p
+ p.global_position=at;p.pitch_scale=rng.randf_range(0.93,1.07);p.play()
+
+func _mesh_descendants(node:Node,out:Array[MeshInstance3D])->void:
+ if node is MeshInstance3D and node.mesh!=null:out.append(node)
+ for c in node.get_children():_mesh_descendants(c,out)
+
+func shatter_from(target:Node3D,at:Vector3)->void:
+ # The original visible components are reused as bounded physical fragments.
+ var meshes:Array[MeshInstance3D]=[]
+ _mesh_descendants(target,meshes)
+ meshes.sort_custom(func(a:MeshInstance3D,b:MeshInstance3D):return a.get_aabb().size.length_squared()*a.global_basis.get_scale().length_squared()>b.get_aabb().size.length_squared()*b.global_basis.get_scale().length_squared())
+ var active:Array[RigidBody3D]=[]
+ for old in debris:
+  if is_instance_valid(old) and not old.is_queued_for_deletion():active.append(old)
+ debris=active
+ var count:int=0
+ for source:MeshInstance3D in meshes:
+  if count>=14 or debris.size()>=42:break
+  var bounds:=source.get_aabb();var ext:=source.global_basis.get_scale()*bounds.size
+  if ext.length()<0.16:continue
+  var body:=RigidBody3D.new();body.mass=clampf(ext.x*ext.y*ext.z*2,0.35,3.5);body.collision_layer=8;body.collision_mask=1;body.linear_damp=0.35;body.angular_damp=0.75;body.continuous_cd=true
+  var shape:=BoxShape3D.new();shape.size=Vector3(maxf(0.07,ext.x),maxf(0.07,ext.y),maxf(0.07,ext.z))
+  var collider:=CollisionShape3D.new();collider.shape=shape;body.add_child(collider)
+  var visual:=MeshInstance3D.new();visual.mesh=source.mesh;visual.material_override=source.material_override;visual.scale=source.global_basis.get_scale();visual.position=-(bounds.get_center()*visual.scale);body.add_child(visual)
+  for i in range(visual.mesh.get_surface_count()):
+   var surf:Material=source.get_surface_override_material(i)
+   if surf:visual.set_surface_override_material(i,surf)
+  add_child(body);body.global_transform=Transform3D(source.global_basis.orthonormalized(),source.to_global(bounds.get_center()))
+  var offset:Vector3=body.global_position-at
+  var direction:=Vector3(offset.x,rng.randf_range(0.6,1.4),offset.z).normalized()
+  body.set_meta("magnet_size",float(ext.length()));body.linear_velocity=direction*rng.randf_range(2,4.0);body.angular_velocity=Vector3(rng.randf_range(-3,3),rng.randf_range(-3,3),rng.randf_range(-3,3));debris.append(body);count+=1
+  schedule_cleanup(body,12.0)
+ if count<3:shatter(at,0.8,Color("#7d674e"),maxi(3,9-count))
+
+func schedule_cleanup(node:Node,seconds:float)->void:
+ if not is_instance_valid(node):return
+ var timer:=Timer.new();timer.one_shot=true;timer.wait_time=seconds;add_child(timer)
+ timer.timeout.connect(_cleanup_instance.bind(node.get_instance_id()),CONNECT_ONE_SHOT)
+ timer.timeout.connect(timer.queue_free,CONNECT_ONE_SHOT);timer.start()
+
+func _cleanup_instance(id:int)->void:
+ var node:=instance_from_id(id)
+ if is_instance_valid(node) and node is Node and not bool(node.get_meta("held",false)):node.queue_free()
+
+func _exit_tree()->void:
+ for p in audio_players.values():
+  if is_instance_valid(p):p.stop();p.stream=null
+ audio_players.clear()

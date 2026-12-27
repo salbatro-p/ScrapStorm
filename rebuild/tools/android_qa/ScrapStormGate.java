@@ -43,12 +43,13 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    List<JSONObject> out=new ArrayList<>();if(pid<=0)return out;
    // Stream lines instead of materializing the full process log on every poll.
    // Diagnostic JPEG chunks and framework logs do not become JSON objects.
-   ParcelFileDescriptor descriptor=ui.executeShellCommand("logcat --pid="+pid+" -d -v brief");
+   ParcelFileDescriptor descriptor=ui.executeShellCommand("logcat --pid="+pid+" -d -v brief godot:I '*:S'");
+   TelemetryDecoder decoder=new TelemetryDecoder();
    try(BufferedReader reader=new BufferedReader(new InputStreamReader(new ParcelFileDescriptor.AutoCloseInputStream(descriptor),"UTF-8"),8192)){
      String line;
      while((line=reader.readLine())!=null){
-       int k=line.indexOf(PREFIX);if(k<0)continue;
-       try{out.add(new JSONObject(line.substring(k+PREFIX.length())));}catch(JSONException e){log("TRUNCATED_TELEMETRY",line.substring(0,Math.min(line.length(),96)));}
+       String payload=decoder.accept(line);if(payload==null)continue;
+       try{out.add(new JSONObject(payload));}catch(JSONException e){/* A clipped record is never used as evidence. */}
      }
    }
    return out;

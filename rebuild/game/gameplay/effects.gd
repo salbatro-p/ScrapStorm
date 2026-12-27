@@ -6,9 +6,23 @@ var fx_count:int=0
 var rng:=RandomNumberGenerator.new()
 var mats:Dictionary={}
 var audio_players:Dictionary={}
+const SignalVFX=preload("res://gameplay/signal_vfx.gd")
+var signal_vfx:Node3D
+var graphics_profile:="balanced"
+const TETHER=preload("res://assets/effects/magnetic_tether.gdshader")
+var magnetic_tether:MeshInstance3D
 
 func _ready()->void:
  rng.seed=0x5A4C
+ signal_vfx=SignalVFX.new();signal_vfx.profile=graphics_profile;add_child(signal_vfx)
+ magnetic_tether=MeshInstance3D.new()
+ magnetic_tether.name="MagneticTether"
+ var tube:=CylinderMesh.new();tube.top_radius=.058;tube.bottom_radius=.075;tube.height=1.0;tube.radial_segments=8;tube.rings=1;tube.cap_top=false;tube.cap_bottom=false
+ magnetic_tether.mesh=tube
+ var tether_material:=ShaderMaterial.new();tether_material.shader=TETHER
+ magnetic_tether.material_override=tether_material
+ magnetic_tether.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ magnetic_tether.hide();add_child(magnetic_tether)
 
 func mat(color:Color,glow:bool=false)->StandardMaterial3D:
  var key:=str(color)+str(glow)
@@ -34,16 +48,26 @@ func beam(a:Vector3,b:Vector3,radius:float,color:Color,duration:float=0.24)->voi
  var t:=root.create_tween();t.tween_property(x,"scale",Vector3(0.08,1,0.08),duration).set_trans(Tween.TRANS_CUBIC);t.parallel().tween_property(halo,"scale",Vector3(0.1,1,0.1),duration);t.tween_callback(func():fx_count=maxi(0,fx_count-1);root.queue_free())
 
 func arc(a:Vector3,b:Vector3,color:Color)->void:
- # Narrow white-hot core plus noisy copper filaments and expanding spark ring.
- beam(a,b,0.055,Color("#fff6ce"),0.17)
- var delta:=b-a
- var side:=delta.normalized().cross(Vector3.UP).normalized()
- var last:=a
- for i in range(1,7):
-  var v:=a+delta*i/6.0
-  if i<6:
-   v+=side*rng.randf_range(-0.15,0.15)+Vector3.UP*rng.randf_range(-0.11,0.11)
-  beam(last,v,0.035,color,0.19);last=v
+ if is_instance_valid(signal_vfx):signal_vfx.arc(a,b,color)
+
+func signal_wave(at:Vector3,radius:float,color:Color,form:String,duration:float)->void:
+ if is_instance_valid(signal_vfx):signal_vfx.wave(at,radius,color,form,duration)
+
+func set_graphics_profile(profile:String)->void:
+ graphics_profile=profile
+ if is_instance_valid(signal_vfx):signal_vfx.profile=profile
+
+func update_magnetic_tether(from:Vector3,to:Vector3,enabled:bool)->void:
+ if not is_instance_valid(magnetic_tether):return
+ var delta:=to-from
+ if not enabled or not delta.is_finite() or delta.length_squared()<0.04:
+  magnetic_tether.hide();return
+ var distance:=delta.length()
+ var y:=delta/distance
+ var x:=y.cross(Vector3.UP).normalized() if absf(y.dot(Vector3.UP))<.94 else y.cross(Vector3.RIGHT).normalized()
+ var z:=x.cross(y).normalized()
+ magnetic_tether.global_transform=Transform3D(Basis(x,y*distance,z),from+delta*.5)
+ magnetic_tether.show()
 
 func ring(at:Vector3,radius:float,color:Color,duration:float=0.55)->void:
  if fx_count>30:return

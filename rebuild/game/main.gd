@@ -42,6 +42,9 @@ var touch_enabled:=false
 var has_loaded:=false
 var _screen_shake:=0.0
 var _shield_mesh:MeshInstance3D
+var _shield_vfx_duration:=1.0
+var _shield_flash:=0.0
+const SHIELD_LATTICE=preload("res://assets/effects/shield_lattice.gdshader")
 var aim_tick:=0.0
 var mission_complete:=false
 var sprint_left:=0.0
@@ -134,7 +137,12 @@ func local(en:String,ar:String)->String:
 func _set_state(s:String)->void:
  state=s
  var is_active:=s=="play"
- if is_instance_valid(live):live.process_mode=Node.PROCESS_MODE_INHERIT if is_active else Node.PROCESS_MODE_DISABLED
+ if is_instance_valid(live):
+  # A hostile hit can down the player from inside its own physics callback.
+  # Godot removes collision bodies when process_mode becomes disabled; doing
+  # that inside the callback makes its following move_and_slide invalid.
+  if Engine.is_in_physics_frame():call_deferred("_sync_live_processing",live.get_instance_id())
+  else:_sync_live_processing(live.get_instance_id())
  if is_instance_valid(player):player.active=is_active
  if is_instance_valid(ambience):
   var audible:=is_active or s=="cinematic"
@@ -145,6 +153,10 @@ func _set_state(s:String)->void:
  if not touch_enabled:
   Input.mouse_mode=Input.MOUSE_MODE_CAPTURED if is_active else Input.MOUSE_MODE_VISIBLE
  _qa_event("state",{"state":s})
+
+func _sync_live_processing(expected_id:int)->void:
+ if not is_instance_valid(live) or live.get_instance_id()!=expected_id:return
+ live.process_mode=Node.PROCESS_MODE_INHERIT if state=="play" else Node.PROCESS_MODE_DISABLED
 
 func _menu()->void:
  _set_state("menu")
@@ -172,7 +184,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  sector_data=world.build_sector(index)
  if index==0 and campaign.chapter>=1 and not preview and world.has_method("set_roof_open"):world.set_roof_open(true)
- fx=Effects.new();live.add_child(fx)
+ fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
  player=Player.new();live.add_child(player)
  player.global_position=Vector3(sector_data.get("spawn",Vector3(0,0.15,32)))
  player.restore_stats(int(campaign.upgrades.get("armor",0)),true,int(campaign.upgrades.get("battery",0)))
@@ -295,6 +307,7 @@ func _enemy_defeated(enemy:Node3D,reward:int)->void:
 
 func _hurt(_amount:float)->void:
  _screen_shake=0.16
+ if is_instance_valid(_shield_mesh):_shield_flash=0.20
  _notice(local("Integrity damaged","تضرر الهيكل"),1.0)
  fx.sound("warning",player.global_position)
 
@@ -553,6 +566,7 @@ func _apply_runtime_preferences()->void:
  # Bilinear scales only 3D; HUD keeps original resolution.
  viewport.scaling_3d_scale=Budget.viewport_scale(campaign.graphics,OS.has_feature("android"),DisplayServer.window_get_size())
  viewport.msaa_3d=Viewport.MSAA_DISABLED if campaign.graphics=="performance" else (Viewport.MSAA_4X if campaign.graphics=="quality" else Viewport.MSAA_2X)
+ if is_instance_valid(fx):fx.set_graphics_profile(campaign.graphics)
  if is_instance_valid(world):
   world.set_graphics_profile(campaign.graphics)
   for light in world.find_children("*","DirectionalLight3D",true,false):
@@ -586,12 +600,22 @@ func _target_visible(obj:Node3D,origin:Vector3,center:Vector3)->bool:
 
 func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
  if target==null or not is_instance_valid(target):return false
+ if not is_finite(amount) or amount<=0.0:return false
  if target.is_in_group("enemy") and target.has_method("take_damage"):
+  var previous:float=float(target.get("health"))
   target.take_damage(amount,(target.global_position-player.global_position).normalized()*0.75)
-  fx.pop(impact,Color("#ffd58a"),0.27);fx.sound("impact",impact);return true
+  if not is_instance_valid(target):return false
+  var remaining:float=float(target.get("health"))
+  var actual:=maxf(0.0,previous-remaining)
+  if actual<=0.0001:return false
+  var kind:="break" if remaining<=0.0 else ("guard" if actual+0.001<minf(previous,amount) else "hit")
+  if hud:hud.confirm_damage(kind)
+  fx.pop(impact,Color("#ffd58a") if kind!="guard" else Color("#a8e8ff"),0.27);fx.sound("impact",impact);return true
  if target.is_in_group("destructible"):
+  if bool(target.get_meta("broken",false)):return false
   var hp:float=float(target.get_meta("hp",60))-amount
   target.set_meta("hp",hp)
+  if hud:hud.confirm_damage("break" if hp<=0 else "hit")
   var indicator:Variant=demolition_markers.get(target.get_instance_id())
   if is_instance_valid(indicator) and indicator.label!=null:indicator.label.text=local("LOCK","قفل")+"  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72)))
   fx.pop(impact,Color("#ffab61"),0.42);fx.sound("impact",impact)
@@ -641,7 +665,7 @@ func _ability(kind:String)->void:
    _damage_target(h.collider,32.0*(1.0+0.15*int(campaign.upgrades.get("conductor",0))),end)
  elif kind=="pulse":
   var level:int=int(campaign.upgrades.get("cannon",0));var radius:=5.4+0.8*level
-  fx.ring(player.global_position,radius,COLORS.pulse,0.6);fx.pop(center,COLORS.pulse,1.8);fx.sound("pulse",center)
+  fx.signal_wave(player.global_position,radius,COLORS.pulse,"pulse",0.68);fx.pop(center,COLORS.pulse,0.9);fx.sound("pulse",center)
   _radial_damage(center,radius,37.0+13.0*level)
   for marker in mission_markers:
    if not is_instance_valid(marker) or not bool(marker.get_meta("relay_locked",false)) or str(marker.get_meta("relay_mode",""))!="frozen":continue
@@ -651,20 +675,21 @@ func _ability(kind:String)->void:
     fx.ring(marker.global_position,1.8,Color("#9be9ff"),0.35);fx.sound("relay",marker.global_position)
     _notice(local("Ice shattered · Activate conduit","تكسر الجليد · فعّل القناة"))
  elif kind=="magnet":
-  magnet_time=3.0;fx.ring(player.global_position,11.0,COLORS.magnet,0.75);fx.sound("magnet",center);_try_hold_scrap()
+  magnet_time=3.0;fx.signal_wave(player.global_position,11.0,COLORS.magnet,"magnet",0.84);fx.sound("magnet",center);_try_hold_scrap()
  elif kind=="shield":
   player.give_shield(3.0+float(campaign.upgrades.get("shield",0))*1.25)
-  _show_shield();fx.ring(player.global_position,2.4,COLORS.shield,0.4);fx.sound("shield",center)
+  _shield_vfx_duration=player.shield_left
+  _show_shield();fx.signal_wave(player.global_position,2.4,COLORS.shield,"shield",0.45);fx.sound("shield",center)
  elif kind=="slow":
   slow_time=5.0
   for e in get_tree().get_nodes_in_group("enemy"):
    if live.is_ancestor_of(e) and e.has_method("apply_slow") and player.global_position.distance_to(e.global_position)<18:
     e.apply_slow(5.0,0.45)
-  fx.ring(player.global_position,10.0,COLORS.slow,0.7);fx.sound("shield",center)
+  fx.signal_wave(player.global_position,10.0,COLORS.slow,"slow",0.88);fx.sound("shield",center)
  elif kind=="meteor":
   var h:=_ray(origin,origin+forward*24.0);var end:Vector3=h.get("position",origin+forward*15)
   if h.is_empty():end.y=0.25
-  fx.beam(end+Vector3.UP*12,end,0.18,COLORS.meteor,0.42);fx.ring(end,7.0,COLORS.meteor,0.68);fx.pop(end,COLORS.meteor,2.2);fx.sound("meteor",end);_radial_damage(end,7.0,85.0)
+  fx.beam(end+Vector3.UP*12,end,0.18,COLORS.meteor,0.42);fx.signal_wave(end,7.0,COLORS.meteor,"meteor",0.78);fx.pop(end,COLORS.meteor,2.2);fx.sound("meteor",end);_radial_damage(end,7.0,85.0)
 
 func _try_hold_scrap()->void:
  if is_instance_valid(held_debris):return
@@ -681,17 +706,23 @@ func _try_hold_scrap()->void:
   fx.arc(center,held_debris.global_position,COLORS.magnet)
 
 func _update_held(dt:float)->void:
- if not is_instance_valid(held_debris):held_debris=null;return
+ if not is_instance_valid(held_debris):
+  held_debris=null
+  fx.update_magnetic_tether(Vector3.ZERO,Vector3.ZERO,false)
+  return
  held_time=maxf(0.0,held_time-dt)
  if held_time<=0.0:
   var released:=held_debris;held_debris=null;released.set_meta("held",false);released.linear_damp=0.4
   fx.schedule_cleanup(released,5.0)
+  fx.update_magnetic_tether(Vector3.ZERO,Vector3.ZERO,false)
   return
  var center:Vector3=player.global_position+Vector3.UP*1.2
  var forward:Vector3=-player.camera.global_basis.z
  var target:Vector3=center+forward*2.6+player.global_basis.x*0.55
  # A bounded, damped force moves the real body. No transform writes, no collision disable.
- if center.distance_to(held_debris.global_position)>12.5:held_time=0.0;return
+ if center.distance_to(held_debris.global_position)>12.5:
+  held_time=0.0;fx.update_magnetic_tether(Vector3.ZERO,Vector3.ZERO,false);return
+ fx.update_magnetic_tether(player.global_position+Vector3.UP*1.28+player.global_basis.x*.36,held_debris.global_position,true)
  var error:Vector3=target-held_debris.global_position
  var impulse_force:Vector3=(error*39.0-held_debris.linear_velocity*9.0+Vector3.UP*22.0)*held_debris.mass
  held_debris.apply_central_force(impulse_force.limit_length(105.0*held_debris.mass))
@@ -700,6 +731,7 @@ func _update_held(dt:float)->void:
 func _launch_scrap()->void:
  if not is_instance_valid(held_debris):return
  var b:=held_debris;held_debris=null;held_time=0;var from:=b.global_position;player.animate_attack("arc")
+ fx.update_magnetic_tether(Vector3.ZERO,Vector3.ZERO,false)
  b.set_meta("held",false);b.set_meta("thrown",true);b.linear_damp=0.08;b.contact_monitor=true;b.max_contacts_reported=4;b.collision_mask=1|4
  b.linear_velocity=(-player.camera.global_basis.z).normalized()*17.0+Vector3.UP*0.55
  b.body_entered.connect(func(hit:Node):
@@ -740,8 +772,10 @@ func _show_shield()->void:
  if is_instance_valid(_shield_mesh):return
  var mesh:=SphereMesh.new();mesh.radius=1.25;mesh.height=2.5;mesh.radial_segments=24;mesh.rings=12
  _shield_mesh=MeshInstance3D.new();_shield_mesh.mesh=mesh
- var m:=StandardMaterial3D.new();m.albedo_color=Color(0.12,0.58,0.95,0.16);m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;m.cull_mode=BaseMaterial3D.CULL_DISABLED
+ var m:=ShaderMaterial.new();m.shader=SHIELD_LATTICE
+ _shield_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  _shield_mesh.material_override=m;player.add_child(_shield_mesh);_shield_mesh.position.y=0.8
+ _shield_flash=0.0
 
 func _physics_process(dt:float)->void:
  if state!="play" or not is_instance_valid(player):return
@@ -749,7 +783,12 @@ func _physics_process(dt:float)->void:
  sprint_left=maxf(0.0,sprint_left-dt);player.touch_sprint=sprint_left>0
  radio_time=maxf(0.0,radio_time-dt);_story_beats()
  magnet_time=maxf(0.0,magnet_time-dt);slow_time=maxf(0.0,slow_time-dt);notice_time=maxf(0.0,notice_time-dt)
- if is_instance_valid(_shield_mesh) and player.shield_left<=0:_shield_mesh.queue_free();_shield_mesh=null
+ if is_instance_valid(_shield_mesh):
+  if player.shield_left<=0:_shield_mesh.queue_free();_shield_mesh=null
+  else:
+   _shield_flash=maxf(_shield_flash-dt,0.0)
+   _shield_mesh.material_override.set_shader_parameter("charge",clampf(player.shield_left/maxf(.01,_shield_vfx_duration),0.0,1.0))
+   _shield_mesh.material_override.set_shader_parameter("hit_flash",_shield_flash/.20)
  if is_instance_valid(companion):
   var desired:Vector3=player.global_position+player.global_transform.basis*Vector3(2.2,1.6,-0.9)+Vector3.UP*sin(Time.get_ticks_msec()*0.002)*0.12
   companion.global_position=companion.global_position.lerp(desired,minf(1,dt*3.5));companion.rotation.y=lerp_angle(companion.rotation.y,player.rotation.y,dt*5)
@@ -1029,10 +1068,22 @@ func _notification(what:int)->void:
  elif what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT] and OS.has_feature("mobile") and state=="play":
   _action("pause")
 
+var qa_message_sequence:=0
 func _qa_event(name:String,data:Dictionary)->void:
  if not qa_telemetry:return
  var record:=data.duplicate();record["event"]=name;record["ms"]=Time.get_ticks_msec();record["chapter"]=campaign.chapter+1
- print("SCRAPSTORM_QA ",JSON.stringify(record))
+ var encoded:=JSON.stringify(record)
+ if OS.has_feature("android"):
+  # Android's native Godot print sink may truncate a long line (observed on API34).
+  # Smaller independent lines include an event sequence so the runner only joins
+  # complete records, never a stale or interleaved partial record.
+  encoded=Marshalls.raw_to_base64(encoded.to_utf8_buffer())
+  qa_message_sequence+=1
+  const CHUNK_SIZE:=240
+  var count:=ceili(float(encoded.length())/CHUNK_SIZE)
+  for i in range(count):
+   print("SCRAPSTORM_QA_PART %d %d %d "%[qa_message_sequence,i,count],encoded.substr(i*CHUNK_SIZE,CHUNK_SIZE))
+ else:print("SCRAPSTORM_QA ",encoded)
 
 func _qa_tick(dt:float)->void:
  var now:=Time.get_ticks_usec()

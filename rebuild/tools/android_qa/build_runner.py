@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory(prefix='scrapstorm-lab-') as tmp:
     t=Path(tmp);classes=t/'classes';classes.mkdir();dex=t/'dex';dex.mkdir();res=t/'resources.apk'
     run(bt/'aapt2','link','-I',jar,'--manifest',here/'AndroidManifest.xml','--min-sdk-version','29','--target-sdk-version','34','--version-code','1','--version-name','1.0','-o',res)
     boot=os.pathsep.join(map(str,[jar,*libs,bt/'core-lambda-stubs.jar']))
-    run('java','-jar',ecj,'-source','8','-target','8','-proc:none','-bootclasspath',boot,'-classpath',boot,'-d',classes,here/'ScrapStormGate.java')
+    run('java','-jar',ecj,'-source','8','-target','8','-proc:none','-bootclasspath',boot,'-classpath',boot,'-d',classes,here/'ScrapStormGate.java',here/'TelemetryDecoder.java')
     testjar=t/'runner.jar'
     with zipfile.ZipFile(testjar,'w') as z:
       for f in classes.rglob('*.class'):z.write(f,f.relative_to(classes).as_posix())

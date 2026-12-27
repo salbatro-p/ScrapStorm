@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 3634,
-    "sha256": "e6200e5adb0c61adb51e32c613e2c00aa7dfea4aff9f7e2ffa002d944508fdb1"
+    "bytes": 3990,
+    "sha256": "1f8eb5f5638d5c3fdc5072ef89c1d4f48f70817479e93f22bc143fe99e34511e"
   },
   {
     "path": "docs/AAA-ENGINEERING-RESEARCH-AR.md",
@@ -33,6 +33,11 @@
     "path": "docs/SAFE-NAVIGATION-V24.md",
     "bytes": 4823,
     "sha256": "578f20a43a56b89a07f4524acf557d5dfdd0dc9edf32ce9a9a567ed39d6ccd9b"
+  },
+  {
+    "path": "docs/SIGNAL-FORGE-V26.md",
+    "bytes": 4243,
+    "sha256": "60708b13e22667e84cbe8098fec778189137e9dd270862687b4d69f3e64fcfa1"
   },
   {
     "path": "docs/STARTUP-V21.md",
@@ -253,6 +258,26 @@
     "path": "game/assets/characters/zez.glb",
     "bytes": 450904,
     "sha256": "5317bfa33ebd89503be8928d92350f5780081a1a715d5355e9fefe8b964192f4"
+  },
+  {
+    "path": "game/assets/effects/magnetic_tether.gdshader",
+    "bytes": 504,
+    "sha256": "ae18e3e7368922bf7c47dbbc640bd40d35949e2cb435376d5052437838e13101"
+  },
+  {
+    "path": "game/assets/effects/shield_lattice.gdshader",
+    "bytes": 1064,
+    "sha256": "22e5f2b6b51d0b44fc7a11b20df0869086a4543c3a8c3147434626ce635b5bd7"
+  },
+  {
+    "path": "game/assets/effects/signal_wave.gdshader",
+    "bytes": 2472,
+    "sha256": "05b97ee60795894606b33fe4760f6426cfc3ce65bc8153aa125670b57c46f2d7"
+  },
+  {
+    "path": "game/assets/effects/spark_ribbon.gdshader",
+    "bytes": 307,
+    "sha256": "5005fa220612468bdd50621e9c36baab9f157056a371c3dae73aec280302f04b"
   },
   {
     "path": "game/assets/environment/batch_mobile.gdshader",
@@ -506,8 +531,8 @@
   },
   {
     "path": "game/export_presets.cfg",
-    "bytes": 1814,
-    "sha256": "be3accd32705d81e639852530dccffedea2fb79aac7e7304fa0f4fd757df399b"
+    "bytes": 1801,
+    "sha256": "19059a22546e62f392f5e0afda8e4f08a38c59e543ee99af7301ab465cd0cf82"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -516,8 +541,8 @@
   },
   {
     "path": "game/gameplay/effects.gd",
-    "bytes": 9374,
-    "sha256": "5f9f1c2a9b843aefa8bc00253cdade874580705b6823a879caa809db03984e9b"
+    "bytes": 10739,
+    "sha256": "7b146273caf9256e0f8fc529329d98e31e480c041e8913c279e37cd6225a23e5"
   },
   {
     "path": "game/gameplay/enemy.gd",
@@ -540,14 +565,19 @@
     "sha256": "6d69ebff91056f930d4a7722055c1a9864b46dd56e2a8e712e36b67916ac9c03"
   },
   {
+    "path": "game/gameplay/signal_vfx.gd",
+    "bytes": 5707,
+    "sha256": "8550cceb95bd98ca0236fa98f93137d9433e025acb72c18800c6f15ba5cf036f"
+  },
+  {
     "path": "game/gameplay/waypoint.gd",
     "bytes": 3375,
     "sha256": "7ac24060af7a56ff9f9eaabdb05bb5ef40e7b90c75a7dcc12673c477b2aed47f"
   },
   {
     "path": "game/main.gd",
-    "bytes": 61178,
-    "sha256": "17a1932bba857aaaffe241997f6de87d5c034cd3091e6278d203cd784e08b3bb"
+    "bytes": 63858,
+    "sha256": "ccc44cc1fd50b42e148c1e1d7d20613c413c352923bf6743ad30569982978c25"
   },
   {
     "path": "game/main.tscn",
@@ -590,6 +620,16 @@
     "sha256": "ba1bcbdd9eebba15b1d5a3401bb3af93aba1cb3c2170b9a18e56a7ad94bb8267"
   },
   {
+    "path": "game/tests/combat_feedback_gate.gd",
+    "bytes": 3194,
+    "sha256": "25f9121c3487434b89831c9a2babe270025d56c3c20b05f63fd34fc9436aa4ce"
+  },
+  {
+    "path": "game/tests/downed_physics_gate.gd",
+    "bytes": 1876,
+    "sha256": "60f2b4da1993333960730d9c3a5d1def8048836e5ff21f7fdc74bb236cc3aa1d"
+  },
+  {
     "path": "game/tests/enemy_behavior_test.gd",
     "bytes": 20829,
     "sha256": "afbffd8541e2b3a7302558a86562a94f9981cb1788daced69ec3759c3c3803fd"
@@ -630,6 +670,11 @@
     "sha256": "c10990733cbcfd91337305fdda1e05da98ced2cdeed4be06e958957cc60378ed"
   },
   {
+    "path": "game/tests/persistent_vfx_gate.gd",
+    "bytes": 2804,
+    "sha256": "1e59aa5ac63bdd0d0d71db46478d1559ddbb3273b3e3c7f4303780f7c3ea059b"
+  },
+  {
     "path": "game/tests/render_budget_gate.gd",
     "bytes": 3006,
     "sha256": "1bd39c2aa6e1baf5a878684e1a4a1cfe3d4fba3777278abad3120fd13bbddb4b"
@@ -638,6 +683,11 @@
     "path": "game/tests/safe_hud_gate.gd",
     "bytes": 4369,
     "sha256": "957e362ea6f088847104a1195ef4fc5185050b89bb9c927329a0eb5bcd568e31"
+  },
+  {
+    "path": "game/tests/signal_vfx_gate.gd",
+    "bytes": 3660,
+    "sha256": "4893eefcdc3bb0f8b373ffef0a9322716ff2d26c8f791ae63fcc61b042d8fd8b"
   },
   {
     "path": "game/tests/stability_gate.gd",
@@ -656,8 +706,8 @@
   },
   {
     "path": "game/ui/hud.gd",
-    "bytes": 72302,
-    "sha256": "9bd7c5148277bec6cbd2e6d75a6b47784cf57f921a9b7a6896e16e861e2776f7"
+    "bytes": 74136,
+    "sha256": "c64271f2ff22c38cb9c3f0f05b51efd6ccab3a8392534610551be3cc2f103001"
   },
   {
     "path": "game/ui/safe_area.gd",
@@ -701,13 +751,23 @@
   },
   {
     "path": "tools/android_qa/ScrapStormGate.java",
-    "bytes": 19274,
-    "sha256": "457b65ce3f0e275c753939439360dbb15f4f4c14ba466055554d9a0f63f6478e"
+    "bytes": 19310,
+    "sha256": "d65683726176ba003429f60b62a43971e34796494eca531250cacc9b6b4fe0ff"
+  },
+  {
+    "path": "tools/android_qa/TelemetryDecoder.java",
+    "bytes": 2658,
+    "sha256": "5fb67f2e7199d4212fd47466a7a9a0bcf5d3264dc13751112a4b86a260156329"
+  },
+  {
+    "path": "tools/android_qa/TelemetryDecoderTest.java",
+    "bytes": 2721,
+    "sha256": "17db3a0094ae0b0c6b892bd882c298ec59ec7ccb1a775093ad7c6e59fe82a6ad"
   },
   {
     "path": "tools/android_qa/build_runner.py",
-    "bytes": 2028,
-    "sha256": "5c2efdac0628aa632f65c1d4e3e7b1a2f6cd16e719770efb82e0e61c57a0cbca"
+    "bytes": 2057,
+    "sha256": "9dcfc4cc7eab7cb50427bb7a1c7588ce72581bd46729e1751440e8847e0fe95f"
   },
   {
     "path": "tools/art/render_title.py",
@@ -838,6 +898,26 @@
     "path": "tools/generate_sfx.py",
     "bytes": 2079,
     "sha256": "8d18499ec4cb5d7887604ba87de414880f02c29abeb3943f20f6d35fa5f5b405"
+  },
+  {
+    "path": "tools/visual_qa/README.md",
+    "bytes": 1017,
+    "sha256": "7c5bccc75f1338e42b06ad79ad8f581976d7896274c2ad174a1630442f65c466"
+  },
+  {
+    "path": "tools/visual_qa/capture_vfx.cjs",
+    "bytes": 2870,
+    "sha256": "626fb91e50c6fd5408e8fe8f94d7c612f703a03c753eb82e3b23246ea178632f"
+  },
+  {
+    "path": "tools/visual_qa/vfx_visual_fixture.gd",
+    "bytes": 2391,
+    "sha256": "3bf054a7d5883aaba21df6a465eafce5a588af7effd370f7e73ce6b63c5193d1"
+  },
+  {
+    "path": "tools/visual_qa/vfx_visual_fixture.tscn",
+    "bytes": 169,
+    "sha256": "880cfbeedda93f2aa2bec594ca4ac8570b1232f5669bb132c4369d5ebd262141"
   },
   {
     "path": "tools/web_qa/integrated_gate.cjs",

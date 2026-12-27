@@ -31,3 +31,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 20.5 landscape candidate
 [Orientation regression investigation](docs/LANDSCAPE-V25.md). Only the Android orientation configuration and runner changed after v24; its runtime navigation, safe layout and save logic remain intact.
+
+## 20.6 Signal Forge candidate
+[Signal Forge effects, combat feedback and corrected native telemetry](docs/SIGNAL-FORGE-V26.md). Additional native engine gates: signal_vfx_gate.gd, combat_feedback_gate.gd, persistent_vfx_gate.gd and downed_physics_gate.gd. The visual fixture is isolated from the production entry point. Physical acceptance remains open.

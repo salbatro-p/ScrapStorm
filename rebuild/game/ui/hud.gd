@@ -80,6 +80,25 @@ const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
 	var accent := Color("#f4e9d6")
+	var hit_kind := ""
+	var hit_time := 0.0
+	const DURATIONS := {"guard":0.30,"hit":0.23,"break":0.42}
+	const PRIORITIES := {"guard":1,"hit":2,"break":3}
+	func confirm(kind: String) -> void:
+		if not DURATIONS.has(kind): return
+		if hit_time > 0.12 and int(PRIORITIES.get(hit_kind,0)) > int(PRIORITIES[kind]): return
+		hit_kind = kind
+		hit_time = float(DURATIONS[kind])
+		set_process(true)
+		queue_redraw()
+	func _ready() -> void:
+		set_process(false)
+	func _process(dt: float) -> void:
+		hit_time = maxf(0.0, hit_time - dt)
+		if hit_time <= 0.0:
+			hit_kind = ""
+			set_process(false)
+		queue_redraw()
 	func _draw() -> void:
 		var c := size * 0.5
 		var col := accent
@@ -88,6 +107,25 @@ class Reticle extends Control:
 		for direction: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(c + direction * 5.5, c + direction * 11.5, Color(0.02, 0.05, 0.06, 0.78), 3.4, true)
 			draw_line(c + direction * 6.0, c + direction * 11.0, col, 1.4, true)
+		if hit_time <= 0.0: return
+		var fade := clampf(hit_time / 0.12, 0.0, 1.0)
+		var tint := Color("#ffd18e") if hit_kind == "guard" else (Color("#85f5d9") if hit_kind == "break" else Color("#fff6e4"))
+		tint.a = fade
+		for raw: Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+			var d := raw.normalized()
+			var outer := c + d * (17.0 if hit_kind == "break" else 15.0)
+			var inner := c + d * (7.0 if hit_kind == "hit" else 10.0)
+			if hit_kind == "guard":
+				# A shield-shaped bracket, not the confirmed-hit X.
+				var ortho := d.orthogonal()
+				draw_line(outer - ortho * 3.0, outer + ortho * 3.0, Color(0.02,0.05,0.06,fade), 5.0, true)
+				draw_line(outer - ortho * 3.0, outer + ortho * 3.0, tint, 2.0, true)
+			else:
+				draw_line(inner, outer, Color(0.02,0.05,0.06,fade), 4.8, true)
+				draw_line(inner, outer, tint, 2.0, true)
+				if hit_kind == "break":
+					var end := outer - d * 2.0
+					draw_line(end + d.orthogonal()*2.8, end - d.orthogonal()*2.8, tint, 1.6, true)
 
 ## Cooldown/status dial placed behind the text caption, but above the button face.
 class CooldownDial extends Control:
@@ -623,6 +661,12 @@ func show_menu(save_available: bool) -> void:
 func show_exit_confirm() -> void:
 	screen = "exit_confirm"
 	_rebuild()
+
+## Combat feedback is based on actual damage, never a raycast alone.
+func confirm_damage(kind:String) -> void:
+	if screen != "game": return
+	var cross:Variant = _hud.get("crosshair")
+	if is_instance_valid(cross): cross.confirm(kind)
 
 func show_game() -> void:
 	if screen == "game" and is_instance_valid(_frame) and not _hud.is_empty():

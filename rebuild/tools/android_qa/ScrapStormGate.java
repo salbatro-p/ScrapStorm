@@ -1,6 +1,8 @@
 package com.scrapstorm.rebuild.labtest;
 
 import android.app.Instrumentation;
+import android.app.ActivityManager;
+import android.os.Debug;
 import android.app.UiAutomation;
 import android.content.Context;
 import android.content.Intent;
@@ -21,7 +23,7 @@ import org.json.*;
 
 public final class ScrapStormGate extends InstrumentationTestCase {
  static final String TAG="ScrapStormNativeGate",PKG="com.scrapstorm.rebuild.qa",PREFIX="SCRAPSTORM_QA ";
- private UiAutomation ui;private Context ctx;private int pid=0,checks=0,taps=0,swipes=0,shots=0;private long lastActionMs=-1;
+ private UiAutomation ui;private Context ctx;private float[] cachedDeviceSize;private int pid=0,checks=0,taps=0,swipes=0,shots=0;private long lastActionMs=-1;
  private final TreeSet<String> verified=new TreeSet<>();
  private interface Match { boolean matches(JSONObject f)throws Exception; }
  private void require(boolean pass,String name){checks++;Log.i(TAG,"CHECK "+name+"="+(pass?"PASS":"FAIL"));if(!pass)throw new AssertionError(name);}
@@ -39,10 +41,15 @@ public final class ScrapStormGate extends InstrumentationTestCase {
  private List<JSONObject> records()throws Exception{
    if(pid<=0)pid=appPid();
    List<JSONObject> out=new ArrayList<>();if(pid<=0)return out;
-   String raw=shell("logcat --pid="+pid+" -d -v brief");
-   for(String line:raw.split("\\n")){
-     int k=line.indexOf(PREFIX);if(k<0)continue;
-     try{out.add(new JSONObject(line.substring(k+PREFIX.length())));}catch(JSONException e){log("TRUNCATED_TELEMETRY",line.substring(0,Math.min(line.length(),96)));}
+   // Stream lines instead of materializing the full process log on every poll.
+   // Diagnostic JPEG chunks and framework logs do not become JSON objects.
+   ParcelFileDescriptor descriptor=ui.executeShellCommand("logcat --pid="+pid+" -d -v brief");
+   try(BufferedReader reader=new BufferedReader(new InputStreamReader(new ParcelFileDescriptor.AutoCloseInputStream(descriptor),"UTF-8"),8192)){
+     String line;
+     while((line=reader.readLine())!=null){
+       int k=line.indexOf(PREFIX);if(k<0)continue;
+       try{out.add(new JSONObject(line.substring(k+PREFIX.length())));}catch(JSONException e){log("TRUNCATED_TELEMETRY",line.substring(0,Math.min(line.length(),96)));}
+     }
    }
    return out;
  }
@@ -96,7 +103,20 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    for(int i=0;i<buttons.length();i++){JSONObject b=buttons.getJSONObject(i);if(!Arrays.asList(actions).contains(b.optString("a"))||b.optBoolean("d"))continue;if(value==null||String.valueOf(value).equals(String.valueOf(b.opt("v"))))return b;}
    return null;
  }
- private float[] deviceSize()throws Exception{Bitmap b=ui.takeScreenshot();if(b==null)throw new AssertionError("native screenshot unavailable");float[] o={b.getWidth(),b.getHeight()};b.recycle();return o;}
+ private float[] deviceSize()throws Exception{
+   // Landscape orientation is fixed by the test. Read the dimensions once rather than allocate a full-screen bitmap on every tap.
+   if(cachedDeviceSize==null){Bitmap b=ui.takeScreenshot();if(b==null)throw new AssertionError("native screenshot unavailable");cachedDeviceSize=new float[]{b.getWidth(),b.getHeight()};b.recycle();}
+   return cachedDeviceSize;
+ }
+ private void memoryWitness(String stage)throws Exception{
+   Runtime r=Runtime.getRuntime();ActivityManager am=(ActivityManager)ctx.getSystemService(Context.ACTIVITY_SERVICE);
+   ActivityManager.MemoryInfo sys=new ActivityManager.MemoryInfo();am.getMemoryInfo(sys);
+   Debug.MemoryInfo own=new Debug.MemoryInfo();Debug.getMemoryInfo(own);
+   log("MEMORY_WITNESS",new JSONObject().put("stage",stage).put("pid",android.os.Process.myPid()).put("target_pid",pid)
+      .put("java_used_kib",(r.totalMemory()-r.freeMemory())/1024).put("java_max_kib",r.maxMemory()/1024)
+      .put("native_heap_kib",Debug.getNativeHeapAllocatedSize()/1024).put("own_pss_kib",own.getTotalPss())
+      .put("available_kib",sys.availMem/1024).put("system_low_memory",sys.lowMemory));
+ }
  private float[] point(JSONObject f,JSONObject btn)throws Exception{
    float[] dim=deviceSize();JSONArray vp=f.getJSONArray("viewport");
    return new float[]{(float)(btn.getDouble("x")*dim[0]/vp.getDouble(0)),(float)(btn.getDouble("y")*dim[1]/vp.getDouble(1))};
@@ -160,7 +180,7 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    log("DEVICE",Build.MODEL+" API "+Build.VERSION.SDK_INT);
    Intent launch=ctx.getPackageManager().getLaunchIntentForPackage(PKG);require(launch!=null,"target launch activity");launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);ctx.startActivity(launch);
    try{
-    awaitFrame(f->"menu".equals(f.optString("state"))&&!f.optBoolean("world_loaded"),35000,"entry menu");verifyVisibleTitle();shot("01_menu");
+    awaitFrame(f->"menu".equals(f.optString("state"))&&!f.optBoolean("world_loaded"),35000,"entry menu");verifyVisibleTitle();shot("01_menu");memoryWitness("title");
     long tapStart=SystemClock.elapsedRealtime();tap("new_game",null);
     JSONObject action=awaitEvent("action","action","new_game",lastActionMs,5000);
     JSONObject loadingEvent=awaitEvent("state","state","loading",action.optLong("ms"),5000);
@@ -168,15 +188,15 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     // Record what really happened on the screen, without mistaking periodic frame telemetry for an immediate action event.
     shot("01b_after_loading_event");
     JSONObject loaded=awaitFrame(f->("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state")))&&f.optLong("ms")>=loadingEvent.optLong("ms"),45000,"opening");
-    log("FIRST_SECTOR_FRAME_MS",loaded.optLong("ms")-loadingEvent.optLong("ms"));
+    log("FIRST_SECTOR_FRAME_MS",loaded.optLong("ms")-loadingEvent.optLong("ms"));memoryWitness("first_sector");
     JSONObject intro=latest();
     if("cinematic".equals(intro.optString("state"))){tap("cinematic_skip",null);}
     waitState("chapter");tap("chapter_begin",null);JSONObject f=waitState("play");require("fpp".equals(f.optString("camera")),"default first person");shot("04_fpp");
-    double fppFPS=sampleFPS("fpp",5);
+    double fppFPS=sampleFPS("fpp",5);memoryWitness("fpp_window");
     JSONArray start=f.getJSONArray("pos"),vp=f.getJSONArray("viewport");float[] dim=deviceSize();
     drag(dim[0]*.08f,dim[1]*.83f,0,-(float)(85*dim[1]/vp.getDouble(1)),320,2100);
-    JSONObject after=awaitFrame(x->"play".equals(x.optString("state"))&&dist(x.getJSONArray("pos"),start)>2.5,18000,"actual locomotion");log("WALK_METERS",dist(start,after.getJSONArray("pos")));
-    tap("camera",null);awaitFrame(x->"tpp".equals(x.optString("camera"))&&x.optDouble("blend",0)>.98&&x.optLong("ms")>lastActionMs,15000,"smooth switch TPP");shot("06_tpp");
+    JSONObject after=awaitFrame(x->"play".equals(x.optString("state"))&&dist(x.getJSONArray("pos"),start)>2.5,18000,"actual locomotion");log("WALK_METERS",dist(start,after.getJSONArray("pos")));memoryWitness("after_walk");
+    log("CAMERA_TOUCH_BEGIN",SystemClock.elapsedRealtime());tap("camera",null);awaitFrame(x->"tpp".equals(x.optString("camera"))&&x.optDouble("blend",0)>.98&&x.optLong("ms")>lastActionMs,15000,"smooth switch TPP");shot("06_tpp");memoryWitness("tpp");
     double tppFPS=sampleFPS("tpp",5);
     tap("camera",null);awaitFrame(x->"fpp".equals(x.optString("camera"))&&x.optDouble("blend",1)<.02&&x.optLong("ms")>lastActionMs,15000,"switch FPP");shot("07_return_fpp");
     tap("pause",null);waitState("pause");

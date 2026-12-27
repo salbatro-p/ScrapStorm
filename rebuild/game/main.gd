@@ -550,7 +550,7 @@ func _apply_runtime_preferences()->void:
   player.set_meta("graphics_preset",campaign.graphics)
  var viewport:=get_viewport()
  # Bilinear scales only 3D; HUD keeps original resolution.
- viewport.scaling_3d_scale=0.65 if campaign.graphics=="performance" else 1.0
+ viewport.scaling_3d_scale=Budget.viewport_scale(campaign.graphics,OS.has_feature("android"),DisplayServer.window_get_size())
  viewport.msaa_3d=Viewport.MSAA_DISABLED if campaign.graphics=="performance" else (Viewport.MSAA_4X if campaign.graphics=="quality" else Viewport.MSAA_2X)
  if is_instance_valid(world):
   world.set_graphics_profile(campaign.graphics)

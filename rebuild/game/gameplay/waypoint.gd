@@ -6,6 +6,7 @@ var beam:MeshInstance3D
 var title:="Relay"
 var completed:=false
 var target_color:=Color("#51d9ce")
+const LABEL_PIXEL_SIZE:=0.006
 
 func _ready()->void:
  var m:=StandardMaterial3D.new();m.albedo_color=target_color;m.emission_enabled=true;m.emission=target_color;m.emission_energy_multiplier=1.3;m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -16,7 +17,7 @@ func _ready()->void:
  var tube:=CylinderMesh.new();tube.top_radius=0.035;tube.bottom_radius=0.05;tube.height=4.0;tube.radial_segments=6
  beam=MeshInstance3D.new();beam.mesh=tube;var beam_mat:=StandardMaterial3D.new();beam_mat.albedo_color=Color(target_color,0.13);beam_mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;beam_mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
  beam.material_override=beam_mat;beam.position.y=2.0;add_child(beam)
- label=Label3D.new();label.text=title;label.font_size=32;label.outline_size=7;label.modulate=Color("#e8f6f4");label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=0.006;label.position.y=2.25;label.no_depth_test=false;add_child(label)
+ label=Label3D.new();label.text=title;label.font_size=32;label.outline_size=7;label.modulate=Color("#e8f6f4");label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=LABEL_PIXEL_SIZE;label.position.y=2.25;label.no_depth_test=false;add_child(label)
 
 func _process(dt:float)->void:
  if completed:return
@@ -25,7 +26,10 @@ func _process(dt:float)->void:
   var cam:=get_viewport().get_camera_3d()
   if is_instance_valid(cam):
    var dist:=cam.global_position.distance_to(label.global_position)
-   label.pixel_size=clampf(dist*0.00112,0.0005,0.006)
+   # Label3D.set_pixel_size regenerates its text mesh; scale its transform
+   # instead, preserving the same apparent size while avoiding glyph rebuilds.
+   var desired_scale:=clampf(dist*0.00112,0.0005,LABEL_PIXEL_SIZE)/LABEL_PIXEL_SIZE
+   if not is_equal_approx(label.scale.x,desired_scale):label.scale=Vector3.ONE*desired_scale
  if orb:
   orb.rotate_y(dt*1.6);orb.position.y=1.26+sin(Time.get_ticks_msec()*0.0028)*0.12
 

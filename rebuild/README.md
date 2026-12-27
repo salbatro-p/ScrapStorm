@@ -22,3 +22,6 @@ The QA APK is a sizable playable stylized rebuild, not a certification of AAA or
 
 ## 20.2 mobile budget candidate
 See [Performance v22](docs/PERFORMANCE-V22.md) and [AAA engineering research](docs/AAA-ENGINEERING-RESEARCH-AR.md). Run the isolated `render_budget_gate.gd` and `camera_moving_gate.gd` tests as additional gates. Native device acceptance is pending; local/browser results are not a substitute.
+
+## 20.3 resource candidate
+See [Performance v23](docs/PERFORMANCE-V23.md). Additional exact local gates: `waypoint_transform_gate.gd`, `actor_material_cache_gate.gd`, and `actor_material_real_gate.gd`. Device acceptance remains independent.

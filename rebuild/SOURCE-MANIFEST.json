@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 2860,
-    "sha256": "b818c088b3a0a48d1e7101cc31cb616d4b63be5681bf62b177e4d9213fdba234"
+    "bytes": 3102,
+    "sha256": "a594835f08fb7195e46f7e8cff9007d8f2be1ef8fa658f0efdb03c89dc474700"
   },
   {
     "path": "docs/AAA-ENGINEERING-RESEARCH-AR.md",
@@ -13,6 +13,11 @@
     "path": "docs/PERFORMANCE-V22.md",
     "bytes": 2997,
     "sha256": "127de62320bb615137aa4420cd366ddd2ac53713f35117035a453f6b5f0196f2"
+  },
+  {
+    "path": "docs/PERFORMANCE-V23.md",
+    "bytes": 3535,
+    "sha256": "db5ce3f22cc49a292d37079b546add08ade02d2e5a91f7b5ffd5e8a972da5343"
   },
   {
     "path": "docs/QA-REPORT-AR.md",
@@ -491,8 +496,8 @@
   },
   {
     "path": "game/export_presets.cfg",
-    "bytes": 1802,
-    "sha256": "3845ee758eae7e4a52f84eb37d1a3a25f07c4f0a38fe11a3b7a1a1d1016a3227"
+    "bytes": 1804,
+    "sha256": "b663ce0383de60b08a1993cddae2eb2136db30e328ea9469f8b2c5463ba6ec3b"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -521,18 +526,18 @@
   },
   {
     "path": "game/gameplay/render_budget.gd",
-    "bytes": 1611,
-    "sha256": "393ffb0829ee87a2e3e9e0f057ff874d4867a59104986de28ddff7ed84ef69a2"
+    "bytes": 2717,
+    "sha256": "6d69ebff91056f930d4a7722055c1a9864b46dd56e2a8e712e36b67916ac9c03"
   },
   {
     "path": "game/gameplay/waypoint.gd",
-    "bytes": 3057,
-    "sha256": "4cf9a2ae6171f8f5be4d3b0323f7945bf175444cd4dc6bfc8a98570894002d0d"
+    "bytes": 3375,
+    "sha256": "7ac24060af7a56ff9f9eaabdb05bb5ef40e7b90c75a7dcc12673c477b2aed47f"
   },
   {
     "path": "game/main.gd",
-    "bytes": 60322,
-    "sha256": "ff5c67095d7dbe23caa5ee718627206f2db25dbcdaec2c575ef3a4f95e516b69"
+    "bytes": 60371,
+    "sha256": "572b6bbd632eafb78dbeede2c8ea82f41c7cfbdbe1887b55e30496ce38fbd6cb"
   },
   {
     "path": "game/main.tscn",
@@ -543,6 +548,16 @@
     "path": "game/project.godot",
     "bytes": 947,
     "sha256": "544d41bd9444aaf1d5c77190853a82d0c4b9542bcc8b36a872a631b3d8edd54e"
+  },
+  {
+    "path": "game/tests/actor_material_cache_gate.gd",
+    "bytes": 2382,
+    "sha256": "eece9cfa5bb9b797e3f2a3cbfda2eb4c67df38f8ea5278ce193da03b267dfc23"
+  },
+  {
+    "path": "game/tests/actor_material_real_gate.gd",
+    "bytes": 1290,
+    "sha256": "2a3327c5276088580be69d88fdb194e8c93a3974b6aa16991dbc9a2a9391de75"
   },
   {
     "path": "game/tests/camera_gate.gd",
@@ -610,6 +625,11 @@
     "sha256": "2bc428cd6fd6bc5173bb82f574023127629aa6a18ffffe292dcc1c228639c9ca"
   },
   {
+    "path": "game/tests/waypoint_transform_gate.gd",
+    "bytes": 1690,
+    "sha256": "aae48c603bdc21bf61407be4d2c078ed1d02e8ac219fb2bc08caf67bf3a2c393"
+  },
+  {
     "path": "game/ui/hud.gd",
     "bytes": 70627,
     "sha256": "1e48b9ffca986fc1cacfea57d45647000eb7fe03798b85bac113863ed967855b"
@@ -651,8 +671,8 @@
   },
   {
     "path": "tools/android_qa/ScrapStormGate.java",
-    "bytes": 16154,
-    "sha256": "430b0b5fa5ccf98a801fbd0c739d21329d1571adc79ab3577a2f8e2f3f340d5e"
+    "bytes": 17772,
+    "sha256": "40afb66b17758f005c6daa5dbfd697584e8e3805bfc7b675397390c3dc8f0483"
   },
   {
     "path": "tools/android_qa/build_runner.py",

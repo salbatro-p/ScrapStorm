@@ -25,3 +25,6 @@ See [Performance v22](docs/PERFORMANCE-V22.md) and [AAA engineering research](do
 
 ## 20.3 resource candidate
 See [Performance v23](docs/PERFORMANCE-V23.md). Additional exact local gates: `waypoint_transform_gate.gd`, `actor_material_cache_gate.gd`, and `actor_material_real_gate.gd`. Device acceptance remains independent.
+
+## 20.4 Android safe navigation candidate
+See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATION-V24.md). Additional gates: `safe_hud_gate.gd`, `system_back_gate.gd`, `persistence_recovery_gate.gd`. This is a local validated candidate awaiting physical Android acceptance.

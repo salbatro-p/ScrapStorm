@@ -144,7 +144,7 @@ func restore(data:Dictionary) -> bool:
  chapter=idx; scrap=_integer(data.get("scrap",0),0,999999,0); upgrades=candidate
  language="ar" if data.get("language","en")=="ar" else "en"
  difficulty=_integer(data.get("difficulty",1),0,2,1)
- camera_mode="fpp" if data.get("camera","fpp")=="fpp" else "tpp"
+ camera_mode="tpp" if data.get("camera","fpp")=="tpp" else "fpp"
  _restore_runtime_preferences(data)
  ending=str(data.get("ending","")) if data.get("ending","") in ["awaken","wait"] else ""
  has_checkpoint=bool(data.get("has_checkpoint",false)) if data.get("has_checkpoint",false) is bool else false
@@ -155,17 +155,31 @@ func restore(data:Dictionary) -> bool:
  progress=0; elapsed=0; mode="story"
  return true
 
-func save_at(path:String=SAVE) -> bool:
+## Shared staged commit for checkpoint and preferences. The last valid primary
+## is copied to a separately staged backup before either stable file changes.
+## No interrupted or invalid primary is ever promoted to the recovery backup.
+func _save_verified(path:String,payload:Dictionary,validator:Callable)->bool:
  var tmp:=path+".pending"
+ var serialized:=JSON.stringify(payload)
  var f:=FileAccess.open(tmp,FileAccess.WRITE)
  if f==null:return false
- f.store_string(JSON.stringify(snapshot()))
- f.flush();f.close()
+ f.store_string(serialized)
+ f.flush()
+ var written_ok:=f.get_error()==OK
+ f.close()
+ if not written_ok or FileAccess.get_file_as_string(tmp)!=serialized or not validator.call(_parse_file(tmp)):return false
  var full:=ProjectSettings.globalize_path(path)
- if FileAccess.file_exists(path) and _valid_snapshot(_parse_file(path)):
-  var backup:=ProjectSettings.globalize_path(path+".previous")
-  if DirAccess.copy_absolute(full,backup)!=OK:return false
+ if FileAccess.file_exists(path) and validator.call(_parse_file(path)):
+  var backup_stage:=path+".previous.pending"
+  var backup_full:=ProjectSettings.globalize_path(path+".previous")
+  var stage_full:=ProjectSettings.globalize_path(backup_stage)
+  if DirAccess.copy_absolute(full,stage_full)!=OK:return false
+  if FileAccess.get_sha256(path)!=FileAccess.get_sha256(backup_stage) or not validator.call(_parse_file(backup_stage)):return false
+  if DirAccess.rename_absolute(stage_full,backup_full)!=OK:return false
  return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp),full)==OK
+
+func save_at(path:String=SAVE) -> bool:
+ return _save_verified(path,snapshot(),_valid_snapshot)
 
 func load_at(path:String=SAVE) -> bool:
  for p in [path,path+".previous"]:
@@ -173,21 +187,25 @@ func load_at(path:String=SAVE) -> bool:
   if parsed is Dictionary and restore(parsed):return true
  return false
 
+func _settings_snapshot()->Dictionary:
+ return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics}
+
+func _valid_settings(data:Variant)->bool:
+ return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION
+
 func save_settings(path:String=SETTINGS)->bool:
- var f:=FileAccess.open(path+".pending",FileAccess.WRITE)
- if f==null:return false
- f.store_string(JSON.stringify({"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics}));f.flush();f.close()
- return DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".pending"),ProjectSettings.globalize_path(path))==OK
+ return _save_verified(path,_settings_snapshot(),_valid_settings)
 
 func load_settings(path:String=SETTINGS)->bool:
- if not FileAccess.file_exists(path):return false
- var data:Variant=_parse_file(path)
- if not data is Dictionary or _integer(data.get("version",0),0,100,0)!=SAVE_VERSION:return false
- language="ar" if data.get("language","en")=="ar" else "en"
- camera_mode="fpp" if data.get("camera","fpp")=="fpp" else "tpp"
- difficulty=_integer(data.get("difficulty",1),0,2,1)
- _restore_runtime_preferences(data)
- return true
+ for p in [path,path+".previous"]:
+  var data:Variant=_parse_file(p)
+  if not _valid_settings(data):continue
+  language="ar" if data.get("language","en")=="ar" else "en"
+  camera_mode="tpp" if data.get("camera","fpp")=="tpp" else "fpp"
+  difficulty=_integer(data.get("difficulty",1),0,2,1)
+  _restore_runtime_preferences(data)
+  return true
+ return false
 
 func _restore_runtime_preferences(data:Dictionary)->void:
  graphics=str(data.get("graphics","balanced")) if str(data.get("graphics","balanced")) in ["performance","balanced","quality"] else "balanced"

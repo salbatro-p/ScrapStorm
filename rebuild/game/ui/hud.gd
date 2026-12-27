@@ -4,6 +4,7 @@ extends CanvasLayer
 signal action(name: String, value: Variant)
 
 const BASE := Vector2(1280.0, 720.0)
+const SafeArea = preload("res://ui/safe_area.gd")
 const INK := Color("#071117")
 const PANEL := Color("#102027")
 const PANEL2 := Color("#152c32")
@@ -66,6 +67,8 @@ var _last_unlocks: Dictionary = {}
 var _last_lamp_available := false
 var _focus_first: Button
 var _viewport_size := Vector2.ZERO
+var _safe_rect:=Rect2()
+var _safe_poll:=0.0
 var _menu_has_art := false
 var _fallback_regular: FontVariation
 var _fallback_bold: FontVariation
@@ -456,7 +459,7 @@ func _button_at(pos: Vector2) -> Button:
 
 func owns_pointer(pos: Vector2) -> bool:
 	## Pass a viewport-space position from the player's touch/mouse press.
-	return screen != "game" or _button_at(pos) != null
+	return screen != "game" or _button_at(pos) != null or (touch_enabled and not _safe_rect.has_point(pos))
 
 func is_gameplay_active() -> bool:
 	return screen == "game"
@@ -542,22 +545,27 @@ func _clear() -> void:
 		c.queue_free()
 
 func _safe_viewport_rect(full: Vector2) -> Rect2:
-	# In a genuine immersive mobile window, reserve notches / system gestures.
-	# The platform reports physical safe-area pixels; convert to viewport space.
 	if not OS.has_feature("android") and not OS.has_feature("ios"):
 		return Rect2(Vector2.ZERO, full)
 	if not get_viewport() is Window:
 		return Rect2(Vector2.ZERO, full)
-	var px := Vector2(DisplayServer.window_get_size())
-	if px.x <= 0.0 or px.y <= 0.0:
-		return Rect2(Vector2.ZERO, full)
-	var raw := DisplayServer.get_display_safe_area()
-	var clipped := Rect2(Vector2(raw.position), Vector2(raw.size)).intersection(Rect2(Vector2.ZERO, px))
-	if clipped.size.x < px.x * 0.7 or clipped.size.y < px.y * 0.7:
-		# Ignore stale orientation/invalid safe-area information.
-		return Rect2(Vector2.ZERO, full)
-	var ratio := full / px
-	return Rect2(clipped.position * ratio, clipped.size * ratio)
+	return SafeArea.project_rect(full, Vector2(DisplayServer.window_get_size()), DisplayServer.get_display_safe_area(), OS.has_feature("android"))
+
+func _process(dt: float) -> void:
+	# The navigation bar may appear without a viewport resize. Reflow only if
+	# physical insets genuinely change; avoid repeatedly rebuilding controls.
+	if not OS.has_feature("android") and not OS.has_feature("ios"):
+		return
+	_safe_poll -= dt
+	if _safe_poll > 0:
+		return
+	_safe_poll = 0.5
+	var next := _safe_viewport_rect(get_viewport().get_visible_rect().size)
+	if not next.position.is_equal_approx(_safe_rect.position) or not next.size.is_equal_approx(_safe_rect.size):
+		_rebuild()
+
+func _bleed_rect() -> Rect2:
+	return Rect2(-_frame.position / _scale, _viewport_size / _scale)
 
 func _rebuild() -> void:
 	if not is_instance_valid(_frame):
@@ -565,6 +573,7 @@ func _rebuild() -> void:
 	_clear()
 	_viewport_size = get_viewport().get_visible_rect().size
 	var safe := _safe_viewport_rect(_viewport_size)
+	_safe_rect = safe
 	_scale = maxf(0.1, minf(safe.size.x / BASE.x, safe.size.y / BASE.y))
 	_virtual = safe.size / _scale
 	_frame.scale = Vector2.ONE * _scale
@@ -590,6 +599,8 @@ func _rebuild() -> void:
 			_build_challenge()
 		"new_confirm":
 			_build_new_confirm()
+		"exit_confirm":
+			_build_exit_confirm()
 		"loading":
 			_build_loading()
 		"notice":
@@ -607,6 +618,10 @@ func show_loading() -> void:
 func show_menu(save_available: bool) -> void:
 	has_save = save_available
 	screen = "menu"
+	_rebuild()
+
+func show_exit_confirm() -> void:
+	screen = "exit_confirm"
 	_rebuild()
 
 func show_game() -> void:
@@ -752,16 +767,16 @@ func _menu_field() -> void:
 	if _menu_has_art:
 		var title_art := load(TITLE_ART_PATH) as Texture2D
 		if is_instance_valid(title_art):
-			var art := _texture(Rect2(Vector2.ZERO, _virtual), title_art, Color.WHITE, null, TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+			var art := _texture(_bleed_rect(), title_art, Color.WHITE, null, TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 			art.flip_h = language == "ar"
 		else:
 			_menu_has_art = false
-	var c := _texture(Rect2(Vector2.ZERO, _virtual), FIELD_ART if _menu_has_art else FIELD, Color.WHITE, null, TextureRect.STRETCH_SCALE)
+	var c := _texture(_bleed_rect(), FIELD_ART if _menu_has_art else FIELD, Color.WHITE, null, TextureRect.STRETCH_SCALE)
 	c.flip_h = language == "ar"
 
 func _overlay_field() -> void:
-	_color_rect(Rect2(Vector2.ZERO, _virtual), Color(0.026, 0.053, 0.069, 0.92))
-	var field := _texture(Rect2(Vector2.ZERO, _virtual), FIELD, Color(0.83, 0.92, 0.90, 0.55), null, TextureRect.STRETCH_SCALE)
+	_color_rect(_bleed_rect(), Color(0.026, 0.053, 0.069, 0.92))
+	var field := _texture(_bleed_rect(), FIELD, Color(0.83, 0.92, 0.90, 0.55), null, TextureRect.STRETCH_SCALE)
 	field.flip_h = language == "ar"
 
 func _menu_rule(x: float, y: float, w: float) -> void:
@@ -863,6 +878,14 @@ func _build_new_confirm() -> void:
 	_button(_r(mid - 445, 546, 428, 91), tr_ui("CANCEL", "إلغاء"), "menu_cancel", null, "back", TEAL, false, true, true, 25)
 	_button(_r(mid + 17, 546, 428, 91), tr_ui("START NEW STORY", "ابدأ قصة جديدة"), "new_game", null, "new_game", AMBER, true, true, true, 25)
 
+func _build_exit_confirm() -> void:
+	_overlay_header(tr_ui("LEAVE ASTERION?", "مغادرة أستيريون؟"), tr_ui("Your saved checkpoint remains available.", "ستظل نقطة الحفظ متاحة."), "EXIT")
+	var mid := _virtual.x * 0.5
+	_panel(_r(mid - 440, 282, 880, 200), Color(0.055, 0.10, 0.12, 0.97), EDGE, 9)
+	_label(_r(mid - 390, 312, 780, 134), tr_ui("You can resume the transmission from your last checkpoint.", "يمكنك متابعة الإرسال من آخر نقطة حفظ."), 26, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, null, true)
+	_button(_r(mid - 440, 546, 426, 94), tr_ui("RETURN", "رجوع"), "menu", null, "back", TEAL, false, true, true, 24)
+	_button(_r(mid + 14, 546, 426, 94), tr_ui("EXIT GAME", "خروج من اللعبة"), "quit", null, "quit", AMBER, true, true, true, 24)
+
 func _build_cinematic() -> void:
 	# Camera and live world remain visible between the letterbox bars.
 	var h := _virtual.y
@@ -890,7 +913,7 @@ func _refresh_cinematic() -> void:
 	skip.visible = _cinematic_skippable
 
 func _build_loading() -> void:
-	_color_rect(Rect2(Vector2.ZERO, _virtual), Color("#0a151e"))
+	_color_rect(_bleed_rect(), Color("#0a151e"))
 	var mid := _virtual.x * 0.5
 	var center := _virtual.y * 0.5
 	_texture(_r(mid - 50, center - 176, 100, 100), MARK)
@@ -1169,26 +1192,31 @@ func _build_game() -> void:
 	_hud["nav"] = nav
 	nav.hide()
 	# Right-hand information and buttons are compact, high contrast, and spatially separated.
-	var coin_x := w - 282.0
+	var nav_guard := touch_enabled and _safe_rect.size.x < _viewport_size.x - 1.0
+	var utility_w := 108.0 if nav_guard else 88.0
+	var utility_h := 108.0 if nav_guard else 86.0
+	var utility_x := w - 24.0 - utility_w
+	var utility_gap := utility_h + 11.0
+	var coin_x := utility_x - 170.0
 	_panel(_r(coin_x, y, 166, 78), Color(0.035, 0.075, 0.095, 0.87), Color(0.40, 0.59, 0.56, 0.55))
 	_texture(_r(coin_x + 12, y + 20, 35, 35), _icon("scrap"), GOLD)
 	_label(_r(coin_x + 52, y + 4, 100, 28), tr_ui("SCRAP", "الخردة"), 16, MUTED, true, HORIZONTAL_ALIGNMENT_RIGHT)
 	_hud["scrap"] = _label(_r(coin_x + 49, y + 31, 105, 38), "0", 30, GOLD, true, HORIZONTAL_ALIGNMENT_RIGHT, null, false, true)
-	var pause := _button(_r(w - 112, y, 88, 86), "", "pause", null, "", MUTED, false, true, true, 20, 16)
-	_texture(_r(29, 25, 30, 35), _icon("pause"), TEAL, pause)
+	var pause := _button(_r(utility_x, y, utility_w, utility_h), "", "pause", null, "", MUTED, false, true, true, 20, 16)
+	_texture(_r((utility_w - 30.0) * 0.5, (utility_h - 35.0) * 0.5, 30, 35), _icon("pause"), TEAL, pause)
 	pause.tooltip_text = tr_ui("Pause", "إيقاف")
 	pause.accessibility_name = pause.tooltip_text
-	var shop := _button(_r(w - 282, y + 97, 166, 86), "", "shop", null, "", TEAL, false, true, true, 17, 8)
-	_texture(_r(13, 27, 31, 31), _icon("shop"), TEAL, shop)
-	_label(_r(49, 7, 108, 72), tr_ui("WORKSHOP", "الورشة"), 17, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, shop)
+	var shop := _button(_r(coin_x, y + utility_gap, 166, utility_h), "", "shop", null, "", TEAL, false, true, true, 17, 8)
+	_texture(_r(13, (utility_h - 31.0) * 0.5, 31, 31), _icon("shop"), TEAL, shop)
+	_label(_r(49, 7, 108, utility_h - 14.0), tr_ui("WORKSHOP", "الورشة"), 17, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, shop)
 	shop.tooltip_text = tr_ui("Open workshop", "افتح الورشة")
 	shop.accessibility_name = shop.tooltip_text
-	var camera_button := _button(_r(w - 112, y + 97, 88, 86), "", "camera", null, "", TEAL, false, true, true, 17, 12)
+	var camera_button := _button(_r(utility_x, y + utility_gap, utility_w, utility_h), "", "camera", null, "", TEAL, false, true, true, 17, 12)
 	_hud["camera_button"] = camera_button
-	_texture(_r(30, 11, 28, 28), _icon("camera"), TEAL, camera_button)
-	_hud["camera_mode"] = _label(_r(5, 42, 78, 21), camera_mode.to_upper(), 17, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, camera_button, false, true)
-	_hud["camera_hint"] = _label(_r(5, 63, 78, 18), tr_ui("SWITCH", "بدّل") if touch_enabled else "V · SWITCH", 12, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER, camera_button)
-	_hud["camera_progress"] = _bar(_r(13, 80, 62, 3), TEAL, camera_button)
+	_texture(_r((utility_w - 28.0) * 0.5, 11, 28, 28), _icon("camera"), TEAL, camera_button)
+	_hud["camera_mode"] = _label(_r(5, 42, utility_w - 10.0, 21), camera_mode.to_upper(), 17, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, camera_button, false, true)
+	_hud["camera_hint"] = _label(_r(5, 63, utility_w - 10.0, 18), tr_ui("SWITCH", "بدّل") if touch_enabled else "V · SWITCH", 12, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER, camera_button)
+	_hud["camera_progress"] = _bar(_r(13, utility_h - 6.0, utility_w - 26.0, 3), TEAL, camera_button)
 	_hud["camera_progress"].max_value = 1.0
 	_hud["camera_progress"].hide()
 	# Boss telemetry appears only while a named boss has positive health.
@@ -1200,9 +1228,10 @@ func _build_game() -> void:
 	var cross := Reticle.new()
 	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(cross)
-	_place(cross, _r(mid - 19, h * 0.5 - 19, 38, 38))
+	var aim_center:=(_viewport_size * 0.5 - _frame.position) / _scale
+	_place(cross, _r(aim_center.x - 19, aim_center.y - 19, 38, 38))
 	_hud["crosshair"] = cross
-	var target := _panel(_r(mid + 27, h * 0.5 - 29, 219, 59), Color(0.025, 0.064, 0.076, 0.86), Color(0.55, 0.70, 0.65, 0.52), 5)
+	var target := _panel(_r(aim_center.x + 27, aim_center.y - 29, 219, 59), Color(0.025, 0.064, 0.076, 0.86), Color(0.55, 0.70, 0.65, 0.52), 5)
 	_hud["target_panel"] = target
 	_hud["target_name"] = _label(_r(10, 4, 199, 29), "", 17, BRIGHT, true, -1, target)
 	_hud["target_bar"] = _bar(_r(12, 39, 195, 8), AMBER, target)

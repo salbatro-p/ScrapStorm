@@ -98,11 +98,12 @@ const ECHOES:=[
 
 func _ready()->void:
  process_mode=Node.PROCESS_MODE_ALWAYS
+ get_tree().quit_on_go_back=false
  random.seed=0x5C4A_1900
  qa_telemetry=OS.is_debug_build() and (OS.has_feature("android") or "--qa-telemetry" in OS.get_cmdline_user_args())
  touch_enabled=OS.has_feature("mobile") or "--touch-ui" in OS.get_cmdline_user_args()
- campaign.load_at()
- if not campaign.load_settings() and OS.has_feature("android"):
+ var loaded_checkpoint:=campaign.load_at()
+ if not campaign.load_settings() and not loaded_checkpoint and OS.has_feature("android"):
   campaign.graphics="performance"
  _load_ui()
  if hud==null: get_tree().quit(1);return
@@ -1006,8 +1007,26 @@ func _finish_cinematic()->void:
 func _exit_tree()->void:
  if is_instance_valid(ambience):ambience.stop();ambience.stream=null
 
+func _system_back()->void:
+ _qa_event("system_back",{"state":state,"screen":str(hud.get("screen")) if hud else ""})
+ match state:
+  "play":_action("pause")
+  "pause","shop":_action("resume")
+  "settings":_action("settings_back")
+  "cinematic":_finish_cinematic()
+  "chapter","ending_done","challenge_done":_action("menu")
+  "menu":
+   if hud and str(hud.get("screen")) in ["challenge","new_confirm"]:_menu()
+   elif hud:
+    _set_state("exit_confirm")
+    hud.show_exit_confirm()
+  "exit_confirm":_menu()
+  _:pass
+
 func _notification(what:int)->void:
- if what==NOTIFICATION_APPLICATION_PAUSED and OS.has_feature("mobile") and state=="play":
+ if what==NOTIFICATION_WM_GO_BACK_REQUEST:
+  _system_back()
+ elif what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT] and OS.has_feature("mobile") and state=="play":
   _action("pause")
 
 func _qa_event(name:String,data:Dictionary)->void:
@@ -1034,6 +1053,7 @@ func _qa_tick(dt:float)->void:
  var metrics:Dictionary={}
  if not sorted.is_empty():
   metrics={"samples":sorted.size(),"p95_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.95))-1)],0.01),"p99_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.99))-1)],0.01),"max_ms":snappedf(sorted.back(),0.01),"fps":Engine.get_frames_per_second(),"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"primitives":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))}
+ var safe:Rect2=hud.get("_safe_rect")
  var buttons:Array=[]
  var nodes:Variant=hud.get("_buttons")
  if nodes is Array:
@@ -1041,4 +1061,4 @@ func _qa_tick(dt:float)->void:
    if not is_instance_valid(b) or not b.is_visible_in_tree():continue
    var pos:Vector2=b.get_global_transform_with_canvas()* (b.size*.5)
    buttons.append({"a":str(b.get_meta("action_name","")),"v":b.get_meta("action_value") if b.has_meta("action_value") else null,"x":snappedf(pos.x,.1),"y":snappedf(pos.y,.1),"d":b.disabled})
- _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

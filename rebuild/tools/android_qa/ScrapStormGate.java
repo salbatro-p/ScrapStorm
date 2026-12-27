@@ -119,7 +119,15 @@ public final class ScrapStormGate extends InstrumentationTestCase {
  }
  private float[] point(JSONObject f,JSONObject btn)throws Exception{
    float[] dim=deviceSize();JSONArray vp=f.getJSONArray("viewport");
-   return new float[]{(float)(btn.getDouble("x")*dim[0]/vp.getDouble(0)),(float)(btn.getDouble("y")*dim[1]/vp.getDouble(1))};
+   JSONArray safe=f.optJSONArray("safe_rect");
+   require(safe!=null && safe.length()==4,"native layout reports safe rectangle");
+   double lx=btn.getDouble("x"),ly=btn.getDouble("y");
+   require(lx>safe.getDouble(0)&&lx<safe.getDouble(0)+safe.getDouble(2)&&ly>safe.getDouble(1)&&ly<safe.getDouble(1)+safe.getDouble(3),"button center in reported safe UI area");
+   float px=(float)(lx*dim[0]/vp.getDouble(0)),py=(float)(ly*dim[1]/vp.getDouble(1));
+   float edge=Math.min(dim[0],dim[1])*.13f;
+   require(px>edge&&px<dim[0]-edge,"physical left/right navigation guard");
+   log("SAFE_TOUCH",new JSONObject().put("name",btn.optString("a")).put("x",px).put("y",py).put("guard_px",edge).put("window",new JSONArray().put(dim[0]).put(dim[1])).put("safe_rect",safe));
+   return new float[]{px,py};
  }
  private void contact(float x,float y,long hold)throws Exception{
    long down=SystemClock.uptimeMillis();MotionEvent e=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,x,y,0);e.setSource(InputDevice.SOURCE_TOUCHSCREEN);boolean ok=ui.injectInputEvent(e,true);e.recycle();
@@ -199,7 +207,11 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     log("CAMERA_TOUCH_BEGIN",SystemClock.elapsedRealtime());tap("camera",null);awaitFrame(x->"tpp".equals(x.optString("camera"))&&x.optDouble("blend",0)>.98&&x.optLong("ms")>lastActionMs,15000,"smooth switch TPP");shot("06_tpp");memoryWitness("tpp");
     double tppFPS=sampleFPS("tpp",5);
     tap("camera",null);awaitFrame(x->"fpp".equals(x.optString("camera"))&&x.optDouble("blend",1)<.02&&x.optLong("ms")>lastActionMs,15000,"switch FPP");shot("07_return_fpp");
-    tap("pause",null);waitState("pause");
+    // Exercise actual navigation Back rather than imitating it with the pause button.
+    long backMs=latest().optLong("ms");
+    shell("input keyevent 4");
+    awaitEvent("system_back","state","play",backMs,8000);
+    waitState("pause");require(true,"native system back opens pause without process death");
     tap("settings",null);waitScreen("settings");tap("language","ar");awaitFrame(x->"ar".equals(x.optString("lang"))&&"settings".equals(x.optString("screen")),15000,"Arabic settings");shot("08_ar_settings");
     tap("settings_back",null);waitState("pause");tap("resume",null);awaitFrame(x->"play".equals(x.optString("state"))&&"ar".equals(x.optString("lang")),15000,"Arabic resume");shot("09_ar_game");
     // A successful interaction is not a performance pass. Enforce a 30 FPS

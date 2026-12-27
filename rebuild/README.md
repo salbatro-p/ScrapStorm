@@ -37,3 +37,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 20.7 Industrial Finish candidate
 [Surface, audio and combat feedback](docs/INDUSTRIAL-FINISH-V27.md). Additional local gates: surface_finish_gate.gd, spatial_audio_gate.gd, incoming_feedback_gate.gd. Use generate_sfx_pro.py and materials/generate_finishes.py to reproduce the new authored media. Prior source and device evidence are preserved; physical Samsung acceptance remains outstanding.
+
+## 20.8 Mobile draw budget candidate
+[Measured mobile submission budget](docs/MOBILE-DRAW-BUDGET-V28.md), including the isolated reproducible renderer profiling fixture. Run mobile_draw_budget_gate.gd in addition to all prior runtime checks. Balanced/Quality retain their visual treatment. Physical-device gate remains independent.

@@ -80,6 +80,8 @@ const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
 	var accent := Color("#f4e9d6")
+	const BASE_TEXTURE=preload("res://assets/ui/performance/reticle.svg")
+	var compact_render:=false
 	var hit_kind := ""
 	var hit_time := 0.0
 	var threats:Array[Dictionary]=[]
@@ -121,12 +123,15 @@ class Reticle extends Control:
 		queue_redraw()
 	func _draw() -> void:
 		var c := size * 0.5
-		var col := accent
-		col.a = 0.83
-		draw_circle(c, 1.7, col)
-		for direction: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-			draw_line(c + direction * 5.5, c + direction * 11.5, Color(0.02, 0.05, 0.06, 0.78), 3.4, true)
-			draw_line(c + direction * 6.0, c + direction * 11.0, col, 1.4, true)
+		if compact_render:
+			draw_texture_rect(BASE_TEXTURE,Rect2(Vector2.ZERO,size),false)
+		else:
+			var col := accent
+			col.a = 0.83
+			draw_circle(c, 1.7, col)
+			for direction: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+				draw_line(c + direction * 5.5, c + direction * 11.5, Color(0.02, 0.05, 0.06, 0.78), 3.4, true)
+				draw_line(c + direction * 6.0, c + direction * 11.0, col, 1.4, true)
 		# Compact arc just beyond reticle, inside the 27-unit target-label gap.
 		# Bearing is world-anchored and updates as the player turns.
 		for entry in threats:
@@ -162,6 +167,7 @@ class Reticle extends Control:
 
 ## Cooldown/status dial placed behind the text caption, but above the button face.
 class CooldownDial extends Control:
+	var compact_render:=false
 	var amount := 0.0
 	var ready_color := Color("#eab477")
 	func set_amount(value: float) -> void:
@@ -173,9 +179,12 @@ class CooldownDial extends Control:
 		var c := size * 0.5
 		var muted := ready_color
 		muted.a = 0.20
-		draw_arc(c, r, -PI * 0.65, PI * 1.18, 64, muted, 2.0, true)
+		# When fully ready, the active stroke covers the muted track. One
+		# composited stroke is visually equivalent without another submission.
+		var ready:=compact_render and amount<=0.0001
+		if not ready:draw_arc(c, r, -PI * 0.65, PI * 1.18, 64, muted, 2.0, true)
 		var active := ready_color
-		active.a = 0.90
+		active.a = 0.92 if ready else 0.90
 		draw_arc(c, r, -PI * 0.65, -PI * 0.65 + TAU * (1.0 - amount) * 0.92, 64, active, 2.0, true)
 
 class NavigationCue extends Control:
@@ -197,6 +206,9 @@ class NavigationCue extends Control:
 		draw_colored_polygon(PackedVector2Array([tip, c - direction * 6.5 + side * 5.5, c - direction * 2.5, c - direction * 6.5 - side * 5.5]), accent)
 
 class MoveGuide extends Control:
+	const BASE_TEXTURE=preload("res://assets/ui/performance/move_base.svg")
+	const KNOB_TEXTURE=preload("res://assets/ui/performance/move_knob.svg")
+	var compact_render:=false
 	var travel := Vector2.ZERO
 	func set_move(value: Vector2) -> void:
 		var next := value.limit_length(1.0)
@@ -206,6 +218,14 @@ class MoveGuide extends Control:
 	func _draw() -> void:
 		var c := size * 0.5
 		var r := minf(size.x, size.y) / 2.0 - 6.0
+		if compact_render:
+			# Oversampled authored SVG preserves the original geometry. Draw
+			# the fixed guide and movable knob as two reusable textured quads.
+			draw_texture_rect(BASE_TEXTURE,Rect2(Vector2.ZERO,size),false)
+			var knob_position:=c+travel*r*.60
+			var knob_size:=Vector2.ONE*(r/80.0)*42.0
+			draw_texture_rect(KNOB_TEXTURE,Rect2(knob_position-knob_size*.5,knob_size),false)
+			return
 		draw_circle(c, r, Color(0.05, 0.10, 0.12, 0.17))
 		draw_arc(c, r, 0, TAU, 56, Color(0.58, 0.77, 0.73, 0.34), 2.0, true)
 		draw_arc(c, r * 0.45, 0, TAU, 40, Color(0.58, 0.77, 0.73, 0.22), 1.4, true)
@@ -315,9 +335,12 @@ func _label(rect: Rect2, txt: String, point_size := 22, col := BRIGHT, bold := f
 	l.add_theme_font_override("font", _text_font(txt, bold, force_ltr))
 	l.add_theme_font_size_override("font_size", point_size)
 	l.add_theme_color_override("font_color", col)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
+	var compact:=screen=="game" and graphics_mode=="performance"
+	# All gameplay text is on dark high-contrast backplates; omit the barely
+	# visible extra glyph-shadow draw in the mobile-focused profile only.
+	l.add_theme_color_override("font_shadow_color", Color.TRANSPARENT if compact else Color(0, 0, 0, 0.35))
 	l.add_theme_constant_override("shadow_offset_x", 0)
-	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.add_theme_constant_override("shadow_offset_y", 0 if compact else 1)
 	l.horizontal_alignment = (HORIZONTAL_ALIGNMENT_RIGHT if language == "ar" and not force_ltr else HORIZONTAL_ALIGNMENT_LEFT) if align < 0 else align
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.text_direction = Control.TEXT_DIRECTION_LTR if force_ltr or language == "en" else Control.TEXT_DIRECTION_RTL
@@ -805,7 +828,7 @@ func set_runtime_preferences(data: Dictionary) -> void:
 	master_volume = 0 if incoming_volume < 25 else 50 if incoming_volume < 75 else 100
 	haptics_enabled = bool(data.get("haptics", haptics_enabled))
 	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled]
-	if old != now and (screen == "settings" or old[0] != now[0]):
+	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and old[3]!=now[3])):
 		_rebuild()
 
 func set_touch_controls(enabled: bool) -> void:
@@ -1215,6 +1238,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 	b.tooltip_text = label
 	b.accessibility_name = label
 	var dial := CooldownDial.new()
+	dial.compact_render=graphics_mode=="performance"
 	dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dial.ready_color = INK if primary else accent
 	b.add_child(dial)
@@ -1308,6 +1332,7 @@ func _build_game() -> void:
 	_hud["boss_bar"] = _bar(_r(13, 44, 426, 10), RED, boss)
 	boss.hide()
 	var cross := Reticle.new()
+	cross.compact_render=graphics_mode=="performance"
 	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(cross)
 	var aim_center:=(_viewport_size * 0.5 - _frame.position) / _scale
@@ -1329,6 +1354,7 @@ func _build_game() -> void:
 	toast.hide()
 	if touch_enabled:
 		var move := MoveGuide.new()
+		move.compact_render=graphics_mode=="performance"
 		move.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_frame.add_child(move)
 		_place(move, _r(34, h - 198, 172, 172))

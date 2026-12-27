@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 4387,
-    "sha256": "1a51d0c127371481e8c5ddd19c6effd6e2e71ea4a64a22d104df4039ce999218"
+    "bytes": 4720,
+    "sha256": "c04963a3e55a60d3af4ee3bc7a53fc51b067c350dee3e945c9c2fc322ed47697"
   },
   {
     "path": "docs/AAA-ENGINEERING-RESEARCH-AR.md",
@@ -18,6 +18,11 @@
     "path": "docs/LANDSCAPE-V25.md",
     "bytes": 1840,
     "sha256": "533adf30208452f1c4cadd9e50606552ce20de70b974259c6b51d01bb68813b6"
+  },
+  {
+    "path": "docs/MOBILE-DRAW-BUDGET-V28.md",
+    "bytes": 4320,
+    "sha256": "9c907bbcb969d8dc92b30352da55c4b95dd57a18a38a144b7bfce324b45eb0ff"
   },
   {
     "path": "docs/PERFORMANCE-V22.md",
@@ -100,9 +105,24 @@
     "sha256": "f1599c0058e94a83a584b3c926c700087af594f9ad8be04f1c4f69c6831befd6"
   },
   {
+    "path": "docs/mobile-draw-profile-v28.json",
+    "bytes": 10295,
+    "sha256": "5646ff16a268779ccd71485a5190866ca1aff745e3594f182dd0c95a10eb1759"
+  },
+  {
+    "path": "docs/native-virtual-v28.txt",
+    "bytes": 5833,
+    "sha256": "3c0177c6146df2aee2517e576275632898463105f98a1d3d26bfe6600018ca06"
+  },
+  {
     "path": "docs/surface-comparison-v27.json",
     "bytes": 4640,
     "sha256": "1267ce5f3faf341198bcd91d68c4dd2d3583eff7840ae25fc27ca6f2ff438c7e"
+  },
+  {
+    "path": "docs/v28-regression-summary.txt",
+    "bytes": 2383,
+    "sha256": "82b8e74e4363869480c1b0ebd4c88fe3979f9743388a36ec87dee31861fdd38a"
   },
   {
     "path": "game/assets/audio/ambient_0.wav",
@@ -795,6 +815,21 @@
     "sha256": "7be7efa1d7492dc713cf1dd7802510d948f174cd24070ee8a36a80f068f39c7d"
   },
   {
+    "path": "game/assets/ui/performance/move_base.svg",
+    "bytes": 507,
+    "sha256": "774e51f7cbfbc841ba6668b53977535820b1c1a8be7ae3f3e6e0e01049046359"
+  },
+  {
+    "path": "game/assets/ui/performance/move_knob.svg",
+    "bytes": 285,
+    "sha256": "aefb8c1ba4c74aad7d880766d17f78d10f750ffc2ac2a3173a0bb1fe86c0f856"
+  },
+  {
+    "path": "game/assets/ui/performance/reticle.svg",
+    "bytes": 416,
+    "sha256": "6527321ba9ff6f37c8e22b6d263083b292993fefcdf9a1c7f17d225bc2ae5355"
+  },
+  {
     "path": "game/assets/ui/title_art.jpg",
     "bytes": 350495,
     "sha256": "4fd092d4e9026f074040646d61bb3611879039ee3a305229fc91b88d9c41e31d"
@@ -816,8 +851,8 @@
   },
   {
     "path": "game/export_presets.cfg",
-    "bytes": 1806,
-    "sha256": "5b4019d2eb9c3f8cc6e1182fbc660c505d66c09579406228529f24751da0a523"
+    "bytes": 1807,
+    "sha256": "ac5f1bc34ea064509a0cfc7ba8a87aa273f9603818e2cec7cf23755f49d2bca9"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -826,8 +861,8 @@
   },
   {
     "path": "game/gameplay/effects.gd",
-    "bytes": 13101,
-    "sha256": "dcf975e23edcc4dc7e205c04b4e5d6e8596596dbdf18749ee5fa11aedd24a752"
+    "bytes": 13156,
+    "sha256": "691aea2d2cb9a32fbf1cba20c67871d7384b764761f7b09b46666fa66fa04b0e"
   },
   {
     "path": "game/gameplay/enemy.gd",
@@ -955,6 +990,11 @@
     "sha256": "7d078da4dca7e1ac0120b4f298801f2373fd96671376529df0013d4a08951570"
   },
   {
+    "path": "game/tests/mobile_draw_budget_gate.gd",
+    "bytes": 5052,
+    "sha256": "de59c45017925a1e866365f045a0dac6284155d5761b7d438e4794db2f1fe291"
+  },
+  {
     "path": "game/tests/persistence_recovery_gate.gd",
     "bytes": 2657,
     "sha256": "c10990733cbcfd91337305fdda1e05da98ced2cdeed4be06e958957cc60378ed"
@@ -1006,8 +1046,8 @@
   },
   {
     "path": "game/ui/hud.gd",
-    "bytes": 76162,
-    "sha256": "b6ccb32e632234672bfbfb5280b7cdc50fddf3794e1bf4fd1afceb0608f6c5d6"
+    "bytes": 77632,
+    "sha256": "c743e007754f54a6bbcaaa3ce0e06866e8c114fd7b8909a6807e1288ea459ab9"
   },
   {
     "path": "game/ui/safe_area.gd",
@@ -1041,8 +1081,8 @@
   },
   {
     "path": "game/world/world.gd",
-    "bytes": 79494,
-    "sha256": "2eeca98ca6c5042ca41528436075740e9761ada42b9ddd1461d9dac5de4629ad"
+    "bytes": 81845,
+    "sha256": "eaba2a1876e69f44e8ba003a2cea6eeb435797b21d8a9cf32037ad98c014ee41"
   },
   {
     "path": "tools/android_qa/AndroidManifest.xml",
@@ -1211,8 +1251,18 @@
   },
   {
     "path": "tools/visual_qa/README.md",
-    "bytes": 1544,
-    "sha256": "4938f3bc96ab1e950384a3587b93696d701fcb8577331321f5101da62e7cabc8"
+    "bytes": 2181,
+    "sha256": "83a5a275c9354b4ba5b60cc81c5c1062b4c01fa884a8aa761cd14be2281c2cb8"
+  },
+  {
+    "path": "tools/visual_qa/capture_draw_profile.cjs",
+    "bytes": 2659,
+    "sha256": "8712d670c296e242f226a14bc192f44508202505ad9a3e7f5a9325efefe5c3ad"
+  },
+  {
+    "path": "tools/visual_qa/capture_steady_profile.cjs",
+    "bytes": 2509,
+    "sha256": "495ec85e72fde6c81a378c4e6063b0c3045e89d0983d07ea8d326ceaaeaa21d1"
   },
   {
     "path": "tools/visual_qa/capture_surfaces.cjs",
@@ -1223,6 +1273,16 @@
     "path": "tools/visual_qa/capture_vfx.cjs",
     "bytes": 2870,
     "sha256": "626fb91e50c6fd5408e8fe8f94d7c612f703a03c753eb82e3b23246ea178632f"
+  },
+  {
+    "path": "tools/visual_qa/render_profile_fixture.gd",
+    "bytes": 3429,
+    "sha256": "152f3c03892ec00c38578c59d2e512bd787e9474d3985a9e8c93d52526354531"
+  },
+  {
+    "path": "tools/visual_qa/render_profile_fixture.tscn",
+    "bytes": 181,
+    "sha256": "4a882b4f8088c30e2d6389ea092bad07ff77650420f1ac2b64becf31604075a1"
   },
   {
     "path": "tools/visual_qa/surface_fixture.gd",

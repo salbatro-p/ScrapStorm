@@ -9,3 +9,6 @@ This deterministic art fixture runs the actual runtime shader and visual nodes i
 
 ## Matched materials gate
 For the before/after material gate, copy `surface_fixture.gd` and its scene to the root of a clean isolated copy of each candidate. Set main_scene to `res://surface_fixture.tscn`; export debug Web QA separately. `node capture_surfaces.cjs <web directory> <evidence directory>` records both broad and near views of each of the five sectors; use identical camera and quality profile across versions. This fixture deliberately freezes world simulation; renderer statistics are not physical Android FPS.
+
+## Matched mobile submission budget
+Copy render_profile_fixture.gd and its scene to the root of each isolated baseline/candidate game and set run/main_scene to res://render_profile_fixture.tscn. Import and export Web QA. Use capture_draw_profile.cjs with web directory/evidence directory; profiling hides each render group in isolation, not cumulatively. Use capture_steady_profile.cjs for 80 post-draw frame intervals after 30 warm-up frames. Run A–B–B–A in separate browser processes on the same machine, resolution and software renderer. Do not infer real device FPS; the fixed scene is a renderer workload, not a playthrough.

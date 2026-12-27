@@ -343,6 +343,7 @@ func _label(value: String, pos: Vector3, size: float, tint: String, yaw := 0.0) 
 	label.font_size = 60
 	label.outline_size = 8
 	label.pixel_size = size / 60.0
+	label.set_meta("sign_size_m",size)
 	label.modulate = (_materials[tint] as StandardMaterial3D).albedo_color
 	label.outline_modulate = Color(0.016,0.022,0.028,1.0)
 	label.double_sided = false
@@ -433,6 +434,51 @@ func _apply_surface_finish(profile:String)->void:
 	if not use_albedo:
 		_surface_maps.clear()
 
+## Keep original destructible mesh parts for physical debris. The mobile
+## renderer submits a combined mesh per existing material only while intact.
+func _set_support_render_profile(low:bool)->void:
+	if not is_instance_valid(_props):return
+	for support in _props.get_children():
+		if not support is StaticBody3D or bool(support.get_meta("is_salvage_cache",false)):continue
+		if not support.has_meta("story_support"):continue
+		var cache:Node3D=support.get_node_or_null("MobileMaterialCache")
+		if low and cache==null:
+			cache=Node3D.new();cache.name="MobileMaterialCache"
+			support.add_child(cache)
+			var by_material:Dictionary={}
+			for part in support.get_children():
+				if not part is MeshInstance3D or part.mesh==null or part.material_override==null:continue
+				var material:Material=part.material_override
+				var key:=material.get_instance_id()
+				if not by_material.has(key):by_material[key]=[]
+				by_material[key].append(part)
+			var serial:=0
+			for key in by_material:
+				var parts:Array=by_material[key]
+				if parts.size()<2:continue
+				var merged:=MeshInstance3D.new()
+				merged.name="CombinedMaterial_%02d"%serial
+				merged.mesh=_join_mesh_parts(parts,false)
+				merged.material_override=parts[0].material_override
+				merged.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				merged.set_meta("render_cache_only",true)
+				cache.add_child(merged)
+				for part in parts:part.set_meta("mobile_combined_source",true)
+				serial+=1
+		if cache!=null:cache.visible=low
+		for part in support.get_children():
+			if part is MeshInstance3D and bool(part.get_meta("mobile_combined_source",false)):part.visible=not low
+
+func _set_static_sign_range(low:bool)->void:
+	for label in _generated.find_children("*","Label3D",true,false):
+		if not label.has_meta("sign_size_m"):continue
+		var physical:float=float(label.get_meta("sign_size_m"))
+		# Cull unreadable distant static signage, not dynamic mission markers.
+		# Conservative minimum 24m; large signs remain much farther.
+		label.visibility_range_end=clampf(physical*78.0,24.0,65.0) if low else 0.0
+		label.visibility_range_end_margin=3.0 if low else 0.0
+		label.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+
 func set_graphics_profile(profile:String)->void:
 	var next:String=profile if profile in ["performance","balanced","quality"] else "balanced"
 	var rebatch:=next!=graphics_profile
@@ -440,6 +486,8 @@ func set_graphics_profile(profile:String)->void:
 	if not is_instance_valid(_generated) or _profile_applied==next:return
 	var low:=next=="performance"
 	_apply_surface_finish(next)
+	_set_support_render_profile(low)
+	_set_static_sign_range(low)
 	if rebatch:_flush_batches()
 	for mat:StandardMaterial3D in _materials.values():
 		mat.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if low else BaseMaterial3D.SHADING_MODE_PER_PIXEL
@@ -1107,6 +1155,7 @@ func _support(pos: Vector3, serial: int, sector: int, story_support: bool) -> vo
 	label.position = Vector3(0,1.45,diameter*.51)
 	label.text = "LOCK %02d" % (serial+1) if story_support else "R-%02d" % (serial+1)
 	label.pixel_size = .45/60.0
+	label.set_meta("sign_size_m",.45)
 	label.font_size = 60
 	label.outline_size = 8
 	label.modulate = Color("#ffe3a2")

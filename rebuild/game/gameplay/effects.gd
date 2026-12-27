@@ -184,7 +184,7 @@ func sound(key:String,at:Vector3)->bool:
  return true
 
 func _mesh_descendants(node:Node,out:Array[MeshInstance3D])->void:
- if node is MeshInstance3D and node.mesh!=null:out.append(node)
+ if node is MeshInstance3D and node.mesh!=null and not bool(node.get_meta("render_cache_only",false)):out.append(node)
  for c in node.get_children():_mesh_descendants(c,out)
 
 func shatter_from(target:Node3D,at:Vector3)->void:

@@ -11,6 +11,7 @@ func _initialize()->void:call_deferred("run")
 func run()->void:
  game=Main.instantiate();root.add_child(game);await process_frame
  check(not quit_on_go_back,"automatic mobile exit disabled")
+ check(int(ProjectSettings.get_setting("display/window/handheld/orientation"))==DisplayServer.SCREEN_SENSOR_LANDSCAPE,"mobile startup permits landscape only, including reverse landscape")
  game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
  check(game.state=="exit_confirm" and game.hud.screen=="exit_confirm","title back asks for explicit exit")
  game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)

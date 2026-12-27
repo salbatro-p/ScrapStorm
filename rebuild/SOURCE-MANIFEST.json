@@ -1,13 +1,18 @@
 [
   {
     "path": "README.md",
-    "bytes": 3403,
-    "sha256": "ddc675da78204a386bfcf756dff445ddcda252252b06eda70a65a3d16bb4d3f6"
+    "bytes": 3634,
+    "sha256": "e6200e5adb0c61adb51e32c613e2c00aa7dfea4aff9f7e2ffa002d944508fdb1"
   },
   {
     "path": "docs/AAA-ENGINEERING-RESEARCH-AR.md",
     "bytes": 13349,
     "sha256": "b613e98ee4a9a68ef1f236f2aa7d473fbc3389a20653832cc6f382bfc56e5540"
+  },
+  {
+    "path": "docs/LANDSCAPE-V25.md",
+    "bytes": 1840,
+    "sha256": "533adf30208452f1c4cadd9e50606552ce20de70b974259c6b51d01bb68813b6"
   },
   {
     "path": "docs/PERFORMANCE-V22.md",
@@ -501,8 +506,8 @@
   },
   {
     "path": "game/export_presets.cfg",
-    "bytes": 1811,
-    "sha256": "761020229fffc5a5b6245fdacced7bd38e9846889b1841cd6fae40fb7cb68a54"
+    "bytes": 1814,
+    "sha256": "be3accd32705d81e639852530dccffedea2fb79aac7e7304fa0f4fd757df399b"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -552,7 +557,7 @@
   {
     "path": "game/project.godot",
     "bytes": 976,
-    "sha256": "30c6bc142514b3e0a8a963b62b1f0c8788478ac43d531384084171f54179d129"
+    "sha256": "f0ce4e11b0c48e2d9aae67cd3d54a82ce66ad28a9ec2675693caa78904f44b5d"
   },
   {
     "path": "game/tests/actor_material_cache_gate.gd",
@@ -641,8 +646,8 @@
   },
   {
     "path": "game/tests/system_back_gate.gd",
-    "bytes": 1780,
-    "sha256": "55657feebf250e844ad9f270f967f9cabf3d837538c4495584bd3cd475dbe933"
+    "bytes": 1968,
+    "sha256": "fa8c77c6fb8fa9dbc1664fd67f686bfd9d2b74b5b63979fb61421eb391e4728a"
   },
   {
     "path": "game/tests/waypoint_transform_gate.gd",
@@ -696,8 +701,8 @@
   },
   {
     "path": "tools/android_qa/ScrapStormGate.java",
-    "bytes": 18702,
-    "sha256": "78bb79faf8f3b67100058a9d72eaa83403e3af77714960c6f20da75bf2f8ab82"
+    "bytes": 19274,
+    "sha256": "457b65ce3f0e275c753939439360dbb15f4f4c14ba466055554d9a0f63f6478e"
   },
   {
     "path": "tools/android_qa/build_runner.py",

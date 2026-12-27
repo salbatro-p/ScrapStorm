@@ -74,7 +74,13 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     JSONObject button=findButton(f,new String[]{"new_game"},null);
     if(button==null){SystemClock.sleep(400);continue;}
     Bitmap raster=ui.takeScreenshot();if(raster==null){SystemClock.sleep(400);continue;}
-    JSONArray vp=f.getJSONArray("viewport");int x=(int)(button.getDouble("x")*raster.getWidth()/vp.getDouble(0)),y=(int)(button.getDouble("y")*raster.getHeight()/vp.getDouble(1));
+    JSONArray vp=f.getJSONArray("viewport");
+    if(raster.getWidth()<=raster.getHeight() || vp.getDouble(0)<=vp.getDouble(1)){
+      log("WAIT_LANDSCAPE",new JSONObject().put("raster",new JSONArray().put(raster.getWidth()).put(raster.getHeight())).put("viewport",vp));
+      raster.recycle();SystemClock.sleep(450);continue;
+    }
+    cachedDeviceSize=new float[]{raster.getWidth(),raster.getHeight()};
+    int x=(int)(button.getDouble("x")*raster.getWidth()/vp.getDouble(0)),y=(int)(button.getDouble("y")*raster.getHeight()/vp.getDouble(1));
     int gold=0,total=0;
     for(int dy=-32;dy<=32;dy+=8)for(int dx=-120;dx<=120;dx+=10){
      int c=raster.getPixel(Math.max(0,Math.min(raster.getWidth()-1,x+dx)),Math.max(0,Math.min(raster.getHeight()-1,y+dy)));
@@ -119,6 +125,8 @@ public final class ScrapStormGate extends InstrumentationTestCase {
  }
  private float[] point(JSONObject f,JSONObject btn)throws Exception{
    float[] dim=deviceSize();JSONArray vp=f.getJSONArray("viewport");
+   require(dim[0]>dim[1] && vp.getDouble(0)>vp.getDouble(1),"actual native landscape locked");
+   require(Math.abs(dim[0]/dim[1]-vp.getDouble(0)/vp.getDouble(1))<.12,"screen and viewport aspect consistent");
    JSONArray safe=f.optJSONArray("safe_rect");
    require(safe!=null && safe.length()==4,"native layout reports safe rectangle");
    double lx=btn.getDouble("x"),ly=btn.getDouble("y");

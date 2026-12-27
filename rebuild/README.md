@@ -28,3 +28,6 @@ See [Performance v23](docs/PERFORMANCE-V23.md). Additional exact local gates: `w
 
 ## 20.4 Android safe navigation candidate
 See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATION-V24.md). Additional gates: `safe_hud_gate.gd`, `system_back_gate.gd`, `persistence_recovery_gate.gd`. This is a local validated candidate awaiting physical Android acceptance.
+
+## 20.5 landscape candidate
+[Orientation regression investigation](docs/LANDSCAPE-V25.md). Only the Android orientation configuration and runner changed after v24; its runtime navigation, safe layout and save logic remain intact.

@@ -20,7 +20,7 @@ func check(ok:bool,label:String)->void:
 func ticks(n:int)->void:
  for i in n:await physics_frame
 func build_grid(index:int)->void:
- grid=AStarGrid2D.new();grid.region=Rect2i(-53,-48,107,97) if index==5 else (Rect2i(-55,-52,111,105) if index==6 else Rect2i(-38,-38,77,77));grid.cell_size=Vector2.ONE;grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES;grid.update()
+ grid=AStarGrid2D.new();grid.region=Rect2i(-59,-53,119,107) if index==7 else (Rect2i(-53,-48,107,97) if index==5 else (Rect2i(-55,-52,111,105) if index==6 else Rect2i(-38,-38,77,77)));grid.cell_size=Vector2.ONE;grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES;grid.update()
  var space:PhysicsDirectSpaceState3D=game.live.get_world_3d().direct_space_state
  var capsule:=CapsuleShape3D.new();capsule.radius=.50;capsule.height=1.75
  var query:=PhysicsShapeQueryParameters3D.new();query.shape=capsule;query.collision_mask=1
@@ -50,7 +50,7 @@ func walk(marker:Node3D)->bool:
   var end:Vector3=marker.global_position
   if pos.distance_to(end)<1.8 and game._field_record_visible(marker):
    game.player.touch_move=Vector2.ZERO;await ticks(3)
-   print("FIELD_WALK ",JSON.stringify({"id":marker.get_meta("field_record_id"),"meters":meters-start,"ticks":i,"remaining":game.player.global_position.distance_to(end)}));return true
+   print("FIELD_WALK ",JSON.stringify({"id":marker.get_meta("field_record_id",marker.get_meta("echo_id","")),"meters":meters-start,"ticks":i,"remaining":game.player.global_position.distance_to(end)}));return true
   while step<route.size():
    if Vector2(pos.x-route[step].x,pos.z-route[step].y).length()>.42:break
    step+=1
@@ -77,10 +77,10 @@ func run()->void:
  check(not c.discover_field_record("fake") and c.scrap==0,"unknown id rejected")
  check(not c.discover_field_record("harbor_vault") and c.field_records.is_empty(),"future/foreign record rejected")
  root.size=Vector2i(1280,720);game=Main.instantiate();root.add_child(game);await ticks(8)
- var last_chapters:=[1,3,6,7,9,11,13]
- for sector in range(7):
+ var last_chapters:=[1,3,6,7,9,11,13,15]
+ for sector in range(8):
   var idx:int=last_chapters[sector]
-  check(game.campaign.restore({"version":1,"chapter":idx,"ending":"awaken" if idx>=10 else "","afterlight_decision":"transmit" if idx>=12 else "","upgrades":{},"has_checkpoint":true,"graphics":"performance"}),"isolated valid chapter fixture "+str(idx+1))
+  check(game.campaign.restore({"version":1,"chapter":idx,"ending":"awaken" if idx>=10 else "","afterlight_decision":"transmit" if idx>=12 else "","harbor_decision":"blueprints" if idx>=14 else "","upgrades":{},"has_checkpoint":true,"graphics":"performance"}),"isolated valid chapter fixture "+str(idx+1))
   game._start_chapter();await ticks(5);game._action("chapter_begin");await ticks(5)
   # Freeze only hostiles for isolated collectible navigation; no movement/collider bypass.
   for e in get_nodes_in_group("enemy"):
@@ -121,7 +121,7 @@ func run()->void:
    check(rows.any(func(r):return r.title==spec.ar and r.body==spec.body_ar),"actual localized archive row "+str(spec.id))
   game.campaign.restore(restored.snapshot());game._start_chapter();await ticks(5)
   check(game.bonus_markers.filter(func(n):return n.has_meta("field_record_id")).is_empty(),"collected artifact does not respawn after checkpoint")
- check(recovered==14,"all fourteen actual field records reached")
+ check(recovered==16,"all sixteen actual field records reached")
  game.queue_free();await process_frame;OS.delay_msec(700);await process_frame
  print("FIELD_RECORD_GATE ",checks-fails,"/",checks," records=",recovered," meters=",meters)
  quit(1 if fails else 0)

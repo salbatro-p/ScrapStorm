@@ -1,0 +1,217 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CHECK PASS stable bilingual record iron_cistern
+CHECK PASS future record cannot spawn iron_cistern
+CHECK PASS stable bilingual record iron_window
+CHECK PASS future record cannot spawn iron_window
+CHECK PASS stable bilingual record rust_shift
+CHECK PASS future record cannot spawn rust_shift
+CHECK PASS stable bilingual record rust_mould
+CHECK PASS future record cannot spawn rust_mould
+CHECK PASS stable bilingual record frost_sapling
+CHECK PASS future record cannot spawn frost_sapling
+CHECK PASS stable bilingual record frost_lullaby
+CHECK PASS future record cannot spawn frost_lullaby
+CHECK PASS stable bilingual record deep_pressure
+CHECK PASS future record cannot spawn deep_pressure
+CHECK PASS stable bilingual record deep_voice
+CHECK PASS future record cannot spawn deep_voice
+CHECK PASS stable bilingual record edge_parallax
+CHECK PASS future record cannot spawn edge_parallax
+CHECK PASS stable bilingual record edge_seal
+CHECK PASS future record cannot spawn edge_seal
+CHECK PASS stable bilingual record echo_quarry
+CHECK PASS future record cannot spawn echo_quarry
+CHECK PASS stable bilingual record echo_shelter
+CHECK PASS future record cannot spawn echo_shelter
+CHECK PASS stable bilingual record harbor_manifest
+CHECK PASS future record cannot spawn harbor_manifest
+CHECK PASS stable bilingual record harbor_vault
+CHECK PASS future record cannot spawn harbor_vault
+CHECK PASS stable bilingual record meridian_revision
+CHECK PASS future record cannot spawn meridian_revision
+CHECK PASS stable bilingual record meridian_blank
+CHECK PASS future record cannot spawn meridian_blank
+CHECK PASS unknown id rejected
+CHECK PASS future/foreign record rejected
+SCRAPSTORM_REBUILD_BOOT version=0.1 engine=4.8-stable (official)
+CHECK PASS isolated valid chapter fixture 2
+CHECK PASS two actual local artifact nodes sector 0
+CHECK PASS no unrecovered record exposed in archive iron_cistern
+CHECK PASS local in-world artifact no distant beacon iron_cistern
+FIELD_WALK {"id":"iron_cistern","meters":21.1602023243904,"remaining":1.56165766716003,"ticks":337}
+CHECK PASS physical reachable normal prompt iron_cistern
+CHECK PASS real intervening wall blocks artifact
+CHECK PASS cannot collect through wall
+CHECK PASS actual collection and exact reward iron_cistern
+CHECK PASS optional record cannot substitute mandatory mission iron_cistern
+CHECK PASS duplicate reward rejected iron_cistern
+CHECK PASS no unrecovered record exposed in archive iron_window
+CHECK PASS local in-world artifact no distant beacon iron_window
+FIELD_WALK {"id":"iron_window","meters":57.9664816828445,"remaining":1.58113539218903,"ticks":882}
+CHECK PASS physical reachable normal prompt iron_window
+CHECK PASS actual collection and exact reward iron_window
+CHECK PASS optional record cannot substitute mandatory mission iron_window
+CHECK PASS duplicate reward rejected iron_window
+CHECK PASS both actual records collected 0
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row iron_cistern
+CHECK PASS actual localized archive row iron_window
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 4
+CHECK PASS two actual local artifact nodes sector 1
+CHECK PASS no unrecovered record exposed in archive rust_shift
+CHECK PASS local in-world artifact no distant beacon rust_shift
+FIELD_WALK {"id":"rust_shift","meters":31.3212090842426,"remaining":1.56576430797577,"ticks":495}
+CHECK PASS physical reachable normal prompt rust_shift
+CHECK PASS actual collection and exact reward rust_shift
+CHECK PASS optional record cannot substitute mandatory mission rust_shift
+CHECK PASS duplicate reward rejected rust_shift
+CHECK PASS no unrecovered record exposed in archive rust_mould
+CHECK PASS local in-world artifact no distant beacon rust_mould
+FIELD_WALK {"id":"rust_mould","meters":61.6897911019623,"remaining":1.75266063213348,"ticks":938}
+CHECK PASS physical reachable normal prompt rust_mould
+CHECK PASS actual collection and exact reward rust_mould
+CHECK PASS optional record cannot substitute mandatory mission rust_mould
+CHECK PASS duplicate reward rejected rust_mould
+CHECK PASS both actual records collected 1
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row rust_shift
+CHECK PASS actual localized archive row rust_mould
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 7
+CHECK PASS two actual local artifact nodes sector 2
+CHECK PASS no unrecovered record exposed in archive frost_sapling
+CHECK PASS local in-world artifact no distant beacon frost_sapling
+FIELD_WALK {"id":"frost_sapling","meters":32.337346624583,"remaining":1.56278300285339,"ticks":499}
+CHECK PASS physical reachable normal prompt frost_sapling
+CHECK PASS actual collection and exact reward frost_sapling
+CHECK PASS optional record cannot substitute mandatory mission frost_sapling
+CHECK PASS duplicate reward rejected frost_sapling
+CHECK PASS no unrecovered record exposed in archive frost_lullaby
+CHECK PASS local in-world artifact no distant beacon frost_lullaby
+FIELD_WALK {"id":"frost_lullaby","meters":79.3006276041269,"remaining":1.68900418281555,"ticks":1206}
+CHECK PASS physical reachable normal prompt frost_lullaby
+CHECK PASS actual collection and exact reward frost_lullaby
+CHECK PASS optional record cannot substitute mandatory mission frost_lullaby
+CHECK PASS duplicate reward rejected frost_lullaby
+CHECK PASS both actual records collected 2
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row frost_sapling
+CHECK PASS actual localized archive row frost_lullaby
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 8
+CHECK PASS two actual local artifact nodes sector 3
+CHECK PASS no unrecovered record exposed in archive deep_pressure
+CHECK PASS local in-world artifact no distant beacon deep_pressure
+FIELD_WALK {"id":"deep_pressure","meters":32.1109716892242,"remaining":1.58618831634521,"ticks":495}
+CHECK PASS physical reachable normal prompt deep_pressure
+CHECK PASS actual collection and exact reward deep_pressure
+CHECK PASS optional record cannot substitute mandatory mission deep_pressure
+CHECK PASS duplicate reward rejected deep_pressure
+CHECK PASS no unrecovered record exposed in archive deep_voice
+CHECK PASS local in-world artifact no distant beacon deep_voice
+FIELD_WALK {"id":"deep_voice","meters":64.9778820350766,"remaining":1.5616672039032,"ticks":985}
+CHECK PASS physical reachable normal prompt deep_voice
+CHECK PASS actual collection and exact reward deep_voice
+CHECK PASS optional record cannot substitute mandatory mission deep_voice
+CHECK PASS duplicate reward rejected deep_voice
+CHECK PASS both actual records collected 3
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row deep_pressure
+CHECK PASS actual localized archive row deep_voice
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 10
+CHECK PASS two actual local artifact nodes sector 4
+CHECK PASS no unrecovered record exposed in archive edge_parallax
+CHECK PASS local in-world artifact no distant beacon edge_parallax
+FIELD_WALK {"id":"edge_parallax","meters":29.286968011409,"remaining":1.58364772796631,"ticks":460}
+CHECK PASS physical reachable normal prompt edge_parallax
+CHECK PASS actual collection and exact reward edge_parallax
+CHECK PASS optional record cannot substitute mandatory mission edge_parallax
+CHECK PASS duplicate reward rejected edge_parallax
+CHECK PASS no unrecovered record exposed in archive edge_seal
+CHECK PASS local in-world artifact no distant beacon edge_seal
+FIELD_WALK {"id":"edge_seal","meters":60.3411746323109,"remaining":1.58521997928619,"ticks":942}
+CHECK PASS physical reachable normal prompt edge_seal
+CHECK PASS actual collection and exact reward edge_seal
+CHECK PASS optional record cannot substitute mandatory mission edge_seal
+CHECK PASS duplicate reward rejected edge_seal
+CHECK PASS both actual records collected 4
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row edge_parallax
+CHECK PASS actual localized archive row edge_seal
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 12
+CHECK PASS two actual local artifact nodes sector 5
+CHECK PASS no unrecovered record exposed in archive echo_quarry
+CHECK PASS local in-world artifact no distant beacon echo_quarry
+FIELD_WALK {"id":"echo_quarry","meters":39.8453196603805,"remaining":1.57757198810577,"ticks":642}
+CHECK PASS physical reachable normal prompt echo_quarry
+CHECK PASS actual collection and exact reward echo_quarry
+CHECK PASS optional record cannot substitute mandatory mission echo_quarry
+CHECK PASS duplicate reward rejected echo_quarry
+CHECK PASS no unrecovered record exposed in archive echo_shelter
+CHECK PASS local in-world artifact no distant beacon echo_shelter
+FIELD_WALK {"id":"echo_shelter","meters":98.6291180383414,"remaining":1.57553255558014,"ticks":1473}
+CHECK PASS physical reachable normal prompt echo_shelter
+CHECK PASS actual collection and exact reward echo_shelter
+CHECK PASS optional record cannot substitute mandatory mission echo_shelter
+CHECK PASS duplicate reward rejected echo_shelter
+CHECK PASS both actual records collected 5
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row echo_quarry
+CHECK PASS actual localized archive row echo_shelter
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 14
+CHECK PASS two actual local artifact nodes sector 6
+CHECK PASS no unrecovered record exposed in archive harbor_manifest
+CHECK PASS local in-world artifact no distant beacon harbor_manifest
+FIELD_WALK {"id":"harbor_manifest","meters":34.7826552987099,"remaining":1.58438181877136,"ticks":558}
+CHECK PASS physical reachable normal prompt harbor_manifest
+CHECK PASS actual collection and exact reward harbor_manifest
+CHECK PASS optional record cannot substitute mandatory mission harbor_manifest
+CHECK PASS duplicate reward rejected harbor_manifest
+CHECK PASS no unrecovered record exposed in archive harbor_vault
+CHECK PASS local in-world artifact no distant beacon harbor_vault
+FIELD_WALK {"id":"harbor_vault","meters":139.859853193164,"remaining":1.58519852161407,"ticks":2187}
+CHECK PASS physical reachable normal prompt harbor_vault
+CHECK PASS actual collection and exact reward harbor_vault
+CHECK PASS optional record cannot substitute mandatory mission harbor_vault
+CHECK PASS duplicate reward rejected harbor_vault
+CHECK PASS both actual records collected 6
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row harbor_manifest
+CHECK PASS actual localized archive row harbor_vault
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS isolated valid chapter fixture 16
+CHECK PASS two actual local artifact nodes sector 7
+CHECK PASS no unrecovered record exposed in archive meridian_revision
+CHECK PASS local in-world artifact no distant beacon meridian_revision
+FIELD_WALK {"id":"meridian_revision","meters":34.8897965308279,"remaining":1.58521914482117,"ticks":563}
+CHECK PASS physical reachable normal prompt meridian_revision
+CHECK PASS actual collection and exact reward meridian_revision
+CHECK PASS optional record cannot substitute mandatory mission meridian_revision
+CHECK PASS duplicate reward rejected meridian_revision
+CHECK PASS no unrecovered record exposed in archive meridian_blank
+CHECK PASS local in-world artifact no distant beacon meridian_blank
+FIELD_WALK {"id":"meridian_blank","meters":100.898287460208,"remaining":1.58522343635559,"ticks":1534}
+CHECK PASS physical reachable normal prompt meridian_blank
+CHECK PASS actual collection and exact reward meridian_blank
+CHECK PASS optional record cannot substitute mandatory mission meridian_blank
+CHECK PASS duplicate reward rejected meridian_blank
+CHECK PASS both actual records collected 7
+CHECK PASS checkpoint writes optional records
+CHECK PASS independent checkpoint readback
+CHECK PASS actual localized archive row meridian_revision
+CHECK PASS actual localized archive row meridian_blank
+CHECK PASS collected artifact does not respawn after checkpoint
+CHECK PASS all sixteen actual field records reached
+FIELD_RECORD_GATE 197/197 records=16 meters=919.397684971802

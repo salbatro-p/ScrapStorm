@@ -177,6 +177,29 @@ func buy(key:String) -> bool:
  upgrades[key]=level+1
  return true
 
+## Replay eligibility is derived from the real checkpoint, never from UI state.
+func expedition_sectors()->Array[int]:
+ var unlocked:Array[int]=[]
+ if not has_checkpoint:return unlocked
+ for i in range(mini(chapter+1,CHAPTERS.size())):
+  var sector:int=int(CHAPTERS[i].sector)
+  if not unlocked.has(sector):unlocked.append(sector)
+ unlocked.sort()
+ return unlocked
+
+## These two methods are used only on a separately loaded story checkpoint
+## after the runtime verifies physical expedition discovery.
+func recover_expedition_echo(sector:int)->bool:
+ if mode!="story" or not expedition_sectors().has(sector):return false
+ return discover_echo("%d:signal"%sector)
+
+func recover_expedition_record(id:String,sector:int)->bool:
+ if mode!="story" or field_records.has(id) or not expedition_sectors().has(sector):return false
+ var spec:=FieldRecords.find(id)
+ if spec.is_empty() or int(spec.sector)!=sector or chapter<int(spec.chapter):return false
+ field_records[id]=true;add_scrap(int(spec.reward))
+ return true
+
 func discover_echo(id:String)->bool:
  if mode!="story" or id.is_empty() or echoes.has(id):return false
  echoes[id]=true

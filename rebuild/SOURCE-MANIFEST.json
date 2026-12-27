@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 5886,
-    "sha256": "cd501adf0782fba754fa2b699bd5768e297c574ff27ddad69249babf0b90cc51"
+    "bytes": 6238,
+    "sha256": "1eeb4d4fc8a3c00953285479b8de665854981e7ed035404601d280601e2732b0"
   },
   "docs/AAA-ENGINEERING-RESEARCH-AR.md": {
     "bytes": 13349,
@@ -14,6 +14,10 @@
   "docs/AFTERLIGHT-V31-QA.md": {
     "bytes": 1778,
     "sha256": "8954c51838061e02507e72e07b792a316639878962cab79f4f54ba8877c4ca60"
+  },
+  "docs/EXPEDITION-RETURN-V39.md": {
+    "bytes": 3169,
+    "sha256": "3cb3fb6bf94b4bbda23c21cf1fa5c03454a4d727fbd8a04000eab9b46031ac9c"
   },
   "docs/FOLDED-HARBOR-ARC-DESIGN.md": {
     "bytes": 3800,
@@ -326,6 +330,54 @@
   "docs/v38-ui-safe-meridian3.log": {
     "bytes": 4102,
     "sha256": "8e5fd331389af363c0f53026439d3169d44ae51a64abfe6240572b9067df9eb9"
+  },
+  "docs/v39-arrival-continuity-failed.log": {
+    "bytes": 5908,
+    "sha256": "f17d66df5476aa71d8f33d32cee7a289f3c784e07594cb44b524d5867eb24d9d"
+  },
+  "docs/v39-arrival-continuity-fixed.log": {
+    "bytes": 5908,
+    "sha256": "95042b1ca4cc01a8b8ccbb1670fd18d1bc6275b03783f2366ca94f7e1ea824dd"
+  },
+  "docs/v39-contrast-ui.log": {
+    "bytes": 112,
+    "sha256": "f12ef822d7b804545ea276ca56727627a3029519f32c6e54bf49a9908dc181a2"
+  },
+  "docs/v39-exact-expedition-ui.log": {
+    "bytes": 112,
+    "sha256": "c4416d49945fdfaa697b29f9c8f67e5b3dd8bbd92e54b3ee68fa6b47af292ed9"
+  },
+  "docs/v39-exact-regression-summary.txt": {
+    "bytes": 5744,
+    "sha256": "4219763f7b78bab208ef2d9f49effe84d193e154c881ac8bac5586882536a406"
+  },
+  "docs/v39-expedition-cinematic-gate.log": {
+    "bytes": 3721,
+    "sha256": "1c05cae22db1fa7edd72d4b224a4aabddca53207c406c64de4119e0ba3064179"
+  },
+  "docs/v39-field_record_gate.log": {
+    "bytes": 12781,
+    "sha256": "926c789996130e56884b8abfca077a422a7639addc23bb856d094a26c9069f85"
+  },
+  "docs/v39-preview-contrast-gate.json": {
+    "bytes": 1382,
+    "sha256": "3fe6e4f07841571efaf0d0955f392235acc8e96d8a4b90e529129e225e53374e"
+  },
+  "docs/v39-regression-summary.txt": {
+    "bytes": 5744,
+    "sha256": "a942d32f52e1f3fd1948f59e8cf41040b878534e61757890a50941e8d224fc5c"
+  },
+  "docs/v39-route-fpp.txt": {
+    "bytes": 9554,
+    "sha256": "9bf9424d3729667495cf55a3f66c407701e84684146421be9df75970762b5999"
+  },
+  "docs/v39-route-hard.txt": {
+    "bytes": 10131,
+    "sha256": "3fd671c902214e8ad947ed57f4e5b1fb394e841f3faa4f9a8f7b5a1f5acbedea"
+  },
+  "docs/v39-route-tpp-alternate.txt": {
+    "bytes": 9725,
+    "sha256": "1841a6b19f41d4b17e84a03959dc4f0211a1841bdee612a373fdaed46eaf1f8c"
   },
   "game/assets/audio/ambient_0.wav": {
     "bytes": 288044,
@@ -975,6 +1027,38 @@
     "bytes": 584,
     "sha256": "3966fd412924e8f1e30e727c7de504647b77ba93409eb50cdfa7a84f51f707da"
   },
+  "game/assets/ui/expeditions/sector_01.jpg": {
+    "bytes": 15953,
+    "sha256": "1d330cc6c729a4d351fc47eb38742b45d498a5b80d491f49237ba905c3718b9c"
+  },
+  "game/assets/ui/expeditions/sector_02.jpg": {
+    "bytes": 12428,
+    "sha256": "cd36abed189bb35246ef2d436a871d53488fd3e44c2db8aad813cbe2beeabe33"
+  },
+  "game/assets/ui/expeditions/sector_03.jpg": {
+    "bytes": 15021,
+    "sha256": "1d1520960c3c7b3764e85d7ce06b7c9e4b46b109fcd06d6ac8eaa8ed84855c5e"
+  },
+  "game/assets/ui/expeditions/sector_04.jpg": {
+    "bytes": 12176,
+    "sha256": "c18fa9ac167c38aafb0a2cb0f62880a2d4999a1494f4ad13bed4e1dcb67ebddc"
+  },
+  "game/assets/ui/expeditions/sector_05.jpg": {
+    "bytes": 14323,
+    "sha256": "c89508957487f8943c37ecd69be32e1ad7dd4fd3ed17adf3f61400f2fb41980f"
+  },
+  "game/assets/ui/expeditions/sector_06.jpg": {
+    "bytes": 9394,
+    "sha256": "035b9f9f5d784c9ca80cbcf72d55537b741499a3fddf260172c43a4555315b49"
+  },
+  "game/assets/ui/expeditions/sector_07.jpg": {
+    "bytes": 9386,
+    "sha256": "40dc86d62218a4aa3bf5303abae7c0cc4860f95d7d723cc6d15e51204b99628b"
+  },
+  "game/assets/ui/expeditions/sector_08.jpg": {
+    "bytes": 12137,
+    "sha256": "197ad6db082f517261fda614348c467c97a784f60f2ba8445b7bb3f24eb3d827"
+  },
   "game/assets/ui/fonts/Jost-Bold.ttf": {
     "bytes": 61612,
     "sha256": "91be837d35c480fed6cf2eeab95f78f5d868dbce9bdfcbfcc065bd053be47f1b"
@@ -1188,16 +1272,16 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1797,
-    "sha256": "89eb7cf7d56c9f994941cc81c57d6c8e06dd83e1001d948c137f6a212a4fb2ca"
+    "bytes": 1799,
+    "sha256": "13eb3fcec0cd30f1224532b64949642a68eca9f9e363ddb53cb753803a04b44b"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
     "sha256": "7bd3bec6e995ab272b82e4a15bd480e42501a29530d37370984755e885ae1713"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 34057,
-    "sha256": "b876f046275729dbba6de9e7c3d684e2820d13ca0957003ebbc1f23eddb7cbe4"
+    "bytes": 35066,
+    "sha256": "e1652e44b6d716922a7000ed760f9085ffae496003b97d61724082983e5194e2"
   },
   "game/gameplay/echo_thread.gd": {
     "bytes": 3052,
@@ -1215,13 +1299,17 @@
     "bytes": 5827,
     "sha256": "09de955da786e5ff1660ef62ffd3e00a3100cfa0f8df79caf4a9591a918f0141"
   },
+  "game/gameplay/expedition_arrival.gd": {
+    "bytes": 2586,
+    "sha256": "a0dbe6df21b7d092c28122149199bb9dd4b763d2186fa4d0500f8d6ac34f704c"
+  },
   "game/gameplay/field_record.gd": {
-    "bytes": 4967,
-    "sha256": "73182da82e564703039ad987642773eda5ca9ad31d6f62d1baf81938c1b87d3f"
+    "bytes": 5266,
+    "sha256": "d82b82858b94e58a69b141189a82bb3138f41a4697a04a19885f645950ed2b44"
   },
   "game/gameplay/field_record_catalog.gd": {
-    "bytes": 7343,
-    "sha256": "7dbc4a9cdb86d076d6cc17fadaf386419d0ce84569b3306ef7809c2da4a7723d"
+    "bytes": 8249,
+    "sha256": "0de6e4818de9a5c563a7672741e98adc0fc030a843bc8b11818345651f7bdcb4"
   },
   "game/gameplay/player.gd": {
     "bytes": 14594,
@@ -1240,8 +1328,8 @@
     "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
   },
   "game/main.gd": {
-    "bytes": 106572,
-    "sha256": "010c4c26533c091a1454c6b956adc3ea1559229a94911f29b810de95c62d5441"
+    "bytes": 111265,
+    "sha256": "ea920e7c26498214b309be4842c5eeb9f49cefcfb23dbd17d4155198ad7ff0b7"
   },
   "game/main.tscn": {
     "bytes": 155,
@@ -1351,11 +1439,27 @@
     "bytes": 3922,
     "sha256": "3ef5a8bc31240dcf0b2243111728f23a83bde53ae3fb0695ca430f323a97e9a1"
   },
+  "game/tests/expedition_arrival_gate.gd": {
+    "bytes": 4828,
+    "sha256": "ceb4623cb8b0296124edce8bb13d261dbe3a3048a2cec613fb018bebf0ea0c71"
+  },
+  "game/tests/expedition_gate.gd": {
+    "bytes": 6785,
+    "sha256": "d317670cda299442e1cebaecb1be2062d7a3b5a7ca0182f64db75f0673ac9224"
+  },
+  "game/tests/expedition_gate_pre_cinematic.gd": {
+    "bytes": 6593,
+    "sha256": "3d257fc1e66e5b32fde52a634f25c02b453ffb907296b1390daa10ddbc078096"
+  },
   "game/tests/field_record_anchor_probe.gd": {
     "bytes": 2801,
     "sha256": "6b8261c6e3fec6e9301bc2adc0f9e2b9ab992a120b265662f07e55cfd0b79fa4"
   },
   "game/tests/field_record_gate.gd": {
+    "bytes": 8321,
+    "sha256": "74a59383f43dd6ec8d93b725cde8944c6c0c2c6e41ed287859808f1cdd153add"
+  },
+  "game/tests/field_record_gate_v37_original.gd": {
     "bytes": 8196,
     "sha256": "00d97013bf252f37a9e5e4521a6c1ac37eb9720431c2957ba5cfff1037deb81b"
   },
@@ -1500,8 +1604,8 @@
     "sha256": "aae48c603bdc21bf61407be4d2c078ed1d02e8ac219fb2bc08caf67bf3a2c393"
   },
   "game/ui/hud.gd": {
-    "bytes": 95661,
-    "sha256": "62ccc43f8c5b76d7e1fbf481021d1e45bb7dcf9556ce44091de542c7343bcef7"
+    "bytes": 98818,
+    "sha256": "b4eb92a2caf4e7082ee7374c67fd80da30ed0864493a0809b262a0e1a3b09fff"
   },
   "game/ui/safe_area.gd": {
     "bytes": 1388,
@@ -1510,6 +1614,10 @@
   "game/ui/tests/README.md": {
     "bytes": 2074,
     "sha256": "dd451eaecf7ee6826f1133933159d7ae509330fd2e060d3218000ba93920974c"
+  },
+  "game/ui/tests/expedition_ui_gate.gd": {
+    "bytes": 2923,
+    "sha256": "818f680c7662020117c7ca4c3ab8acd65d109a320eaf9f60fdb8c192867654d5"
   },
   "game/ui/tests/meridian_ui_gate.gd": {
     "bytes": 5602,
@@ -1599,6 +1707,10 @@
     "bytes": 352,
     "sha256": "6bb8868443e36352a6d052efadb748003fa791671410a4fa9f3377e76ca91dbe"
   },
+  "tools/art/build_expedition_previews.py": {
+    "bytes": 1397,
+    "sha256": "58ee27e4eef282eaf7993204b8ba9f1234aab1f952cef3e1898360a13f7e98d8"
+  },
   "tools/art/render_title.py": {
     "bytes": 7952,
     "sha256": "c8333c8bbd26b73db494e217b6f94ac994b794461f05bfde31275ed6609d47fd"
@@ -1606,6 +1718,10 @@
   "tools/art/render_title_v2.py": {
     "bytes": 7646,
     "sha256": "17f42e54f55bba7069000a60a424401bc298f1c4e7fa72a8dd99fd7f74903824"
+  },
+  "tools/art/verify_expedition_preview_contrast.py": {
+    "bytes": 1552,
+    "sha256": "01e93a7a71bb75be9fdbd11d06e314f5d67da638ce55416c1a4437c9123ad419"
   },
   "tools/characters/build_cartographer.py": {
     "bytes": 4921,
@@ -1807,6 +1923,22 @@
     "bytes": 2870,
     "sha256": "626fb91e50c6fd5408e8fe8f94d7c612f703a03c753eb82e3b23246ea178632f"
   },
+  "tools/visual_qa/expedition_cinematic_fixture.gd": {
+    "bytes": 2090,
+    "sha256": "4275651b8752e8e224f815bca112ad5fd0a7c6649e4b2c3e988ea5a5ae811096"
+  },
+  "tools/visual_qa/expedition_cinematic_fixture.tscn": {
+    "bytes": 193,
+    "sha256": "8cb452afc66072732ccfb1d2529c12e933c86ed3ed75ad416d45903376d66117"
+  },
+  "tools/visual_qa/expedition_visual_fixture.gd": {
+    "bytes": 1916,
+    "sha256": "92f1f4b0f44ba4f0615cf7bdc9d08efdd7f888840df389ff959bc12c6baf9403"
+  },
+  "tools/visual_qa/expedition_visual_fixture.tscn": {
+    "bytes": 187,
+    "sha256": "f9d1d313eb48705e0ed5f8b1eb4669730811f033ff5983004eb8df5241712817"
+  },
   "tools/visual_qa/field_record_visual_fixture.gd": {
     "bytes": 3455,
     "sha256": "ce912c395bd6f058307a5448070cf51e80164271c39ba5bae231749fcef8613d"
@@ -1878,6 +2010,14 @@
   "tools/visual_qa/v37-spatial-runtime-capture.cjs": {
     "bytes": 2659,
     "sha256": "28cdf74ccd9f0cea29b10da51aec92f8ee72278beff8ebce51b5d0d697b0bcc3"
+  },
+  "tools/visual_qa/v39-cinematic-capture.cjs": {
+    "bytes": 2683,
+    "sha256": "3d7805fac26c950462f1c6312c64d6e73c99d322267bfb30eb1ffadb80c5c750"
+  },
+  "tools/visual_qa/v39-expedition-capture.cjs": {
+    "bytes": 2682,
+    "sha256": "a5b61d226d0a9de61264830d76a007539c2803e49f65a89a42d8165624df5189"
   },
   "tools/visual_qa/vfx_visual_fixture.gd": {
     "bytes": 2391,

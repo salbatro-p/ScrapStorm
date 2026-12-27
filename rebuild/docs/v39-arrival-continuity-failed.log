@@ -1,0 +1,112 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRAPSTORM_REBUILD_BOOT version=0.1 engine=4.8-stable (official)
+CHECK PASS fpp/0 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/0 sector-specific title
+CHECK PASS fpp/0 player and progress frozen during shot
+CHECK PASS fpp/0 skip safely hands back controls
+CHECK PASS fpp/0 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/0 checkpoint byte-identical
+CHECK PASS fpp/1 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/1 sector-specific title
+CHECK PASS fpp/1 player and progress frozen during shot
+CHECK PASS fpp/1 natural completion hands back camera
+CHECK PASS fpp/1 no camera snap at actual frame boundary m=0.05111110210419
+CHECK PASS fpp/1 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/1 checkpoint byte-identical
+CHECK PASS fpp/2 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/2 sector-specific title
+CHECK PASS fpp/2 player and progress frozen during shot
+CHECK PASS fpp/2 skip safely hands back controls
+CHECK PASS fpp/2 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/2 checkpoint byte-identical
+CHECK PASS fpp/3 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/3 sector-specific title
+CHECK PASS fpp/3 player and progress frozen during shot
+CHECK PASS fpp/3 natural completion hands back camera
+CHECK PASS fpp/3 no camera snap at actual frame boundary m=0.05111110210419
+CHECK PASS fpp/3 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/3 checkpoint byte-identical
+CHECK PASS fpp/4 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/4 sector-specific title
+CHECK PASS fpp/4 player and progress frozen during shot
+CHECK PASS fpp/4 skip safely hands back controls
+CHECK PASS fpp/4 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/4 checkpoint byte-identical
+CHECK PASS fpp/5 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/5 sector-specific title
+CHECK PASS fpp/5 player and progress frozen during shot
+CHECK PASS fpp/5 natural completion hands back camera
+CHECK PASS fpp/5 no camera snap at actual frame boundary m=0.05111122131348
+CHECK PASS fpp/5 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/5 checkpoint byte-identical
+CHECK PASS fpp/6 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/6 sector-specific title
+CHECK PASS fpp/6 player and progress frozen during shot
+CHECK PASS fpp/6 skip safely hands back controls
+CHECK PASS fpp/6 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/6 checkpoint byte-identical
+CHECK PASS fpp/7 cinematic owns camera; simulated gameplay stopped
+CHECK PASS fpp/7 sector-specific title
+CHECK PASS fpp/7 player and progress frozen during shot
+CHECK PASS fpp/7 natural completion hands back camera
+CHECK PASS fpp/7 no camera snap at actual frame boundary m=0.05111110210419
+CHECK PASS fpp/7 swept camera samples=81 blocked=0 []
+CHECK PASS fpp/7 checkpoint byte-identical
+CHECK PASS tpp/0 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/0 sector-specific title
+CHECK PASS tpp/0 player and progress frozen during shot
+CHECK PASS tpp/0 skip safely hands back controls
+CHECK PASS tpp/0 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/0 checkpoint byte-identical
+CHECK PASS tpp/1 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/1 sector-specific title
+CHECK PASS tpp/1 player and progress frozen during shot
+CHECK PASS tpp/1 natural completion hands back camera
+CHECK FAIL tpp/1 no camera snap at actual frame boundary m=3.65000653266907
+CHECK PASS tpp/1 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/1 checkpoint byte-identical
+CHECK PASS tpp/2 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/2 sector-specific title
+CHECK PASS tpp/2 player and progress frozen during shot
+CHECK PASS tpp/2 skip safely hands back controls
+CHECK PASS tpp/2 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/2 checkpoint byte-identical
+CHECK PASS tpp/3 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/3 sector-specific title
+CHECK PASS tpp/3 player and progress frozen during shot
+CHECK PASS tpp/3 natural completion hands back camera
+CHECK FAIL tpp/3 no camera snap at actual frame boundary m=3.65000653266907
+CHECK PASS tpp/3 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/3 checkpoint byte-identical
+CHECK PASS tpp/4 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/4 sector-specific title
+CHECK PASS tpp/4 player and progress frozen during shot
+CHECK PASS tpp/4 skip safely hands back controls
+CHECK PASS tpp/4 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/4 checkpoint byte-identical
+CHECK PASS tpp/5 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/5 sector-specific title
+CHECK PASS tpp/5 player and progress frozen during shot
+CHECK PASS tpp/5 natural completion hands back camera
+CHECK FAIL tpp/5 no camera snap at actual frame boundary m=3.65000653266907
+CHECK PASS tpp/5 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/5 checkpoint byte-identical
+CHECK PASS tpp/6 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/6 sector-specific title
+CHECK PASS tpp/6 player and progress frozen during shot
+CHECK PASS tpp/6 skip safely hands back controls
+CHECK PASS tpp/6 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/6 checkpoint byte-identical
+CHECK PASS tpp/7 cinematic owns camera; simulated gameplay stopped
+CHECK PASS tpp/7 sector-specific title
+CHECK PASS tpp/7 player and progress frozen during shot
+CHECK PASS tpp/7 natural completion hands back camera
+CHECK FAIL tpp/7 no camera snap at actual frame boundary m=3.65000653266907
+CHECK PASS tpp/7 swept camera samples=81 blocked=0 []
+CHECK PASS tpp/7 checkpoint byte-identical
+CHECK PASS reduced motion shorter duration
+CHECK PASS reduced motion static camera
+CHECK PASS reduced motion skip works
+CHECK PASS all cinematic runs preserve save
+EXPEDITION_ARRIVAL_GATE 104/108

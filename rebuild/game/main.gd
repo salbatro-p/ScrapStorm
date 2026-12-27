@@ -57,8 +57,11 @@ var aim_tick:=0.0
 var mission_complete:=false
 var sprint_left:=0.0
 var story_snapshot:Dictionary={}
+var expedition_sector:=-1
+var expedition_return:="challenge"
 var challenge_duration:=75.0
 var menu_camera:Camera3D
+const ExpeditionArrival=preload("res://gameplay/expedition_arrival.gd")
 var cinematic_camera:Camera3D
 var cinematic_kind:=""
 var cinematic_elapsed:=0.0
@@ -227,7 +230,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  if not ResourceLoader.exists("res://world/world.gd"):
   push_error("Missing production world.");return
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
- var roof_breached:bool=index==0 and campaign.mode=="story" and campaign.chapter>=1 and not preview
+ var roof_breached:bool=index==0 and campaign.mode in ["story","expedition"] and campaign.chapter>=1 and not preview
  sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST)
  var after_world:=Time.get_ticks_usec()
  if index==6 and is_instance_valid(world.forge_system):
@@ -291,7 +294,7 @@ func _populate_mission(index:int)->void:
   nora=_actor("nora",player.global_position+Vector3(-2.2,0,-2.8))
   if nora:nora.look_at(Vector3(player.global_position.x,nora.global_position.y,player.global_position.z),Vector3.UP)
  if campaign.chapter>=3 or campaign.mode!="story":companion=_actor("zez",player.global_position+Vector3(2.2,1.9,-0.75))
- if campaign.mode=="story":
+ if campaign.mode in ["story","expedition"]:
   var echo_id:=str(index)+":signal"
   if not campaign.echoes.has(echo_id):
    var pos:Vector3=sector_data.get("echo_position",positions[3])
@@ -309,7 +312,7 @@ func _populate_mission(index:int)->void:
  if campaign.mode in ["challenge","terror"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
- if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free"]:
+ if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free","expedition"]:
   if index==6:_prepare_forge_markers(false)
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy(["patrol","beast","erased"][i%3],enemy_positions[i])
   return
@@ -490,7 +493,7 @@ func _nearest_interaction()->Node3D:
  for marker in bonus_markers:
   if is_instance_valid(marker) and not marker.completed:
    var dist:float=player.global_position.distance_to(marker.global_position)
-   if marker.has_meta("field_record_id") and (dist>2.6 or not _field_record_visible(marker)):continue
+   if (marker.has_meta("field_record_id") or (campaign.mode=="expedition" and marker.has_meta("echo_id"))) and (dist>2.6 or not _field_record_visible(marker)):continue
    if dist<d:best=marker;d=dist
  if is_instance_valid(nora) and not nora_spoken and player.global_position.distance_to(nora.global_position)<d:best=nora
  return best
@@ -500,6 +503,36 @@ func _field_record_visible(marker:Node3D)->bool:
  var q:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*.86,marker.global_position+Vector3.UP*.48,1,[player.get_rid()])
  q.collide_with_areas=false
  return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+## One-time recovery from a replayed sector. Combat loot and shop purchases in
+## an expedition stay local to that run; only a verified discovery is merged
+## into a separately read story checkpoint, preserving unrelated progress.
+func _discover_record(kind:String,id:String,reward:int)->bool:
+ if campaign.mode=="story":return campaign.discover_echo(id) if kind=="echo" else campaign.discover_field_record(id)
+ if campaign.mode!="expedition" or story_snapshot.is_empty():return false
+ var checkpoint=Campaign.new()
+ if not checkpoint.load_at() or not checkpoint.expedition_sectors().has(expedition_sector):return false
+ for field in ["chapter","ending","afterlight_decision","harbor_decision","meridian_decision"]:
+  if checkpoint.snapshot().get(field)!=story_snapshot.get(field):
+   _notice("Checkpoint changed · return to title","تغير الحفظ · عد للقائمة");return false
+ var accepted:bool=false
+ if kind=="echo" and id=="%d:signal"%expedition_sector:
+  accepted=checkpoint.recover_expedition_echo(expedition_sector)
+ elif kind=="field":
+  var spec:=FieldRecords.find(id)
+  if not spec.is_empty() and int(spec.reward)==reward:accepted=checkpoint.recover_expedition_record(id,expedition_sector)
+ if not accepted:return false
+ if not checkpoint.save_at():
+  _notice("Discovery not saved · try again","لم يحفظ الاكتشاف · حاول مجدداً");return false
+ var verified=Campaign.new()
+ if not verified.load_at() or verified.snapshot()!=checkpoint.snapshot():
+  _notice("Discovery save could not be verified","تعذر التحقق من حفظ الاكتشاف");return false
+ story_snapshot=verified.snapshot()
+ campaign.field_records=verified.field_records.duplicate()
+ campaign.echoes=verified.echoes.duplicate()
+ campaign.add_scrap(reward)
+ _qa_event("expedition_record",{"kind":kind,"id":id,"sector":expedition_sector,"reward":reward})
+ return true
 
 func _interact()->void:
  var marker:=_nearest_interaction()
@@ -533,14 +566,14 @@ func _interact()->void:
   return
  if marker.has_meta("field_record_id"):
   var spec:=FieldRecords.find(str(marker.get_meta("field_record_id")))
-  if not spec.is_empty() and campaign.discover_field_record(spec.id):
+  if not spec.is_empty() and _discover_record("field",spec.id,int(spec.reward)):
    marker.mark_done()
    _speak(spec.title,spec.ar,spec.body,spec.body_ar,8.0)
    fx.sound("relay",marker.global_position);fx.ring(marker.global_position,.82,Color("#c7b4ff"))
    _notice("Field record recovered · +%d scrap"%int(spec.reward),"استُعيد السجل الميداني · +%d خردة"%int(spec.reward),2.8)
   return
  if marker.has_meta("echo_id"):
-  if campaign.discover_echo(str(marker.get_meta("echo_id"))):
+  if _discover_record("echo",str(marker.get_meta("echo_id")),7):
    marker.mark_done()
    var memory:Array=ECHOES[int(marker.get_meta("echo_sector"))]
    _speak("ARCHIVE ECHO","صدى الأرشيف",memory[0],memory[1],6.0)
@@ -629,7 +662,11 @@ func _show_briefing()->void:
   var tip:Array=Campaign.FIRST_TOUCH_TIP if campaign.chapter==0 and touch_enabled else (Campaign.FIRST_DESKTOP_TIP if campaign.chapter==0 else Campaign.FIELD_TIPS[campaign.chapter])
   hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"),local(tip[0],tip[1]))
 
-func _start_challenge(mode_:String)->void:
+func _start_challenge(mode_:String,selected_sector:=-1)->void:
+ if mode_=="expedition":
+  if selected_sector<0:selected_sector=expedition_sector
+  if not campaign.expedition_sectors().has(selected_sector):return
+  expedition_sector=selected_sector
  if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()) or (mode_=="harbor_free" and campaign.harbor_decision.is_empty()) or (mode_=="meridian_free" and campaign.meridian_decision.is_empty()):return
  _set_state("loading")
  if hud:hud.show_loading()
@@ -639,10 +676,17 @@ func _start_challenge(mode_:String)->void:
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
  challenge_duration=90.0 if mode_=="terror" else 75.0
- _load_sector(7 if mode_=="meridian_free" else (6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1)))))
+ _load_sector(expedition_sector if mode_=="expedition" else (7 if mode_=="meridian_free" else (6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1))))))
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
+ if mode_=="expedition":
+  # A disabled SpringArm has not yet positioned its camera child. Start
+  # the handoff at its authored arm distance, not at the player's head.
+  # Every current expedition spawn's swept camera corridor is verified
+  # against the native colliders after simulation resumes.
+  player.camera.position.z=player.spring.spring_length
+  _start_cinematic("expedition_arrival");return
  _set_state("play")
  if hud:hud.show_game()
  _notice("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_ in ["challenge","terror"] else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_ in ["challenge","terror"] else "استكشاف حر",4.0)
@@ -653,6 +697,7 @@ func _restore_story()->void:
   else:campaign.load_at()
   campaign.load_settings()
   campaign.mode="story"
+  expedition_sector=-1
 
 func _action(name:String,value:Variant=null)->void:
  if state=="loading":return
@@ -732,6 +777,22 @@ func _action(name:String,value:Variant=null)->void:
   "reticle":
    if str(value) in ["standard","focus","contrast"]:
     campaign.reticle_style=str(value);_apply_comfort_preferences();campaign.save_settings()
+  "expeditions_menu":
+   if state in ["menu","ending_done"] and not campaign.expedition_sectors().is_empty():
+    expedition_return=str(hud.screen) if hud else "challenge"
+    _set_state("expeditions")
+    if hud:hud.show_expeditions(campaign.expedition_sectors())
+  "expeditions_back":
+   if state=="expeditions":
+    if expedition_return=="meridian_review":_show_meridian_outcome()
+    elif expedition_return=="harbor_review":_show_harbor_outcome()
+    elif expedition_return=="archive_review":_show_archive_outcome()
+    else:
+     _set_state("menu")
+     if hud:hud.show_challenge()
+  "expedition_begin":
+   if state=="expeditions" and value is int and campaign.expedition_sectors().has(int(value)):
+    _start_challenge("expedition",int(value))
   "challenge":_start_challenge(str(value) if str(value) in ["free","terror"] else "challenge")
   "free_play","free":_start_challenge("free")
   "shop":
@@ -1345,9 +1406,9 @@ func _refresh_hud()->void:
  var objective:=campaign.localized(mission,"objective","objective_ar")
  if mission_complete:objective=local("Reach extraction","بلغ بوابة العبور")
  if campaign.mode!="story":
-  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free"] else ("تحدي %d ثانية"%int(challenge_duration)))
+  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free","expedition"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free","expedition"] else ("تحدي %d ثانية"%int(challenge_duration)))
   objective=local("Survive · %02ds"%maxi(0,int(challenge_duration-challenge_time)),"اصمد · %02d ث"%maxi(0,int(challenge_duration-challenge_time))) if campaign.mode in ["challenge","terror"] else local("Explore and salvage","استكشف واجمع الخردة")
- var index:int=int(mission.sector) if campaign.mode=="story" else (7 if campaign.mode=="meridian_free" else (6 if campaign.mode=="harbor_free" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1)))))
+ var index:int=int(mission.sector) if campaign.mode=="story" else (expedition_sector if campaign.mode=="expedition" else (7 if campaign.mode=="meridian_free" else (6 if campaign.mode=="harbor_free" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1))))))
  var boss_hp:=0.0;var boss_name:="";var boss_max:=1.0
  if is_instance_valid(active_boss):
   boss_hp=float(active_boss.health);boss_max=maxf(1.0,float(active_boss.max_health));boss_name=_enemy_label(active_boss)
@@ -1422,6 +1483,7 @@ func _unhandled_input(event:InputEvent)->void:
    elif state=="archive":_action("archive_back")
    elif state in ["pause","shop"]:_action("resume")
    elif state=="settings":_action("settings_back")
+   elif state=="expeditions":_action("expeditions_back")
    return
   if state=="play":
    match event.physical_keycode:
@@ -1479,7 +1541,7 @@ func _process(dt:float)->void:
 func _start_cinematic(kind:String)->void:
  cinematic_kind=kind
  cinematic_elapsed=0.0;cinematic_last_caption=-1
- cinematic_duration=12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival"] else 10.0)
+ cinematic_duration=(ExpeditionArrival.REDUCED_DURATION if campaign.reduced_motion else ExpeditionArrival.DURATION) if kind=="expedition_arrival" else (12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival"] else 10.0))
  cinematic_anchor=player.global_position
  if kind=="finale" and is_instance_valid(exit_marker):cinematic_anchor=exit_marker.global_position
  cinematic_camera=Camera3D.new();cinematic_camera.name="CinematicCamera";cinematic_camera.fov=56;cinematic_camera.near=0.08;cinematic_camera.far=180;live.add_child(cinematic_camera)
@@ -1512,6 +1574,14 @@ func _tick_cinematic(dt:float)->void:
  var look:Vector3
  var caption:=""
  var index:=mini(3,int(t*4))
+ if cinematic_kind=="expedition_arrival":
+  var shot:=ExpeditionArrival.pose(expedition_sector,at,player.camera.global_transform,t,campaign.reduced_motion)
+  cinematic_camera.global_transform=shot.transform
+  cinematic_camera.fov=lerpf(58.0,player.camera.fov,float(shot.blend))
+  var title:String=Campaign.SECTORS_AR[expedition_sector] if campaign.language=="ar" else Campaign.SECTORS[expedition_sector]
+  if hud:hud.show_cinematic(ExpeditionArrival.caption(expedition_sector,campaign.language,t),t,true,title)
+  if cinematic_elapsed>=cinematic_duration:_finish_cinematic()
+  return
  if cinematic_kind=="opening":
   # Three physically placed cameras in the actual first sector, not prerendered video.
   if t<0.40:
@@ -1579,7 +1649,11 @@ func _finish_cinematic()->void:
   player.camera.current=true
   if player.animation:player.animation.process_mode=Node.PROCESS_MODE_INHERIT
  if is_instance_valid(cinematic_camera):cinematic_camera.queue_free();cinematic_camera=null
- if cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival"]:_show_briefing()
+ if cinematic_kind=="expedition_arrival":
+  _set_state("play")
+  if hud:hud.show_game()
+  _notice("Free exploration · Recover missed records","استكشاف حر · استعد السجلات الفائتة",4.0)
+ elif cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival"]:_show_briefing()
  else:_show_afterlight_offer()
  cinematic_kind=""
 
@@ -1593,6 +1667,7 @@ func _system_back()->void:
   "play":_action("pause")
   "pause","shop":_action("resume")
   "archive":_action("archive_back")
+  "expeditions":_action("expeditions_back")
   "settings":_action("settings_back")
   "cinematic":_finish_cinematic()
   "chapter","ending_done","challenge_done":_action("menu")

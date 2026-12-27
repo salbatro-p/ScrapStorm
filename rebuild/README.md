@@ -54,3 +54,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 21.8 Meridian Vault QA checkpoint
 [Arc design](docs/MERIDIAN-ARC-DESIGN.md) · [local verification](docs/MERIDIAN-VERIFICATION-V38.md). Eight sectors, sixteen chapters, new Prism Link and Cartographer. Local-only acceptance; Android physical gate remains open.
+
+## 21.9 Expedition return candidate
+[Expedition design, camera acceptance and evidence](docs/EXPEDITION-RETURN-V39.md). Replay eight unlocked sectors with separate story-safe discovery recovery, cinematic arrivals, rendered thumbnails and accessible reduced-motion alternative. Source and actual raw QA are independent of physical Android acceptance.

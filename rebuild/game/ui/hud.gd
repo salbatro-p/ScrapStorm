@@ -5,6 +5,7 @@ signal action(name: String, value: Variant)
 
 const BASE := Vector2(1280.0, 720.0)
 const SafeArea = preload("res://ui/safe_area.gd")
+const CampaignCatalog=preload("res://gameplay/campaign.gd")
 const INK := Color("#071117")
 const PANEL := Color("#102027")
 const PANEL2 := Color("#152c32")
@@ -43,6 +44,7 @@ var _shop_items: Array = []
 var _shop_scrap := 0
 var _shop_page := 0
 var _archive_rows:Array=[]
+var _expedition_unlocked:Array[int]=[]
 var _archive_filter:="story"
 var _archive_page:=0
 var _archive_selected:=0
@@ -57,6 +59,7 @@ var _notice_caption := ""
 var _notice_event := "menu"
 var _notice_value: Variant = null
 var _cinematic_caption := ""
+var _cinematic_title := ""
 var _cinematic_progress := 0.0
 var _cinematic_skippable := true
 var _touch_move := Vector2.ZERO
@@ -746,6 +749,8 @@ func _rebuild() -> void:
 			_build_meridian_review()
 		"challenge":
 			_build_challenge()
+		"expeditions":
+			_build_expeditions()
 		"new_confirm":
 			_build_new_confirm()
 		"exit_confirm":
@@ -850,6 +855,10 @@ func show_harbor_review(body:String)->void:
 func show_meridian_choice(body:String)->void:
 	_ending_body=body;screen="meridian_choice";_rebuild()
 
+func show_expeditions(unlocked:Array[int])->void:
+	_expedition_unlocked.assign(unlocked)
+	screen="expeditions";_rebuild()
+
 func show_meridian_review(body:String)->void:
 	_ending_body=body;screen="meridian_review";_rebuild()
 
@@ -858,9 +867,10 @@ func show_archive_choice(body:String) -> void:
 	screen="archive_choice"
 	_rebuild()
 
-func show_cinematic(caption: String, progress: float, skippable := true) -> void:
+func show_cinematic(caption: String, progress: float, skippable := true, arrival_title := "") -> void:
 	## A slim overlay on the actual moving 3D camera, never a fake background.
 	_cinematic_caption = caption
+	_cinematic_title = arrival_title
 	_cinematic_progress = clampf(progress, 0.0, 1.0)
 	_cinematic_skippable = skippable
 	if screen != "cinematic" or not _hud.has("cinematic_progress"):
@@ -1104,7 +1114,35 @@ func _build_challenge() -> void:
 		_label(_r(x + 14, y + 124, each - 28, 48), entry.title, 28, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER)
 		_label(_r(x + 20, y + 169, each - 40, 61), entry.body, 18, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
 		_button(_r(x + 16, y + 232, each - 32, 86), tr_ui("BEGIN", "ابدأ"), "challenge", entry.id, "arrow", entry.accent, i == 0, true, true, 24)
+	if has_save:
+		_button(_r(62,_virtual.y-112,304,96),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,22)
 	_button(_r(_virtual.x - 272, _virtual.y - 102, 214, 86), tr_ui("BACK", "رجوع"), "menu_cancel", null, "back", MUTED, false, true, true, 22)
+
+func _build_expeditions()->void:
+	_overlay_header(tr_ui("RETURN TO THE WORLDS","العودة إلى العوالم"),tr_ui("Recover missed records. Story checkpoints and choices stay intact.","استعد السجلات الفائتة. تبقى نقاط الحفظ والقرارات سليمة."),"EXPEDITION")
+	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6"]
+	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism"]
+	var width:=_virtual.x-116.0
+	var each:=(width-42.0)/4.0
+	for index in range(CampaignCatalog.SECTORS.size()):
+		var unlocked:=_expedition_unlocked.has(index)
+		var col:=index%4 if language=="en" else 3-index%4
+		var x:=58.0+col*(each+14.0)
+		var y:=260.0+floori(index/4.0)*151.0
+		var tone:=Color(colors[index]) if unlocked else MUTED.darkened(.30)
+		var title:=str(CampaignCatalog.SECTORS_AR[index] if language=="ar" else CampaignCatalog.SECTORS[index]) if unlocked else tr_ui("SIGNAL SEALED","إشارة مختومة")
+		var b:=_button(_r(x,y,each,140),"","expedition_begin",index,"",tone,false,unlocked,true,22,9)
+		b.accessibility_name=title+" "+(tr_ui("Available","متاح") if unlocked else tr_ui("Locked","مغلق"))
+		if unlocked:
+			var preview:=load("res://assets/ui/expeditions/sector_%02d.jpg"%(index+1)) as Texture2D
+			if preview:_texture(_r(3,3,each-6,134),preview,Color.WHITE,b,TextureRect.STRETCH_SCALE)
+		var n:="%02d"%(index+1)
+		var text_tone:=tone.lightened(.22) if unlocked else MUTED
+		_label(_r(12,5,each-24,38),n,18,text_tone,true,HORIZONTAL_ALIGNMENT_LEFT,b,false,true)
+		_texture(_r(each-49,9,33,33),_icon(icons[index] if unlocked else "shield"),text_tone,b)
+		_label(_r(12,44,each-24,54),title,23,BRIGHT if unlocked else MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,b)
+		_label(_r(12,103,each-24,33),tr_ui("EXPLORE","استكشف") if unlocked else tr_ui("STORY LOCKED","مغلق بالقصة"),15,text_tone,true,HORIZONTAL_ALIGNMENT_CENTER,b)
+	_button(_r(_virtual.x-306,_virtual.y-126,248,110),tr_ui("RETURN","رجوع"),"expeditions_back",null,"back",AMBER,false,true,true,22)
 
 func _build_new_confirm() -> void:
 	_overlay_header(tr_ui("START OVER?", "ابدأ من جديد؟"), tr_ui("Your current story progress will be replaced.", "سيتم استبدال تقدم قصتك الحالي."), "NEW STORY")
@@ -1131,12 +1169,13 @@ func _build_cinematic() -> void:
 	_color_rect(_r(0, 0, w, 40), Color(0.012, 0.024, 0.034, 0.97))
 	_color_rect(_r(0, h - 111, w, 111), Color(0.012, 0.024, 0.034, 0.97))
 	_color_rect(_lead(35, 13, 34, 2), AMBER)
-	_label(_lead(83, 5, 360, 29), tr_ui("TRANSMISSION  /  BLACK BOX", "إرسال  /  الصندوق الأسود"), 15, MUTED, true)
+	_hud["cinematic_brand"] = _label(_lead(83, 5, 520, 29), tr_ui("TRANSMISSION  /  BLACK BOX", "إرسال  /  الصندوق الأسود"), 15, MUTED, true)
 	var p := _bar(_r(0, h - 111, w, 3), Color(AMBER.r, AMBER.g, AMBER.b, 0.76))
 	p.max_value = 1.0
 	_hud["cinematic_progress"] = p
-	_label(_lead(35, h - 103, w - 270, 27), tr_ui("BLACK BOX", "الصندوق الأسود"), 15, AMBER, true)
-	_hud["cinematic_caption"] = _label(_lead(35, h - 77, w - 270, 66), "", 25, BRIGHT, false, -1, null, true)
+	var arrival:=not _cinematic_title.is_empty()
+	_hud["cinematic_title"] = _label(_lead(35, h - 105, w - 270, 39 if arrival else 27), tr_ui("BLACK BOX", "الصندوق الأسود"), 26 if arrival else 15, AMBER, true)
+	_hud["cinematic_caption"] = _label(_lead(35, h - (63 if arrival else 77), w - 270, 54 if arrival else 66), "", 20 if arrival else 25, BRIGHT, false, -1, null, true)
 	var skip := _button(_lead(w - 195, h - 100, 160, 86), tr_ui("SKIP", "تجاوز"), "cinematic_skip", null, "skip", MUTED, false, true, true, 20)
 	_hud["cinematic_skip"] = skip
 
@@ -1147,6 +1186,8 @@ func _refresh_cinematic() -> void:
 	if not is_equal_approx(p.value, _cinematic_progress):
 		p.value = _cinematic_progress
 	_set_label("cinematic_caption", _cinematic_caption)
+	_set_label("cinematic_brand", tr_ui("TRANSMISSION  /  BLACK BOX", "إرسال  /  الصندوق الأسود") if _cinematic_title.is_empty() else tr_ui("ASTERION  /  RETURN SIGNAL", "أستيريون  /  إشارة العودة"))
+	_set_label("cinematic_title", tr_ui("BLACK BOX", "الصندوق الأسود") if _cinematic_title.is_empty() else _cinematic_title)
 	var skip: Button = _hud["cinematic_skip"]
 	skip.visible = _cinematic_skippable
 
@@ -1393,8 +1434,8 @@ func _build_meridian_review()->void:
 	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
 	var each:=(width-36)/3.0
-	_button(_r(58,_virtual.y-168,each,94),tr_ui("RETURN TO MERIDIAN","العودة للزوال"),"meridian_explore",null,"interact",AMBER,true,true,true,21)
-	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO HARBOR","العودة للمرفأ"),"harbor_explore",null,"interact",TEAL,false,true,true,21)
+	_button(_r(58,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,21)
+	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO MERIDIAN","العودة للزوال"),"meridian_explore",null,"prism",TEAL,false,true,true,21)
 	_button(_r(58+2*(each+18),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,21)
 
 func _build_archive_choice() -> void:

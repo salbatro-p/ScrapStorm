@@ -1,0 +1,58 @@
+campaign_gate exit=0 engine_errors=0 CAMPAIGN_GATE 176/176
+mechanics_gate exit=0 engine_errors=0 MECHANICS_GATE 23/23
+integration_gate exit=0 engine_errors=0 INTEGRATION_GATE 30/30
+stability_gate exit=0 engine_errors=0 STABILITY_GATE 313/313 orphan_before=0 orphan_after=0
+lod_gate exit=0 engine_errors=0 LOD_GATE 44/44
+camera_gate exit=0 engine_errors=0 CAMERA_GATE 11/11
+render_budget_gate exit=0 engine_errors=0 RENDER_BUDGET_GATE 35/35
+camera_moving_gate exit=0 engine_errors=0 MOVING_CAMERA_GATE 10/10
+waypoint_transform_gate exit=0 engine_errors=0 WAYPOINT_TRANSFORM_GATE 29/29
+actor_material_cache_gate exit=0 engine_errors=0 ACTOR_MATERIAL_CACHE_GATE 85/85
+actor_material_real_gate exit=0 engine_errors=0 
+persistence_recovery_gate exit=0 engine_errors=0 PERSISTENCE_RECOVERY_GATE 18/18
+safe_hud_gate exit=0 engine_errors=0 SAFE_HUD_GATE 13008/13008
+system_back_gate exit=0 engine_errors=0 SYSTEM_BACK_GATE 11/11
+enemy_behavior_test exit=0 engine_errors=0 ENEMY_SUMMARY checks=154 passed=154 failed=0
+enemy_world_integration exit=0 engine_errors=0 ENEMY_WORLD_SUMMARY checks=125 passed=125 failed=0
+enemy_boss_combat_gate exit=0 engine_errors=0 BOSS_GATE_SUMMARY checks=41 passed=41 failed=0
+signal_vfx_gate exit=0 engine_errors=0 SIGNAL_VFX_GATE 32/32 full_vertices=924 mobile_vertices=666
+combat_feedback_gate exit=0 engine_errors=0 COMBAT_FEEDBACK_GATE 15/15
+downed_physics_gate exit=0 engine_errors=0 DOWNED_PHYSICS_GATE 6/6 ticks_to_death=110
+persistent_vfx_gate exit=0 engine_errors=0 PERSISTENT_VFX_GATE 11/11
+surface_finish_gate exit=0 engine_errors=0 SURFACE_FINISH_GATE 100/100
+spatial_audio_gate exit=0 engine_errors=0 SPATIAL_AUDIO_GATE 45/45 walk_m=5.70166397094727 footfalls=2
+incoming_feedback_gate exit=0 engine_errors=0 INCOMING_FEEDBACK_GATE 10/10
+mobile_draw_budget_gate exit=0 engine_errors=0 MOBILE_DRAW_BUDGET_GATE 107/107
+live_localization_gate exit=0 engine_errors=0 LIVE_LOCALIZATION_GATE 45/45
+gauntlet_mobile_gate exit=0 engine_errors=0 GAUNTLET_MOBILE_GATE 107/107 triangles=19776 surfaces=24→12
+roof_continuity_gate exit=0 engine_errors=0 ROOF_CONTINUITY_GATE 41/41 early=0.00013756752014 midway=0.87111139297485 full=5.88000011444092
+field_tips_gate exit=0 engine_errors=0 FIELD_TIPS_GATE 2688/2688 screens=384
+afterlight_world_gate exit=0 engine_errors=0 AFTERLIGHT_WORLD_GATE 37/37 height_range=-0.04991939120293 → 3.53042532321459 report={"basalt_formations":66,"batches":46,"colliders":134,"crystal_clusters":37,"destructibles":10,"instances":1028,"labels":5,"landmark":"Witness Sanctuary","render_batches":19,"sector":"Echolight Basin","terrain_tria
+afterlight_campaign_gate exit=0 engine_errors=0 AFTERLIGHT_CAMPAIGN_GATE {"checks":63,"failed":0,"passed":63}
+afterlight_mesh_gate exit=0 engine_errors=0 
+harbor_world_gate exit=0 engine_errors=0 HARBOR_WORLD_GATE 26/26 report={"batches":15,"bridged_channels":2,"colliders":48,"deck_mesh_instances":3,"destructibles":12,"instances":744,"labels":11,"landmark":"Tide Ledger","render_batches":6,"sector":"Folded Harbor"}
+harbor_campaign_gate exit=0 engine_errors=0 HARBOR_CAMPAIGN_GATE 40/40 natural_fixture_walk_m=126.65447598882
+actor_packed_mobile_gate exit=0 engine_errors=0 ACTOR_PACKED_GATE 81/81
+story_archive_gate exit=0 engine_errors=0 STORY_ARCHIVE_GATE 8305/8305
+arrival_cinematic_gate exit=0 engine_errors=0 ARRIVAL_CINEMATIC_GATE 12/12
+adaptive_resolution_gate exit=0 engine_errors=0 ADAPTIVE_RESOLUTION_GATE 17/17
+afterlight_geometry_budget_gate exit=0 engine_errors=0 AFTERLIGHT_GEOMETRY_BUDGET_GATE 14/14 triangles=51672→39604
+harbor_deck_finish_gate exit=0 engine_errors=0 HARBOR_DECK_FINISH_GATE 8/8
+tide_sweep_gate exit=0 engine_errors=0 TIDE_SWEEP_GATE 20/20 damage=22.0 blocked_beam_length=4.69050741195679
+enemy_pause_gate exit=0 engine_errors=0 ENEMY_PAUSE_GATE 23/23
+tide_audio_gate exit=0 engine_errors=0 TIDE_AUDIO_GATE 14/14
+comfort_persistence_gate exit=0 engine_errors=0 COMFORT_GATE 16/16
+field_record_gate exit=0 engine_errors=0 FIELD_RECORD_GATE 197/197 records=16 meters=919.397684971802
+spatial_batch_partition_gate exit=0 engine_errors=0 SPATIAL_PARTITION_GATE 14/14 reconfigure_usec=2956 default=19 experiment=141
+meridian_world_gate exit=0 engine_errors=0 MERIDIAN_WORLD_GATE 44/44 walk_m=152.518689222634 report={"batches":20,"colliders":56,"destructibles":12,"instances":828,"labels":7,"landmark":"Meridian Archive","meridian_floor":1,"prism_junctions":3,"render_batches":8,"sector":"Meridian Vault","vault_shell":1}
+prism_link_system_gate exit=0 engine_errors=0 PRISM_SYSTEM_GATE 54/54 truth_table_solved=1
+meridian_campaign_gate exit=0 engine_errors=0 MERIDIAN_CAMPAIGN_GATE 43/43 walk_m=314.528317386284
+cartographer_ring_gate exit=0 engine_errors=0 CARTOGRAPHER_RING_GATE 30/30 stationary_damage=23.0 clipped_m=4.19999980926514 shield_damage=4.59999999999999
+ui_gate exit=0 engine_errors=0 UI_GATE_RESULT {"checks":14153,"failed":0,"failures":[],"method":"Godot native headless Control layout/font metrics and actual SubViewport touch/mouse input; no pixel render/Android assertion","screen_states":180,"states":[{"buttons":3,"screen":"720x405/en/touch/menu-fresh","text_risks":[]},{"buttons":4,"screen":"720x405/en/touch/menu-progress","text_risks":[]},{"buttons":5,"screen":"720x405/en/touch/challenge","text_risks":[]},{"buttons":2,"screen":"720x405/en/touch/restart-confirmation","text_
+expedition_gate exit=0 engine_errors=0 EXPEDITION_GATE 71/71 meters=153.061733260751
+expedition_arrival_gate exit=0 engine_errors=0 EXPEDITION_ARRIVAL_GATE 108/108
+meridian_safe_area_gate exit=0 engine_errors=0 MERIDIAN_SAFE_GATE 5900/5900
+meridian_ui_gate exit=0 engine_errors=0 
+MERIDIAN_UI_GATE 5576/5576 states=53 failures=[]
+expedition_ui_gate exit=0 engine_errors=0 
+EXPEDITION_UI_GATE 4740/4740 failures=[]

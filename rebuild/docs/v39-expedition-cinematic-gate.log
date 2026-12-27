@@ -1,0 +1,78 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CHECK PASS fresh profile has no replay
+CHECK PASS valid early fixture
+CHECK PASS early checkpoint cannot unlock future
+CHECK PASS isolated early checkpoint
+SCRAPSTORM_REBUILD_BOOT version=0.1 engine=4.8-stable (official)
+CHECK PASS real menu loads early save
+CHECK PASS real menu opens expedition screen
+CHECK PASS injected locked action neither starts nor changes save
+CHECK PASS back returns to challenges
+CHECK PASS read earned independent actual route checkpoint
+CHECK PASS all eight sectors entered in actual prior New Game
+CHECK PASS copy baseline to isolated profile
+CHECK PASS earned review offers replay
+CHECK PASS replay from real completed review
+CHECK PASS return to completed review
+CHECK PASS actual return cinematic 0
+CHECK PASS play actual unlocked sector 0
+CHECK PASS selected actual world 0
+CHECK PASS story progression untouched 0
+CHECK PASS leaving sector leaves checkpoint byte-identical 0
+CHECK PASS actual return cinematic 1
+CHECK PASS play actual unlocked sector 1
+CHECK PASS selected actual world 1
+CHECK PASS story progression untouched 1
+CHECK PASS leaving sector leaves checkpoint byte-identical 1
+CHECK PASS actual return cinematic 2
+CHECK PASS play actual unlocked sector 2
+CHECK PASS selected actual world 2
+CHECK PASS story progression untouched 2
+CHECK PASS leaving sector leaves checkpoint byte-identical 2
+CHECK PASS actual return cinematic 3
+CHECK PASS play actual unlocked sector 3
+CHECK PASS selected actual world 3
+CHECK PASS story progression untouched 3
+CHECK PASS leaving sector leaves checkpoint byte-identical 3
+CHECK PASS actual return cinematic 4
+CHECK PASS play actual unlocked sector 4
+CHECK PASS selected actual world 4
+CHECK PASS story progression untouched 4
+CHECK PASS leaving sector leaves checkpoint byte-identical 4
+CHECK PASS actual return cinematic 5
+CHECK PASS play actual unlocked sector 5
+CHECK PASS selected actual world 5
+CHECK PASS story progression untouched 5
+CHECK PASS leaving sector leaves checkpoint byte-identical 5
+CHECK PASS actual return cinematic 6
+CHECK PASS play actual unlocked sector 6
+CHECK PASS selected actual world 6
+CHECK PASS story progression untouched 6
+CHECK PASS leaving sector leaves checkpoint byte-identical 6
+CHECK PASS actual return cinematic 7
+CHECK PASS play actual unlocked sector 7
+CHECK PASS selected actual world 7
+CHECK PASS story progression untouched 7
+CHECK PASS two Meridian records actually spawned
+FIELD_WALK {"id":"meridian_revision","meters":34.8371500289068,"remaining":1.58521914482117,"ticks":563}
+CHECK PASS normal interaction meridian_revision
+CHECK PASS wall blocks actual recovery
+CHECK PASS inject isolated write failure
+CHECK PASS failed save does not mark or pay discovery
+CHECK PASS physical discovery commits exactly once meridian_revision
+CHECK PASS no replay reward duplication meridian_revision
+FIELD_WALK {"id":"meridian_blank","meters":101.288414363749,"remaining":1.56787109375,"ticks":1526}
+CHECK PASS normal interaction meridian_blank
+CHECK PASS physical discovery commits exactly once meridian_blank
+CHECK PASS no replay reward duplication meridian_blank
+FIELD_WALK {"id":"7:signal","meters":16.9361688680947,"remaining":1.71003663539886,"ticks":273}
+CHECK PASS physically reach archive echo
+CHECK PASS archive echo actually committed
+CHECK PASS independent read of recovered checkpoint
+CHECK PASS only two records, one echo and exact rewards merged
+CHECK PASS local run upgrade occurred
+CHECK PASS story restore discards session-only loot and upgrades
+CHECK PASS collected artifacts and echo do not respawn
+CHECK PASS earned source untouched; two physical recovered records
+EXPEDITION_GATE 71/71 meters=153.061733260751

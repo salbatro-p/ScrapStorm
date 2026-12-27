@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 6238,
-    "sha256": "1eeb4d4fc8a3c00953285479b8de665854981e7ed035404601d280601e2732b0"
+    "bytes": 6589,
+    "sha256": "f08a84062c216fe15a38ed07927a5a8fb91f53c67b1b13d9e8bfcff4a8e3f858"
   },
   "docs/AAA-ENGINEERING-RESEARCH-AR.md": {
     "bytes": 13349,
@@ -14,6 +14,14 @@
   "docs/AFTERLIGHT-V31-QA.md": {
     "bytes": 1778,
     "sha256": "8954c51838061e02507e72e07b792a316639878962cab79f4f54ba8877c4ca60"
+  },
+  "docs/DEEP-ART-DIRECTION-V40.md": {
+    "bytes": 4129,
+    "sha256": "8ac8b02dd9b3393a0e0b4a8688fc06ddaec461089beaac289d36fee51418de6f"
+  },
+  "docs/EXPEDITION-JOURNAL-V41.md": {
+    "bytes": 867,
+    "sha256": "e8837ac23382fdaccd0fba8d2ff4f13bc97d06ff1ee1b7853d57488be6b08bba"
   },
   "docs/EXPEDITION-RETURN-V39.md": {
     "bytes": 3169,
@@ -378,6 +386,54 @@
   "docs/v39-route-tpp-alternate.txt": {
     "bytes": 9725,
     "sha256": "1841a6b19f41d4b17e84a03959dc4f0211a1841bdee612a373fdaed46eaf1f8c"
+  },
+  "docs/v41-E-contrast-gate.json": {
+    "bytes": 1384,
+    "sha256": "bf3ba4790a136a17d4153ae5fbe3c80d41b47c2964fb94392825e78e9f34ecab"
+  },
+  "docs/v41-E-render-budget.log": {
+    "bytes": 3696,
+    "sha256": "4d651b39035382f0ac305d97b3a5e9cf8c794431148d79b0a97d8f3afc1bb713"
+  },
+  "docs/v41-bounds-probe.log": {
+    "bytes": 1442,
+    "sha256": "f59d7afb86132f63747582907d9ae438c5853f776e5bc2908ba54a2bc30f0d22"
+  },
+  "docs/v41-deep-profiling.json": {
+    "bytes": 27609,
+    "sha256": "761a89f9ac0eeac1aec75ce8afd6381fd6da8ae06a17c5712575d537449ab505"
+  },
+  "docs/v41-exact-regression-summary.txt": {
+    "bytes": 6018,
+    "sha256": "bda8ecfca160285ca87d8ec2d8e743a65f2d3a0178f2d35397ae6e1b864c5466"
+  },
+  "docs/v41-journal-gate.log": {
+    "bytes": 1582,
+    "sha256": "04d59da3c63092d4aedd4fa471e5d54517b4b7625baeb9f98216117cdc767626"
+  },
+  "docs/v41-journal-ui-gate.log": {
+    "bytes": 120,
+    "sha256": "695eba9a45751010cf70cba782ab63bf7be9a88589f3bb60c3f5067fd2023566"
+  },
+  "docs/v41-rejected-D-regression-overview.txt": {
+    "bytes": 5987,
+    "sha256": "f6c0a09fd9e9ae23138c8ad343dd40335b55b4008a9b8e0272d2777dd22db4a2"
+  },
+  "docs/v41-rejected-D-render-budget.log": {
+    "bytes": 3696,
+    "sha256": "c69cb21abb1f8e9099d3f0f368f50fb23fdf9348434f61def457962e2352ffe4"
+  },
+  "docs/v41-route-fpp.txt": {
+    "bytes": 9677,
+    "sha256": "f0785bd2b295cf5da98195ef4cfa562f97df29d52ea488af173e8c7f12301300"
+  },
+  "docs/v41-route-hard.txt": {
+    "bytes": 10032,
+    "sha256": "ecc15578dd125fc324027c0514b0ee16838aafc23c6bbb87d280c6fa6d160fe7"
+  },
+  "docs/v41-route-tpp-alternate.txt": {
+    "bytes": 9700,
+    "sha256": "38080636ee52f50943649b09455438ad488227a5cfa79685ccad88141ad68969"
   },
   "game/assets/audio/ambient_0.wav": {
     "bytes": 288044,
@@ -783,6 +839,22 @@
     "bytes": 303,
     "sha256": "bb118355e4306221b0287a60ad6332de16caeb247adc4b4b3c3e1a3f8114d95b"
   },
+  "game/assets/environment/finishes/deep_seal_albedo.png": {
+    "bytes": 314718,
+    "sha256": "e3c654e48bc32832c67525e50f6af6a89ee83afd5788ee0c0739af374775f406"
+  },
+  "game/assets/environment/finishes/deep_seal_mobile.png": {
+    "bytes": 79649,
+    "sha256": "25908de41c606232f19ced4c4baaaad2a324480f7f692bf18a63ec8e11236a0c"
+  },
+  "game/assets/environment/finishes/deep_seal_normal.png": {
+    "bytes": 14101,
+    "sha256": "e53c437640d3a412ecfb651f0f8d1d02de46c5de43279c9b035c7e9ee93d5515"
+  },
+  "game/assets/environment/finishes/deep_seal_rough.png": {
+    "bytes": 157332,
+    "sha256": "1d981a060d42b6d50b8c5e0712dc7e53e9358699f44d62e9ebc8988053327b58"
+  },
   "game/assets/environment/finishes/echolight_albedo.png": {
     "bytes": 65898,
     "sha256": "fe77520646b9f370dc65c2c0edf72e8373f40cce413b1607f7a527e9530736e5"
@@ -1040,8 +1112,8 @@
     "sha256": "1d1520960c3c7b3764e85d7ce06b7c9e4b46b109fcd06d6ac8eaa8ed84855c5e"
   },
   "game/assets/ui/expeditions/sector_04.jpg": {
-    "bytes": 12176,
-    "sha256": "c18fa9ac167c38aafb0a2cb0f62880a2d4999a1494f4ad13bed4e1dcb67ebddc"
+    "bytes": 12817,
+    "sha256": "c1f91b6f81c3a1e34d0cea9b4371cbb46562d9acb5fd62548c66f722cf80d978"
   },
   "game/assets/ui/expeditions/sector_05.jpg": {
     "bytes": 14323,
@@ -1272,16 +1344,16 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1799,
-    "sha256": "13eb3fcec0cd30f1224532b64949642a68eca9f9e363ddb53cb753803a04b44b"
+    "bytes": 1796,
+    "sha256": "4f5780d077d3c3014847100394d5cc8fee27fb01928770e088cdcead05f0ee92"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
     "sha256": "7bd3bec6e995ab272b82e4a15bd480e42501a29530d37370984755e885ae1713"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 35066,
-    "sha256": "e1652e44b6d716922a7000ed760f9085ffae496003b97d61724082983e5194e2"
+    "bytes": 35741,
+    "sha256": "39832e69242b4cd4a7f84a1482ec070767044da07347969d58206dd705aeee47"
   },
   "game/gameplay/echo_thread.gd": {
     "bytes": 3052,
@@ -1328,8 +1400,8 @@
     "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
   },
   "game/main.gd": {
-    "bytes": 111265,
-    "sha256": "ea920e7c26498214b309be4842c5eeb9f49cefcfb23dbd17d4155198ad7ff0b7"
+    "bytes": 111853,
+    "sha256": "a06c767b4d3d80c39bdc7faa60eecafd3860d257a84642835aa76aebcf2c8d88"
   },
   "game/main.tscn": {
     "bytes": 155,
@@ -1407,6 +1479,14 @@
     "bytes": 4569,
     "sha256": "06910e4fb9e118198c481e686d3c4926c84c6407836feb5884fc8f3a32b43993"
   },
+  "game/tests/deep_lod_bounds_probe.gd": {
+    "bytes": 933,
+    "sha256": "c33fd4d2ed5e942c6f7676015fc38cff5705fd4391871ef9fc8ce440901c89cb"
+  },
+  "game/tests/deep_seal_gate.gd": {
+    "bytes": 2264,
+    "sha256": "77c2b123cb407be1c8c59e92b87ff2ccd6b5ccca6bbc9d917b4b6642bbf63b24"
+  },
   "game/tests/derive_mobile_arc_fixture.gd": {
     "bytes": 714,
     "sha256": "b489bec1f6a311c60f5417220fcca5df7018058b1c12266211ede18861daa380"
@@ -1450,6 +1530,10 @@
   "game/tests/expedition_gate_pre_cinematic.gd": {
     "bytes": 6593,
     "sha256": "3d257fc1e66e5b32fde52a634f25c02b453ffb907296b1390daa10ddbc078096"
+  },
+  "game/tests/expedition_journal_gate.gd": {
+    "bytes": 3166,
+    "sha256": "a00a897cb8e53109ebf0dcb2d1c8a3d2effbd3ed59b1feed137cfc5689d2e012"
   },
   "game/tests/field_record_anchor_probe.gd": {
     "bytes": 2801,
@@ -1604,8 +1688,8 @@
     "sha256": "aae48c603bdc21bf61407be4d2c078ed1d02e8ac219fb2bc08caf67bf3a2c393"
   },
   "game/ui/hud.gd": {
-    "bytes": 98818,
-    "sha256": "b4eb92a2caf4e7082ee7374c67fd80da30ed0864493a0809b262a0e1a3b09fff"
+    "bytes": 99723,
+    "sha256": "565d34a5602ff7ed69b76a290444ef19dc4bf57bcde27b93672fc6a659761d64"
   },
   "game/ui/safe_area.gd": {
     "bytes": 1388,
@@ -1614,6 +1698,10 @@
   "game/ui/tests/README.md": {
     "bytes": 2074,
     "sha256": "dd451eaecf7ee6826f1133933159d7ae509330fd2e060d3218000ba93920974c"
+  },
+  "game/ui/tests/expedition_journal_ui_gate.gd": {
+    "bytes": 1842,
+    "sha256": "2fd15d779c0a0ceccb0eeb705c377a05945d7ae8eae53659e02d8c2536d34a51"
   },
   "game/ui/tests/expedition_ui_gate.gd": {
     "bytes": 2923,
@@ -1668,8 +1756,8 @@
     "sha256": "81c329429e4f2412d208ba27dfcbd6f7b382a20c97590c49123000c0a9eb0539"
   },
   "game/world/world.gd": {
-    "bytes": 88995,
-    "sha256": "879bbb35704a33588742090c9dbe8a988d272b6f97c67cdfc0b2df71500e3264"
+    "bytes": 92658,
+    "sha256": "797a714c86bcfb76136e7f6514d5ce3ed6a38192fcbae39c946073bca73f9565"
   },
   "tools/android_qa/AndroidManifest.xml": {
     "bytes": 659,
@@ -1807,6 +1895,10 @@
     "bytes": 1798,
     "sha256": "8376bde6cfcf9ad016ee62bf1c9c518555bf7095087e7be747a9fac24d80679f"
   },
+  "tools/environment/deep_collision_probe.gd": {
+    "bytes": 1632,
+    "sha256": "1075133311a4ae0c35133794f1f8ed90d08748f31c12714b9801d5edd8983f98"
+  },
   "tools/environment/export_review_geometry.gd": {
     "bytes": 5335,
     "sha256": "568df889aeef647c24dc5478a712e30a61950ff2553b41be7924de8d725f44c8"
@@ -1858,6 +1950,10 @@
   "tools/generate_tide_sfx.py": {
     "bytes": 2392,
     "sha256": "54002e477487dae8261686d5589021c94874c2fcaad4e30815207636a4c3fcad"
+  },
+  "tools/materials/generate_deep_seal.py": {
+    "bytes": 2768,
+    "sha256": "9390ad9fcfe0acc9e717e921ef12ea695c4bf949b1bef7293dedfa911649ba98"
   },
   "tools/materials/generate_finishes.py": {
     "bytes": 6496,
@@ -1923,6 +2019,38 @@
     "bytes": 2870,
     "sha256": "626fb91e50c6fd5408e8fe8f94d7c612f703a03c753eb82e3b23246ea178632f"
   },
+  "tools/visual_qa/deep_arrival_fixture.gd": {
+    "bytes": 2090,
+    "sha256": "1b2496b7d65ab03d92c02e00198e618da9d34779310fd11b4a43350fb440620b"
+  },
+  "tools/visual_qa/deep_arrival_fixture.tscn": {
+    "bytes": 185,
+    "sha256": "0d7a5ace28bfc9cf36a92929857c9286d670f8134764b3b29d0cbded1284e38f"
+  },
+  "tools/visual_qa/deep_long_moving_fixture.gd": {
+    "bytes": 3315,
+    "sha256": "4af2af2517facc44e8b3184d31fee2da293f4d87a1663b087e9096647a198af9"
+  },
+  "tools/visual_qa/deep_long_moving_fixture.tscn": {
+    "bytes": 185,
+    "sha256": "c0479f95f47df8f5226c8dce955e650394fac61c2338890459fddbea4acff650"
+  },
+  "tools/visual_qa/deep_moving_profile_fixture.gd": {
+    "bytes": 2841,
+    "sha256": "0702147e01dbed41d9eb4db2e54c4d4d18147bd57ad14beace234d6c869f33db"
+  },
+  "tools/visual_qa/deep_moving_profile_fixture.tscn": {
+    "bytes": 188,
+    "sha256": "fd0e6d72a1b4e821fa907a71dfa7979372a193462c3dd101312187a849e2c559"
+  },
+  "tools/visual_qa/deep_profile_fixture.gd": {
+    "bytes": 1921,
+    "sha256": "6a7388a6eb7b25e421b9256c8cdb3387e1a4e88cfbd426e01ffeccac7f356be1"
+  },
+  "tools/visual_qa/deep_profile_fixture.tscn": {
+    "bytes": 181,
+    "sha256": "3d612eb9f5263771db80c8c0300f2192d9dfee5a46228c11d8566b3fec836ebf"
+  },
   "tools/visual_qa/expedition_cinematic_fixture.gd": {
     "bytes": 2090,
     "sha256": "4275651b8752e8e224f815bca112ad5fd0a7c6649e4b2c3e988ea5a5ae811096"
@@ -1930,6 +2058,14 @@
   "tools/visual_qa/expedition_cinematic_fixture.tscn": {
     "bytes": 193,
     "sha256": "8cb452afc66072732ccfb1d2529c12e933c86ed3ed75ad416d45903376d66117"
+  },
+  "tools/visual_qa/expedition_journal_visual_fixture.gd": {
+    "bytes": 2008,
+    "sha256": "4b891519686a527d058f7ff3416f92029104df0047c337a128f1267c87820a32"
+  },
+  "tools/visual_qa/expedition_journal_visual_fixture.tscn": {
+    "bytes": 195,
+    "sha256": "c73d01d0e4331baea0ed4e6bb45d794420991b42cb103985a3834e9157bf7d0e"
   },
   "tools/visual_qa/expedition_visual_fixture.gd": {
     "bytes": 1916,
@@ -2018,6 +2154,10 @@
   "tools/visual_qa/v39-expedition-capture.cjs": {
     "bytes": 2682,
     "sha256": "a5b61d226d0a9de61264830d76a007539c2803e49f65a89a42d8165624df5189"
+  },
+  "tools/visual_qa/v40-moving-capture.cjs": {
+    "bytes": 2631,
+    "sha256": "88cb9e8d210d91f5aec826153945bd29f9bfac14b81fce4406c50a841518c8ce"
   },
   "tools/visual_qa/vfx_visual_fixture.gd": {
     "bytes": 2391,

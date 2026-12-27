@@ -1,0 +1,43 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CHECK PASS sector 0 all collider transforms and sizes identical
+CHECK PASS sector 0 preserves all static render mesh bounds and instance transforms
+CHECK PASS sector 0 draw-submission batches reduced
+CHECK PASS sector 0 bounded mobile light passes
+CHECK PASS sector 0 quality restores exact instance count and original batches
+CHECK PASS sector 0 restores original illumination
+CHECK PASS sector 0 restoration leaves physics and instances intact
+BUDGET {"balanced":{"batches":30,"instances":711,"local_lights":5,"shadow_lights":1},"collider_poses":89,"performance":{"batches":8,"instances":711,"local_lights":0,"shadow_lights":0},"restored":{"batches":30,"instances":711,"local_lights":5,"shadow_lights":1},"sector":0}
+CHECK PASS sector 1 all collider transforms and sizes identical
+CHECK PASS sector 1 preserves all static render mesh bounds and instance transforms
+CHECK PASS sector 1 draw-submission batches reduced
+CHECK PASS sector 1 bounded mobile light passes
+CHECK PASS sector 1 quality restores exact instance count and original batches
+CHECK PASS sector 1 restores original illumination
+CHECK PASS sector 1 restoration leaves physics and instances intact
+BUDGET {"balanced":{"batches":27,"instances":589,"local_lights":2,"shadow_lights":1},"collider_poses":68,"performance":{"batches":8,"instances":589,"local_lights":0,"shadow_lights":0},"restored":{"batches":27,"instances":589,"local_lights":2,"shadow_lights":1},"sector":1}
+CHECK PASS sector 2 all collider transforms and sizes identical
+CHECK PASS sector 2 preserves all static render mesh bounds and instance transforms
+CHECK PASS sector 2 draw-submission batches reduced
+CHECK PASS sector 2 bounded mobile light passes
+CHECK PASS sector 2 quality restores exact instance count and original batches
+CHECK PASS sector 2 restores original illumination
+CHECK PASS sector 2 restoration leaves physics and instances intact
+BUDGET {"balanced":{"batches":24,"instances":1185,"local_lights":2,"shadow_lights":1},"collider_poses":40,"performance":{"batches":11,"instances":1185,"local_lights":0,"shadow_lights":0},"restored":{"batches":24,"instances":1185,"local_lights":2,"shadow_lights":1},"sector":2}
+CHECK PASS sector 3 all collider transforms and sizes identical
+CHECK PASS sector 3 preserves all static render mesh bounds and instance transforms
+CHECK PASS sector 3 draw-submission batches reduced
+CHECK PASS sector 3 bounded mobile light passes
+CHECK PASS sector 3 quality restores exact instance count and original batches
+CHECK PASS sector 3 restores original illumination
+CHECK PASS sector 3 restoration leaves physics and instances intact
+BUDGET {"balanced":{"batches":21,"instances":543,"local_lights":2,"shadow_lights":1},"collider_poses":64,"performance":{"batches":7,"instances":543,"local_lights":0,"shadow_lights":0},"restored":{"batches":21,"instances":543,"local_lights":2,"shadow_lights":1},"sector":3}
+CHECK PASS sector 4 all collider transforms and sizes identical
+CHECK PASS sector 4 preserves all static render mesh bounds and instance transforms
+CHECK PASS sector 4 draw-submission batches reduced
+CHECK PASS sector 4 bounded mobile light passes
+CHECK PASS sector 4 quality restores exact instance count and original batches
+CHECK PASS sector 4 restores original illumination
+CHECK PASS sector 4 restoration leaves physics and instances intact
+BUDGET {"balanced":{"batches":26,"instances":786,"local_lights":2,"shadow_lights":1},"collider_poses":44,"performance":{"batches":11,"instances":786,"local_lights":0,"shadow_lights":0},"restored":{"batches":26,"instances":786,"local_lights":2,"shadow_lights":1},"sector":4}
+RENDER_BUDGET_GATE 35/35

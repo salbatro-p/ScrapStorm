@@ -41,6 +41,7 @@ var _materials: Dictionary = {}
 var _batches: Dictionary = {}
 var _performance_meshes:Dictionary={}
 var _harbor_deck_material:StandardMaterial3D
+var _deep_seal_material:StandardMaterial3D
 var _meridian_floor_material:StandardMaterial3D
 var prism_system:Node3D
 var _sector := -1
@@ -80,6 +81,7 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	forge_system=null
 	prism_system=null
 	_meridian_floor_material=null
+	_deep_seal_material=null
 	_floor_material=null
 	_roof_shutters.clear()
 	_rotating_fixtures.clear()
@@ -198,7 +200,7 @@ func _make_palette(index: int) -> void:
 		["0d202e","30475a","536978","192f44","d88f43","52aac3","8198a0","53423f","be653d","3a566b"],
 		["352b2b","644c3d","947653","3c3840","d39148","5598a1","958e80","634236","b45b40","786350"],
 		["1b303d","3b5b69","77989e","234452","84c5d0","58b7be","91adad","485b73","bd8063","66828a"],
-		["20282d","3c4d54","657981","1c363c","d2a674","69cbd1","8a9fa0","514351","d16b62","516b72"],
+		["14282b","344c49","72847f","1b3938","d5ac68","62c8c2","a2aaa2","594640","d27a51","415957"],
 		["253642","657780","b6c0bc","344c5a","f1cc8d","74cbe5","b4ced1","58656f","d47557","829aa1"],
 		["241f2e","525263","887685","322b3f","e5af65","54cbd1","b4c2d2","54405d","d38068","6b596d"],
 		["152c30","35575a","80978e","1d3739","c7a96a","79bdaf","bdc8ba","415c4e","c27453","536e6b"],
@@ -217,8 +219,8 @@ func _make_palette(index: int) -> void:
 	_make_mat("secondary", p[9], 0.83, 0.10)
 	_make_mat("windowdark", "111f25", 0.42, 0.36)
 	_make_mat("symbol", "e1c59c", 0.73, 0.03, 0.2)
-	_make_mat("roof", ["102635","463b32","385865","182d3b","253642","342a42","1e373a","302b45"][index], .88, .12)
-	_make_mat("oxide", ["775043","95633f","547483","674f55","676e74","5e434c","735746","715763"][index], .86, .11)
+	_make_mat("roof", ["102635","463b32","385865","172c2b","253642","342a42","1e373a","302b45"][index], .88, .12)
+	_make_mat("oxide", ["775043","95633f","547483","755343","676e74","5e434c","735746","715763"][index], .86, .11)
 	_make_mat("burnished", ["c18c59","ba8c57","78afb6","8e8a83","a8a69c","95785c","8e8e6c","a89987"][index], .62, .36)
 	_cache_body_material=StandardMaterial3D.new()
 	_cache_body_material.resource_name="PackedSalvageBody"
@@ -450,10 +452,21 @@ func _flush_batches() -> void:
 ## Selective mobile geometry budget: only costly Afterlight rock strata
 ## and thin luminous veins use a lower geometry mesh. Quality is unchanged.
 func _performance_mesh(group:String,source:Mesh)->Mesh:
-	if _sector!=5:return source
+	if _sector not in [3,5]:return source
 	if _performance_meshes.has(group):return _performance_meshes[group]
 	var kind:=group.get_slice(":",0)
 	var result:Mesh=source
+	if _sector==3:
+		# The Deep mobile tank bands retain the original cross section and
+		# exact sampled bounds. 20 circumferential segments instead of 24;
+		# elevated caps retain all latitude rings, reduce only longitude.
+		# Native AABB witness rejects any extent change.
+		if kind=="ring":
+			var ring:=TorusMesh.new();ring.inner_radius=.37;ring.outer_radius=.5;ring.rings=20;ring.ring_segments=6;result=ring
+		elif kind=="sphere":
+			var cap:=SphereMesh.new();cap.radius=.5;cap.height=1.0;cap.radial_segments=16;cap.rings=10;result=cap
+		_performance_meshes[group]=result
+		return result
 	var family:=[ "basalt_rock","shale_rock","obsidian_rock" ].find(kind)
 	if family>=0:result=AFTERLIGHT._rough_rock(family,false,true)
 	elif group=="cylinder:glow":
@@ -593,6 +606,7 @@ func set_graphics_profile(profile:String)->void:
 	if not is_instance_valid(_generated) or _profile_applied==next:return
 	var low:=next=="performance"
 	_apply_surface_finish(next)
+	_apply_deep_panel_profile(next)
 	if _sector==6:
 		HARBOR.apply_deck_profile(self,next)
 	elif _sector==7:
@@ -696,8 +710,8 @@ func _lighting(index: int) -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.0
 	env.fog_enabled = index != 4
-	env.fog_light_color = Color.html(["243e54","594230","3c596a","254155","4a6470"][index])
-	env.fog_density = [.006,.0065,.006,.010,0.0][index]
+	env.fog_light_color = Color.html(["243e54","594230","3c596a","183631","4a6470"][index])
+	env.fog_density = [.006,.0065,.006,.0085,0.0][index]
 	_closed_fog_sky_affect=env.fog_sky_affect
 	_sector_environment = env
 	var world_environment = WorldEnvironment.new()
@@ -707,7 +721,7 @@ func _lighting(index: int) -> void:
 	var key = DirectionalLight3D.new()
 	key.name = "DirectionalLight3D"
 	key.rotation_degrees = Vector3(-48.0,-28.0 if index != 1 else 48.0,0.0)
-	key.light_color = Color.html(["ffdfb4","f6e3cc","dfedf6","a6d6df","cae4ff"][index])
+	key.light_color = Color.html(["ffdfb4","f6e3cc","dfedf6","c1d7c3","cae4ff"][index])
 	key.light_energy = [.73,.68,.70,.75,1.15][index]
 	key.shadow_enabled = true
 	key.directional_shadow_max_distance = 65.0
@@ -994,16 +1008,48 @@ func _pressure_deep() -> void:
 	# Pressure sanctum: nested circular pressure seals, massive transfer pipes.
 	_gate_base("PRESSURE SANCTUM", "cool", 13.5, 11.8, -34.0)
 	_column(Vector3(0,5.9,-35.7),11.8,11.8,"body",true,"octagon")
-	_ring(Vector3(0,6.1,-29.52),9.8,"dark")
-	_ring(Vector3(0,6.1,-29.25),8.6,"trim")
-	_ring(Vector3(0,6.1,-28.99),7.4,"cool")
-	_ring(Vector3(0,6.1,-28.8),5.8,"inset")
-	_box(Vector3(0,6.1,-28.5),Vector3(.33,4.2,.32),"danger")
-	_box(Vector3(0,6.1,-28.5),Vector3(4.2,.33,.32),"danger")
+	# The Deep's relief is a physically sealed pressure bulkhead, not another
+	# circular portal. Same blocker and complete visible silhouette.
+	_box(Vector3(0,6.1,-29.45),Vector3(8.1,9.2,.48),"dark")
+	_deep_seal_panel(Vector3(0,6.1,-28.96))
+	for side in [-1,1]:
+		_box(Vector3(side*3.57,6.1,-28.90),Vector3(.58,8.6,.38),"trim")
+		_box(Vector3(side*2.85,6.1,-28.65),Vector3(.16,7.2,.16),"cool")
+		_beam(Vector3(side*3.45,2.2,-28.62),Vector3(side*.72,5.42,-28.62),.66,"burnished")
+		_beam(Vector3(side*3.45,9.98,-28.62),Vector3(side*.72,6.78,-28.62),.66,"burnished")
+		_box(Vector3(side*1.66,6.1,-28.8),Vector3(.72,1.14,.13),"danger")
+	_box(Vector3(0,6.1,-28.50),Vector3(1.35,3.1,.40),"dark")
+	for y in [5.02,5.74,6.46,7.18]:
+		_box(Vector3(0,y,-28.24),Vector3(.83,.13,.14),"warm")
+	_box(Vector3(0,10.35,-28.82),Vector3(7.2,.58,.34),"trim")
+	_box(Vector3(0,1.98,-28.82),Vector3(7.2,.58,.34),"trim")
+	_label("PRESSURE / SEALED",Vector3(0,8.5,-28.4),.31,"symbol")
 	for side in [-1,1]:
 		_beam(Vector3(side*8.1,9.2,-32.7),Vector3(side*15.3,9.2,-31.0),1.15,"trim","cylinder")
 		_beam(Vector3(side*8.1,9.2,-32.7),Vector3(side*6.7,6.9,-35.9),1.15,"body","cylinder")
 	_label("AIRLOCK / 04",Vector3(0,11.2,-32.45),.43,"symbol")
+
+func _deep_seal_panel(at:Vector3)->void:
+	var quad:=QuadMesh.new();quad.size=Vector2(7.2,8.4)
+	var panel:=MeshInstance3D.new();panel.name="PressureSealFinish";panel.mesh=quad
+	var finish:=StandardMaterial3D.new();finish.resource_name="DeepSeal_Opaque"
+	finish.albedo_texture=load("res://assets/environment/finishes/deep_seal_albedo.png")
+	finish.albedo_color=Color.WHITE;finish.roughness=.79;finish.metallic=.17
+	finish.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	panel.material_override=finish;_deep_seal_material=finish;_visuals.add_child(panel);panel.position=at
+	_apply_deep_panel_profile(graphics_profile)
+
+func _apply_deep_panel_profile(profile:String)->void:
+	if _deep_seal_material==null:return
+	var quality:=profile=="quality"
+	_deep_seal_material.albedo_texture=load("res://assets/environment/finishes/deep_seal_mobile.png" if profile=="performance" else "res://assets/environment/finishes/deep_seal_albedo.png")
+	_deep_seal_material.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if profile=="performance" else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	_deep_seal_material.specular_mode=BaseMaterial3D.SPECULAR_DISABLED if profile=="performance" else BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	_deep_seal_material.normal_enabled=quality
+	_deep_seal_material.normal_texture=load("res://assets/environment/finishes/deep_seal_normal.png") if quality else null
+	_deep_seal_material.normal_scale=.45
+	_deep_seal_material.roughness_texture=load("res://assets/environment/finishes/deep_seal_rough.png") if quality else null
+	_deep_seal_material.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
 
 func _pressure_tank(base: Vector3, h: float, diameter: float) -> void:
 	_column(base+Vector3(0,.55,0),diameter+1.5,1.1,"dark",true,"octagon")
@@ -1367,6 +1413,17 @@ func _ship_canopy(index: int) -> void:
 	# corridor near the hero a huge but legible industrial enclosure.
 	for z in [-25.0,-5.0,15.0,31.0]:
 		var lower: float = [14.0,18.4,14.7,13.8][index]
+		if index==3:
+			# Angular pressure ribs create a curved reinforced tunnel silhouette.
+			# High overhead and non-colliding, same physical world footprint.
+			var points:=[Vector3(-20,h-1.2,z),Vector3(-15,11.6,z),Vector3(-10,12.8,z),Vector3(-5,15.0,z),Vector3(0,16.0,z),Vector3(5,15.0,z),Vector3(10,12.8,z),Vector3(15,11.6,z),Vector3(20,h-1.2,z)]
+			for k in range(points.size()-1):
+				_beam(points[k],points[k+1],.86,"dark","cube",1.30)
+				if k in [1,2,5,6]:
+					_beam(points[k]+Vector3(0,-.35,.62),points[k+1]+Vector3(0,-.35,.62),.19,"trim","cube",.20)
+			for x in [-4.5,4.5]:
+				_box(Vector3(x,14.55,z),Vector3(2.8,.24,.72),"cool")
+			continue
 		for side in [-1,1]:
 			_beam(Vector3(side*20,h-1.1,z), Vector3(side*10.5,lower,z), .58,"roof")
 			_beam(Vector3(side*20,h-1.5,z), Vector3(side*11,lower-.65,z),.31,"oxide")

@@ -187,6 +187,22 @@ func expedition_sectors()->Array[int]:
  unlocked.sort()
  return unlocked
 
+## Count only records already available from the actual entered chapter.
+## A fresh or future world never leaks its names, count or art into the menu.
+func expedition_stat(sector:int)->Dictionary:
+ if not expedition_sectors().has(sector):return {}
+ var total:=1;var owned:=1 if echoes.has("%d:signal"%sector) else 0
+ for row:Dictionary in FieldRecords.RECORDS:
+  if int(row.sector)!=sector or chapter<int(row.chapter):continue
+  total+=1
+  if field_records.has(row.id):owned+=1
+ return {"recovered":owned,"total":total}
+
+func expedition_stats()->Dictionary:
+ var result:Dictionary={}
+ for sector in expedition_sectors():result[sector]=expedition_stat(sector)
+ return result
+
 ## These two methods are used only on a separately loaded story checkpoint
 ## after the runtime verifies physical expedition discovery.
 func recover_expedition_echo(sector:int)->bool:

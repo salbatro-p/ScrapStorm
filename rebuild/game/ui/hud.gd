@@ -45,6 +45,7 @@ var _shop_scrap := 0
 var _shop_page := 0
 var _archive_rows:Array=[]
 var _expedition_unlocked:Array[int]=[]
+var _expedition_stats:Dictionary={}
 var _archive_filter:="story"
 var _archive_page:=0
 var _archive_selected:=0
@@ -855,8 +856,9 @@ func show_harbor_review(body:String)->void:
 func show_meridian_choice(body:String)->void:
 	_ending_body=body;screen="meridian_choice";_rebuild()
 
-func show_expeditions(unlocked:Array[int])->void:
+func show_expeditions(unlocked:Array[int],stats:Dictionary={})->void:
 	_expedition_unlocked.assign(unlocked)
+	_expedition_stats=stats.duplicate(true)
 	screen="expeditions";_rebuild()
 
 func show_meridian_review(body:String)->void:
@@ -1132,7 +1134,11 @@ func _build_expeditions()->void:
 		var tone:=Color(colors[index]) if unlocked else MUTED.darkened(.30)
 		var title:=str(CampaignCatalog.SECTORS_AR[index] if language=="ar" else CampaignCatalog.SECTORS[index]) if unlocked else tr_ui("SIGNAL SEALED","إشارة مختومة")
 		var b:=_button(_r(x,y,each,140),"","expedition_begin",index,"",tone,false,unlocked,true,22,9)
+		var stat:Dictionary=_expedition_stats.get(index,{}) if unlocked else {}
+		var total:int=maxi(0,int(stat.get("total",0)))
+		var owned:int=clampi(int(stat.get("recovered",0)),0,total)
 		b.accessibility_name=title+" "+(tr_ui("Available","متاح") if unlocked else tr_ui("Locked","مغلق"))
+		if unlocked and total>0:b.accessibility_name+=tr_ui(" · Explore · %d of %d recovered"%[owned,total]," · استكشف · استُعيد %d من %d"%[owned,total])
 		if unlocked:
 			var preview:=load("res://assets/ui/expeditions/sector_%02d.jpg"%(index+1)) as Texture2D
 			if preview:_texture(_r(3,3,each-6,134),preview,Color.WHITE,b,TextureRect.STRETCH_SCALE)
@@ -1141,7 +1147,16 @@ func _build_expeditions()->void:
 		_label(_r(12,5,each-24,38),n,18,text_tone,true,HORIZONTAL_ALIGNMENT_LEFT,b,false,true)
 		_texture(_r(each-49,9,33,33),_icon(icons[index] if unlocked else "shield"),text_tone,b)
 		_label(_r(12,44,each-24,54),title,23,BRIGHT if unlocked else MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,b)
-		_label(_r(12,103,each-24,33),tr_ui("EXPLORE","استكشف") if unlocked else tr_ui("STORY LOCKED","مغلق بالقصة"),15,text_tone,true,HORIZONTAL_ALIGNMENT_CENTER,b)
+		var footer:=tr_ui("EXPLORE","استكشف") if unlocked else tr_ui("STORY LOCKED","مغلق بالقصة")
+		if unlocked and total>0:footer=tr_ui("%d/%d  RECOVERED"%[owned,total],"استُعيد  %d/%d"%[owned,total])
+		_label(_r(12,103,each-24,33),footer,15,text_tone,true,HORIZONTAL_ALIGNMENT_CENTER,b)
+		if unlocked and total>0:
+			_color_rect(_r(12,134,each-24,3),Color(0.10,0.19,0.22,1),b)
+			var fraction:=float(owned)/total
+			if fraction>0:
+				var width_progress:float=(each-24)*fraction
+				var start:float=12.0 if language=="en" else each-12.0-width_progress
+				_color_rect(_r(start,134,width_progress,3),text_tone,b)
 	_button(_r(_virtual.x-306,_virtual.y-126,248,110),tr_ui("RETURN","رجوع"),"expeditions_back",null,"back",AMBER,false,true,true,22)
 
 func _build_new_confirm() -> void:

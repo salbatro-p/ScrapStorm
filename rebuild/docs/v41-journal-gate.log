@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CHECK PASS fresh archive exposes no sectors
+CHECK PASS early checkpoint
+CHECK PASS future totals never exposed
+CHECK PASS early total uses actually available records only
+CHECK PASS earned eight-sector save
+CHECK PASS Meridian two records and one echo
+CHECK PASS copy earned source to isolated storage
+SCRAPSTORM_REBUILD_BOOT version=0.1 engine=4.8-stable (official)
+CHECK PASS real menu state matches independent save totals
+CHECK PASS actual live Expedition
+CHECK PASS actual expedition progress starts 0/3
+CHECK PASS actual contextual objective
+CHECK PASS injected challenge score cannot misrepresent discovery progress
+FIELD_WALK {"id":"7:signal","meters":77.1521780323237,"remaining":1.59042108058929,"ticks":1201}
+CHECK PASS ordinary player input reaches discovery
+CHECK PASS native HUD actual recovered progress 1/3
+FIELD_WALK {"id":"meridian_revision","meters":83.1984781147912,"remaining":1.58521914482117,"ticks":1247}
+CHECK PASS ordinary player input reaches discovery
+CHECK PASS native HUD actual recovered progress 2/3
+FIELD_WALK {"id":"meridian_blank","meters":100.604976889677,"remaining":1.56787121295929,"ticks":1515}
+CHECK PASS ordinary player input reaches discovery
+CHECK PASS native HUD actual recovered progress 3/3
+CHECK PASS completion does not close exploration
+CHECK PASS actual independent checkpoint confirms full journal
+CHECK PASS real menu shows completed archive after returning
+CHECK PASS earned source checkpoint unchanged
+EXPEDITION_JOURNAL_GATE 22/22 meters=260.955633036792

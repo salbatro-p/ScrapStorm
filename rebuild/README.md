@@ -57,3 +57,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 21.9 Expedition return candidate
 [Expedition design, camera acceptance and evidence](docs/EXPEDITION-RETURN-V39.md). Replay eight unlocked sectors with separate story-safe discovery recovery, cinematic arrivals, rendered thumbnails and accessible reduced-motion alternative. Source and actual raw QA are independent of physical Android acceptance.
+
+## 22.1 Expedition journal and Deep art QA candidate
+[Journal](docs/EXPEDITION-JOURNAL-V41.md) · [Deep visual and measured iterations](docs/DEEP-ART-DIRECTION-V40.md). Story-safe recovery counters, new Deep architecture, exact sampled bounds retained; original failed optimization preserved in evidence. Native phone acceptance remains independent.

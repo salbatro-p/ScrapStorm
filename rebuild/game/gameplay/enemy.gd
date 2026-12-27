@@ -31,6 +31,8 @@ var attack_style: String = ""
 var is_boss: bool = false
 ## True while a visible defensive mechanism is active, false in vulnerable windows.
 var guarded: bool = false
+var echo_exposed_left:float=0.0
+var _echo_mark:MeshInstance3D
 ## Stable machine key for localized HUD: memory_barrier, frontal_bulwark,
 ## counter_warning, counter_guard, exposed (or empty for non-defenders).
 var guard_status: String = ""
@@ -142,7 +144,7 @@ func _setup() -> void:
 	safe_margin = 0.025
 	# Clamped models make spawn order independent. Important for hot testing and save reload.
 	if _initialized:
-		for old: Node in [_model, _collider, _ring, _guide, _cone, _lane, _impact, _light, _hurt, _chrono, _guard_shell]:
+		for old: Node in [_model, _collider, _ring, _guide, _cone, _lane, _impact, _light, _hurt, _chrono, _guard_shell, _echo_mark]:
 			if is_instance_valid(old):
 				remove_child(old)
 				old.queue_free()
@@ -172,6 +174,8 @@ func _setup() -> void:
 	_impact_time = 0.0
 	_hurt_time = 0.0
 	_guard_shell = null
+	_echo_mark=null
+	echo_exposed_left=0.0
 	_guard_flash_time = 0.0
 	_parry_remaining = 0.0
 	_parry_pending = false
@@ -514,7 +518,7 @@ func _lane_mesh() -> ArrayMesh:
 	return _ground_mesh(vertices,colors)
 
 func _make_guard() -> void:
-	if kind not in ["silence","rust","zero"]:
+	if kind not in ["silence","rust","zero","witness"]:
 		return
 	_guard_shell = Node3D.new()
 	_guard_shell.name = "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else "CounterGuard")
@@ -531,9 +535,9 @@ func _make_guard() -> void:
 	var hoop := TorusMesh.new()
 	hoop.inner_radius = 0.947
 	hoop.outer_radius = 1.0
-	hoop.rings = 24 if kind=="silence" else 6
+	hoop.rings = 24 if kind in ["silence","witness"] else 6
 	hoop.ring_segments = 8
-	if kind=="silence":
+	if kind in ["silence","witness"]:
 		# Soft cyan bubble plus three readable outline bands: the only omnidirectional barrier.
 		var shell := MeshInstance3D.new()
 		var dome := SphereMesh.new()
@@ -595,6 +599,9 @@ func _update_guard(delta: float) -> void:
 	if kind=="silence":
 		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP,State.ACTIVE]
 		guard_status = "memory_barrier" if guarded else "exposed"
+	elif kind=="witness":
+		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP,State.ACTIVE]
+		guard_status = "resonant_shell" if guarded else "exposed"
 	elif kind=="rust":
 		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP]
 		guard_status = "frontal_bulwark" if guarded else "exposed"
@@ -620,6 +627,7 @@ func _update_guard(delta: float) -> void:
 func _guard_scale(impulse: Vector3) -> float:
 	if not guarded:
 		return 1.0
+	if kind=="witness":return 0.30
 	if kind=="silence":
 		return 0.40
 	# Rust and Zero use directional guard. The existing take_damage impulse
@@ -698,6 +706,8 @@ func _physics_process(delta: float) -> void:
 		return
 	# Duration is real simulation seconds. AI clocks and locomotion use a local
 	# rate; the physics timestep/gravity/colliders remain global and unchanged.
+	echo_exposed_left=maxf(0.0,echo_exposed_left-delta)
+	if is_instance_valid(_echo_mark):_echo_mark.visible=echo_exposed_left>0
 	var local_rate := slow_factor
 	slow_remaining = maxf(0.0,slow_remaining-delta)
 	var local_delta := delta*local_rate
@@ -809,9 +819,9 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 		intended = direction
 		if kind == "erased" and distance > 3.1:
 			intended = (direction + side*(0.2 + 0.14*sin(_elapsed*3.4))).normalized()
-	elif distance < preferred-0.6 and kind in ["patrol","silence","captain"]:
+	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness"]:
 		intended = (-direction + side*0.45).normalized()
-	elif kind in ["patrol","silence","captain","zero"] or not candidate.is_empty():
+	elif kind in ["patrol","silence","captain","zero","witness"] or not candidate.is_empty():
 		intended = (side + direction*0.12).normalized() * 0.55
 	elif distance > preferred+0.05:
 		intended = direction*0.65
@@ -868,8 +878,8 @@ func _select_attack(distance: float) -> Dictionary:
 			order.append((index+offset)%available.size())
 	else:
 		order = [0]
-	if phase >= 2 and kind in ["silence","captain"] and distance < 3.8:
-		order = [1,0,2] if kind == "captain" else [1,0]
+	if phase >= 2 and kind in ["silence","captain","witness"] and distance < 3.8:
+		order = [1,0,2] if kind in ["captain","witness"] else [1,0]
 	# Bosses in phase one deliberately keep their signature move.
 	for index: int in order:
 		if index >= available.size():
@@ -1180,12 +1190,24 @@ func _update_visual(delta: float) -> void:
 	_model.rotation.x = lerpf(_model.rotation.x,lean,clampf(delta*10.0,0.0,1.0))
 	_model.scale.y = lerpf(_model.scale.y,squeeze,clampf(delta*8.0,0.0,1.0))
 
+func reveal_echo(seconds:float)->void:
+	if state==State.DEAD:return
+	echo_exposed_left=maxf(echo_exposed_left,clampf(seconds,0.0,6.0))
+	if not is_instance_valid(_echo_mark):
+		var torus:=TorusMesh.new();torus.inner_radius=.91;torus.outer_radius=1.0;torus.rings=18;torus.ring_segments=5
+		_echo_mark=MeshInstance3D.new();_echo_mark.mesh=torus
+		var mat:=StandardMaterial3D.new();mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;mat.albedo_color=Color("#c5abff")
+		_echo_mark.material_override=mat;_echo_mark.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_echo_mark);_echo_mark.position.y=.10
+		_echo_mark.scale=Vector3.ONE*float(_profile.radius)*1.6
+	_echo_mark.show()
+
 func take_damage(amount: float, impulse: Vector3 = Vector3.ZERO) -> void:
 	if state == State.DEAD or not _initialized or not is_finite(amount) or amount <= 0.0:
 		return
 	_update_guard(0.0)
 	var scale_factor := _guard_scale(impulse)
-	var actual: float = amount * scale_factor
+	var actual: float = amount * scale_factor * (1.15 if echo_exposed_left>0 and not guarded else 1.0)
 	last_damage_applied = minf(health,actual)
 	health = maxf(0.0,health-last_damage_applied)
 	_hurt_time = 0.20
@@ -1238,6 +1260,7 @@ func _die() -> void:
 	_death_signaled = true
 	_release_attack_slot()
 	state = State.DEAD
+	if is_instance_valid(_echo_mark):_echo_mark.hide()
 	_cancel_prediction()
 	_update_guard(0.0)
 	health = 0.0

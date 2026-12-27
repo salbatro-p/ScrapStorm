@@ -180,16 +180,74 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    log("ACTUAL_FRAME_RATE",new JSONObject().put("label",label).put("fps",fps).put("elapsed_ms",last.optLong("ms")-start).put("rendered_frames",last.optLong("engine_frames_drawn")-frames).put("metrics",last.optJSONObject("metrics")));
    return fps;
  }
- private void aimAtGoal()throws Exception{
+ private void aimAtGoal()throws Exception{aimAtGoal(.85);}
+ private void aimAtGoal(double goalHeight)throws Exception{
    JSONObject f=latest();JSONArray pos=f.optJSONArray("pos"),goal=f.optJSONArray("goal"),vp=f.optJSONArray("viewport");
    if(goal==null||goal.length()<3)return;
    double dx=goal.getDouble(0)-pos.getDouble(0),dz=goal.getDouble(2)-pos.getDouble(2);
    double desiredYaw=Math.atan2(-dx,-dz),dyaw=desiredYaw-f.optDouble("yaw");while(dyaw>Math.PI)dyaw-=2*Math.PI;while(dyaw<-Math.PI)dyaw+=2*Math.PI;
-   double desiredPitch=Math.atan2(goal.getDouble(1)+0.85-(pos.getDouble(1)+1.62),Math.hypot(dx,dz)),dp=desiredPitch-f.optDouble("pitch");
+   double desiredPitch=Math.atan2(goal.getDouble(1)+goalHeight-(pos.getDouble(1)+1.62),Math.hypot(dx,dz)),dp=desiredPitch-f.optDouble("pitch");
    float[] dim=deviceSize();float scaleX=(float)(dim[0]/vp.getDouble(0)),scaleY=(float)(dim[1]/vp.getDouble(1));float mx=(float)(-dyaw/.0042*scaleX),my=(float)(-dp/.0042*scaleY);
    int n=Math.max(1,(int)Math.ceil(Math.max(Math.abs(mx),Math.abs(my))/(dim[0]*.18f)));
    for(int i=0;i<n;i++)drag(dim[0]*.65f,dim[1]*.53f,mx/n,my/n,260,0);
    SystemClock.sleep(900);log("AIM_INPUT",new JSONObject().put("yaw_target",desiredYaw).put("pitch_target",desiredPitch).put("dx",mx).put("dy",my));
+ }
+ private double goalDistance(JSONObject f)throws Exception{
+   JSONArray goal=f.optJSONArray("goal");return goal==null||goal.length()<3?Double.POSITIVE_INFINITY:dist(f.getJSONArray("pos"),goal);
+ }
+ private boolean afterlightFixture()throws Exception{
+   // Only the already disposable Firebase profile created by this same test.
+   waitState("play");tap("pause",null);waitState("pause");tap("settings",null);waitScreen("settings");tap("language","en");
+   awaitFrame(f->"en".equals(f.optString("lang"))&&"settings".equals(f.optString("screen")),15000,"English restore before arc");
+   tap("settings_back",null);waitState("pause");tap("menu",null);waitState("menu");
+   File save=new File(ctx.getFilesDir(),"scrapstorm-rebuild-v1.json");
+   require(save.isFile(),"existing isolated Godot checkpoint in target filesDir");
+   byte[] bytes=new byte[(int)save.length()];
+   try(DataInputStream in=new DataInputStream(new FileInputStream(save))){in.readFully(bytes);}
+   JSONObject original=new JSONObject(new String(bytes,"UTF-8"));
+   require(original.optInt("version")==1,"verified prior QA checkpoint format");
+   JSONObject seed=new JSONObject().put("version",1).put("chapter",9).put("ending","awaken").put("upgrades",new JSONObject()).put("scrap",0).put("echoes",new JSONObject()).put("has_checkpoint",true).put("language","en").put("camera","fpp").put("graphics","performance");
+   File staged=new File(ctx.getFilesDir(),"scrapstorm-afterlight-lab-fixture.pending");
+   try(FileOutputStream stream=new FileOutputStream(staged)){stream.write(seed.toString().getBytes("UTF-8"));stream.getFD().sync();}
+   require(staged.renameTo(save),"disposable QA legacy completion fixture installed");
+   log("AFTERLIGHT_SCOPE","Isolated completed-arc fixture, not an independent base playthrough; no position/progress writes after launch.");
+   tap("continue",null);waitScreen("episode");shot("11_episode_offer");
+   tap("afterlight_begin",null);
+   awaitFrame(f->f.optInt("chapter")==11&&"chapter".equals(f.optString("state")),60000,"Afterlight actual briefing");
+   shot("12_afterlight_briefing");tap("chapter_begin",null);
+   JSONObject start=awaitFrame(f->f.optInt("chapter")==11&&"play".equals(f.optString("state"))&&"fpp".equals(f.optString("camera")),30000,"Afterlight FPP");
+   require(findButton(start,new String[]{"thread"},null)!=null,"one actual newly unlocked Thread touch button");
+   shot("13_afterlight_fpp");double fps=sampleFPS("afterlight_fpp",5);memoryWitness("afterlight_fpp");
+   JSONArray from=start.getJSONArray("pos");
+   for(int step=0;step<8;step++){
+     JSONObject current=awaitFrame(f->"play".equals(f.optString("state"))&&f.optJSONArray("goal")!=null,15000,"Afterlight route step");
+     if(goalDistance(current)<3.05)break;
+     aimAtGoal(.85);
+     current=latest();JSONArray vp=current.getJSONArray("viewport");float[] dim=deviceSize();
+     long hold=(long)Math.max(250,Math.min(1850,(goalDistance(current)-2.0)/5.3*1000));
+     drag(dim[0]*.08f,dim[1]*.85f,0,-(float)(72*dim[1]/vp.getDouble(1)),280,hold);
+     if(current.optDouble("hp")<65&&findButton(current,new String[]{"shield"},null)!=null){tap("shield",null);}
+     SystemClock.sleep(500);
+   }
+   JSONObject near=awaitFrame(f->"play".equals(f.optString("state"))&&goalDistance(f)<4.8,15000,"reachable real instrument");
+   log("AFTERLIGHT_WALK_METERS",dist(near.getJSONArray("pos"),from));
+   require(dist(near.getJSONArray("pos"),from)>12.0,"meaningful movement in new terrain");
+   tap("pulse",null);awaitEvent("instrument_tuned","index","0",lastActionMs,12000);
+   awaitFrame(f->!f.optBoolean("goal_locked"),10000,"first instrument tuned");
+   for(int k=0;k<2;k++){aimAtGoal(1.26);SystemClock.sleep(250);}
+   tap("thread",null);waitAbility("thread",lastActionMs);
+   JSONObject woven=awaitEvent("thread_completed","target","instrument",lastActionMs,15000);
+   require(woven.optInt("index")==0&&woven.optDouble("duration")>=.95,"real sustained Echo Thread completed");
+   shot("14_thread_woven");
+   JSONObject close=latest();
+   if(goalDistance(close)>2.9){JSONArray vp=close.getJSONArray("viewport");float[] dim=deviceSize();drag(dim[0]*.08f,dim[1]*.85f,0,-(float)(56*dim[1]/vp.getDouble(1)),280,450);}
+   tap("interact",null);
+   awaitFrame(f->f.optInt("chapter")==11&&f.optInt("progress")==1,12000,"signature actually recovered");
+   tap("camera",null);awaitFrame(f->"tpp".equals(f.optString("camera"))&&f.optDouble("blend",0)>.98,20000,"Afterlight TPP");
+   shot("15_afterlight_tpp");double third=sampleFPS("afterlight_tpp",5);memoryWitness("afterlight_tpp");
+   log("AFTERLIGHT_RESULT",new JSONObject().put("functional",true).put("fpp_fps",fps).put("tpp_fps",third));
+   tap("camera",null);awaitFrame(f->"fpp".equals(f.optString("camera"))&&f.optDouble("blend",1)<.02,20000,"Afterlight return FPP");
+   return fps>=30.0&&third>=30.0;
  }
  public void testNativeEntryAndControls()throws Exception{
    ctx=getInstrumentation().getTargetContext();ui=getInstrumentation().getUiAutomation();
@@ -230,10 +288,11 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     tap("shield",null);waitAbility("shield",lastActionMs);
     tap("attack",null);waitAbility("arc",lastActionMs);
     shot("10_combat_after_arabic");
+    boolean arcPerformance=afterlightFixture();
     // A successful interaction is not a performance pass. Enforce a 30 FPS
     // average minimum independently after collecting both perspective witnesses.
     log("PERFORMANCE_SCOPE","two 5-second real gameplay windows; not a sustained thermal benchmark");
-    require(fppFPS>=30.0 && tppFPS>=30.0,"both real view modes meet preliminary 30 FPS");
+    require(fppFPS>=30.0 && tppFPS>=30.0&&arcPerformance,"each real view mode in both sectors meets preliminary 30 FPS");
    }finally{log("SUMMARY",new JSONObject().put("checks",checks).put("taps",taps).put("swipes",swipes).put("shots",shots).put("verified",new JSONArray(verified)).put("latest",latest()));}
  }
 }

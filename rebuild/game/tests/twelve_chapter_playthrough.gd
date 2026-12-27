@@ -1,0 +1,248 @@
+extends SceneTree
+## Autonomous controller-level route. Uses pathfinding queries and actual normal
+## movement/actions only; does not teleport, write HP, grant currency or skip a chapter.
+## This is not an independent human/Android playtest.
+const Main=preload("res://main.tscn")
+const Design=preload("res://world/afterlight_design.gd")
+var game
+var astar:AStarGrid2D
+var touch_down:=false
+var touch_origin:=Vector2(110,550)
+var touch_last:=Vector2(110,550)
+var steps:=0
+var distance:=0.0
+var previous:=Vector3.ZERO
+var samples:=0
+var last_sector:=-1
+var elapsed_sim:=0.0
+var failures:=[]
+var chapter_records:=[]
+var action_count:=0
+var debug_durations:={}
+var last_path:Array[Vector2i]=[]
+var last_repath:=0
+var last_goal:=Vector3(INF,0,INF)
+
+func _initialize()->void:
+ call_deferred("run")
+
+func frame(n:int=1)->void:
+ for i in range(n):
+  await physics_frame
+  if game and game.player and game.state=="play":
+   var current:Vector3=game.player.global_position
+   var delta:float=previous.distance_to(current)
+   if delta<0.55:distance+=delta
+   previous=current
+   elapsed_sim+=1.0/60.0;steps+=1;samples+=1
+func touch(pressed:bool,pos:Vector2)->void:
+ var event:=InputEventScreenTouch.new();event.index=0;event.position=pos;event.pressed=pressed
+ Input.parse_input_event(event)
+func drive(v:Vector2)->void:
+ if not touch_down:
+  touch(true,touch_origin);touch_down=true;touch_last=touch_origin
+ var pos:=touch_origin+v.limit_length(1)*74.0
+ var event:=InputEventScreenDrag.new();event.index=0;event.position=pos;event.relative=pos-touch_last
+ touch_last=pos;Input.parse_input_event(event)
+func stop_drive()->void:
+ if touch_down:touch(false,touch_last);touch_down=false;touch_last=touch_origin
+
+func action(name:String,val:Variant=null)->void:
+ action_count+=1
+ game.hud.action.emit(name,val)
+
+func grid()->void:
+ var basin:bool=game.campaign.chapter>=10
+ astar=AStarGrid2D.new();astar.region=Rect2i(-53,-48,107,97) if basin else Rect2i(-38,-38,77,77);astar.cell_size=Vector2.ONE;astar.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES;astar.update()
+ var shape:=CapsuleShape3D.new();shape.height=1.55;shape.radius=0.44
+ var query:=PhysicsShapeQueryParameters3D.new();query.shape=shape;query.collision_mask=1;query.collide_with_bodies=true;query.collide_with_areas=false
+ var space:PhysicsDirectSpaceState3D=game.live.get_world_3d().direct_space_state
+ var blocked:=0
+ for z in range(astar.region.position.y,astar.region.end.y):
+  for x in range(astar.region.position.x,astar.region.end.x):
+   var y:=0.0
+   if basin:
+    var hit:=space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x,18,z),Vector3(x,-5,z),1))
+    if hit.is_empty() or absf(hit.position.y-Design.height_at(Vector2(x,z)))>.42 or hit.normal.y<.65:
+     astar.set_point_solid(Vector2i(x,z),true);blocked+=1;continue
+    y=hit.position.y
+   query.transform=Transform3D(Basis.IDENTITY,Vector3(x,y+0.93,z))
+   if not space.intersect_shape(query,1).is_empty():astar.set_point_solid(Vector2i(x,z),true);blocked+=1
+ print("GRID blocked=",blocked)
+ last_goal=Vector3(INF,0,INF);last_repath=0;last_path.clear()
+
+func point(pos:Vector3)->Vector2i:
+ return Vector2i(clampi(roundi(pos.x),astar.region.position.x,astar.region.end.x-1),clampi(roundi(pos.z),astar.region.position.y,astar.region.end.y-1))
+
+func closest_free(id:Vector2i)->Vector2i:
+ if not astar.is_point_solid(id):return id
+ for radius in range(1,6):
+  for x in range(-radius,radius+1):
+   for y in range(-radius,radius+1):
+    var p:=id+Vector2i(x,y)
+    if astar.region.has_point(p) and not astar.is_point_solid(p):return p
+ return id
+
+func go_toward(target:Vector3)->void:
+ var pos:Vector3=game.player.global_position
+ if last_path.is_empty() or steps-last_repath>45 or last_goal.distance_to(target)>1.6:
+  var a:=closest_free(point(pos));var b:=closest_free(point(target))
+  last_path=astar.get_id_path(a,b,true)
+  last_goal=target;last_repath=steps
+ var next:=target
+ while not last_path.is_empty():
+  var p:Vector2i=last_path.front()
+  next=Vector3(p.x,pos.y,p.y)
+  if Vector2(next.x-pos.x,next.z-pos.z).length()>0.70:break
+  last_path.pop_front()
+ var v:=Vector3(next.x-pos.x,0,next.z-pos.z)
+ if v.length()<0.22:drive(Vector2.ZERO);return
+ var local:Vector3=game.player.global_basis.inverse()*v.normalized()
+ drive(Vector2(local.x,local.z))
+
+func aim(target:Vector3)->void:
+ var o:Vector3=game.player.camera.global_position
+ var d:Vector3=o.direction_to(target)
+ var wanted_yaw:=atan2(-d.x,-d.z)
+ var yaw_delta:=wrapf(wanted_yaw-game.player.yaw,-PI,PI)
+ var wanted_pitch:=asin(clampf(d.y,-1,1))
+ game.player.look(Vector2(-yaw_delta/0.003,-(wanted_pitch-game.player.pitch)/0.003))
+
+func nearest_enemy(max_dist:float=INF)->Node3D:
+ var best:Node3D=null;var min_dist:=max_dist
+ for enemy in get_nodes_in_group("enemy"):
+  if not is_instance_valid(enemy) or enemy.health<=0 or not game.live.is_ancestor_of(enemy):continue
+  var d:float=game.player.global_position.distance_to(enemy.global_position)
+  if d<min_dist:best=enemy;min_dist=d
+ return best
+
+func target_center(e:Node3D)->Vector3:
+ var height:=1.0
+ if e.has_method("get_meta"): # capsule origin is the base; boss has tall body
+  for child in e.get_children():
+   if child is CollisionShape3D and child.shape is CapsuleShape3D:
+    height=child.position.y;break
+ return e.global_position+Vector3.UP*maxf(0.48,height)
+
+func fight(e:Node3D)->void:
+ if not is_instance_valid(e):return
+ var center:=target_center(e);var d:float=game.player.global_position.distance_to(e.global_position)
+ aim(center)
+ if d>11.0:
+  go_toward(e.global_position)
+ else:
+  var dir:=Vector2(1 if (steps/90)%2==0 else -1,0.62 if d<6.5 else -0.12)
+  var prospective:Vector3=game.player.global_position+game.player.global_basis*Vector3(dir.x,0,dir.y)*2.0
+  if astar.is_point_solid(point(prospective)):dir.x=-dir.x
+  if d<4.0 and not astar.is_point_solid(point(game.player.global_position+game.player.global_basis*Vector3(0,0,2.0))):dir.y=0.95
+  drive(dir.normalized())
+ if e.kind=="witness" and d<13 and game.player.energy>45 and game.cooldowns.thread<.05:action("thread")
+ if d<24 and game.player.energy>10 and game.cooldowns.arc<0.05:action("attack")
+ if d<5.4 and game.player.energy>29 and game.cooldowns.pulse<0.05:action("pulse")
+ if d<9 and game.player.energy>27 and game.cooldowns.shield<0.05:action("shield")
+ if game.player.energy>35 and game.cooldowns.magnet<0.05 and d<10:action("magnet")
+
+func run()->void:
+ root.size=Vector2i(1280,720)
+ var start_wall:=Time.get_ticks_msec()
+ game=Main.instantiate();root.add_child(game);await frame(6)
+ action("new_game");await frame(6)
+ if game.state=="cinematic":action("cinematic_skip");await frame(3)
+ for chapter in range(12):
+  if game.campaign.chapter!=chapter or game.state!="chapter":
+   failures.append("chapter entry %d"%chapter);break
+  action("chapter_begin");await frame(10)
+  action("camera","fpp");await frame(4)
+  previous=game.player.global_position
+  var chapter_distance:=distance;var chapter_time:=elapsed_sim;var chapter_steps:=steps;var entry_scrap:int=game.campaign.scrap;var exit_health:=0.0;var exit_progress:=0
+  grid()
+  print("CHAPTER_START ",chapter+1," ",game.campaign.mission().title," hp=",game.player.health," scrap=",entry_scrap)
+  var limit:=60*210
+  while steps-chapter_steps<limit and game.state=="play" and game.campaign.chapter==chapter:
+   if game.mission_complete and is_instance_valid(game.exit_marker):
+    var exit_distance:float=game.player.global_position.distance_to(game.exit_marker.global_position)
+    if exit_distance<2.7:
+     exit_health=game.player.health;exit_progress=game.campaign.progress;stop_drive();action("interact");await frame(5);break
+    var nearby:=nearest_enemy(5.0)
+    if nearby and game.player.health<55:
+     fight(nearby)
+    else:
+     go_toward(game.exit_marker.global_position)
+   else:
+    var mission:Dictionary=game.campaign.mission()
+    var task:String=mission.task
+    var threat:=nearest_enemy(8.5)
+    if threat and task!="boss":
+     fight(threat)
+    elif task=="demolish":
+     var target:Node3D=null;var dmin:=INF
+     for obj in get_nodes_in_group("destructible"):
+      if not game.live.is_ancestor_of(obj) or not bool(obj.get_meta("mission_target",false)):continue
+      var d:float=obj.global_position.distance_to(game.player.global_position)
+      if d<dmin:target=obj;dmin=d
+     if target:
+      var p:Vector3=target.global_position+Vector3.UP*1.4
+      if dmin>12.0:go_toward(target.global_position)
+      else:
+       drive(Vector2.ZERO);aim(p)
+       if game.cooldowns.arc<0.05 and game.player.energy>9:action("attack")
+     else:failures.append("no support targets");break
+    elif task=="relay":
+     var target:Node3D=null;var dmin:=INF
+     for marker in game.mission_markers:
+      if marker.completed:continue
+      if bool(marker.get_meta("relay_locked",false)) and str(marker.get_meta("relay_mode"))=="sequence":continue
+      var d:float=marker.global_position.distance_to(game.player.global_position)
+      if d<dmin:target=marker;dmin=d
+     if target:
+      if dmin<2.5:
+       stop_drive()
+       if bool(target.get_meta("relay_locked",false)) and str(target.get_meta("relay_mode"))=="frozen":
+        if game.cooldowns.pulse<0.05 and game.player.energy>25:action("pulse")
+       elif bool(target.get_meta("relay_locked",false)) and str(target.get_meta("relay_mode"))=="resonance":
+        var power:String=["pulse","magnet","shield"][int(target.get_meta("relay_index"))]
+        if float(game.cooldowns[power])<.05 and game.player.energy>32:action(power)
+       elif target.has_meta("thread_attuned") and not bool(target.get_meta("thread_attuned")):
+        aim(target.global_position+Vector3.UP*1.26)
+        if game.cooldowns.thread<.05 and game.player.energy>20:action("thread")
+       else:action("interact")
+      else:go_toward(target.global_position)
+    elif task=="boss":
+     var boss:Node3D=game.active_boss
+     if is_instance_valid(boss):fight(boss)
+    elif task=="kill":
+     var e:=nearest_enemy()
+     if e:fight(e)
+    elif task=="survive":
+     var e:=nearest_enemy(22)
+     if e:fight(e)
+     else:
+      var pts:Array=game.sector_data.objective_positions
+      go_toward(pts[int((steps-chapter_steps)/240)%pts.size()])
+   if steps%300==0:
+    print("PROGRESS ",chapter+1," time=", snappedf(elapsed_sim-chapter_time,.1)," pos=", game.player.global_position," progress=",game.campaign.progress," hp=",game.player.health," energy=",game.player.energy," enemies=",get_nodes_in_group("enemy").size())
+   await frame(6)
+  stop_drive()
+  var detail={"chapter":chapter+1,"distance":distance-chapter_distance,"seconds":elapsed_sim-chapter_time,"health_at_exit":exit_health,"state":game.state,"progress_at_exit":exit_progress,"scrap_before":entry_scrap,"scrap_after":game.campaign.scrap}
+  chapter_records.append(detail);print("CHAPTER_RESULT ",JSON.stringify(detail))
+  if game.state=="downed" or (chapter not in [9,11] and game.campaign.chapter!=chapter+1):
+   failures.append("chapter %d did not reach extraction: state %s"%[chapter+1,game.state]);break
+  if chapter==9:
+   if game.state=="ending" and game.end_pending:
+    action("ending","awaken");await frame(6)
+    if game.state=="cinematic":action("cinematic_skip");await frame(4)
+    if game.campaign.ending!="awaken":failures.append("choice did not persist")
+    if game.state=="ending_done":action("afterlight_begin");await frame(8)
+    if game.campaign.chapter!=10:failures.append("episode did not begin");break
+   else:failures.append("final decision not reached");break
+  if chapter==11:
+   if game.state=="archive_ending":
+    action("archive_decision","transmit");await frame(4)
+    if game.campaign.afterlight_decision!="transmit" or game.campaign.ending!="awaken":failures.append("both decisions not persisted")
+   else:failures.append("archive decision not reached")
+   break
+ var wall:=Time.get_ticks_msec()-start_wall
+ var result={"test":"autonomous controller route, actual movement/action input; no teleport, HP writes or debug grants","chapters":chapter_records,"failures":failures,"distance_m":distance,"simulation_seconds":elapsed_sim,"action_count":action_count,"physics_ticks":samples,"wall_ms":wall}
+ print("PLAYTHROUGH_RESULT ",JSON.stringify(result))
+ game.queue_free();await process_frame;OS.delay_msec(750);await process_frame
+ quit(0 if failures.is_empty() and chapter_records.size()==12 else 1)

@@ -76,7 +76,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -690,6 +690,12 @@ func _rebuild() -> void:
 			_build_chapter()
 		"ending":
 			_build_ending()
+		"episode":
+			_build_episode_offer()
+		"archive_choice":
+			_build_archive_choice()
+		"archive_review":
+			_build_archive_review()
 		"challenge":
 			_build_challenge()
 		"new_confirm":
@@ -769,6 +775,21 @@ func show_chapter(number: int, title: String, body: String, tip: String = "") ->
 func show_ending(body: String) -> void:
 	_ending_body = body
 	screen = "ending"
+	_rebuild()
+
+func show_episode_offer(body:String) -> void:
+	_ending_body=body
+	screen="episode"
+	_rebuild()
+
+func show_archive_review(body:String) -> void:
+	_ending_body=body
+	screen="archive_review"
+	_rebuild()
+
+func show_archive_choice(body:String) -> void:
+	_ending_body=body
+	screen="archive_choice"
 	_rebuild()
 
 func show_cinematic(caption: String, progress: float, skippable := true) -> void:
@@ -1158,6 +1179,38 @@ func _build_ending() -> void:
 	_label(_r(78 + half + 30, 520, half - 40, 34), tr_ui("Hold for signal decoding.", "انتظر فك الإشارة."), 19, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER)
 	_button(_r(82 + half + 30, 548, half - 48, 86), tr_ui("CHOOSE", "اختر"), "ending", "wait", "choice", TEAL, false, true, true, 24)
 
+func _build_episode_offer() -> void:
+	_overlay_header(tr_ui("AFTERLIGHT", "أفترلايت"), tr_ui("Arc II · The valley remembers", "القوس الثاني · يتذكر الوادي"), "11")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(0.04,0.08,0.10,0.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,29,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*0.5
+	_button(_r(58,_virtual.y-168,half,94),tr_ui("ENTER ECHOLIGHT","ادخل صدى الضوء"),"afterlight_begin",null,"arrow",AMBER,true,true,true,24)
+	_button(_r(58+half+30,_virtual.y-168,half,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",TEAL,false,true,true,24)
+
+func _build_archive_review() -> void:
+	_overlay_header(tr_ui("AFTERLIGHT · COMPLETE","أفترلايت · مكتمل"),tr_ui("The next signal is waiting.","الإشارة التالية في انتظارك."),"12")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(0.04,0.08,0.10,0.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*0.5
+	_button(_r(58,_virtual.y-168,half,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",AMBER,true,true,true,24)
+	_button(_r(58+half+30,_virtual.y-168,half,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",TEAL,false,true,true,24)
+
+func _build_archive_choice() -> void:
+	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,171),Color(0.04,0.08,0.10,0.96),EDGE)
+	_label(_r(83,282,width-50,135),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*0.5
+	for i in range(2):
+		var x:=58.0+i*(half+30.0)
+		var accent:=AMBER if i==0 else TEAL
+		_panel(_r(x,460,half,175),Color(0.07,0.13,0.16,0.94),accent)
+		_label(_r(x+20,474,half-40,44),tr_ui("TRANSMIT","ابث السجل") if i==0 else tr_ui("PRESERVE","احفظ السجل"),28,accent,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(x+20,520,half-40,34),tr_ui("Charge regeneration +10%.","تجدد الشحنة +١٠٪.") if i==0 else tr_ui("Shield duration +1.25s.","مدة الدرع +١٫٢٥ ث."),19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+		_button(_r(x+24,548,half-48,86),tr_ui("CHOOSE","اختر"),"archive_decision","transmit" if i==0 else "preserve","choice",accent,i==0,true,true,24)
+
 func _shop_icon(id: String) -> String:
 	match id:
 		"armor":
@@ -1261,7 +1314,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor"]:
+	if name in ["slow", "meteor", "thread"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -1370,6 +1423,8 @@ func _build_game() -> void:
 		_ability(_r(226, h - 130, 88, 94), "sprint", tr_ui("DASH", "اندفاع"), "sprint", TEAL, false, true)
 		if _is_unlocked("lamp"):
 			_ability(_r(226, h - 234, 88, 94), "lamp", tr_ui("LAMP", "مصباح"), "lamp", TEAL, false, true)
+		if _is_unlocked("thread"):
+			_ability(_r(226,h-(338.0 if _is_unlocked("lamp") else 234.0),88,94),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
 		_ability(_r(w - 135, h - 146, 110, 118), "attack", tr_ui("STRIKE", "اضرب"), "attack", AMBER, true)
 		_ability(_r(w - 239, h - 146, 93, 104), "magnet", tr_ui("MAGNET", "مغناطيس"), "magnet", TEAL)
 		_ability(_r(w - 135, h - 258, 93, 104), "pulse", tr_ui("PULSE", "نبضة"), "pulse", TEAL)
@@ -1387,6 +1442,8 @@ func _build_game() -> void:
 			desktop_names.append("meteor")
 		if _is_unlocked("lamp"):
 			desktop_names.append("lamp")
+		if _is_unlocked("thread"):
+			desktop_names.append("thread")
 		var start_x := w - 24.0 - desktop_names.size() * 84.0
 		for i: int in range(desktop_names.size()):
 			var id: String = desktop_names[i]
@@ -1395,6 +1452,7 @@ func _build_game() -> void:
 
 func _ability_name(id: String) -> String:
 	match id:
+		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
 		"magnet": return tr_ui("MAGNET", "مغناطيس")
 		"pulse": return tr_ui("PULSE", "نبضة")
@@ -1557,7 +1615,11 @@ func _refresh_hud() -> void:
 			dial.ready_color = accent_fg
 			dial.queue_redraw()
 		var caption_state := ""
-		if not allowed:
+		if id=="thread" and float(_data.get("thread_progress",0.0))>0.0:
+			var progress:=clampf(float(_data.thread_progress),0.0,1.0)
+			dial.set_amount(1.0-progress)
+			caption_state="%d%%"%int(progress*100.0)
+		elif not allowed:
 			caption_state = tr_ui("LOCKED", "مغلق")
 		elif id == "shield" and bool(_data.get("shield", false)):
 			caption_state = tr_ui("ACTIVE", "نشط")

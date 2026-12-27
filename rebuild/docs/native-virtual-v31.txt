@@ -1,0 +1,10 @@
+Firebase Spark free virtual run: matrix-38hygx29t7p87
+URL: https://console.firebase.google.com/project/ultra-pulse-qa/testlab/histories/bh.83a0e7d869fe7345/matrices/8584276549602633724/details
+Device: Medium Phone 6.4in ARM API34, landscape en_US (virtual, not Samsung).
+Exact APK SHA256 76fa044a82295d8b0a9e8e23cb68dcb77ddc35a7770939becc16a517359ce6a6
+Exact runner SHA256 5a19a4532a0a09dceb0818d680f41e6144c8a6813e1b0649b5893e833d45778d
+Result 0/1 instrumentation cases, duration 1m57s. 177 checks reported; no full completed check count, 21 taps, 14 drags, 11 native raster witnesses. Base functional interaction sequence, FPP/TPP/FPP, Back pause, Arabic live markers, shield and arc passed. Exact terminal AssertionError: no real ability event thread. New world reached chapter11 from labeled isolated completed-base checkpoint; real walking distance 30.42360323274348m; actual instrument_tuned:0 confirmed. Player downed hp=0 before Thread could complete, final position (-22.760988, 0.302749, 22.069360), current pitch -0.9753597, no signature progress. Cannot claim native Thread success. Console search SCRIPT ERROR: no matching logs.
+ACTUAL_FRAME_RATE {"label":"fpp","fps":7.453631478592477,"elapsed_ms":5769,"rendered_frames":43,"metrics":{"draw_calls":189,"fps":4,"max_ms":951.03,"p95_ms":314.28,"p99_ms":951.03,"primitives":59942,"samples":48}}
+ACTUAL_FRAME_RATE {"label":"tpp","fps":8.432888264230499,"elapsed_ms":5692,"rendered_frames":48,"metrics":{"draw_calls":198,"fps":9,"max_ms":507.62,"p95_ms":226.11,"p99_ms":255.44,"primitives":63984,"samples":120}}
+ACTUAL_FRAME_RATE {"label":"afterlight_fpp","fps":5.694059710680209,"elapsed_ms":6498,"rendered_frames":37,"metrics":{"draw_calls":261,"fps":2,"max_ms":1336.69,"p95_ms":270.85,"p99_ms":1133.51,"primitives":134402,"samples":120}}
+New region native performance gate failed; TPP not measured there. One short window, not thermal performance. v31 is a rejected mobile release candidate despite complete local campaign tests. Preserve evidence, do not merge main.

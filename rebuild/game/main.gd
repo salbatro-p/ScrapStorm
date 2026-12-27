@@ -3,10 +3,11 @@ const Campaign=preload("res://gameplay/campaign.gd")
 const Player=preload("res://gameplay/player.gd")
 const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
+const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
-const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff")}
-const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0}
-const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0}
+const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff")}
+const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5}
+const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0}
 var campaign=Campaign.new()
 var live:Node3D
 var world
@@ -79,6 +80,10 @@ var lamp_available:=false
 var lamp_on:=false
 var lamp_tick:=0.0
 var held_time:=0.0
+var thread_visual:Node3D
+var thread_target:Node3D
+var thread_elapsed:=0.0
+const THREAD_DURATION:=.95
 
 const RADIO:=[
  ["BLACK BOX","Attempt eleven terminated. Initiate twelve.","الصندوق الأسود","أُنهيت المحاولة الحادية عشرة. ابدأ الثانية عشرة.","The roof's locks broadcast the same identifier.","أقفال السقف تبث الرقم نفسه."],
@@ -90,14 +95,22 @@ const RADIO:=[
  ["ZEZ","Containment triggered. Hold until I unlock the channel.","زيز","فُعّل الاحتواء. اصمد حتى أفتح القناة.","The channel is almost open.","القناة على وشك الانفتاح."],
  ["ARCHIVE","Memory purge: authorized by command.","الأرشيف","محو الذاكرة: بتصريح القيادة.","Wait for the barrier to fade.","انتظر حتى يختفي الحاجز."],
  ["ZERO","I remember the planet. You do not.","صفر","أنا أتذكر الكوكب. أنت لا.","His guard adapts to repeated attacks. Change your angle.","يتكيف دفاعه مع الضربات المتكررة. غيّر زاويتك."],
- ["CAPTAIN","Quarantine holds by my order.","القبطان","الحجر قائم بأمري.","Handover console online. Decide for yourself.","وحدة تسليم القيادة تعمل. قرر بنفسك."]
+ ["CAPTAIN","Quarantine holds by my order.","القبطان","الحجر قائم بأمري.","Handover console online. Decide for yourself.","وحدة تسليم القيادة تعمل. قرر بنفسك."],
+ ["ZEZ","Three instruments. Three different fields. Do not force them.","زيز","ثلاث آلات. ثلاثة مجالات مختلفة. لا تجبرها.","The records do not agree on the order of events.","لا تتفق السجلات على ترتيب الأحداث."],
+ ["WITNESS","I preserve evidence, not allegiance.","الشاهد","أحفظ الأدلة لا الولاء.","The shell drops after each verification wave.","تنخفض القشرة بعد كل موجة تحقق."]
  ]
+const RESONANCE := [
+ {"power":"pulse","en":"OBSERVATORY · PULSE","ar":"المرصد · نبضة","hint":"Send Pulse near the observatory","hint_ar":"أرسل نبضة قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
+ {"power":"magnet","en":"CAUSEWAY · MAGNET","ar":"الجسر · مغناطيس","hint":"Use Magnet near the causeway","hint_ar":"استعمل المغناطيس قرب الجسر","clue":"The imprint contains two timelines. Both are real records of separate witnesses.","clue_ar":"يحوي الأثر خطين زمنيين، سجلين حقيقيين لشاهدين مختلفين."},
+ {"power":"shield","en":"SEED · SHIELD","ar":"البذرة · درع","hint":"Raise Shield to withstand the verification wave","hint_ar":"ارفع الدرع لتحمل موجة التحقق","clue":"The third signature belongs to Saqr, before Asterion ever launched.","clue_ar":"البصمة الثالثة لصقر، قبل انطلاق أستيريون."}
+]
 const ECHOES:=[
  ["The ceiling records a century of repairs. Someone was keeping the stars hidden.","يسجل السقف مائة عام من الإصلاحات. كان أحدهم يخفي النجوم."],
  ["A maintenance log names eleven terminated Spark units.","يسجل دفتر الصيانة إحدى عشرة وحدة شرارة أُوقفت."],
  ["The frozen manifest lists ten thousand sleeping passengers.","يذكر السجل المتجمد عشرة آلاف مسافر نائم."],
  ["A voiceprint matches Saqr's own archived signal.","تطابق البصمة الصوتية إشارة صقر المؤرشفة."],
- ["The final navigation log identifies a blue planet.","يحدد سجل الملاحة الأخير كوكباً أزرق."]
+ ["The final navigation log identifies a blue planet.","يحدد سجل الملاحة الأخير كوكباً أزرق."],
+ ["A fractured lens contains a twelve-part signature, dated before the ark's construction.","تحوي عدسة مكسورة بصمة من اثني عشر جزءاً مؤرخة قبل بناء السفينة."]
  ]
 
 
@@ -147,6 +160,7 @@ func _set_state(s:String)->void:
   else:_sync_live_processing(live.get_instance_id())
  if is_instance_valid(player):
   player.active=is_active
+  if not is_active:_cancel_thread(false)
   if not is_active and is_instance_valid(player.camera):
    _screen_shake=0.0
    player.camera.h_offset=0.0
@@ -171,6 +185,7 @@ func _menu()->void:
  _release_sector()
 
 func _release_sector()->void:
+ _cancel_thread(false);thread_visual=null
  if is_instance_valid(live):
   if is_instance_valid(ambience):ambience.stop();ambience.stream=null
   remove_child(live);live.queue_free()
@@ -194,7 +209,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
  player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
  player.global_position=Vector3(sector_data.get("spawn",Vector3(0,0.15,32)))
- player.restore_stats(int(campaign.upgrades.get("armor",0)),true,int(campaign.upgrades.get("battery",0)))
+ _apply_player_stats(true)
  player.set_perspective(campaign.camera_mode)
  _apply_runtime_preferences()
  _create_ambience(index)
@@ -247,7 +262,7 @@ func _populate_mission(index:int)->void:
  if campaign.mode in ["challenge","terror"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
- if campaign.mode=="free":
+ if campaign.mode in ["free","afterlight_free"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy(["patrol","beast","erased"][i%3],enemy_positions[i])
   return
  if m.task=="demolish":
@@ -260,8 +275,10 @@ func _populate_mission(index:int)->void:
    var ar:="مرحّل %02d"%(i+1)
    if mode_=="archive":en="MEMORY %02d"%(i+1);ar="ذاكرة %02d"%(i+1)
    if mode_=="frozen":en="FROZEN · PULSE";ar="متجمد · نبضة"
+   if mode_=="resonance":en=RESONANCE[i].en;ar=RESONANCE[i].ar
    var marker:=_waypoint(positions[i],en,ar,Color("#5ee9c8"))
-   marker.set_relay_visual(mode_,mode_=="frozen" or (mode_=="sequence" and i>0),i)
+   marker.set_relay_visual(mode_,mode_ in ["frozen","resonance"] or (mode_=="sequence" and i>0),i)
+   if mode_=="resonance":marker.set_meta("thread_attuned",false)
    mission_markers.append(marker)
   for i in range(mini(3,enemy_positions.size())):
    _spawn_enemy("erased" if index>=2 else "patrol",enemy_positions[i])
@@ -274,7 +291,7 @@ func _populate_mission(index:int)->void:
   var boss_pos:Vector3=enemy_positions.back()
   active_boss=_spawn_enemy(String(m.boss),boss_pos)
   if active_boss:
-   var marker:=_waypoint(boss_pos,"LOCK GUARDIAN","حارس القفل",Color("#ffab50"))
+   var marker:=_waypoint(boss_pos,"THE FIRST WITNESS" if m.boss=="witness" else "LOCK GUARDIAN","الشاهد الأول" if m.boss=="witness" else "حارس القفل",Color("#ffab50"))
    marker.set_meta("boss_marker",true);mission_markers.append(marker)
 
 ## Keep semantic caption pairs on the live marker rather than rebuilding the
@@ -387,7 +404,10 @@ func _story_beats()->void:
  var dialogue:Array=RADIO[campaign.chapter]
  if last_radio_progress<0:
   last_radio_progress=0
-  _speak(dialogue[0],dialogue[2],dialogue[1],dialogue[3])
+  if campaign.chapter==Campaign.AFTERLIGHT_FIRST:
+   if campaign.ending=="awaken":_speak("ZEZ","زيز","The sleepers are awake. You can hear their reply now. The basin answered before they spoke.","استيقظ النائمون. يمكنك سماع ردهم. أجاب الحوض قبل أن يتكلموا.",6.0)
+   else:_speak("ZEZ","زيز","Quarantine remains. The basin replied to the ledger, not the passengers.","الحجر مستمر. أجاب الحوض السجل لا الركاب.",6.0)
+  else:_speak(dialogue[0],dialogue[2],dialogue[1],dialogue[3])
  elif campaign.progress>0 and last_radio_progress==0:
   last_radio_progress=campaign.progress
   _speak("ZEZ" if campaign.chapter>=3 else "BLACK BOX","زيز" if campaign.chapter>=3 else "الصندوق الأسود",dialogue[4],dialogue[5])
@@ -428,18 +448,24 @@ func _interact()->void:
    _notice("Memory recovered · +7 scrap","استُعيدت الذاكرة · +٧ خردة")
   return
  if bool(marker.get_meta("relay_locked",false)):
+  if str(marker.get_meta("relay_mode"))=="resonance":
+   var spec:Dictionary=RESONANCE[int(marker.get_meta("relay_index"))];_notice(spec.hint,spec.hint_ar);return
   if str(marker.get_meta("relay_mode"))=="frozen":_notice("Use Pulse to thaw the conduit","استعمل النبضة لإذابة الجليد");return
   _notice("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1));return
+ if str(marker.get_meta("relay_mode",""))=="resonance" and not bool(marker.get_meta("thread_attuned",false)):
+  _notice("Aim at the orb and use Echo Thread","صوّب نحو الجرم واستعمل خيط الصدى");return
  marker.mark_done()
  if str(marker.get_meta("relay_mode",""))=="sequence" and campaign.progress+1<mission_markers.size():
   mission_markers[campaign.progress+1].set_relay_visual("sequence",false,campaign.progress+1)
  if str(marker.get_meta("relay_mode",""))=="archive":
   _speak("ZEZ","زيز","Record %02d decrypted. Purge operations trace back to command."%(campaign.progress+1),"فُكّت شفرة السجل %02d. أوامر المحو صادرة من القيادة."%(campaign.progress+1))
+ if str(marker.get_meta("relay_mode",""))=="resonance":
+  var spec:Dictionary=RESONANCE[int(marker.get_meta("relay_index"))];_speak("WITNESS RECORD","سجل الشاهد",spec.clue,spec.clue_ar,7.0)
  if int(campaign.upgrades.get("repair",0))>0:player.health=minf(player.max_health,player.health+12.0*int(campaign.upgrades.repair))
  fx.ring(marker.global_position,3.0,Color("#5ee9c8"));fx.sound("relay",marker.global_position)
  campaign.record("relay")
  campaign.add_scrap(5)
- _notice("Relay restored · +5 scrap","تم تشغيل المرحّل · +٥ خردة")
+ _notice("Witness signature recovered · +5 scrap","استُعيدت بصمة الشاهد · +٥ خردة") if str(marker.get_meta("relay_mode",""))=="resonance" else _notice("Relay restored · +5 scrap","تم تشغيل المرحّل · +٥ خردة")
 
 func _on_mission_complete()->void:
  if mission_complete:return
@@ -453,7 +479,11 @@ func _on_mission_complete()->void:
 
 func _advance()->void:
  if not campaign.ready_to_advance() or state!="play":return
- if campaign.chapter==Campaign.CHAPTERS.size()-1:
+ if campaign.chapter==Campaign.AFTERLIGHT_LAST:
+  end_pending=true;_set_state("archive_ending")
+  if hud:hud.show_archive_choice(local("The witness record predates the ark. Transmit the full record to the sleepers and risk an uncertain response, or seal it locally so the evidence survives without changing the ark's decision.","يسبق سجل الشاهد السفينة. بث السجل كاملاً للنائمين مع احتمال رد مجهول، أو احفظه محلياً ليبقى الدليل دون تغيير قرار السفينة."))
+  return
+ if campaign.chapter==Campaign.BASE_LAST_CHAPTER:
   end_pending=true;_set_state("ending")
   if hud:hud.show_ending(local("The command seal is broken. Awaken ten thousand sleepers and risk contact with the unknown signal, or maintain quarantine and broadcast the evidence for a future crew to decide.","انكسر ختم القيادة. أيقظ عشرة آلاف نائم وخاطر بالاتصال بالإشارة المجهولة، أو حافظ على الحجر وابث الأدلة ليقرر طاقم مستقبلي."))
   return
@@ -492,7 +522,7 @@ func _show_briefing()->void:
   hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"),local(tip[0],tip[1]))
 
 func _start_challenge(mode_:String)->void:
- if state=="loading":return
+ if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()):return
  _set_state("loading")
  if hud:hud.show_loading()
  if DisplayServer.get_name()!="headless":
@@ -501,13 +531,13 @@ func _start_challenge(mode_:String)->void:
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
  challenge_duration=90.0 if mode_=="terror" else 75.0
- _load_sector(3 if mode_=="terror" else (0 if mode_=="challenge" else 1))
+ _load_sector(5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1)))
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  _set_state("play")
  if hud:hud.show_game()
- _notice("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_!="free" else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_!="free" else "استكشاف حر",4.0)
+ _notice("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_ in ["challenge","terror"] else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_ in ["challenge","terror"] else "استكشاف حر",4.0)
 
 func _restore_story()->void:
  if campaign.mode!="story":
@@ -525,9 +555,9 @@ func _action(name:String,value:Variant=null)->void:
   "continue":
    if campaign.has_checkpoint:
     campaign.load_at();campaign.load_settings()
-    if campaign.ending.is_empty():_start_chapter()
-    elif hud:
-     end_pending=false;_set_state("ending_done");hud.show_notice(local("THE LAST SPARK","آخر شرارة"),local("Asterion records your decision. Return to the title.","تسجل أستيريون قرارك. عد إلى العنوان."),local("RETURN TO TITLE","العودة للقائمة"),"chapter_begin")
+    if campaign.ending.is_empty() or (campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.afterlight_decision.is_empty()):_start_chapter()
+    elif campaign.afterlight_decision.is_empty():_show_afterlight_offer()
+    else:_show_archive_outcome()
   "chapter_begin":
    if state=="downed":
     if campaign.mode=="story":campaign.load_at();campaign.load_settings();_start_chapter()
@@ -587,11 +617,19 @@ func _action(name:String,value:Variant=null)->void:
   "buy":
    if state=="shop":
     if campaign.buy(str(value)):
-     player.restore_stats(int(campaign.upgrades.get("armor",0)),false,int(campaign.upgrades.get("battery",0)))
+     _apply_player_stats(false)
      _notice("Upgrade fitted","تم تركيب الترقية")
     if hud:hud.show_shop(campaign.shop_items(),campaign.scrap)
+  "afterlight_begin":
+   if state=="ending_done" and campaign.begin_afterlight():
+    campaign.save_at();_start_chapter()
+  "afterlight_explore":
+   if state=="ending_done" and not campaign.afterlight_decision.is_empty():_start_challenge("afterlight_free")
+  "archive_decision":
+   if state=="archive_ending" and end_pending and campaign.choose_archive(str(value)):
+    campaign.save_at();end_pending=false;_show_archive_outcome()
   "ending":
-   if end_pending and str(value) in ["awaken","wait"]:
+   if state=="ending" and end_pending and str(value) in ["awaken","wait"]:
     campaign.ending=str(value);campaign.save_at();end_pending=false
     _start_cinematic("finale")
   "cinematic_skip":
@@ -601,7 +639,7 @@ func _action(name:String,value:Variant=null)->void:
    if state=="play":
     attack_hold=bool(value)
     if attack_hold:_ability("arc")
-  "attack","arc","pulse","magnet","shield","slow","meteor":
+  "attack","arc","pulse","magnet","shield","slow","meteor","thread":
    if state=="play":_ability("arc" if name=="attack" else name)
   "interact":
    if state=="play":_interact()
@@ -613,6 +651,24 @@ func _action(name:String,value:Variant=null)->void:
    if player and state=="play" and sprint_left<=0 and player.pay_energy(7.0):
     sprint_left=1.4;player.touch_sprint=true;fx.ring(player.global_position,1.8,COLORS.magnet,0.30)
  
+
+func _show_afterlight_offer()->void:
+ end_pending=false;_set_state("ending_done")
+ if hud:
+  var body:=local("The passengers awaken. A reply arrives: WE REMEMBER YOU.","يستيقظ الركاب. يصل رد: نحن نتذكرك.") if campaign.ending=="awaken" else local("Containment remains. A reply arrives: SEED 12 RECEIVED.","يبقى الحجر. يصل رد: تم استلام البذرة ١٢.")
+  hud.show_episode_offer(body+local(" Asterion has detected a signal beneath the hull. Follow it to Echolight Basin."," رصدت أستيريون إشارة أسفل الهيكل. اتبعها إلى حوض صدى الضوء."))
+
+func _show_archive_outcome()->void:
+ _set_state("ending_done")
+ if hud:
+  var body:=local("The record travels through the ark. A new reply contains coordinates beyond the basin: a witness older than memory.","يعبر السجل السفينة. يحوي الرد الجديد إحداثيات وراء الحوض: شاهد أقدم من الذاكرة.") if campaign.afterlight_decision=="transmit" else local("The record remains intact in the sanctuary. Zez discovers coordinates hidden in its oldest layer: a witness beyond the basin.","يبقى السجل سليماً في المزار. يكتشف زيز إحداثيات مخفية في طبقته الأقدم: شاهد وراء الحوض.")
+  var reward:=local(" Reward: Signal Capacitor · +10% charge regeneration."," المكافأة: مكثف الإشارة · زيادة تجدد الشحنة ١٠٪.") if campaign.afterlight_decision=="transmit" else local(" Reward: Archive Aegis · +1.25 seconds of shield duration."," المكافأة: درع الأرشيف · زيادة مدة الدرع ١٫٢٥ ثانية.")
+  hud.show_archive_review(body+reward)
+
+func _apply_player_stats(fill:bool)->void:
+ if not is_instance_valid(player):return
+ player.restore_stats(int(campaign.upgrades.get("armor",0)),fill,int(campaign.upgrades.get("battery",0)))
+ if campaign.afterlight_decision=="transmit":player.energy_recovery*=1.10
 
 func _apply_runtime_preferences()->void:
  var ratio:=float(campaign.volume)/100.0
@@ -701,6 +757,7 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
 
 func _ability(kind:String)->void:
  if not is_instance_valid(player) or not BASE_CD.has(kind) or float(cooldowns.get(kind,0))>0.01:return
+ if kind=="thread":_start_thread();return
  if kind=="arc" and is_instance_valid(held_debris):
   _launch_scrap();return
  if kind=="slow" and int(campaign.upgrades.get("chronometer",0))==0:
@@ -739,7 +796,7 @@ func _ability(kind:String)->void:
  elif kind=="magnet":
   magnet_time=3.0;fx.signal_wave(player.global_position,11.0,COLORS.magnet,"magnet",0.84);fx.sound("magnet",center);_try_hold_scrap()
  elif kind=="shield":
-  player.give_shield(3.0+float(campaign.upgrades.get("shield",0))*1.25)
+  player.give_shield(3.0+float(campaign.upgrades.get("shield",0))*1.25+(1.25 if campaign.afterlight_decision=="preserve" else 0.0))
   _shield_vfx_duration=player.shield_left
   _show_shield();fx.signal_wave(player.global_position,2.4,COLORS.shield,"shield",0.45);fx.sound("shield",center)
  elif kind=="slow":
@@ -752,6 +809,104 @@ func _ability(kind:String)->void:
   var h:=_ray(origin,origin+forward*24.0);var end:Vector3=h.get("position",origin+forward*15)
   if h.is_empty():end.y=0.25
   fx.beam(end+Vector3.UP*12,end,0.18,COLORS.meteor,0.42);fx.signal_wave(end,7.0,COLORS.meteor,"meteor",0.78);fx.pop(end,COLORS.meteor,2.2);fx.sound("meteor",end);_radial_damage(end,7.0,85.0)
+
+ if kind in ["pulse","magnet","shield"]:_try_resonance(kind,center)
+
+func _try_resonance(kind:String,center:Vector3)->void:
+ if campaign.mode!="story" or campaign.chapter!=Campaign.AFTERLIGHT_FIRST:return
+ for marker:Node3D in mission_markers:
+  if not is_instance_valid(marker) or marker.completed or str(marker.get_meta("relay_mode",""))!="resonance" or not bool(marker.get_meta("relay_locked",false)):continue
+  var spec:Dictionary=RESONANCE[int(marker.get_meta("relay_index"))]
+  if spec.power!=kind or marker.global_position.distance_to(player.global_position)>5.4:continue
+  if not _target_visible(marker,center,marker.global_position+Vector3.UP*.8):continue
+  if kind=="shield":
+   if player.shield_left<=0 or player.invincible_left>0:continue
+   var before:float=player.health
+   fx.signal_wave(marker.global_position,5.4,COLORS.shield,"shield",0.65)
+   player.take_damage(12.0,marker.global_position)
+   if not is_equal_approx(before-player.health,2.4) or state!="play":continue
+  marker.set_relay_visual("resonance",false,int(marker.get_meta("relay_index")))
+  _set_marker_caption(marker,"THREAD · ALIGN","خيط الصدى · محاذاة")
+  fx.ring(marker.global_position,2.4,Color("#c6f38e"),.65);fx.sound("relay",marker.global_position)
+  _notice("Instrument tuned · Aim Echo Thread","تم ضبط الجهاز · صوّب خيط الصدى")
+  _qa_event("instrument_tuned",{"power":kind,"index":int(marker.get_meta("relay_index"))})
+  return
+
+func _thread_unlocked()->bool:
+ return campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.ending in ["awaken","wait"]
+
+func _thread_center(target:Node3D)->Vector3:
+ return target.global_position+Vector3.UP*(1.26 if target.has_meta("thread_attuned") else (float(target.get("_profile").get("height",1.7))*.55))
+
+func _thread_valid(target:Node3D)->bool:
+ if not is_instance_valid(target) or not is_instance_valid(player) or not live.is_ancestor_of(target):return false
+ var instrument:=target.has_meta("thread_attuned")
+ if instrument:
+  if target.completed or bool(target.get_meta("relay_locked",true)) or bool(target.get_meta("thread_attuned",false)):return false
+ elif not target.is_in_group("enemy") or target.health<=0:return false
+ var at:=_thread_center(target)
+ var direction:Vector3=-player.camera.global_basis.z
+ var origin:Vector3=player.camera.global_position
+ var from:Vector3=player.global_position+Vector3.UP*1.28
+ var limit:=9.0 if instrument else 14.0
+ if from.distance_to(at)>limit or origin.direction_to(at).dot(direction)<.990:return false
+ return _target_visible(target,from,at) and _target_visible(target,origin,at)
+
+func _start_thread()->void:
+ if not _thread_unlocked():
+  _notice("Echo Thread unlocks in Afterlight","ينفتح خيط الصدى في أفترلايت");return
+ if is_instance_valid(thread_target):return
+ var candidate:Node3D=null;var best:=-1.0
+ var origin:Vector3=player.camera.global_position
+ var direction:Vector3=-player.camera.global_basis.z
+ var pool:Array=mission_markers.duplicate()
+ pool.append_array(get_tree().get_nodes_in_group("enemy"))
+ for n in pool:
+  if not n is Node3D or not _thread_valid(n):continue
+  var score:float=origin.direction_to(_thread_center(n)).dot(direction)
+  if score>best:best=score;candidate=n
+ if candidate==null:
+  _notice("Aim Echo Thread at a tuned instrument or enemy","صوّب خيط الصدى نحو جهاز مضبوط أو خصم",1.5);return
+ if not player.pay_energy(float(COST.thread)):
+  _notice("Recharge your spark","أعد شحن شرارتك");return
+ cooldowns.thread=BASE_CD.thread
+ thread_target=candidate;thread_elapsed=0.0
+ if not is_instance_valid(thread_visual):
+  thread_visual=EchoThread.new();live.add_child(thread_visual)
+ player.animate_attack("thread")
+ fx.sound("thread",player.global_position)
+ if campaign.haptics and OS.has_feature("mobile"):Input.vibrate_handheld(24)
+ _notice("Hold your aim · Weaving signature","ثبّت التصويب · نسج البصمة",1.2)
+ _qa_event("ability",{"kind":"thread","energy":player.energy})
+
+func _cancel_thread(announce:bool)->void:
+ if is_instance_valid(thread_target) and announce:_notice("Thread interrupted","انقطع خيط الصدى",1.4)
+ thread_target=null;thread_elapsed=0.0
+ if is_instance_valid(thread_visual):thread_visual.hide()
+
+func _update_thread(dt:float)->void:
+ if not is_instance_valid(thread_target):
+  _cancel_thread(false);return
+ if not _thread_valid(thread_target):
+  _cancel_thread(true);return
+ thread_elapsed+=dt
+ var origin:Vector3=player.global_position+Vector3.UP*1.28+player.global_basis.x*.36
+ if player.camera_mode=="fpp" and is_instance_valid(player.first_person_gear):origin=player.first_person_gear.to_global(Vector3(0,.025,-.54))
+ var target_pos:=_thread_center(thread_target)
+ thread_visual.track(origin,target_pos,thread_elapsed)
+ if thread_elapsed<THREAD_DURATION:return
+ if thread_target.has_meta("thread_attuned"):
+  thread_target.set_meta("thread_attuned",true)
+  _set_marker_caption(thread_target,"SIGNATURE · READY","بصمة · جاهزة")
+  _notice("Signature woven · Activate instrument","نُسجت البصمة · فعّل الجهاز")
+  _qa_event("thread_completed",{"target":"instrument","index":int(thread_target.get_meta("relay_index")),"duration":thread_elapsed})
+ else:
+  thread_target.reveal_echo(6.0)
+  _notice("Echo traced · Exposed strikes +15%","انكشف الصدى · الضربات المكشوفة +١٥٪")
+  _qa_event("thread_completed",{"target":"enemy","duration":thread_elapsed})
+ fx.pop(target_pos,COLORS.thread,.55);fx.ring(thread_target.global_position,1.6,COLORS.thread,.55)
+ fx.sound("relay",target_pos)
+ _cancel_thread(false)
 
 func _try_hold_scrap()->void:
  if is_instance_valid(held_debris):return
@@ -855,7 +1010,7 @@ func _physics_process(dt:float)->void:
   var desired:Vector3=player.global_position+player.global_transform.basis*Vector3(2.2,1.6,-0.9)+Vector3.UP*sin(Time.get_ticks_msec()*0.002)*0.12
   companion.global_position=companion.global_position.lerp(desired,minf(1,dt*3.5));companion.rotation.y=lerp_angle(companion.rotation.y,player.rotation.y,dt*5)
  if attack_hold:_ability("arc")
- _update_held(dt);_update_lamp(dt)
+ _update_held(dt);_update_lamp(dt);_update_thread(dt)
  var got:int=fx.move_loot(player,dt,magnet_time>0,18.0+3.0*int(campaign.upgrades.get("collector",0)))
  if got>0:
   campaign.add_scrap(got);fx.sound("collect",player.global_position);_notice("+%d scrap"%got,"+%d خردة"%got,1.2)
@@ -908,20 +1063,24 @@ func _refresh_hud()->void:
   elif interaction==nora:prompt=local("Talk with Nora","تحدث مع نورا")
   elif interaction.has_meta("echo_id"):prompt=local("Recover memory","استعد الذاكرة")
   elif bool(interaction.get_meta("relay_locked",false)):
-   prompt=local("Pulse to thaw","نبضة لإذابة الجليد") if str(interaction.get_meta("relay_mode"))=="frozen" else local("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1))
+   if str(interaction.get_meta("relay_mode"))=="resonance":
+    var spec:Dictionary=RESONANCE[int(interaction.get_meta("relay_index"))];prompt=local(spec.hint,spec.hint_ar)
+   else:prompt=local("Pulse to thaw","نبضة لإذابة الجليد") if str(interaction.get_meta("relay_mode"))=="frozen" else local("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1))
+  elif interaction.has_meta("thread_attuned") and not bool(interaction.get_meta("thread_attuned",false)):prompt=local("Aim and use Echo Thread","صوّب واستعمل خيط الصدى")
   else:prompt=local("Activate relay","فعّل المرحّل")
  var active_title:=campaign.localized(mission,"title","ar")
  var objective:=campaign.localized(mission,"objective","objective_ar")
  if mission_complete:objective=local("Reach extraction","بلغ بوابة العبور")
  if campaign.mode!="story":
-  active_title=local("Free roam" if campaign.mode=="free" else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode=="free" else ("تحدي %d ثانية"%int(challenge_duration)))
+  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free"] else ("تحدي %d ثانية"%int(challenge_duration)))
   objective=local("Survive · %02ds"%maxi(0,int(challenge_duration-challenge_time)),"اصمد · %02d ث"%maxi(0,int(challenge_duration-challenge_time))) if campaign.mode in ["challenge","terror"] else local("Explore and salvage","استكشف واجمع الخردة")
- var index:int=int(mission.sector) if campaign.mode=="story" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1))
+ var index:int=int(mission.sector) if campaign.mode=="story" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1)))
  var boss_hp:=0.0;var boss_name:="";var boss_max:=1.0
  if is_instance_valid(active_boss):
   boss_hp=float(active_boss.health);boss_max=maxf(1.0,float(active_boss.max_health));boss_name=_enemy_label(active_boss)
   var guard:=str(active_boss.get("guard_status"))
   match guard:
+   "resonant_shell":boss_name += local(" · VERIFICATION SHELL"," · قشرة التحقق")
    "memory_barrier":boss_name += local(" · BARRIER"," · حاجز")
    "frontal_bulwark":boss_name += local(" · FRONT ARMOR"," · درع أمامي")
    "counter_warning","counter_guard":boss_name += local(" · PARRY"," · صدّ")
@@ -930,7 +1089,9 @@ func _refresh_hud()->void:
  var r:Dictionary=_ray(player.camera.global_position,player.camera.global_position-player.camera.global_basis.z*32)
  var aimed:Variant=r.get("collider")
  if is_instance_valid(aimed) and aimed is Node3D:
-  if aimed.is_in_group("enemy"):target_name=_enemy_label(aimed);target_hp=float(aimed.health);target_max=float(aimed.max_health)
+  if aimed.is_in_group("enemy"):
+   target_name=_enemy_label(aimed)+local(" · ECHO"," · صدى") if float(aimed.echo_exposed_left)>0 else _enemy_label(aimed)
+   target_hp=float(aimed.health);target_max=float(aimed.max_health)
   elif aimed.is_in_group("destructible"):
    target_name=local("Roof lock","قفل السقف") if bool(aimed.get_meta("story_support",false)) else local("Salvage","خردة")
    target_hp=float(aimed.get_meta("hp",1));target_max=float(aimed.get_meta("max_hp",1))
@@ -938,11 +1099,11 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","unlocks":{"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
- return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان"}.get(str(enemy.kind),enemy.display_name))
+ return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد"}.get(str(enemy.kind),enemy.display_name))
 
 func _navigation_target()->Node3D:
  if is_instance_valid(exit_marker):return exit_marker
@@ -980,6 +1141,7 @@ func _unhandled_input(event:InputEvent)->void:
     KEY_E:_interact()
     KEY_T:_ability("slow")
     KEY_G:_ability("meteor")
+    KEY_H:_ability("thread")
     KEY_V:_action("camera")
     KEY_L:_action("lamp")
     KEY_TAB:_action("shop")
@@ -1095,13 +1257,7 @@ func _finish_cinematic()->void:
   if player.animation:player.animation.process_mode=Node.PROCESS_MODE_INHERIT
  if is_instance_valid(cinematic_camera):cinematic_camera.queue_free();cinematic_camera=null
  if cinematic_kind=="opening":_show_briefing()
- else:
-  _set_state("ending_done")
-  if hud:
-   var title:=local("THE LAST SPARK","آخر شرارة")
-   var ending_body:=local("The passengers awaken. A reply comes from the blue planet: WE REMEMBER YOU. Asterion is no longer alone.","يستيقظ الركاب. يأتي رد من الكوكب الأزرق: نحن نتذكرك. لم تعد أستيريون وحيدة.") if campaign.ending=="awaken" else local("Containment remains. You broadcast the ledger, including your own erasures. A reply arrives: SEED 12 RECEIVED. The truth will live beyond you.","يبقى الحجر. تبث السجل، بما فيه محو ذكرياتك. يصل رد: تم استلام البذرة ١٢. ستبقى الحقيقة بعدك.")
-   if hud.has_method("show_notice"):hud.show_notice(title,ending_body,local("RETURN TO TITLE","العودة للقائمة"),"chapter_begin")
-   else:hud.show_chapter(10,title,ending_body)
+ else:_show_afterlight_offer()
  cinematic_kind=""
 
 
@@ -1174,4 +1330,5 @@ func _qa_tick(dt:float)->void:
    if not is_instance_valid(b) or not b.is_visible_in_tree():continue
    var pos:Vector2=b.get_global_transform_with_canvas()* (b.size*.5)
    buttons.append({"a":str(b.get_meta("action_name","")),"v":b.get_meta("action_value") if b.has_meta("action_value") else null,"x":snappedf(pos.x,.1),"y":snappedf(pos.y,.1),"d":b.disabled})
- _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ var goal_mode:="" if target==null else str(target.get_meta("relay_mode",""))
+ _qa_event("frame",{"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

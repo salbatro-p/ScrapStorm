@@ -69,7 +69,34 @@ func set_relay_visual(mode:String,locked:bool,index:int=0)->void:
   shell.material_override=m;add_child(shell);shell.position.y=1.0
  elif not locked and has_node("IceShell"):
   get_node("IceShell").queue_free()
+ if mode=="resonance" and not orb.has_meta("afterlight_core"):
+  orb.set_meta("afterlight_core",true)
+  var stone:=SphereMesh.new();stone.radius=.24;stone.height=.58;stone.radial_segments=8;stone.rings=4
+  orb.mesh=stone
+  var ceramic:=StandardMaterial3D.new();ceramic.albedo_color=Color("#2f324b");ceramic.metallic=.32;ceramic.roughness=.36
+  orb.material_override=ceramic
+  var spine:=MeshInstance3D.new();var crystal:=PrismMesh.new();crystal.size=Vector3(.15,.63,.15);spine.mesh=crystal
+  var glimmer:=StandardMaterial3D.new();glimmer.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;glimmer.albedo_color=Color("#c5abff")
+  spine.material_override=glimmer;spine.rotation.y=PI*.25;orb.add_child(spine)
+  for i in range(2):
+   var orbit:=MeshInstance3D.new();var torus:=TorusMesh.new();torus.inner_radius=.29;torus.outer_radius=.315;torus.rings=20;torus.ring_segments=5
+   orbit.mesh=torus;orbit.material_override=glimmer;orbit.rotation=Vector3(PI*.46*i,0,PI*.17*(i-1));orb.add_child(orbit)
+  var shade:StandardMaterial3D=ring.material_override.duplicate()
+  shade.albedo_color=Color("#bba4fa");shade.emission=shade.albedo_color;shade.emission_energy_multiplier=.22
+  ring.material_override=shade
+  var base:=ring.mesh as TorusMesh;base.inner_radius=.54;base.outer_radius=.60
+  if beam:beam.hide()
+ if mode=="resonance" and locked and not has_node("ResonanceCage"):
+  var cage:=Node3D.new();cage.name="ResonanceCage";add_child(cage)
+  var material:=StandardMaterial3D.new();material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+  material.albedo_color=[Color("#9bdfff"),Color("#e6bb77"),Color("#be9eff")][clampi(index,0,2)]
+  for i in range(3):
+   var hoop:=TorusMesh.new();hoop.inner_radius=.49;hoop.outer_radius=.54;hoop.rings=16;hoop.ring_segments=5
+   var band:=MeshInstance3D.new();band.mesh=hoop;band.material_override=material;band.position.y=1.25
+   band.rotation=Vector3(PI*.5 if index==1 else PI*.2*(i-1),i*TAU/3.0,PI*.18*(i-1));cage.add_child(band)
+ elif not locked and has_node("ResonanceCage"):
+  var cage:=get_node("ResonanceCage");remove_child(cage);cage.queue_free()
  if ring and ring.material_override is StandardMaterial3D:
   var material:StandardMaterial3D=ring.material_override
-  var color:=Color("#719fbb") if locked else Color("#60e8bf")
+  var color:=(Color("#9685c6") if locked else Color("#c5abff")) if mode=="resonance" else (Color("#719fbb") if locked else Color("#60e8bf"))
   material.albedo_color=color;material.emission=color

@@ -60,8 +60,9 @@ one('shatter',.76,lambda t,x,l,m,h:.32*l*decay(t,6)+sum((.30*m+.15*h+.18*osc(f,t
 one('relay',.58,lambda t,x,l,m,h:(.24*osc(430+200*x,t)+.16*osc(770+330*x,t)+.12*m)*np.sin(np.pi*x)+.17*h*onset(t,.41,.003,24),-8)
 one('collect',.21,lambda t,x,l,m,h:.35*osc(840+420*x,t)*decay(t,20)+.12*h*decay(t,25),-10)
 one('warning',.43,lambda t,x,l,m,h:.40*osc(100*np.exp(-t*6)+43,t)*decay(t,8)+.27*m*decay(t,13)+.17*l*decay(t,7),-7)
+one('thread',1.08,lambda t,x,l,m,h:(.22*m+.13*h+.20*osc(220+340*x*x,t)+.14*osc(670-330*x,t))*(np.sin(np.pi*x)**.85)*(.72+.28*osc(18+10*x,t)),-8)
 one('radio',.25,lambda t,x,l,m,h:(.22*m+.10*h+.13*osc(660,t))*(.65+.35*osc(35,t))*decay(t,5),-12)
-for sector in range(5):
+for sector in range(6):
     for v in range(3):
         name=f'step_{sector}_{v}';dur=.19+.025*v
         def step(t,x,l,m,h,s=sector,v=v):
@@ -71,6 +72,7 @@ for sector in range(5):
             if s==1:return heel*.7+.42*h*decay(t,18)*(0.75+.25*osc(53,t))+cloth
             if s==2:return heel*.54+.37*h*decay(t,22)+.12*osc(980+77*v,t)*decay(t,20)+cloth
             if s==3:return heel*.72+.24*l*onset(t,.035,.02,24)+.30*m*decay(t,17)+cloth
+            if s==5:return heel*.55+.40*h*decay(t,24)+.26*m*onset(t,.044,.004,32)+cloth
             return heel+.20*m*decay(t,38)+.19*osc(350+24*v,t)*decay(t,27)+cloth
         one(name,dur,step,-13)
 # Periodic, non-musical machine ambience generated in the Fourier domain.
@@ -80,15 +82,16 @@ def periodic_band(r,lo,hi):
     w=np.exp(-.5*((f-max(lo,hi*.55))/max(hi*.33,10))**2)
     w[f<lo]=0;w[f>hi]=0;spectrum*=w;spectrum[0]=0
     y=np.fft.irfft(spectrum,n=N);return y/max(1e-8,np.std(y))
-for sector in range(5):
+for sector in range(6):
     name=f'ambient_{sector}';r=rng_for(name)
     under=periodic_band(r,20,220);grain=periodic_band(r,180,1500);air=periodic_band(r,500,3800)
-    speed=[42,37,52,29,34][sector];mod=[1,2,1,3,1][sector]/DUR
+    speed=[42,37,52,29,34,31][sector];mod=[1,2,1,3,1,2][sector]/DUR
     motor=.17*np.sin(TAU*speed*t)+.055*np.sin(TAU*(speed*2)*t)+.045*np.sin(TAU*(speed*3)*t)
     if sector==0:y=motor+.11*under+.035*grain*(.6+.4*np.sin(TAU*mod*t))
     elif sector==1:y=motor*.45+.125*under+.09*grain*(.63+.37*np.sin(TAU*mod*t))+.018*air
     elif sector==2:y=motor*.28+.075*under+.052*grain+.022*air*(.62+.38*np.sin(TAU*mod*t))
     elif sector==3:y=motor*.75+.155*under*(.65+.35*np.sin(TAU*mod*t))+.028*grain
+    elif sector==5:y=.19*under*(.72+.28*np.sin(TAU*mod*t))+.057*grain+.038*air*(.7+.3*np.sin(TAU/DUR*t))
     else:y=motor*.65+.09*under+.013*air+.018*np.sin(TAU*73*t)
     wav(name,y,RATE_AMB,-12,loop=True)
 (ROOT/'audio_manifest_pro.json').write_text(json.dumps(REPORT,indent=2)+'\n')

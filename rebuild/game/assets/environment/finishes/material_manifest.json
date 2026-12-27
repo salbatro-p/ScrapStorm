@@ -168,5 +168,39 @@
       "resolution": 256,
       "seed": 174217
     }
+  ],
+  "echolight": [
+    {
+      "file": "echolight_albedo.png",
+      "sha256": "fe77520646b9f370dc65c2c0edf72e8373f40cce413b1607f7a527e9530736e5",
+      "bytes": 65898,
+      "min": 178,
+      "max": 254,
+      "mean": 238.32
+    },
+    {
+      "file": "echolight_normal.png",
+      "sha256": "2626776f0a39b8fc8f6081343f84a224a43b866a203143e2363a79751b044802",
+      "bytes": 139006,
+      "min": 43,
+      "max": 255,
+      "mean": 168.78
+    },
+    {
+      "file": "echolight_rough.png",
+      "sha256": "482e8381276fe3579a74a8a4ca4c7f7543484a2850c3f1b4d84e38a00f4e1410",
+      "bytes": 41043,
+      "min": 156,
+      "max": 249,
+      "mean": 208.92
+    },
+    {
+      "edge_neighbor_delta_x": 0.030704476298889533,
+      "edge_neighbor_delta_y": 0.02646562608852178,
+      "interior_dx_mean": 0.02958950722474734,
+      "interior_dy_mean": 0.03134057754627666,
+      "resolution": 256,
+      "seed": 175226
+    }
   ]
 }

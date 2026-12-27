@@ -81,7 +81,7 @@ def generate(index,name):
         tint=np.stack([lum-.015*run,lum+.014*salt,lum+.008*salt],-1)
         rough=.69+.16*salt+.10*pits-.16*run
         bump=5.2
-    else:
+    elif index==4:
         # Thermal composite. Woven lattice with exposed ceramic scuffs.
         warp=.5+.5*np.cos(2*np.pi*(X*32+Y*16))
         weft=.5+.5*np.cos(2*np.pi*(X*16-Y*32))
@@ -92,6 +92,17 @@ def generate(index,name):
         tint=np.stack([lum+.01*abrasion,lum-.007*abrasion,lum-.017*abrasion],-1)
         rough=.65+.21*abrasion+.063*weave
         bump=3.7
+    else:
+        # Echolight basalt and mineral cake. Periodic layered veins and
+        # granular weathered fracture; no sourced photographic texture.
+        stratum=.5+.5*np.sin(2*np.pi*(X*5+Y*3+.13*broad))
+        veins=1-sigmoid(np.abs(np.sin(2*np.pi*(X*2-Y*4+.16*noise(rng,7,8)))),.02,.10)
+        pores=sigmoid(fine,.61,.91)
+        h=.48+.17*stratum-.16*pores-.12*veins+.065*micro
+        lum=.91+.06*stratum-.07*pores-.11*veins+.015*fine
+        tint=np.stack([lum+.015*stratum,lum-.045*veins,lum+.025*veins],-1)
+        rough=.78+.15*pores-.17*veins+.045*micro
+        bump=5.5
     stats=[save(name+'_albedo.png',tint),save(name+'_normal.png',positive_y_normal(h,bump)),save(name+'_rough.png',rough)]
     # Height field periodic by construction; verify border neighbor jump is in
     # the same distribution as other pixel edges, not a separate seam.
@@ -100,7 +111,7 @@ def generate(index,name):
     return stats
 
 if __name__=='__main__':
-    names=['iron_city','rust_desert','frost_garden','pressure_deep','edge_of_ship']
+    names=['iron_city','rust_desert','frost_garden','pressure_deep','edge_of_ship','echolight']
     stats={name:generate(i,name) for i,name in enumerate(names)}
     (OUT/'material_manifest.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(json.dumps({'materials':len(names),'maps':len(list(OUT.glob('*.png'))),'bytes':sum(p.stat().st_size for p in OUT.glob('*.png')),'seam_summary':{n:v[-1] for n,v in stats.items()}},indent=2))

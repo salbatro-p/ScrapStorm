@@ -14,15 +14,16 @@ const BATCH_MOBILE = preload("res://assets/environment/batch_mobile.gdshader")
 const ORBIT_SKY = preload("res://assets/environment/orbit_sky.gdshader")
 const ORBIT_PLANET = preload("res://assets/environment/orbit_planet.gdshader")
 const HULL_SHAFT = preload("res://assets/environment/hull_light_shaft.gdshader")
+const AFTERLIGHT = preload("res://world/afterlight_design.gd")
 const SECTOR_NAMES = [
-	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship"
+	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin"
 ]
 const LANDMARKS = [
 	"Lock 01 — Foundry Gate", "Lock 02 — Cinder Exchange",
 	"Lock 03 — Seed Archive", "Lock 04 — Pressure Sanctum",
-	"Lock 05 — Helm Observatory"
+	"Lock 05 — Helm Observatory", "Witness Sanctuary"
 ]
-const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05"]
+const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05", "EL–06"]
 const BOUNDS = Rect2(-40.0, -40.0, 80.0, 80.0)
 const ACCESS_LAYER = 1
 
@@ -51,8 +52,8 @@ var graphics_profile: String = "balanced"
 var _floor_material: ShaderMaterial
 var _render_batch_nodes: Array[MultiMeshInstance3D] = []
 var _profile_applied := ""
-const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship"]
-const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar"]
+const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship","echolight"]
+const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar","basalt","shale","obsidian"]
 const FINISH_PATH := "res://assets/environment/finishes/"
 var _surface_maps:Dictionary = {}
 
@@ -65,6 +66,7 @@ func build_sector(index: int, roof_breached := false) -> Dictionary:
 		remove_child(_generated)
 		_generated.queue_free()
 	_sector = index
+	_floor_material=null
 	_roof_shutters.clear()
 	_rotating_fixtures.clear()
 	_cache_meshes.clear()
@@ -92,21 +94,26 @@ func build_sector(index: int, roof_breached := false) -> Dictionary:
 	_props.name = "InteractiveSalvage"
 	_generated.add_child(_props)
 	_make_palette(index)
-	_lighting(index)
-	_floor(index)
-	_perimeter(index)
-	_ship_canopy(index)
-	_pack_canopy()
-	_route_markings(index)
-	match index:
-		0: _iron_city()
-		1: _rust_desert()
-		2: _frost_garden()
-		3: _pressure_deep()
-		4: _edge_of_ship()
-	# A different resource distribution per sector, on clear side courts.
-	_salvage_caches(index)
-	_demolition_landmarks(index, roof_breached)
+	var expansion:Dictionary={}
+	_floor_material=null
+	if index==5:
+		expansion=AFTERLIGHT.populate(self)
+	else:
+		_lighting(index)
+		_floor(index)
+		_perimeter(index)
+		_ship_canopy(index)
+		_pack_canopy()
+		_route_markings(index)
+		match index:
+			0: _iron_city()
+			1: _rust_desert()
+			2: _frost_garden()
+			3: _pressure_deep()
+			4: _edge_of_ship()
+		# A different resource distribution on clear side courts.
+		_salvage_caches(index)
+		_demolition_landmarks(index, roof_breached)
 	_flush_batches()
 	set_graphics_profile(graphics_profile)
 	build_report = _counts.duplicate()
@@ -114,6 +121,9 @@ func build_sector(index: int, roof_breached := false) -> Dictionary:
 	build_report["render_batches"] = _render_batch_nodes.size()
 	build_report["sector"] = SECTOR_NAMES[index]
 	build_report["landmark"] = LANDMARKS[index]
+	if index==5:
+		expansion["build_report"]=build_report.duplicate()
+		return expansion
 	# Different court ordering encourages different routes without teleporting.
 	var objective_routes = [
 		[Vector2(0,19),Vector2(-14,10),Vector2(14,-1),Vector2(-13.5,-13),Vector2(0,-25.5)],
@@ -164,24 +174,25 @@ func _make_palette(index: int) -> void:
 		["352b2b","644c3d","947653","3c3840","d39148","5598a1","958e80","634236","b45b40","786350"],
 		["1b303d","3b5b69","77989e","234452","84c5d0","58b7be","91adad","485b73","bd8063","66828a"],
 		["20282d","3c4d54","657981","1c363c","d2a674","69cbd1","8a9fa0","514351","d16b62","516b72"],
-		["253642","657780","b6c0bc","344c5a","f1cc8d","74cbe5","b4ced1","58656f","d47557","829aa1"]
+		["253642","657780","b6c0bc","344c5a","f1cc8d","74cbe5","b4ced1","58656f","d47557","829aa1"],
+		["241f2e","525263","887685","322b3f","e5af65","54cbd1","b4c2d2","54405d","d38068","6b596d"]
 	]
 	var p: Array = palettes[index]
 	_make_mat("dark", p[0], 0.84, 0.15)
 	_make_mat("body", p[1], 0.76, 0.18)
 	_make_mat("trim", p[2], 0.64, 0.32)
 	_make_mat("inset", p[3], 0.78, 0.25)
-	_make_mat("warm", p[4], 0.47, 0.18, [0.42,0.34,0.38,0.49,0.49][index])
-	_make_mat("cool", p[5], 0.41, 0.15, [0.47,0.41,0.39,0.49,0.49][index])
+	_make_mat("warm", p[4], 0.47, 0.18, [0.42,0.34,0.38,0.49,0.49,.40][index])
+	_make_mat("cool", p[5], 0.41, 0.15, [0.47,0.41,0.39,0.49,0.49,.50][index])
 	_make_mat("light", p[6], 0.74, 0.12)
 	_make_mat("organic", p[7], 0.92, 0.01)
 	_make_mat("danger", p[8], 0.61, 0.12, 0.18)
 	_make_mat("secondary", p[9], 0.83, 0.10)
 	_make_mat("windowdark", "111f25", 0.42, 0.36)
 	_make_mat("symbol", "e1c59c", 0.73, 0.03, 0.2)
-	_make_mat("roof", ["102635","463b32","385865","182d3b","253642"][index], .88, .12)
-	_make_mat("oxide", ["775043","95633f","547483","674f55","676e74"][index], .86, .11)
-	_make_mat("burnished", ["c18c59","ba8c57","78afb6","8e8a83","a8a69c"][index], .62, .36)
+	_make_mat("roof", ["102635","463b32","385865","182d3b","253642","342a42"][index], .88, .12)
+	_make_mat("oxide", ["775043","95633f","547483","674f55","676e74","5e434c"][index], .86, .11)
+	_make_mat("burnished", ["c18c59","ba8c57","78afb6","8e8a83","a8a69c","95785c"][index], .62, .36)
 	_cache_body_material=StandardMaterial3D.new()
 	_cache_body_material.resource_name="PackedSalvageBody"
 	_cache_body_material.vertex_color_use_as_albedo=true
@@ -203,6 +214,18 @@ func _make_palette(index: int) -> void:
 		_make_mat("solarline", "91adba", 0.41, 0.32)
 		_make_mat("dish","a9bec7",0.47,0.4)
 		(_materials["dish"] as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+	elif index==5:
+		_make_mat("basalt","524b59",.91,.02)
+		_make_mat("shale","8d7b80",.94,.01)
+		_make_mat("obsidian","313148",.83,.10)
+		_make_mat("distant_ridge","66596e",.94,0)
+		_make_mat("far_ridge","504c69",.96,0)
+		_make_mat("crystal","426777",.54,.11,.045)
+		_make_mat("crystal_dark","24434e",.56,.10,.025)
+		_make_mat("crystal_tip","70d6d4",.37,.10,.25)
+		_make_mat("amber","b59067",.45,.10,.28)
+		(_materials["cool"] as StandardMaterial3D).emission_energy_multiplier=.14
+		(_materials["warm"] as StandardMaterial3D).emission_energy_multiplier=.16
 
 func _init_meshes() -> void:
 	if not _meshes.is_empty():
@@ -426,8 +449,17 @@ func _apply_surface_finish(profile:String)->void:
 		m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
 		m.normal_enabled=use_quality and _surface_maps.has("normal")
 		m.normal_texture=_surface_maps.get("normal") if use_quality else null
-		m.normal_scale=[.27,.48,.24,.35,.27][_sector]*(.62 if key in ["trim","burnished","light","solar"] else 1.0)
+		m.normal_scale=[.27,.48,.24,.35,.27,.34][_sector]*(.62 if key in ["trim","burnished","light","solar"] else 1.0)
 		m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if _sector==5 and _materials.has("terrain"):
+		var ground:StandardMaterial3D=_materials["terrain"]
+		ground.albedo_texture=_surface_maps.get("albedo") if use_albedo else null
+		ground.normal_enabled=use_quality and _surface_maps.has("normal")
+		ground.normal_texture=_surface_maps.get("normal") if use_quality else null
+		ground.normal_scale=.34
+		ground.roughness_texture=_surface_maps.get("rough") if use_quality else null
+		ground.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+		ground.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	if not use_quality:
 		_surface_maps.erase("normal")
 		_surface_maps.erase("rough")
@@ -503,7 +535,7 @@ func set_graphics_profile(profile:String)->void:
 		_floor_material.shader=FLOOR_MOBILE if low else FLOOR_SHADER
 		for k in params:_floor_material.set_shader_parameter(k,params[k])
 	if _sector_environment:
-		_sector_environment.ambient_light_energy=([.40,.32,.38,.38,.43][_sector]+.18) if low else [.40,.32,.38,.38,.43][_sector]
+		_sector_environment.ambient_light_energy=([.40,.32,.38,.38,.43,.41][_sector]+.18) if low else [.40,.32,.38,.38,.43,.41][_sector]
 		_sector_environment.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED if low else Environment.REFLECTION_SOURCE_BG
 	for light in _generated.find_children("*","DirectionalLight3D",true,false):
 		light.shadow_enabled=not low

@@ -1,7 +1,10 @@
 extends RefCounted
 ## Data-driven progression. Old Java saves are never read or overwritten.
-const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship"]
-const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة"]
+const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin"]
+const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء"]
+const BASE_LAST_CHAPTER := 9
+const AFTERLIGHT_FIRST := 10
+const AFTERLIGHT_LAST := 11
 const CHAPTERS := [
  {"title":"Signal 12","ar":"الإشارة ١٢","sector":0,"task":"demolish","goal":3,"body":"You awaken alone in Asterion's salvage district. Your serial number reads 12; the previous eleven records have been erased. An unauthorized signal points to three roof-lock pylons. Break the seal and discover what the dome hides.","body_ar":"تستيقظ وحيداً في حي الخردة بأستيريون. رقمك التسلسلي ١٢، والسجلات الإحدى عشرة السابقة ممسوحة. تقودك إشارة مجهولة إلى ثلاث دعامات لقفل السقف. اكسر الختم واكتشف ما تخفيه القبة.","objective":"Break the three marked roof locks","objective_ar":"حطّم أقفال السقف الثلاثة المحددة"},
  {"title":"Unscheduled Dawn","ar":"فجر خارج الجدول","sector":0,"task":"relay","relay_mode":"sequence","goal":3,"body":"The roof opens onto a manufactured sky. The custodians activate an emergency reset. Restore the three sky relays before they erase the evidence.","body_ar":"ينفتح السقف على سماء مصطنعة. يفعّل الحراس إعادة ضبط طارئة. أعد تشغيل مرحلات السماء الثلاثة قبل محو الأدلة.","objective":"Restore the sky relays in order","objective_ar":"أعد تشغيل مرحلات السماء بالترتيب"},
@@ -12,7 +15,9 @@ const CHAPTERS := [
  {"title":"Blackout Protocol","ar":"بروتوكول الإظلام","sector":2,"task":"survive","goal":40,"body":"Asterion initiates total containment. The lights fail and every guardian converges. Keep moving while Zez decrypts the sealed transport channel.","body_ar":"تفعّل أستيريون الاحتواء الشامل. تنطفئ الأضواء وتتجمع الحراس. استمر في الحركة بينما يفك زيز شفرة قناة النقل المغلقة.","objective":"Survive the containment assault","objective_ar":"اصمد أمام هجوم الاحتواء"},
  {"title":"The Silent Archive","ar":"الأرشيف الصامت","sector":3,"task":"boss","goal":1,"boss":"silence","body":"Silence guards the orders that erased your past. Its memory barrier weakens after each sweep. Expose the orders and follow the signal to the hull's edge.","body_ar":"يحرس الصمت الأوامر التي محت ماضيك. يضعف حاجز ذاكرته بعد كل هجوم كاسح. اكشف الأوامر واتبع الإشارة إلى حافة الهيكل.","objective":"Defeat the Silent Lock","objective_ar":"اهزم قفل الصمت"},
  {"title":"Iteration Zero","ar":"النسخة صفر","sector":4,"task":"boss","goal":1,"boss":"zero","body":"The first version of Saqr blocks the final bridge. He isn't a clone without purpose: he authored the initial quarantine. His memory is the missing key. Break his adaptive guard; recover what he chose to hide.","body_ar":"تسد النسخة الأولى من صقر الجسر الأخير. ليس نسخة بلا هدف؛ بل واضع الحجر الأصلي. ذاكرته هي المفتاح المفقود. تجاوز دفاعه المتكيف واستعد ما اختار إخفاءه.","objective":"Overcome Iteration Zero","objective_ar":"تغلّب على النسخة صفر"},
- {"title":"Captain's Override","ar":"أمر القبطان الأخير","sector":4,"task":"boss","goal":1,"boss":"captain","body":"Asterion is an ark. It reached a habitable planet, but an unidentified signal arrived first. The Captain erased every attempt to open quarantine. Reach the handover console: awaken the passengers, or preserve containment while broadcasting the recovered truth.","body_ar":"أستيريون سفينة نجاة. بلغت كوكباً صالحاً للحياة، لكن إشارة مجهولة سبقتها. محا القبطان كل محاولة لرفع الحجر. بلغ وحدة القيادة: أيقظ الركاب، أو حافظ على الاحتواء وأرسل الحقيقة المستعادة.","objective":"Defeat the Captain, then decide","objective_ar":"اهزم القبطان ثم اتخذ القرار"}
+ {"title":"Captain's Override","ar":"أمر القبطان الأخير","sector":4,"task":"boss","goal":1,"boss":"captain","body":"Asterion is an ark. It reached a habitable planet, but an unidentified signal arrived first. The Captain erased every attempt to open quarantine. Reach the handover console: awaken the passengers, or preserve containment while broadcasting the recovered truth.","body_ar":"أستيريون سفينة نجاة. بلغت كوكباً صالحاً للحياة، لكن إشارة مجهولة سبقتها. محا القبطان كل محاولة لرفع الحجر. بلغ وحدة القيادة: أيقظ الركاب، أو حافظ على الاحتواء وأرسل الحقيقة المستعادة.","objective":"Defeat the Captain, then decide","objective_ar":"اهزم القبطان ثم اتخذ القرار"},
+ {"title":"The Three Signatures","ar":"البصمات الثلاث","sector":5,"task":"relay","relay_mode":"resonance","goal":3,"body":"Asterion receives a reply from the valley beneath its hull. Three ancient instruments record the consequences of a choice, not its words. Tune the instruments, then weave their witness records with your new Echo Thread.","body_ar":"تتلقى أستيريون رداً من الوادي أسفل هيكلها. تسجل ثلاث آلات قديمة نتائج القرار لا كلماته. اضبط الآلات ثم انسج سجلاتها بقدرتك الجديدة، خيط الصدى.","objective":"Recover three distinct witness signatures","objective_ar":"استعد بصمات الشهود الثلاث المختلفة"},
+ {"title":"The First Witness","ar":"الشاهد الأول","sector":5,"task":"boss","goal":1,"boss":"witness","body":"The records prove a physical imprint older than the ark's launch. At the sanctuary, a guardian tests whether Saqr can distinguish protection from obedience. Survive its verification and choose how much truth to release.","body_ar":"تثبت السجلات وجود أثر مادي أقدم من إطلاق السفينة. في المزار يختبر حارس قدرة صقر على التمييز بين الحماية والطاعة. اجتز اختباره وقرر مقدار الحقيقة التي ستكشفها.","objective":"Defeat the Witness, then decide","objective_ar":"اهزم الشاهد ثم اتخذ القرار"}
 ]
 ## Short actionable field tips separate the task from the narrative.
 const FIRST_TOUCH_TIP := ["Left thumb: move · drag right: look · aim at a gold lock and hold STRIKE.","الإبهام الأيسر للحركة · اسحب يميناً للنظر · صوّب نحو قفل ذهبي واضغط مطولاً على اضرب."]
@@ -27,7 +32,9 @@ const FIELD_TIPS := [
  ["Keep moving and save enough charge for your shield.","استمر في الحركة واحتفظ بشحنة كافية للدرع."],
  ["Attack when the memory barrier is down.","هاجم حين ينخفض حاجز الذاكرة."],
  ["Vary your attack angle; Zero learns repeated strikes.","غيّر زاوية الهجوم؛ النسخة صفر تتعلم الضربات المتكررة."],
- ["Watch the Captain's attack tells, then choose the ark's fate.","انتبه لإشارات هجوم القبطان ثم قرر مصير السفينة."]
+ ["Watch the Captain's attack tells, then choose the ark's fate.","انتبه لإشارات هجوم القبطان ثم قرر مصير السفينة."],
+ ["Tune with Pulse, Magnet or Shield. Aim Echo Thread to weave; activate.","اضبط الجهاز بالنبضة أو المغناطيس أو الدرع. صوّب خيط الصدى ثم فعّل."],
+ ["Avoid the verification wave. Strike during the exposed recovery.","تفادَ موجة التحقق. اضرب في فترة التعافي المكشوفة."]
 ]
 const UPGRADES := {
  "armor":{"title":"Titanium lattice","ar":"هيكل تيتانيوم","description":"+20 maximum integrity","desc_ar":"٢٠ نقطة إضافية للسلامة","cost":18,"limit":3},
@@ -56,6 +63,7 @@ var sensitivity := "normal"
 var volume := 100
 var haptics := true
 var ending := ""
+var afterlight_decision := ""
 var has_checkpoint := false
 var mode := "story"
 var elapsed := 0.0
@@ -66,6 +74,7 @@ func restart() -> void:
  scrap = 0
  upgrades.clear();echoes.clear()
  ending = ""
+ afterlight_decision = ""
  has_checkpoint = true
  mode = "story"
  elapsed = 0
@@ -74,7 +83,7 @@ func mission() -> Dictionary:
  return CHAPTERS[clampi(chapter, 0, CHAPTERS.size()-1)]
 
 func record(event:String, amount:int=1) -> bool:
- if mode != "story" or not ending.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
+ if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or not afterlight_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
   return false
  progress = mini(int(mission().goal),progress+amount)
  return true
@@ -86,11 +95,21 @@ func ready_to_advance() -> bool:
  return progress >= int(mission().goal)
 
 func advance() -> bool:
- if mode!="story" or not ready_to_advance() or chapter >= CHAPTERS.size()-1:
+ if mode!="story" or not ready_to_advance() or chapter==BASE_LAST_CHAPTER or chapter >= CHAPTERS.size()-1:
   return false
  chapter += 1
  progress = 0
  elapsed = 0
+ return true
+
+func begin_afterlight()->bool:
+ if mode!="story" or chapter!=BASE_LAST_CHAPTER or ending not in ["awaken","wait"] or not afterlight_decision.is_empty():return false
+ chapter=AFTERLIGHT_FIRST;progress=0;elapsed=0
+ return true
+
+func choose_archive(decision:String)->bool:
+ if mode!="story" or chapter!=AFTERLIGHT_LAST or not ready_to_advance() or not afterlight_decision.is_empty() or decision not in ["transmit","preserve"]:return false
+ afterlight_decision=decision
  return true
 
 func shop_items() -> Array:
@@ -128,7 +147,7 @@ func localized(record:Dictionary,en_key:String,ar_key:String) -> String:
  return String(record.get(ar_key,record.get(en_key,""))) if language=="ar" else String(record.get(en_key,""))
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"ending":ending,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"ending":ending,"afterlight_decision":afterlight_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -147,7 +166,13 @@ func _parse_file(path:String)->Variant:
  return json.data if code==OK else null
 
 func _valid_snapshot(data:Variant)->bool:
- return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION and data.has("upgrades") and data.upgrades is Dictionary and _integer(data.get("chapter",-1),-100,100,-1)>=0 and _integer(data.get("chapter",-1),-100,100,-1)<CHAPTERS.size()
+ if not (data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION and data.has("upgrades") and data.upgrades is Dictionary):return false
+ var idx:=_integer(data.get("chapter",-1),-100,100,-1)
+ if idx<0 or idx>=CHAPTERS.size():return false
+ if idx>=AFTERLIGHT_FIRST and data.get("ending","") not in ["awaken","wait"]:return false
+ var decision:Variant=data.get("afterlight_decision","")
+ if decision not in ["","transmit","preserve"]:return false
+ return decision=="" or idx==AFTERLIGHT_LAST
 
 func restore(data:Dictionary) -> bool:
  if not _valid_snapshot(data):return false
@@ -162,11 +187,12 @@ func restore(data:Dictionary) -> bool:
  camera_mode="tpp" if data.get("camera","fpp")=="tpp" else "fpp"
  _restore_runtime_preferences(data)
  ending=str(data.get("ending","")) if data.get("ending","") in ["awaken","wait"] else ""
+ afterlight_decision=str(data.get("afterlight_decision",""))
  has_checkpoint=bool(data.get("has_checkpoint",false)) if data.get("has_checkpoint",false) is bool else false
  echoes.clear();var read_echoes:Variant=data.get("echoes",{})
  if read_echoes is Dictionary:
   for key in read_echoes:
-   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal"] and read_echoes[key]==true:echoes[str(key)]=true
+   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal"] and read_echoes[key]==true:echoes[str(key)]=true
  progress=0; elapsed=0; mode="story"
  return true
 

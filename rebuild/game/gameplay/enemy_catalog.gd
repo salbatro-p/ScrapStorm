@@ -95,6 +95,17 @@ const ACTORS: Dictionary = {
 			{"style":"shock","reach":5.4,"radius":4.8,"windup":1.51,"recover":1.70,"damage":25.0,"speed":0.0},
 			{"style":"charge","reach":10.0,"radius":2.12,"windup":1.35,"recover":1.62,"damage":24.0,"speed":9.25,"active":0.65}
 		]
+	},
+	"cartographer": {
+		"name":"The Cartographer","health":680.0,"scrap":165,"speed":2.35,
+		"radius":1.28,"height":3.75,"range":42.0,"preferred":8.3,
+		"turn":4.5,"cooldown":1.8,"boss":true,
+		"tone":Color("#d5c9ab"),"telegraph":Color("#e8aaf8"),
+		"attacks":[
+			{"style":"ringwave","reach":15.2,"radius":0.48,"windup":1.52,"recover":1.68,"damage":23.0,"speed":0.0,"active":1.75},
+			{"style":"pulse","reach":18.0,"radius":1.65,"windup":1.40,"recover":1.68,"damage":21.0,"speed":0.0},
+			{"style":"shock","reach":4.4,"radius":4.0,"windup":1.45,"recover":1.70,"damage":23.0,"speed":0.0}
+		]
 	}
 }
 

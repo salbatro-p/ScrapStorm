@@ -1,0 +1,8 @@
+# Meridian Vault v38 candidate — local verification
+This is a QA checkpoint, not a device-certified release. Main and the prior v33 physical-test candidate remain unchanged.
+
+- Arc IV adds chapters 15–16, one power (Prism Link), an eighth physical sector, an original Cartographer boss, ward and ringwave. Only one of 27 optical states solves the route; the same ray system powers a temporary ward opening.
+- Native local final regression: 51/51 script executions, zero engine errors, including world 44/44, Prism 54/54, actual campaign 43/43, Cartographer 30/30, persistence 18/18, UI 14,065/14,065. Separate safe controls 5,900/5,900 and Meridian UI 5,576/5,576. The previous original 14-chapter expectation is archived, not silently removed.
+- Earlier actual new-game autonomous physics routes completed 16 chapters without teleport, health writes or currency grants: FPP 1879.20m, TPP alternate 1925.89m, Hard 1975.73m; four distinct choices saved. Human gameplay and native Android performance remain unverified.
+- Artistic iteration A→B added architecture and corrected washed-out prisms. B's additional geometry was rejected for cost; C replaced distant octagonal supports with rectangular struts and simplified ribs and shelves without changing collision. Actual same three views software-WebGL B–C–C–B: 20,591→19,023 mean rendered primitives, 63 draw calls unchanged, mean of per-view p95 145.324→136.605ms. These are *development renderer sample statistics*, not mobile FPS or proof of causation beyond the controlled local experiment. The native world gate retained 56 colliders and actual walk.
+- Failed tests and prior baseline are preserved in the evidence bundle. No original user save or main modified. No claim of AAA quality.

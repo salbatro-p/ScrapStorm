@@ -185,5 +185,22 @@
       "failed": [],
       "triangles": 14664
     }
+  },
+  "cartographer": {
+    "source_sha256": "dd0b4b00fdfe8eb50b6c7fc0dec8e9e46945a6828babb5062810814600c4d745",
+    "mobile_sha256": "ea632811d3dc381ac2fd65a0720d594cae1add82d904eaa12e78a23b926cc42d",
+    "source_bytes": 498916,
+    "mobile_bytes": 461428,
+    "triangles": 9620,
+    "vertices": 8522,
+    "source_surfaces": 31,
+    "mobile_surfaces": 19,
+    "animation_channels": 47,
+    "validation": {
+      "checks": 244,
+      "passed": 244,
+      "failed": [],
+      "triangles": 9620
+    }
   }
 }

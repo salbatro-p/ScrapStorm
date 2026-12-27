@@ -1,13 +1,15 @@
 extends RefCounted
 ## Data-driven progression. Old Java saves are never read or overwritten.
 const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
-const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor"]
-const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي"]
+const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor","Meridian Vault"]
+const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي","خزانة الزوال"]
 const BASE_LAST_CHAPTER := 9
 const AFTERLIGHT_FIRST := 10
 const AFTERLIGHT_LAST := 11
 const HARBOR_FIRST:=12
 const HARBOR_LAST:=13
+const MERIDIAN_FIRST:=14
+const MERIDIAN_LAST:=15
 const CHAPTERS := [
  {"title":"Signal 12","ar":"الإشارة ١٢","sector":0,"task":"demolish","goal":3,"body":"You awaken alone in Asterion's salvage district. Your serial number reads 12; the previous eleven records have been erased. An unauthorized signal points to three roof-lock pylons. Break the seal and discover what the dome hides.","body_ar":"تستيقظ وحيداً في حي الخردة بأستيريون. رقمك التسلسلي ١٢، والسجلات الإحدى عشرة السابقة ممسوحة. تقودك إشارة مجهولة إلى ثلاث دعامات لقفل السقف. اكسر الختم واكتشف ما تخفيه القبة.","objective":"Break the three marked roof locks","objective_ar":"حطّم أقفال السقف الثلاثة المحددة"},
  {"title":"Unscheduled Dawn","ar":"فجر خارج الجدول","sector":0,"task":"relay","relay_mode":"sequence","goal":3,"body":"The roof opens onto a manufactured sky. The custodians activate an emergency reset. Restore the three sky relays before they erase the evidence.","body_ar":"ينفتح السقف على سماء مصطنعة. يفعّل الحراس إعادة ضبط طارئة. أعد تشغيل مرحلات السماء الثلاثة قبل محو الأدلة.","objective":"Restore the sky relays in order","objective_ar":"أعد تشغيل مرحلات السماء بالترتيب"},
@@ -22,7 +24,9 @@ const CHAPTERS := [
  {"title":"The Three Signatures","ar":"البصمات الثلاث","sector":5,"task":"relay","relay_mode":"resonance","goal":3,"body":"Asterion receives a reply from the valley beneath its hull. Three ancient instruments record the consequences of a choice, not its words. Tune the instruments, then weave their witness records with your new Echo Thread.","body_ar":"تتلقى أستيريون رداً من الوادي أسفل هيكلها. تسجل ثلاث آلات قديمة نتائج القرار لا كلماته. اضبط الآلات ثم انسج سجلاتها بقدرتك الجديدة، خيط الصدى.","objective":"Recover three distinct witness signatures","objective_ar":"استعد بصمات الشهود الثلاث المختلفة"},
  {"title":"The First Witness","ar":"الشاهد الأول","sector":5,"task":"boss","goal":1,"boss":"witness","body":"The records prove a physical imprint older than the ark's launch. At the sanctuary, a guardian tests whether Saqr can distinguish protection from obedience. Survive its verification and choose how much truth to release.","body_ar":"تثبت السجلات وجود أثر مادي أقدم من إطلاق السفينة. في المزار يختبر حارس قدرة صقر على التمييز بين الحماية والطاعة. اجتز اختباره وقرر مقدار الحقيقة التي ستكشفها.","objective":"Defeat the Witness, then decide","objective_ar":"اهزم الشاهد ثم اتخذ القرار"},
  {"title":"The Broken Harbor","ar":"المرفأ المكسور","sector":6,"task":"forge","goal":2,"body":"Beyond the basin lies a harbor whose gates recognize Saqr as an engineering credential. Two flooded channels divide the abandoned terraces. Use Lattice Forge at the illuminated sockets, cross the rebuilt spans and verify the old ledger.","body_ar":"وراء الحوض مرفأ تتعرف بواباته على صقر كتصريح هندسي. تقسم قناتان مغمورتان المصاطب المهجورة. استعمل نسج الشبكة عند المقابس المضيئة، واعبر الجسرين المستعادين وتحقق من السجل.","objective":"Forge and verify two real crossings","objective_ar":"أعد بناء معبرين وتحقق منهما"},
- {"title":"A Debt in the Flood","ar":"دين في الطوفان","sector":6,"task":"boss","goal":1,"boss":"tidewarden","body":"The maintenance authority calls the evacuated people an accounting error. The Tide Warden holds the final admission ledger. Watch the amber sweep warning; reconstruct physical cover at marked sockets. Recover the choice that stranded the harbor.","body_ar":"تسمّي سلطة الصيانة السكان الذين أُجلوا خطأ محاسبياً. يحتفظ حارس المد بالسجل النهائي. راقب إنذار المسح الكهرماني وانسج غطاءً مادياً عند المقابس المحددة. استعد القرار الذي ترك المرفأ عالقاً.","objective":"Defeat the Tide Warden and open the ledger","objective_ar":"اهزم حارس المد وافتح السجل"}
+ {"title":"A Debt in the Flood","ar":"دين في الطوفان","sector":6,"task":"boss","goal":1,"boss":"tidewarden","body":"The maintenance authority calls the evacuated people an accounting error. The Tide Warden holds the final admission ledger. Watch the amber sweep warning; reconstruct physical cover at marked sockets. Recover the choice that stranded the harbor.","body_ar":"تسمّي سلطة الصيانة السكان الذين أُجلوا خطأ محاسبياً. يحتفظ حارس المد بالسجل النهائي. راقب إنذار المسح الكهرماني وانسج غطاءً مادياً عند المقابس المحددة. استعد القرار الذي ترك المرفأ عالقاً.","objective":"Defeat the Tide Warden and open the ledger","objective_ar":"اهزم حارس المد وافتح السجل"},
+ {"title":"The Unanswered Meridian","ar":"خط الزوال بلا جواب","sector":7,"task":"prism","goal":1,"body":"The harbor ledger contains a map drawn before its own evacuation was proposed. Its archive misread a possible future as an order. Use your new Prism Link to turn three optical junctions, follow the continuous signal and reach the receiver.","body_ar":"يحوي سجل المرفأ خريطة رُسمت قبل اقتراح الإجلاء. قرأ الأرشيف مستقبلاً محتملاً كأنه أمر. استعمل قدرتك الجديدة رابط المنشور لتدوير ثلاث وصلات ضوئية، واتبع الإشارة المتصلة حتى المستقبل.","objective":"Complete the signal route and verify receiver","objective_ar":"أكمل مسار الإشارة وتحقق من المستقبل"},
+ {"title":"The Last Reply","ar":"الرد الأخير","sector":7,"task":"boss","goal":1,"boss":"cartographer","body":"The Cartographer maintained one authorised future by deleting alternatives. Its ward can be redirected temporarily with Prism Link. Survive the moving ringwaves, recover the draft maps and decide whether the next generation should see every route or keep one corridor beyond the archive.","body_ar":"حافظ رسام الخرائط على مستقبل مصرح به عبر حذف البدائل. يمكن إعادة توجيه حاجزه مؤقتاً برابط المنشور. تفادَ الحلقات المتحركة، واستعد خرائط المسودات، ثم قرر هل يرى الجيل التالي كل الطرق أم يبقى ممر خارج سلطة الأرشيف.","objective":"Defeat the Cartographer, then decide","objective_ar":"اهزم رسام الخرائط ثم اتخذ القرار"}
 ]
 ## Short actionable field tips separate the task from the narrative.
 const FIRST_TOUCH_TIP := ["Left thumb: move · drag right: look · aim at a gold lock and hold STRIKE.","الإبهام الأيسر للحركة · اسحب يميناً للنظر · صوّب نحو قفل ذهبي واضغط مطولاً على اضرب."]
@@ -41,7 +45,9 @@ const FIELD_TIPS := [
  ["Tune with Pulse, Magnet or Shield. Aim Echo Thread to weave; activate.","اضبط الجهاز بالنبضة أو المغناطيس أو الدرع. صوّب خيط الصدى ثم فعّل."],
  ["Avoid the verification wave. Strike during the exposed recovery.","تفادَ موجة التحقق. اضرب في فترة التعافي المكشوفة."],
  ["Aim Forge at a socket. Wait for the rail to open; cross and verify.","صوّب النسج نحو المقبس. انتظر فتح الحاجز ثم اعبر وتحقق."],
- ["Forge cover at marked sockets; avoid the amber sweep.","انسج غطاءً عند المقابس المحددة؛ تجنب المسح الكهرماني."]
+ ["Forge cover at marked sockets; avoid the amber sweep.","انسج غطاءً عند المقابس المحددة؛ تجنب المسح الكهرماني."],
+ ["Aim at a prism and use Prism Link to turn it. Follow the lit route.","صوّب نحو المنشور واستعمل رابط المنشور لتدويره. اتبع المسار المضيء."],
+ ["Redirect the ward prism. Move across the ringwave after it passes.","أعد توجيه منشور الحاجز. اعبر الحلقة بعد مرورها."]
 ]
 const UPGRADES := {
  "armor":{"title":"Titanium lattice","ar":"هيكل تيتانيوم","description":"+20 maximum integrity","desc_ar":"٢٠ نقطة إضافية للسلامة","cost":18,"limit":3},
@@ -75,6 +81,7 @@ var reticle_style:="standard"
 var ending := ""
 var afterlight_decision := ""
 var harbor_decision:=""
+var meridian_decision:=""
 var has_checkpoint := false
 var mode := "story"
 var elapsed := 0.0
@@ -87,6 +94,7 @@ func restart() -> void:
  ending = ""
  afterlight_decision = ""
  harbor_decision=""
+ meridian_decision=""
  has_checkpoint = true
  mode = "story"
  elapsed = 0
@@ -95,7 +103,7 @@ func mission() -> Dictionary:
  return CHAPTERS[clampi(chapter, 0, CHAPTERS.size()-1)]
 
 func record(event:String, amount:int=1) -> bool:
- if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or (chapter<=AFTERLIGHT_LAST and not afterlight_decision.is_empty()) or not harbor_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
+ if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or (chapter<=AFTERLIGHT_LAST and not afterlight_decision.is_empty()) or (chapter<=HARBOR_LAST and not harbor_decision.is_empty()) or not meridian_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
   return false
  progress = mini(int(mission().goal),progress+amount)
  return true
@@ -107,7 +115,7 @@ func ready_to_advance() -> bool:
  return progress >= int(mission().goal)
 
 func advance() -> bool:
- if mode!="story" or not ready_to_advance() or chapter in [BASE_LAST_CHAPTER,AFTERLIGHT_LAST] or chapter >= CHAPTERS.size()-1:
+ if mode!="story" or not ready_to_advance() or chapter in [BASE_LAST_CHAPTER,AFTERLIGHT_LAST,HARBOR_LAST] or chapter >= CHAPTERS.size()-1:
   return false
  chapter += 1
  progress = 0
@@ -132,6 +140,16 @@ func begin_harbor()->bool:
 func choose_harbor(decision:String)->bool:
  if mode!="story" or chapter!=HARBOR_LAST or not ready_to_advance() or not harbor_decision.is_empty() or decision not in ["blueprints","reserve"]:return false
  harbor_decision=decision
+ return true
+
+func begin_meridian()->bool:
+ if mode!="story" or chapter!=HARBOR_LAST or harbor_decision not in ["blueprints","reserve"] or not meridian_decision.is_empty():return false
+ chapter=MERIDIAN_FIRST;progress=0;elapsed=0
+ return true
+
+func choose_meridian(decision:String)->bool:
+ if mode!="story" or chapter!=MERIDIAN_LAST or not ready_to_advance() or not meridian_decision.is_empty() or decision not in ["broadcast","shelter"]:return false
+ meridian_decision=decision
  return true
 
 func shop_items() -> Array:
@@ -198,10 +216,14 @@ func archive_entries(echo_catalog:Array)->Array:
   rows.append({"category":"relic","title":"نسج الشبكة" if language=="ar" else "LATTICE FORGE","body":"صوّب نحو مقبس بناء. يتشكل الجسر أو الساتر مادياً بعد التأكد من خلو الموقع." if language=="ar" else "Aim at an authored socket. Reconstruct a real bridge or protective cover after a clearance check. Base cost: 22 charge.","subtitle":"المرفأ المطوي" if language=="ar" else "FOLDED HARBOR"})
  if not harbor_decision.is_empty():
   rows.append({"category":"decision","title":"اختيار المد" if language=="ar" else "THE TIDE DECISION","body":("مصفوفة المخطط: تخفيض تكلفة النسج بأربع شحنات." if harbor_decision=="blueprints" else "درع المد: زيادة السلامة القصوى ١٥ نقطة.") if language=="ar" else ("Blueprint Matrix: Forge costs four fewer charge." if harbor_decision=="blueprints" else "Tide Armor: +15 maximum integrity."),"subtitle":"القوس الثالث" if language=="ar" else "ARC III"})
+ if chapter>=MERIDIAN_FIRST:
+  rows.append({"category":"relic","title":"رابط المنشور" if language=="ar" else "PRISM LINK","body":"صوّب نحو وصلة ضوئية واستعمل القدرة لتدويرها بين ثلاثة مخارج. لا يتصل المسار المحجوب. التكلفة ٩ شحنات." if language=="ar" else "Aim at an optical station to turn its three ports. A blocked link cannot energize its destination. Base cost: 9 charge.","subtitle":"خزانة الزوال" if language=="ar" else "MERIDIAN VAULT"})
+ if not meridian_decision.is_empty():
+  rows.append({"category":"decision","title":"اختيار الزوال" if language=="ar" else "THE MERIDIAN DECISION","body":("عدسة الأفق: تخفيض تكلفة رابط المنشور إلى ٥." if meridian_decision=="broadcast" else "الحماية المتأخرة: تمديد حماية ما بعد الإصابة إلى ٠٫٥ ثانية.") if language=="ar" else ("Horizon Lens: Prism Link costs 5 charge." if meridian_decision=="broadcast" else "Quiet Corridor: 0.50s post-hit grace."),"subtitle":"القوس الرابع" if language=="ar" else "ARC IV"})
  return rows
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -230,7 +252,11 @@ func _valid_snapshot(data:Variant)->bool:
  if idx>=HARBOR_FIRST and decision not in ["transmit","preserve"]:return false
  var harbor:Variant=data.get("harbor_decision","")
  if harbor not in ["","blueprints","reserve"]:return false
- return harbor=="" or idx==HARBOR_LAST
+ if harbor!="" and idx<HARBOR_LAST:return false
+ if idx>=MERIDIAN_FIRST and harbor not in ["blueprints","reserve"]:return false
+ var meridian:Variant=data.get("meridian_decision","")
+ if meridian not in ["","broadcast","shelter"]:return false
+ return meridian=="" or idx==MERIDIAN_LAST
 
 func restore(data:Dictionary) -> bool:
  if not _valid_snapshot(data):return false
@@ -247,11 +273,12 @@ func restore(data:Dictionary) -> bool:
  ending=str(data.get("ending","")) if data.get("ending","") in ["awaken","wait"] else ""
  afterlight_decision=str(data.get("afterlight_decision",""))
  harbor_decision=str(data.get("harbor_decision",""))
+ meridian_decision=str(data.get("meridian_decision",""))
  has_checkpoint=bool(data.get("has_checkpoint",false)) if data.get("has_checkpoint",false) is bool else false
  echoes.clear();var read_echoes:Variant=data.get("echoes",{})
  if read_echoes is Dictionary:
   for key in read_echoes:
-   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal","6:signal"] and read_echoes[key]==true:echoes[str(key)]=true
+   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal","6:signal","7:signal"] and read_echoes[key]==true:echoes[str(key)]=true
  field_records.clear()
  var raw_records:Variant=data.get("field_records",{})
  if raw_records is Dictionary:
@@ -264,6 +291,10 @@ func restore(data:Dictionary) -> bool:
 ## is copied to a separately staged backup before either stable file changes.
 ## No interrupted or invalid primary is ever promoted to the recovery backup.
 func _save_verified(path:String,payload:Dictionary,validator:Callable)->bool:
+ # A directory at any staged file name is a real filesystem collision.
+ # Reject before opening or copying, leaving the last two good records intact.
+ for candidate in [path,path+".pending",path+".previous",path+".previous.pending"]:
+  if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(candidate)):return false
  var tmp:=path+".pending"
  var serialized:=JSON.stringify(payload)
  var f:=FileAccess.open(tmp,FileAccess.WRITE)

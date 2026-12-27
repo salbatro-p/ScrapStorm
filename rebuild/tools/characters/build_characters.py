@@ -897,6 +897,30 @@ def hooks(typ):
                         if key.startswith("Leg."):r[1]=side*.18*open_wave
                         if key=="Torso":r[0]=-.1*open_wave;l[2]=.12*open_wave
                     elif clip=="Death" and key=="Torso":l[2]=-.34*t*t
+                elif typ=="cartographer":
+                    wave=sin(2*pi*t);unfold=sin(pi*t)**1.35
+                    legphase=0 if key.endswith(".R") else 2*pi/3 if key.endswith(".L") else 4*pi/3
+                    if clip=="Idle":
+                        if key=="Head":r=[.018*wave,.065*wave,.035*sin(4*pi*t)]
+                        if is_arm:r=[.018*wave,side*.025*wave,0]
+                    elif clip=="Walk":
+                        if is_leg:
+                            stride=sin(2*pi*t+legphase)-sin(legphase)
+                            r[0]=.16*stride if key.startswith("Leg.") else .12*max(0,stride)
+                            if key.startswith("Foot."):r[0]=-.08*stride
+                        if key=="Torso":r=[.035*sin(2*pi*t),0,.025*wave]
+                        if key=="Head":r=[-.035*wave,0,-.025*wave]
+                        if is_arm:r=[.065*wave,side*.06*wave,0]
+                    elif clip=="Attack":
+                        if key=="Head":r=[-.12*unfold,.13*unfold,.12*unfold]
+                        if key.startswith("Arm."):r=[-.12*unfold,side*.48*unfold,side*.20*unfold]
+                        if key.startswith("Forearm."):r=[-.22*unfold,side*.30*unfold,0]
+                        if key=="Torso":r=[.05*unfold,0,0];l[2]=.06*unfold
+                    elif clip=="Death":
+                        q=t*t
+                        if key=="Torso":l[2]=-.30*q;r[0]=.16*q
+                        if is_leg:r[0]=.18*q
+                        if key.startswith("Arm."):r=[.15*q,side*.24*q,0]
                 elif typ=="human":
                     if clip=="Idle":
                         if key=="Head":r[0]=.025*sin(t*2*pi);r[1]=.05*sin(t*2*pi)

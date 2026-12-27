@@ -83,7 +83,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -740,6 +740,10 @@ func _rebuild() -> void:
 			_build_harbor_choice()
 		"harbor_review":
 			_build_harbor_review()
+		"meridian_choice":
+			_build_meridian_choice()
+		"meridian_review":
+			_build_meridian_review()
 		"challenge":
 			_build_challenge()
 		"new_confirm":
@@ -842,6 +846,12 @@ func show_harbor_choice(body:String)->void:
 
 func show_harbor_review(body:String)->void:
 	_ending_body=body;screen="harbor_review";_rebuild()
+
+func show_meridian_choice(body:String)->void:
+	_ending_body=body;screen="meridian_choice";_rebuild()
+
+func show_meridian_review(body:String)->void:
+	_ending_body=body;screen="meridian_review";_rebuild()
 
 func show_archive_choice(body:String) -> void:
 	_ending_body=body
@@ -1357,10 +1367,35 @@ func _build_harbor_review()->void:
 	var width:=_virtual.x-116.0
 	_panel(_r(58,265,width,207),Color(0.04,0.08,0.10,0.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var each:=(width-42)/4.0
+	var y:=_virtual.y-168
+	_button(_r(58,y,each,94),tr_ui("FOLLOW SIGNAL","اتبع الإشارة"),"meridian_begin",null,"arrow",AMBER,true,true,true,21)
+	_button(_r(58+each+14,y,each,94),tr_ui("RETURN TO HARBOR","العودة للمرفأ"),"harbor_explore",null,"interact",TEAL,false,true,true,19)
+	_button(_r(58+2*(each+14),y,each,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",TEAL,false,true,true,19)
+	_button(_r(58+3*(each+14),y,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,19)
+
+func _build_meridian_choice()->void:
+	_overlay_header(tr_ui("THE UNREVIEWED MAP","الخريطة غير المراجعة"),tr_ui("A choice beyond the archive.","اختيار يتجاوز الأرشيف."),"16")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,171),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,135),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*.5
+	for i in range(2):
+		var x:=58.0+i*(half+30.0);var tone:=AMBER if i==0 else TEAL
+		_panel(_r(x,444,half,230),Color(.07,.13,.16,.94),tone)
+		_label(_r(x+20,452,half-40,62),tr_ui("PUBLISH THE MAPS","انشر الخرائط") if i==0 else tr_ui("KEEP ONE CORRIDOR","احتفظ بممر"),27,tone,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(x+20,520,half-40,44),tr_ui("Prism Link costs 5 charge.","تكلفة رابط المنشور ٥ شحنات.") if i==0 else tr_ui("0.50s post-hit grace.","حماية نصف ثانية بعد الإصابة."),19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+		_button(_r(x+24,576,half-48,86),tr_ui("CHOOSE","اختر"),"meridian_decision","broadcast" if i==0 else "shelter","choice",tone,i==0,true,true,24)
+
+func _build_meridian_review()->void:
+	_overlay_header(tr_ui("MERIDIAN · COMPLETE","خزانة الزوال · مكتملة"),tr_ui("The future is a question again.","المستقبل سؤال من جديد."),"16")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
 	var each:=(width-36)/3.0
-	_button(_r(58,_virtual.y-168,each,94),tr_ui("RETURN TO HARBOR","العودة للمرفأ"),"harbor_explore",null,"interact",AMBER,true,true,true,22)
-	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",TEAL,false,true,true,22)
-	_button(_r(58+2*(each+18),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,22)
+	_button(_r(58,_virtual.y-168,each,94),tr_ui("RETURN TO MERIDIAN","العودة للزوال"),"meridian_explore",null,"interact",AMBER,true,true,true,21)
+	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO HARBOR","العودة للمرفأ"),"harbor_explore",null,"interact",TEAL,false,true,true,21)
+	_button(_r(58+2*(each+18),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,21)
 
 func _build_archive_choice() -> void:
 	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")
@@ -1468,7 +1503,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 	b.add_child(dial)
 	var ring_size := minf(b.size.x - 14.0, b.size.y - 45.0)
 	_place(dial, _r((b.size.x - ring_size) * 0.5, 5, ring_size, ring_size))
-	var icon_s := 25.0 if small else 34.0
+	var icon_s := 33.0 if small and touch_enabled and b.size.x>=108 else (25.0 if small else 34.0)
 	var icon := _texture(_r((b.size.x - icon_s) * 0.5, 16.0 if small else 18.0, icon_s, icon_s), _icon(icon_name), INK if primary else accent, b)
 	var caption_size := 14 if language == "ar" and small else 16 if language == "ar" else 15 if small else 18
 	var caption_h := 19.0 if small else 22.0
@@ -1479,7 +1514,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor", "thread", "forge"]:
+	if name in ["slow", "meteor", "thread", "forge", "prism"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -1568,10 +1603,11 @@ func _build_game() -> void:
 	_hud["target_name"] = _label(_r(10, 4, 199, 29), "", 17, BRIGHT, true, -1, target)
 	_hud["target_bar"] = _bar(_r(12, 39, 195, 8), AMBER, target)
 	target.hide()
-	var prompt := _button(_r(mid - 206, h - (178.0 if touch_enabled else 218.0), 412, 86), "", "interact", null, "", TEAL, false, true, true, 23, 10)
+	var prompt_height:=110.0 if touch_enabled else 86.0
+	var prompt := _button(_r(mid - 206, h - (200.0 if touch_enabled else 218.0), 412, prompt_height), "", "interact", null, "", TEAL, false, true, true, 23, 10)
 	_hud["prompt_button"] = prompt
-	_hud["prompt_icon"] = _texture(_r(20, 22, 35, 35), _icon("interact"), TEAL, prompt)
-	_hud["prompt_label"] = _label(_r(63, 7, 339, 72), "", 22, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, prompt, true)
+	_hud["prompt_icon"] = _texture(_r(20,(prompt_height-35.0)*.5,35,35), _icon("interact"), TEAL, prompt)
+	_hud["prompt_label"] = _label(_r(63, 7, 339, prompt_height-14), "", 22, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, prompt, true)
 	prompt.hide()
 	var toast := _panel(_r(mid - 225, h - (78.0 if touch_enabled else 288.0), 450, 54), Color(0.034, 0.087, 0.10, 0.89), Color(0.45, 0.73, 0.66, 0.55))
 	_hud["status_panel"] = toast
@@ -1586,21 +1622,32 @@ func _build_game() -> void:
 		move.set_move(_touch_move)
 		_hud["move_guide"] = move
 		_label(_r(34, h - 41, 172, 29), tr_ui("MOVE", "تحرك"), 14, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER)
-		_ability(_r(226, h - 130, 88, 94), "sprint", tr_ui("DASH", "اندفاع"), "sprint", TEAL, false, true)
+		# The visible card is the hit target. 110 virtual units retain at least
+		# 135 physical px on the measured A13 safe-area configurations.
+		# Utilities have one stable vertical stack; sector-specific powers do
+		# not duplicate each other or steal the joystick.
+		var uy:=h-130.0
+		_ability(_r(215,uy,110,110),"sprint",tr_ui("DASH","اندفاع"),"sprint",TEAL,false,true)
 		if _is_unlocked("lamp"):
-			_ability(_r(226, h - 234, 88, 94), "lamp", tr_ui("LAMP", "مصباح"), "lamp", TEAL, false, true)
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"lamp",tr_ui("LAMP","مصباح"),"lamp",TEAL,false,true)
 		if _is_unlocked("thread"):
-			_ability(_r(226,h-(338.0 if _is_unlocked("lamp") else 234.0),88,94),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
 		if _is_unlocked("forge"):
-			_ability(_r(226,h-338,88,94),"forge",tr_ui("FORGE","نسج"),"forge",Color("#9ce0b1"),false,true)
-		_ability(_r(w - 135, h - 146, 110, 118), "attack", tr_ui("STRIKE", "اضرب"), "attack", AMBER, true)
-		_ability(_r(w - 239, h - 146, 93, 104), "magnet", tr_ui("MAGNET", "مغناطيس"), "magnet", TEAL)
-		_ability(_r(w - 135, h - 258, 93, 104), "pulse", tr_ui("PULSE", "نبضة"), "pulse", TEAL)
-		_ability(_r(w - 239, h - 258, 93, 104), "shield", tr_ui("SHIELD", "درع"), "shield", TEAL)
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"forge",tr_ui("FORGE","نسج"),"forge",Color("#9ce0b1"),false,true)
+		elif _is_unlocked("prism"):
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"prism",tr_ui("PRISM","منشور"),"prism",Color("#e2c7f7"),false,true)
+		_ability(_r(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
+		_ability(_r(w-262,h-134,110,110),"magnet",tr_ui("MAGNET","مغناطيس"),"magnet",TEAL)
+		_ability(_r(w-135,h-274,110,110),"pulse",tr_ui("PULSE","نبضة"),"pulse",TEAL)
+		_ability(_r(w-262,h-274,110,110),"shield",tr_ui("SHIELD","درع"),"shield",TEAL)
 		if _is_unlocked("slow"):
-			_ability(_r(w - 339, h - 214, 89, 96), "slow", tr_ui("SLOW", "إبطاء"), "slow", TEAL, false, true)
+			_ability(_r(w-384,h-274,110,110),"slow",tr_ui("SLOW","إبطاء"),"slow",TEAL,false,true)
 		if _is_unlocked("meteor"):
-			_ability(_r(w - 339, h - 108, 89, 89), "meteor", tr_ui("METEOR", "نيزك"), "meteor", AMBER, false, true)
+			_ability(_r(w-384,h-134,110,110),"meteor",tr_ui("METEOR","نيزك"),"meteor",AMBER,false,true)
 	else:
 		# Mouse/keyboard mode does not leave oversized touch controls on the screen.
 		var desktop_names := ["attack", "magnet", "pulse", "shield"]
@@ -1614,6 +1661,8 @@ func _build_game() -> void:
 			desktop_names.append("thread")
 		if _is_unlocked("forge"):
 			desktop_names.append("forge")
+		if _is_unlocked("prism"):
+			desktop_names.append("prism")
 		var start_x := w - 24.0 - desktop_names.size() * 84.0
 		for i: int in range(desktop_names.size()):
 			var id: String = desktop_names[i]
@@ -1623,6 +1672,7 @@ func _build_game() -> void:
 func _ability_name(id: String) -> String:
 	match id:
 		"forge": return tr_ui("FORGE","نسج")
+		"prism": return tr_ui("PRISM","منشور")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
 		"magnet": return tr_ui("MAGNET", "مغناطيس")

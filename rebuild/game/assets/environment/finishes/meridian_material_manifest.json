@@ -1,0 +1,26 @@
+{
+  "meridian_vault_albedo.png": {
+    "sha256": "22a4ceb6bc17480d0bf75748da600b579195277ff3ac023e29b2986362cf4a6e",
+    "pixels": [
+      512,
+      512
+    ],
+    "bytes": 163794
+  },
+  "meridian_vault_normal.png": {
+    "sha256": "2e17a36ccbab1b1d138e8a4f66617be6e7eee8c8ccf8bc2ab8019d5fcc953262",
+    "pixels": [
+      512,
+      512
+    ],
+    "bytes": 140784
+  },
+  "meridian_vault_rough.png": {
+    "sha256": "5a80e753a2b438342c3cf2baacafe488e93a7457aa9b7e2c714777a3a91e618a",
+    "pixels": [
+      512,
+      512
+    ],
+    "bytes": 66986
+  }
+}

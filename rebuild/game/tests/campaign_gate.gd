@@ -8,7 +8,7 @@ func check(x:bool,label:String)->void:
 func _initialize()->void:
  var c=Campaign.new()
  check(not c.has_checkpoint,"fresh state")
- check(Campaign.BASE_LAST_CHAPTER==9 and Campaign.CHAPTERS.size()==14,"ten original chapters plus Afterlight and Harbor")
+ check(Campaign.BASE_LAST_CHAPTER==9 and Campaign.AFTERLIGHT_FIRST==10 and Campaign.AFTERLIGHT_LAST==11 and Campaign.HARBOR_FIRST==12 and Campaign.HARBOR_LAST==13 and Campaign.MERIDIAN_FIRST==14 and Campaign.MERIDIAN_LAST==15 and Campaign.CHAPTERS.size()==16,"unchanged original ten plus three two-chapter arcs")
  c.restart()
  check(c.has_checkpoint,"new game available")
  check(not c.advance(),"cannot skip mission")
@@ -25,6 +25,18 @@ func _initialize()->void:
   if i<9:check(c.advance(),"advance")
   else:check(not c.advance(),"final requires explicit choice")
  check(c.chapter==9,"last chapter stable")
+ for choice in ["blueprints","reserve"]:
+  check(c.restore({"version":1,"chapter":13,"ending":"wait","afterlight_decision":"preserve","harbor_decision":choice,"upgrades":{"armor":2},"has_checkpoint":true}),"old Harbor save migrates")
+  check(c.begin_meridian() and c.chapter==14 and c.upgrades.armor==2,"real IV migration")
+  check(not c.advance() and not c.record("boss") and not c.choose_meridian("broadcast"),"wrong task and early choice rejected")
+  check(c.record("prism") and c.advance() and c.chapter==15,"Prism receiver required before boss")
+  check(not c.choose_meridian("broadcast") and not c.advance(),"boss must resolve before final choice")
+  check(c.record("boss") and not c.advance(),"Meridian has explicit ending")
+  var ending:="broadcast" if choice=="blueprints" else "shelter"
+  check(c.choose_meridian(ending) and not c.choose_meridian(ending),"fourth choice is unique")
+  check(c.ending=="wait" and c.afterlight_decision=="preserve" and c.harbor_decision==choice and c.meridian_decision==ending,"all choices remain independent")
+ check(not c.restore({"version":1,"chapter":14,"ending":"wait","afterlight_decision":"preserve","harbor_decision":"blueprints","meridian_decision":"broadcast","upgrades":{}}),"premature final decision save rejected")
+ check(not c.restore({"version":1,"chapter":15,"ending":"wait","afterlight_decision":"preserve","upgrades":{}}),"requires Harbor choice")
  c.restart();c.add_scrap(100)
  check(c.buy("armor") and c.upgrades.armor==1 and c.scrap==82,"purchase uses real cost")
  check(c.buy("armor") and c.upgrades.armor==2 and c.scrap==46,"escalating cost")

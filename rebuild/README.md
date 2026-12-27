@@ -51,3 +51,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 20.8 Mobile draw budget candidate
 [Measured mobile submission budget](docs/MOBILE-DRAW-BUDGET-V28.md), including the isolated reproducible renderer profiling fixture. Run mobile_draw_budget_gate.gd in addition to all prior runtime checks. Balanced/Quality retain their visual treatment. Physical-device gate remains independent.
+
+## 21.8 Meridian Vault QA checkpoint
+[Arc design](docs/MERIDIAN-ARC-DESIGN.md) · [local verification](docs/MERIDIAN-VERIFICATION-V38.md). Eight sectors, sixteen chapters, new Prism Link and Cartographer. Local-only acceptance; Android physical gate remains open.

@@ -29,6 +29,7 @@ var touch_move:=Vector2.ZERO
 var touch_sprint:=false
 var shield_left:=0.0
 var invincible_left:=0.0
+var post_hit_grace:=.30
 var yaw:=0.0
 var pitch:=-0.10
 var camera:Camera3D
@@ -229,7 +230,7 @@ func take_damage(amount:float,source:Vector3)->void:
  var actual:=maxf(amount,0.0)
  if shield_left>0: actual*=0.2
  if actual<=0:return
- health=maxf(health-actual,0.0);invincible_left=0.3
+ health=maxf(health-actual,0.0);invincible_left=post_hit_grace
  hurt.emit(actual)
  if source.is_finite() and Vector2(source.x-global_position.x,source.z-global_position.z).length_squared()>.01:
   hurt_direction.emit(source,shield_left>0.0)
@@ -248,7 +249,7 @@ func _play_gear(wanted:String)->void:
 func animate_attack(kind:String="arc")->void:
  attack_motion=0.18
  if animation: _play_clip(["Attack","attack","Hit"])
- if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse"}.get(kind,"Strike"))
+ if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet"}.get(kind,"Strike"))
 
 func _play_clip(names:Array)->bool:
  if not animation:return false

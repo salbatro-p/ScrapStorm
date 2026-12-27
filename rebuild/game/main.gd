@@ -3,6 +3,7 @@ const Campaign=preload("res://gameplay/campaign.gd")
 const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
 const FieldRecord=preload("res://gameplay/field_record.gd")
 const BasinTerrain=preload("res://world/afterlight_design.gd")
+const PrismLayout=preload("res://world/meridian_prism_layout.gd")
 const Player=preload("res://gameplay/player.gd")
 const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
@@ -10,9 +11,9 @@ const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
 const AdaptiveResolution=preload("res://gameplay/adaptive_resolution.gd")
 var adaptive_resolution:=AdaptiveResolution.new()
-const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1")}
-const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5}
-const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0}
+const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1"),"prism":Color("#e2c7f7")}
+const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5,"prism":.65}
+const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0,"prism":9.0}
 var campaign=Campaign.new()
 var live:Node3D
 var world
@@ -106,7 +107,9 @@ const RADIO:=[
  ["ZEZ","Three instruments. Three different fields. Do not force them.","زيز","ثلاث آلات. ثلاثة مجالات مختلفة. لا تجبرها.","The records do not agree on the order of events.","لا تتفق السجلات على ترتيب الأحداث."],
  ["WITNESS","I preserve evidence, not allegiance.","الشاهد","أحفظ الأدلة لا الولاء.","The shell drops after each verification wave.","تنخفض القشرة بعد كل موجة تحقق."],
  ["ZEZ","The harbor accepts your signature as a repair permit. We can rebuild, not destroy.","زيز","يقبل المرفأ بصمتك كتصريح للإصلاح. يمكننا البناء لا التدمير.","The ledger was migrated here from an earlier expedition.","نُقل السجل إلى هنا من بعثة سابقة."],
- ["TIDE AUTHORITY","Your credential is valid. Your claim to personhood is not in the ledger.","سلطة المد","تصريحك صالح. طلب الاعتراف بشخصك غير مسجل.","The gate is open. Read who was left behind.","البوابة مفتوحة. اقرأ أسماء من تُركوا."]
+ ["TIDE AUTHORITY","Your credential is valid. Your claim to personhood is not in the ledger.","سلطة المد","تصريحك صالح. طلب الاعتراف بشخصك غير مسجل.","The gate is open. Read who was left behind.","البوابة مفتوحة. اقرأ أسماء من تُركوا."],
+ ["ZEZ","The illuminated route is a question, not an order. Turn its prisms until the receiver answers.","زيز","المسار المضيء سؤال لا أمر. دوّر مناشيره حتى يجيب المستقبل.","A connected route. The timestamp is a proposal, not a memory.","مسار متصل. الطابع الزمني اقتراح لا ذكرى."],
+ ["CARTOGRAPHER","A future not entered in the archive is not a future.","رسام الخرائط","المستقبل غير المسجّل في الأرشيف ليس مستقبلاً.","A route can remain open without being authorised.","يمكن لمسار أن يبقى مفتوحاً بلا تصريح."]
  ]
 const RESONANCE := [
  {"power":"pulse","en":"OBSERVATORY · PULSE","ar":"المرصد · نبضة","hint":"Send Pulse near the observatory","hint_ar":"أرسل نبضة قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
@@ -120,7 +123,8 @@ const ECHOES:=[
  ["A voiceprint matches Saqr's own archived signal.","تطابق البصمة الصوتية إشارة صقر المؤرشفة."],
  ["The final navigation log identifies a blue planet.","يحدد سجل الملاحة الأخير كوكباً أزرق."],
  ["A fractured lens contains a twelve-part signature, dated before the ark's construction.","تحوي عدسة مكسورة بصمة من اثني عشر جزءاً مؤرخة قبل بناء السفينة."],
- ["A maintenance crew debited its own evacuation fuel to keep the tide gate powered.","خصم طاقم الصيانة وقود إجلائه لإبقاء بوابة المد قيد التشغيل."]
+ ["A maintenance crew debited its own evacuation fuel to keep the tide gate powered.","خصم طاقم الصيانة وقود إجلائه لإبقاء بوابة المد قيد التشغيل."],
+ ["The original Meridian forms label all alternate futures as unreviewed drafts.","تصنّف استمارات الزوال الأصلية جميع المستقبلات البديلة مسودات لم تُراجع."]
  ]
 
 
@@ -165,6 +169,7 @@ func _set_state(s:String)->void:
  state=s
  var is_active:=s=="play"
  if is_instance_valid(world) and is_instance_valid(world.forge_system):world.forge_system.set_physics_process(is_active)
+ if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_physics_process(is_active)
  if is_instance_valid(live):
   # A hostile hit can down the player from inside its own physics callback.
   # Godot removes collision bodies when process_mode becomes disabled; doing
@@ -223,10 +228,15 @@ func _load_sector(index:int,preview:bool=false)->void:
   push_error("Missing production world.");return
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode=="story" and campaign.chapter>=1 and not preview
- sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST)
+ sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST)
  var after_world:=Time.get_ticks_usec()
  if index==6 and is_instance_valid(world.forge_system):
   world.forge_system.built.connect(_forge_built);world.forge_system.rejected.connect(_forge_rejected)
+ if index==7 and is_instance_valid(world.prism_system):
+  world.prism_system.set_language(campaign.language)
+  world.prism_system.turned.connect(_prism_turned)
+  world.prism_system.route_changed.connect(_prism_route_changed)
+  world.prism_system.ward_changed.connect(_prism_ward_changed)
  if roof_breached and world.has_method("set_roof_open"):world.set_roof_open(true)
  fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
  player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
@@ -284,7 +294,7 @@ func _populate_mission(index:int)->void:
  if campaign.mode=="story":
   var echo_id:=str(index)+":signal"
   if not campaign.echoes.has(echo_id):
-   var pos:Vector3=positions[3]
+   var pos:Vector3=sector_data.get("echo_position",positions[3])
    var echo:=_waypoint(pos,"ARCHIVE ECHO","صدى الأرشيف",Color("#b8a0ff"));echo.set_meta("echo_id",echo_id);echo.set_meta("echo_sector",index);bonus_markers.append(echo)
   # Local, tangible discoveries remain optional; no additional main objectives.
   for spec:Dictionary in FieldRecords.available(index,campaign.chapter):
@@ -299,7 +309,7 @@ func _populate_mission(index:int)->void:
  if campaign.mode in ["challenge","terror"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
- if campaign.mode in ["free","afterlight_free","harbor_free"]:
+ if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free"]:
   if index==6:_prepare_forge_markers(false)
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy(["patrol","beast","erased"][i%3],enemy_positions[i])
   return
@@ -323,6 +333,10 @@ func _populate_mission(index:int)->void:
  elif m.task=="forge":
   _prepare_forge_markers(true)
   for i in range(3):_spawn_enemy(["patrol","erased","beast"][i],enemy_positions[i])
+ elif m.task=="prism":
+  var receiver:=_waypoint(positions[3],"RECEIVER · LINK REQUIRED","المستقبل · يتطلب رابطاً",Color("#e2c7f7"))
+  receiver.set_meta("prism_receiver",true);receiver.beam.hide();mission_markers.append(receiver)
+  for i in range(3):_spawn_enemy(["patrol","erased","beast"][i],enemy_positions[i])
  elif m.task=="kill":
   for i in range(int(m.goal)):_spawn_enemy("erased",enemy_positions[i%enemy_positions.size()])
  elif m.task=="survive":
@@ -335,6 +349,7 @@ func _populate_mission(index:int)->void:
   if active_boss:
    var marker:=_waypoint(boss_pos,"THE FIRST WITNESS" if m.boss=="witness" else "LOCK GUARDIAN","الشاهد الأول" if m.boss=="witness" else "حارس القفل",Color("#ffab50"))
    if m.boss=="tidewarden":_set_marker_caption(marker,"TIDE WARDEN","حارس المد")
+   if m.boss=="cartographer":_set_marker_caption(marker,"CARTOGRAPHER","رسام الخرائط")
    marker.set_meta("boss_marker",true);mission_markers.append(marker)
 
 ## Keep semantic caption pairs on the live marker rather than rebuilding the
@@ -350,6 +365,7 @@ func _waypoint(pos:Vector3,en:String,ar:String,color:Color)->Node3D:
  return marker
 
 func _refresh_live_language()->void:
+ if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_language(campaign.language)
  var markers:Array=mission_markers.duplicate()
  markers.append_array(bonus_markers)
  for utility in forge_markers.values():
@@ -505,6 +521,16 @@ func _interact()->void:
    _speak("HARBOR LOG","سجل المرفأ","Crossing verified. The material ledger records a postponed evacuation.","تم التحقق من المعبر. يسجل سجل المواد تأجيل الإجلاء.",5.5)
    fx.sound("relay",marker.global_position);_notice("Crossing verified · +8 scrap","تم التحقق من المعبر · +٨ خردة")
   return
+ if marker.has_meta("prism_receiver"):
+  if not is_instance_valid(world.prism_system) or not world.prism_system.solved:
+   _notice("The route is still disconnected","المسار لا يزال مقطوعاً");return
+  if world.prism_system.seal_route() and campaign.record("prism"):
+   marker.mark_done();campaign.add_scrap(12)
+   _speak("MERIDIAN ARCHIVE","أرشيف الزوال","The timestamp is a proposed future. No order was issued.","الطابع الزمني مستقبل مقترح. لم يصدر أمر.",7.0)
+   fx.ring(marker.global_position,2.5,COLORS.prism);fx.sound("relay",marker.global_position)
+   _notice("Signal verified · +12 scrap","تم التحقق من الإشارة · +١٢ خردة")
+   _qa_event("prism_verified",{"progress":campaign.progress})
+  return
  if marker.has_meta("field_record_id"):
   var spec:=FieldRecords.find(str(marker.get_meta("field_record_id")))
   if not spec.is_empty() and campaign.discover_field_record(spec.id):
@@ -553,6 +579,10 @@ func _on_mission_complete()->void:
 
 func _advance()->void:
  if not campaign.ready_to_advance() or state!="play":return
+ if campaign.chapter==Campaign.MERIDIAN_LAST:
+  end_pending=true;_set_state("meridian_ending")
+  if hud:hud.show_meridian_choice(local("The archive contains drafts, not commands. Publish the maps so future crews can choose their own routes, or leave a quiet corridor outside the old registry.","يحتوي الأرشيف على مسودات لا أوامر. انشر الخرائط ليختار القادمون مساراتهم، أو اترك ممراً هادئاً خارج السجل القديم."))
+  return
  if campaign.chapter==Campaign.HARBOR_LAST:
   end_pending=true;_set_state("harbor_ending")
   if hud:hud.show_harbor_choice(local("The ledger confirms the harbor deferred evacuation to power the tide gate. Share repair blueprints with Asterion, or reserve the material for the people still here.","يؤكد السجل تأجيل إجلاء المرفأ لإبقاء بوابة المد قيد التشغيل. شارك مخططات الإصلاح مع أستيريون أو احتفظ بالمواد لمن لا يزالون هنا."))
@@ -587,8 +617,8 @@ func _start_chapter(with_intro:bool=false)->void:
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  _qa_event("sector_first_render_return",{"duration_ms":Time.get_ticks_msec()-load_begin})
- if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST] and hud and hud.has_method("show_cinematic"):
-  _start_cinematic("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else "harbor_arrival"))
+ if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST,Campaign.MERIDIAN_FIRST] and hud and hud.has_method("show_cinematic"):
+  _start_cinematic("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else ("harbor_arrival" if campaign.chapter==Campaign.HARBOR_FIRST else "meridian_arrival")))
   return
  _show_briefing()
 
@@ -600,7 +630,7 @@ func _show_briefing()->void:
   hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"),local(tip[0],tip[1]))
 
 func _start_challenge(mode_:String)->void:
- if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()) or (mode_=="harbor_free" and campaign.harbor_decision.is_empty()):return
+ if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()) or (mode_=="harbor_free" and campaign.harbor_decision.is_empty()) or (mode_=="meridian_free" and campaign.meridian_decision.is_empty()):return
  _set_state("loading")
  if hud:hud.show_loading()
  if DisplayServer.get_name()!="headless":
@@ -609,7 +639,7 @@ func _start_challenge(mode_:String)->void:
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
  challenge_duration=90.0 if mode_=="terror" else 75.0
- _load_sector(6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1))))
+ _load_sector(7 if mode_=="meridian_free" else (6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1)))))
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
@@ -633,7 +663,10 @@ func _action(name:String,value:Variant=null)->void:
   "continue":
    if campaign.has_checkpoint:
     campaign.load_at();campaign.load_settings()
-    if campaign.ending.is_empty() or (campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.afterlight_decision.is_empty()) or (campaign.chapter>=Campaign.HARBOR_FIRST and campaign.harbor_decision.is_empty()):_start_chapter()
+    if campaign.chapter>=Campaign.MERIDIAN_FIRST:
+     if campaign.meridian_decision.is_empty():_start_chapter()
+     else:_show_meridian_outcome()
+    elif campaign.ending.is_empty() or (campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.afterlight_decision.is_empty()) or (campaign.chapter>=Campaign.HARBOR_FIRST and campaign.harbor_decision.is_empty()):_start_chapter()
     elif campaign.afterlight_decision.is_empty():_show_afterlight_offer()
     elif campaign.harbor_decision.is_empty():_show_archive_outcome()
     else:_show_harbor_outcome()
@@ -719,6 +752,13 @@ func _action(name:String,value:Variant=null)->void:
    if state=="ending_done" and campaign.begin_harbor():campaign.save_at();_start_chapter(true)
   "harbor_explore":
    if state=="ending_done" and not campaign.harbor_decision.is_empty():_start_challenge("harbor_free")
+  "meridian_begin":
+   if state=="ending_done" and campaign.begin_meridian():campaign.save_at();_start_chapter(true)
+  "meridian_explore":
+   if state=="ending_done" and not campaign.meridian_decision.is_empty():_start_challenge("meridian_free")
+  "meridian_decision":
+   if state=="meridian_ending" and end_pending and campaign.choose_meridian(str(value)):
+    campaign.save_at();end_pending=false;_show_meridian_outcome()
   "harbor_decision":
    if state=="harbor_ending" and end_pending and campaign.choose_harbor(str(value)):
     campaign.save_at();end_pending=false;_show_harbor_outcome()
@@ -736,7 +776,7 @@ func _action(name:String,value:Variant=null)->void:
    if state=="play":
     attack_hold=bool(value)
     if attack_hold:_ability("arc")
-  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge":
+  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge","prism":
    if state=="play":_ability("arc" if name=="attack" else name)
   "interact":
    if state=="play":_interact()
@@ -766,12 +806,19 @@ func _show_harbor_outcome()->void:
  _set_state("ending_done")
  if hud:
   var body:=local("The ark receives a repair method rather than another order. Reward: Blueprint Matrix · Forge charge cost reduced by 4.","تتلقى السفينة طريقة إصلاح لا أمراً آخر. المكافأة: مصفوفة المخطط · تخفيض تكلفة النسج ٤ شحنات.") if campaign.harbor_decision=="blueprints" else local("The harbor reserves its materials for a new evacuation. Reward: Tide Armor · +15 maximum integrity.","يحتفظ المرفأ بمواده لإجلاء جديد. المكافأة: درع المد · زيادة السلامة القصوى ١٥ نقطة.")
-  hud.show_harbor_review(body)
+  hud.show_harbor_review(body+local(" A new signal points to the Meridian archive."," تحمل إشارة جديدة إحداثيات أرشيف الزوال."))
+
+func _show_meridian_outcome()->void:
+ _set_state("ending_done")
+ if hud:
+  var body:=local("The drafts are no longer commands. Horizon Lens: Prism Link costs 5 charge.","لم تعد المسودات أوامر. عدسة الأفق: تكلفة رابط المنشور ٥ شحنات.") if campaign.meridian_decision=="broadcast" else local("One corridor remains outside the registry. Quiet Corridor: 0.50s of post-hit grace.","يبقى ممر خارج السجل. الممر الهادئ: حماية نصف ثانية بعد الإصابة.")
+  hud.show_meridian_review(body)
 
 func _apply_player_stats(fill:bool)->void:
  if not is_instance_valid(player):return
  var previous_health:float=player.health
  player.restore_stats(int(campaign.upgrades.get("armor",0)),fill,int(campaign.upgrades.get("battery",0)))
+ player.post_hit_grace=.50 if campaign.meridian_decision=="shelter" else .30
  if campaign.afterlight_decision=="transmit":player.energy_recovery*=1.10
  if campaign.harbor_decision=="reserve":
   player.max_health+=15.0
@@ -876,6 +923,7 @@ func _ability(kind:String)->void:
  if not is_instance_valid(player) or not BASE_CD.has(kind) or float(cooldowns.get(kind,0))>0.01:return
  if kind=="thread":_start_thread();return
  if kind=="forge":_start_forge();return
+ if kind=="prism":_start_prism();return
  if kind=="arc" and is_instance_valid(held_debris):
   _launch_scrap();return
  if kind=="slow" and int(campaign.upgrades.get("chronometer",0))==0:
@@ -949,6 +997,48 @@ func _try_resonance(kind:String,center:Vector3)->void:
   _notice("Instrument tuned · Aim Echo Thread","تم ضبط الجهاز · صوّب خيط الصدى")
   _qa_event("instrument_tuned",{"power":kind,"index":int(marker.get_meta("relay_index"))})
   return
+
+func _prism_unlocked()->bool:
+ return campaign.chapter>=Campaign.MERIDIAN_FIRST and campaign.harbor_decision in ["blueprints","reserve"] and is_instance_valid(world) and is_instance_valid(world.prism_system)
+
+func _start_prism()->void:
+ if not _prism_unlocked():
+  _notice("Prism Link requires a Meridian junction","يتطلب رابط المنشور وصلة في الزوال");return
+ var origin:Vector3=player.camera.global_position;var direction:Vector3=-player.camera.global_basis.z
+ var selected:Node3D=null;var score:=-1.0
+ for id in world.prism_system.stations:
+  if not world.prism_system.can_turn(str(id)):continue
+  var node:Node3D=world.prism_system.station(str(id))
+  var at:Vector3=node.global_position
+  var dot:=origin.direction_to(at).dot(direction)
+  if player.global_position.distance_to(at)>10.0 or dot<.975 or dot<=score:continue
+  if not _target_visible(node,origin,at) or not _target_visible(node,player.global_position+Vector3.UP*1.28,at):continue
+  selected=node;score=dot
+ if selected==null:_notice("Aim at an available prism","صوّب نحو منشور متاح");return
+ var price:float=5.0 if campaign.meridian_decision=="broadcast" else float(COST.prism)
+ if player.energy+.001<price:_notice("Recharge your spark","أعد شحن شرارتك");return
+ var id:=str(selected.get_meta("prism_id"))
+ if world.prism_system.request_turn(id)!="started":return
+ player.pay_energy(price);cooldowns.prism=BASE_CD.prism;player.animate_attack("prism")
+ fx.beam(player.global_position+Vector3.UP*1.28,selected.global_position,.10,COLORS.prism,.42)
+ fx.sound("prism",selected.global_position)
+ _notice("Prism turning","يدور المنشور",1.0)
+ _qa_event("ability",{"kind":"prism","station":id,"energy":player.energy})
+
+func _prism_turned(id:String,orientation:int)->void:
+ _qa_event("prism_turned",{"station":id,"orientation":orientation})
+
+func _prism_route_changed(solved:bool,_powered:int)->void:
+ for marker:Node3D in mission_markers:
+  if is_instance_valid(marker) and not marker.completed and marker.has_meta("prism_receiver"):
+   _set_marker_caption(marker,"RECEIVER · VERIFY" if solved else "RECEIVER · LINK REQUIRED","المستقبل · تحقق" if solved else "المستقبل · يتطلب رابطاً")
+ _qa_event("prism_route",{"solved":solved})
+
+func _prism_ward_changed(open:bool)->void:
+ if is_instance_valid(active_boss) and active_boss.has_method("set_prism_exposed"):
+  active_boss.set_prism_exposed(open)
+  _notice("Ward redirected · Strike now","أعيد توجيه الحاجز · اضرب الآن",2.0) if open else _notice("Ward restored","استُعيد الحاجز",1.0)
+ _qa_event("prism_ward",{"open":open})
 
 func _forge_unlocked()->bool:
  return campaign.chapter>=Campaign.HARBOR_FIRST and campaign.afterlight_decision in ["transmit","preserve"] and is_instance_valid(world) and is_instance_valid(world.forge_system)
@@ -1242,6 +1332,7 @@ func _refresh_hud()->void:
   if interaction==exit_marker:prompt=local("Enter extraction","ادخل بوابة العبور")
   elif interaction==nora:prompt=local("Talk with Nora","تحدث مع نورا")
   elif interaction.has_meta("forge_id"):prompt=local("Verify crossing","تحقق من المعبر") if bool(interaction.get_meta("forge_survey",false)) else local("Aim and use Lattice Forge","صوّب واستعمل نسج الشبكة")
+  elif interaction.has_meta("prism_receiver"):prompt=local("Verify receiver","تحقق من المستقبل") if world.prism_system.solved else local("Link the prisms first","اربط المناشير أولاً")
   elif interaction.has_meta("field_record_id"):prompt=local("Read field record","اقرأ السجل الميداني")
   elif interaction.has_meta("echo_id"):prompt=local("Recover memory","استعد الذاكرة")
   elif bool(interaction.get_meta("relay_locked",false)):
@@ -1254,16 +1345,19 @@ func _refresh_hud()->void:
  var objective:=campaign.localized(mission,"objective","objective_ar")
  if mission_complete:objective=local("Reach extraction","بلغ بوابة العبور")
  if campaign.mode!="story":
-  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free","harbor_free"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free","harbor_free"] else ("تحدي %d ثانية"%int(challenge_duration)))
+  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free"] else ("تحدي %d ثانية"%int(challenge_duration)))
   objective=local("Survive · %02ds"%maxi(0,int(challenge_duration-challenge_time)),"اصمد · %02d ث"%maxi(0,int(challenge_duration-challenge_time))) if campaign.mode in ["challenge","terror"] else local("Explore and salvage","استكشف واجمع الخردة")
- var index:int=int(mission.sector) if campaign.mode=="story" else (6 if campaign.mode=="harbor_free" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1))))
+ var index:int=int(mission.sector) if campaign.mode=="story" else (7 if campaign.mode=="meridian_free" else (6 if campaign.mode=="harbor_free" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1)))))
  var boss_hp:=0.0;var boss_name:="";var boss_max:=1.0
  if is_instance_valid(active_boss):
   boss_hp=float(active_boss.health);boss_max=maxf(1.0,float(active_boss.max_health));boss_name=_enemy_label(active_boss)
   if str(active_boss.get("attack_style"))=="sweep" and active_boss.state in [2,3]:
    boss_name+=local(" · TIDAL SWEEP"," · مسح المد")
+  if str(active_boss.get("attack_style"))=="ringwave" and active_boss.state in [2,3]:
+   boss_name+=local(" · RINGWAVE"," · موجة حلقية")
   var guard:=str(active_boss.get("guard_status"))
   match guard:
+   "meridian_ward":boss_name += local(" · PRISM WARD"," · حاجز المنشور")
    "resonant_shell":boss_name += local(" · VERIFICATION SHELL"," · قشرة التحقق")
    "memory_barrier":boss_name += local(" · BARRIER"," · حاجز")
    "frontal_bulwark":boss_name += local(" · FRONT ARMOR"," · درع أمامي")
@@ -1283,15 +1377,26 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
- return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد"}.get(str(enemy.kind),enemy.display_name))
+ return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد","cartographer":"رسام الخرائط"}.get(str(enemy.kind),enemy.display_name))
 
 func _navigation_target()->Node3D:
  if is_instance_valid(exit_marker):return exit_marker
- if is_instance_valid(active_boss):return active_boss
+ if is_instance_valid(active_boss):
+  if active_boss.kind=="cartographer" and active_boss.guarded and is_instance_valid(world.prism_system) and world.prism_system.can_turn("ward"):
+   return world.prism_system.station("ward")
+  return active_boss
+ if campaign.mode=="story" and campaign.mission().task=="prism" and is_instance_valid(world.prism_system) and not world.prism_system.solved:
+  var segments:Array=world.prism_system.route_segments
+  if not segments.is_empty():
+   var tail:Dictionary=segments.back()
+   var id:=str(tail.get("from",""))
+   if world.prism_system.stations.has(str(tail.get("to",""))) and bool(tail.get("clear",false)):id=str(tail.to)
+   if world.prism_system.stations.has(id):return world.prism_system.station(id)
+  return world.prism_system.station("a")
  var nearest:Node3D=null;var distance:=INF
  for m:Node3D in mission_markers:
   if is_instance_valid(m) and not m.completed:
@@ -1328,6 +1433,7 @@ func _unhandled_input(event:InputEvent)->void:
     KEY_G:_ability("meteor")
     KEY_H:_ability("thread")
     KEY_J:_ability("forge")
+    KEY_K:_ability("prism")
     KEY_V:_action("camera")
     KEY_L:_action("lamp")
     KEY_TAB:_action("shop")
@@ -1373,7 +1479,7 @@ func _process(dt:float)->void:
 func _start_cinematic(kind:String)->void:
  cinematic_kind=kind
  cinematic_elapsed=0.0;cinematic_last_caption=-1
- cinematic_duration=12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival"] else 10.0)
+ cinematic_duration=12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival"] else 10.0)
  cinematic_anchor=player.global_position
  if kind=="finale" and is_instance_valid(exit_marker):cinematic_anchor=exit_marker.global_position
  cinematic_camera=Camera3D.new();cinematic_camera.name="CinematicCamera";cinematic_camera.fov=56;cinematic_camera.near=0.08;cinematic_camera.far=180;live.add_child(cinematic_camera)
@@ -1423,6 +1529,13 @@ func _tick_cinematic(dt:float)->void:
   var text_en:=["ASTERION // DORMANT SIGNAL","ATTEMPT 11 TERMINATED","MEMORY PURGE COMPLETE","UNAUTHORIZED OVERRIDE · INITIATE 12"]
   var text_ar:=["أستيريون // إشارة خامدة","أُنهيت المحاولة ١١","اكتمل محو الذاكرة","تجاوز غير مصرح به · ابدأ ١٢"]
   caption=text_ar[index] if campaign.language=="ar" else text_en[index]
+ elif cinematic_kind=="meridian_arrival":
+  var a:=smoothstep(0.0,1.0,t)
+  eye=at+Vector3(5.8,13.0,3.4).lerp(Vector3(-2.4,3.8,-3.2),a)
+  look=Vector3(0,4,-38).lerp(Vector3(-18,1.9,20),a)
+  var en:=["MERIDIAN // UNREVIEWED DRAFT","A MAP DOES NOT ISSUE AN ORDER","MERIDIAN VAULT · ARC IV","FOLLOW THE CONTINUOUS SIGNAL"]
+  var ar:=["الزوال // مسودة غير مراجعة","الخريطة لا تصدر أمراً","خزانة الزوال · القوس الرابع","اتبع الإشارة المتصلة"]
+  caption=ar[index] if campaign.language=="ar" else en[index]
  elif cinematic_kind in ["afterlight_arrival","harbor_arrival"]:
   # Authored scene camera uses actual terrain and architecture. No pre-rendered
   # movie or external assets. Branch captions retain the previous decisions.
@@ -1466,7 +1579,7 @@ func _finish_cinematic()->void:
   player.camera.current=true
   if player.animation:player.animation.process_mode=Node.PROCESS_MODE_INHERIT
  if is_instance_valid(cinematic_camera):cinematic_camera.queue_free();cinematic_camera=null
- if cinematic_kind in ["opening","afterlight_arrival","harbor_arrival"]:_show_briefing()
+ if cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival"]:_show_briefing()
  else:_show_afterlight_offer()
  cinematic_kind=""
 

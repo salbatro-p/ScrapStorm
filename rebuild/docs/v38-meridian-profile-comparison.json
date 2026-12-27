@@ -1,0 +1,354 @@
+{
+  "A1": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 74,
+        "max_ms": 378.71,
+        "mode": "performance",
+        "over100": 3,
+        "p50_ms": 58.33,
+        "p95_ms": 110.395,
+        "p99_ms": 378.71,
+        "primitives": 16722,
+        "samples": 34,
+        "video_memory": 24377522
+      },
+      {
+        "stage": 1,
+        "draws": 72,
+        "max_ms": 122.82,
+        "mode": "performance",
+        "over100": 2,
+        "p50_ms": 59.435,
+        "p95_ms": 114.44,
+        "p99_ms": 122.82,
+        "primitives": 16306,
+        "samples": 34,
+        "video_memory": 24377522
+      },
+      {
+        "stage": 2,
+        "draws": 36,
+        "max_ms": 121.58,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 55.425,
+        "p95_ms": 112.155,
+        "p99_ms": 121.58,
+        "primitives": 13422,
+        "samples": 34,
+        "video_memory": 24377522
+      }
+    ],
+    "errors": []
+  },
+  "B1": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 77,
+        "max_ms": 510.35,
+        "mode": "performance",
+        "over100": 6,
+        "p50_ms": 66.745,
+        "p95_ms": 184.38,
+        "p99_ms": 510.35,
+        "primitives": 21826,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 1,
+        "draws": 75,
+        "max_ms": 142.57,
+        "mode": "performance",
+        "over100": 5,
+        "p50_ms": 74.34,
+        "p95_ms": 142.395,
+        "p99_ms": 142.57,
+        "primitives": 21418,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 2,
+        "draws": 37,
+        "max_ms": 145.91,
+        "mode": "performance",
+        "over100": 9,
+        "p50_ms": 67.87,
+        "p95_ms": 139.355,
+        "p99_ms": 145.91,
+        "primitives": 18530,
+        "samples": 34,
+        "video_memory": 24400866
+      }
+    ],
+    "errors": []
+  },
+  "B2": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 77,
+        "max_ms": 402.4,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 63.06,
+        "p95_ms": 157.56,
+        "p99_ms": 402.4,
+        "primitives": 21826,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 1,
+        "draws": 75,
+        "max_ms": 183.91,
+        "mode": "performance",
+        "over100": 8,
+        "p50_ms": 76.765,
+        "p95_ms": 167.88,
+        "p99_ms": 183.91,
+        "primitives": 21418,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 2,
+        "draws": 37,
+        "max_ms": 139.005,
+        "mode": "performance",
+        "over100": 3,
+        "p50_ms": 72.775,
+        "p95_ms": 137.91,
+        "p99_ms": 139.005,
+        "primitives": 18530,
+        "samples": 34,
+        "video_memory": 24400866
+      }
+    ],
+    "errors": []
+  },
+  "A2": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 74,
+        "max_ms": 393.105,
+        "mode": "performance",
+        "over100": 5,
+        "p50_ms": 60.115,
+        "p95_ms": 233.89,
+        "p99_ms": 393.105,
+        "primitives": 16722,
+        "samples": 34,
+        "video_memory": 24377522
+      },
+      {
+        "stage": 1,
+        "draws": 72,
+        "max_ms": 132.895,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 63.13,
+        "p95_ms": 122.64,
+        "p99_ms": 132.895,
+        "primitives": 16306,
+        "samples": 34,
+        "video_memory": 24377522
+      },
+      {
+        "stage": 2,
+        "draws": 36,
+        "max_ms": 133.15,
+        "mode": "performance",
+        "over100": 5,
+        "p50_ms": 64.495,
+        "p95_ms": 123.37,
+        "p99_ms": 133.15,
+        "primitives": 13422,
+        "samples": 34,
+        "video_memory": 24377522
+      }
+    ],
+    "errors": []
+  },
+  "B3": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 77,
+        "max_ms": 438.905,
+        "mode": "performance",
+        "over100": 10,
+        "p50_ms": 75.49,
+        "p95_ms": 167.405,
+        "p99_ms": 438.905,
+        "primitives": 21826,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 1,
+        "draws": 75,
+        "max_ms": 149.32,
+        "mode": "performance",
+        "over100": 2,
+        "p50_ms": 71.585,
+        "p95_ms": 123.725,
+        "p99_ms": 149.32,
+        "primitives": 21418,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 2,
+        "draws": 37,
+        "max_ms": 152.515,
+        "mode": "performance",
+        "over100": 6,
+        "p50_ms": 71.19,
+        "p95_ms": 145.16,
+        "p99_ms": 152.515,
+        "primitives": 18530,
+        "samples": 34,
+        "video_memory": 24400866
+      }
+    ],
+    "errors": []
+  },
+  "C1": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 77,
+        "max_ms": 462.61,
+        "mode": "performance",
+        "over100": 5,
+        "p50_ms": 68.975,
+        "p95_ms": 137.715,
+        "p99_ms": 462.61,
+        "primitives": 20258,
+        "samples": 34,
+        "video_memory": 24395490
+      },
+      {
+        "stage": 1,
+        "draws": 75,
+        "max_ms": 165.155,
+        "mode": "performance",
+        "over100": 2,
+        "p50_ms": 69.415,
+        "p95_ms": 141.275,
+        "p99_ms": 165.155,
+        "primitives": 19850,
+        "samples": 34,
+        "video_memory": 24395490
+      },
+      {
+        "stage": 2,
+        "draws": 37,
+        "max_ms": 168.17,
+        "mode": "performance",
+        "over100": 2,
+        "p50_ms": 66.885,
+        "p95_ms": 125.31,
+        "p99_ms": 168.17,
+        "primitives": 16962,
+        "samples": 34,
+        "video_memory": 24395490
+      }
+    ],
+    "errors": []
+  },
+  "C2": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 77,
+        "max_ms": 252.81,
+        "mode": "performance",
+        "over100": 5,
+        "p50_ms": 68.72,
+        "p95_ms": 133.83,
+        "p99_ms": 252.81,
+        "primitives": 20258,
+        "samples": 34,
+        "video_memory": 24395490
+      },
+      {
+        "stage": 1,
+        "draws": 75,
+        "max_ms": 159.435,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 72.285,
+        "p95_ms": 148.06,
+        "p99_ms": 159.435,
+        "primitives": 19850,
+        "samples": 34,
+        "video_memory": 24395490
+      },
+      {
+        "stage": 2,
+        "draws": 37,
+        "max_ms": 146.965,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 65.64,
+        "p95_ms": 133.44,
+        "p99_ms": 146.965,
+        "primitives": 16962,
+        "samples": 34,
+        "video_memory": 24395490
+      }
+    ],
+    "errors": []
+  },
+  "B4": {
+    "stages": [
+      {
+        "stage": 0,
+        "draws": 77,
+        "max_ms": 402.58,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 68.63,
+        "p95_ms": 150.655,
+        "p99_ms": 402.58,
+        "primitives": 21826,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 1,
+        "draws": 75,
+        "max_ms": 250.76,
+        "mode": "performance",
+        "over100": 4,
+        "p50_ms": 69.95,
+        "p95_ms": 156.435,
+        "p99_ms": 250.76,
+        "primitives": 21418,
+        "samples": 34,
+        "video_memory": 24400866
+      },
+      {
+        "stage": 2,
+        "draws": 37,
+        "max_ms": 130.58,
+        "mode": "performance",
+        "over100": 2,
+        "p50_ms": 69.74,
+        "p95_ms": 128.565,
+        "p99_ms": 130.58,
+        "primitives": 18530,
+        "samples": 34,
+        "video_memory": 24400866
+      }
+    ],
+    "errors": []
+  }
+}

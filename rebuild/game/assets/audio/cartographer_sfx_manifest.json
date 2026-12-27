@@ -1,0 +1,26 @@
+{
+  "meridian_warning": {
+    "sha256": "e822a45698f551bdfe184bd55e68d8593f81d2c78aa7e75b95cab69b958a586a",
+    "samples": 48640,
+    "duration_s": 1.52,
+    "sample_rate": 32000,
+    "peak_dbfs": -4.8825028865501725,
+    "clipped": 0,
+    "endpoints": [
+      0,
+      0
+    ]
+  },
+  "meridian_ringwave": {
+    "sha256": "807ce5a0bfe84db35cde7b932efd133fa9dc474d9b000cd05cf63578f483e557",
+    "samples": 56000,
+    "duration_s": 1.75,
+    "sample_rate": 32000,
+    "peak_dbfs": -4.8825028865501725,
+    "clipped": 0,
+    "endpoints": [
+      0,
+      0
+    ]
+  }
+}

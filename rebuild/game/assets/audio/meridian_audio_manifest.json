@@ -1,0 +1,47 @@
+{
+  "prism": {
+    "sha256": "d84166efc87984add19a4bbf923d36dfafe58ef80840e98ad56fb756da9f40bd",
+    "duration": 0.59,
+    "sample_rate": 32000,
+    "peak_dbfs": -5.679933127304016,
+    "clipped": 0,
+    "boundary_step": 0.0,
+    "loop": false
+  },
+  "step_7_0": {
+    "sha256": "1010c5c1684e45bbd91348d3ffe6d1be6829d4b56b3c434df69245a7a929d760",
+    "duration": 0.2,
+    "sample_rate": 32000,
+    "peak_dbfs": -12.578642754565276,
+    "clipped": 0,
+    "boundary_step": 0.0,
+    "loop": false
+  },
+  "step_7_1": {
+    "sha256": "e9379ab7c52e5c8fef6e8ae7a6804c468e822753dc298c2214066e59c09e4c05",
+    "duration": 0.225,
+    "sample_rate": 32000,
+    "peak_dbfs": -12.578642754565275,
+    "clipped": 0,
+    "boundary_step": 0.0,
+    "loop": false
+  },
+  "step_7_2": {
+    "sha256": "5eccd777c9f79da1926640ae634967a5c6cb66a5d02ae33a8e65bffe39b9aef9",
+    "duration": 0.25,
+    "sample_rate": 32000,
+    "peak_dbfs": -12.578642754565276,
+    "clipped": 0,
+    "boundary_step": 0.0,
+    "loop": false
+  },
+  "ambient_7": {
+    "sha256": "a9081aff2e9b67da6141f05514a88d775e0960773489acf512c5d50d2a710186",
+    "duration": 6.0,
+    "sample_rate": 24000,
+    "peak_dbfs": -12.041199826559248,
+    "clipped": 0,
+    "boundary_step": 0.000274658203125,
+    "loop": true
+  }
+}

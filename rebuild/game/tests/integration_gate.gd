@@ -30,12 +30,12 @@ func run()->void:
  root.size=Vector2i(1280,720)
  game=Main.instantiate();root.add_child(game);await frames(10)
  check(game.state=="menu" and game.hud!=null,"real entry menu")
- check(game.world!=null and game.player!=null,"world/player constructed")
+ check(game.world==null and game.player==null and not game.has_loaded,"title renders without loading a 3D sector")
  game._action("new_game");await frames(6)
  if game.state=="cinematic":
   var cam:Vector3=game.cinematic_camera.global_position;await frames(24);check(game.cinematic_camera.global_position.distance_to(cam)>0.01,"actual opening camera moves");game._action("cinematic_skip");await frames(3)
  check(game.state=="chapter" and game.campaign.chapter==0,"new campaign briefing")
- check(game.demolition_markers.size()==3,"three actual roof support marks")
+ check(game.demolition_markers.size()==3 and game.world!=null and game.player!=null,"three actual roof support marks and world constructed on demand")
  game._action("chapter_begin");await frames(15)
  check(game.state=="play" and game.player.active,"chapter begin plays")
  var initial:Vector3=game.player.global_position

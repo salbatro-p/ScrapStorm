@@ -56,6 +56,31 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    while(SystemClock.elapsedRealtime()<until){last=latest();if(last!=null&&predicate.matches(last)){verified.add(label);log("VERIFIED_FRAME",new JSONObject().put("label",label).put("chapter",last.optInt("chapter")).put("state",last.optString("state")).put("screen",last.optString("screen")).put("camera",last.optString("camera")).put("progress",last.optInt("progress")).put("pos",last.optJSONArray("pos")).put("metrics",last.optJSONObject("metrics")));return last;}SystemClock.sleep(450);}
    log("FRAME_TIMEOUT",label+" last="+(last==null?"null":last.toString()));throw new AssertionError(label);
  }
+ private void verifyVisibleTitle()throws Exception{
+   // The first run captured the Godot splash despite a menu-state event.
+   // Require the warm gold New Story button and structured real title surface
+   // before any touch. Sampling is at actual device resolution.
+   long t0=SystemClock.elapsedRealtime(),until=t0+25000;int best=0;
+   while(SystemClock.elapsedRealtime()<until){
+    JSONObject f=latest(); if(f==null){SystemClock.sleep(400);continue;}
+    if(!"menu".equals(f.optString("state"))){SystemClock.sleep(400);continue;}
+    JSONObject button=findButton(f,new String[]{"new_game"},null);
+    if(button==null){SystemClock.sleep(400);continue;}
+    Bitmap raster=ui.takeScreenshot();if(raster==null){SystemClock.sleep(400);continue;}
+    JSONArray vp=f.getJSONArray("viewport");int x=(int)(button.getDouble("x")*raster.getWidth()/vp.getDouble(0)),y=(int)(button.getDouble("y")*raster.getHeight()/vp.getDouble(1));
+    int gold=0,total=0;
+    for(int dy=-32;dy<=32;dy+=8)for(int dx=-120;dx<=120;dx+=10){
+     int c=raster.getPixel(Math.max(0,Math.min(raster.getWidth()-1,x+dx)),Math.max(0,Math.min(raster.getHeight()-1,y+dy)));
+     int r=(c>>16)&255,g=(c>>8)&255,b=c&255;total++;if(r>140&&g>85&&r-g>=12&&g-b>=15)gold++;
+    }
+    raster.recycle();best=Math.max(best,gold);if(gold>total*.35&&f.optLong("engine_frames_drawn")>=2&&!f.optBoolean("world_loaded")){
+      log("VISIBLE_MENU",new JSONObject().put("gold",gold).put("samples",total).put("wait_ms",SystemClock.elapsedRealtime()-t0).put("drawn",f.optLong("engine_frames_drawn")));
+      require(true,"visible title and no preview sector");return;
+    }
+    SystemClock.sleep(450);
+   }
+   log("VISIBLE_MENU_FAIL",best);require(false,"visible title, not splash");
+ }
  private JSONObject waitState(String state)throws Exception{return awaitFrame(f->state.equals(f.optString("state")),25000,state);}
  private JSONObject waitScreen(String screen)throws Exception{return awaitFrame(f->screen.equals(f.optString("screen")),18000,"screen:"+screen);}
  private JSONObject findButton(JSONObject frame,String[] actions,Object value)throws Exception{
@@ -121,8 +146,8 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    log("DEVICE",Build.MODEL+" API "+Build.VERSION.SDK_INT);
    Intent launch=ctx.getPackageManager().getLaunchIntentForPackage(PKG);require(launch!=null,"target launch activity");launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);ctx.startActivity(launch);
    try{
-    awaitFrame(f->"menu".equals(f.optString("state")),50000,"entry menu");shot("01_menu");
-    tap("new_game",null);awaitFrame(f->"cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state")),18000,"opening");
+    awaitFrame(f->"menu".equals(f.optString("state"))&&!f.optBoolean("world_loaded"),35000,"entry menu");verifyVisibleTitle();shot("01_menu");
+    tap("new_game",null);JSONObject loading=awaitFrame(f->Arrays.asList("loading","cinematic","chapter").contains(f.optString("state")),5000,"load or complete");if("loading".equals(loading.optString("state")))shot("01b_loading");awaitFrame(f->"cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state")),45000,"opening");
     JSONObject intro=latest();
     if("cinematic".equals(intro.optString("state"))){shot("02_opening");tap("cinematic_skip",null);}
     waitState("chapter");shot("03_briefing");tap("chapter_begin",null);JSONObject f=waitState("play");require("fpp".equals(f.optString("camera")),"default first person");shot("04_fpp");

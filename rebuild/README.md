@@ -1,4 +1,4 @@
-# ScrapStorm: The Last Spark — v20 rebuild candidate
+# ScrapStorm: The Last Spark — v20.1 rebuild candidate
 
 This is the new Godot 4.8 Compatibility project, staged beside the original v19 Android source. The original app and save data are preserved; this independent QA package uses com.scrapstorm.rebuild.qa. Do not replace the official main project or publish this build before the owner accepts the gameplay and device gate.
 

@@ -1,13 +1,18 @@
 [
   {
     "path": "README.md",
-    "bytes": 2532,
-    "sha256": "46328417c0e01e97cc1430ea6288bf07d3ec9277916d803411a2da6bb2975262"
+    "bytes": 2534,
+    "sha256": "51aa63410ec9308159b816b98d256bc4c99a0943061a554e16c754d41bcea942"
   },
   {
     "path": "docs/QA-REPORT-AR.md",
-    "bytes": 4880,
-    "sha256": "aeff8ef4650b2ed47e23c95bf40651e9cdcb64083e5c7891e4f8e134a5ee411a"
+    "bytes": 6075,
+    "sha256": "3ffcfd722b812760fd6a0f7c3cb48bd00a104930b2f612c5369d23fe6bd0711a"
+  },
+  {
+    "path": "docs/STARTUP-V21.md",
+    "bytes": 2440,
+    "sha256": "647b383513abb2c4ff674e051f5b7da666dd904bcf0b2662fa8369ad3e871c4d"
   },
   {
     "path": "docs/STORY_REBUILD.md",
@@ -467,7 +472,7 @@
   {
     "path": "game/export_presets.cfg",
     "bytes": 1796,
-    "sha256": "ac0a3fdfd455312a8caeef55055f27f29583992da6e5601723a7db5ef95aea95"
+    "sha256": "e3d3161a71d1a18fab9fe42eda98d062c01294d2e559c76da17bba9cf13b019d"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -501,8 +506,8 @@
   },
   {
     "path": "game/main.gd",
-    "bytes": 57823,
-    "sha256": "504715e437c7c37318126289c81f2bea91eb3499a2e647ea19f0f100df58d73a"
+    "bytes": 59120,
+    "sha256": "d9b0d2b29cd00b53eb2718910c5cff86c8814c858de50f1710013a1d1e2764d0"
   },
   {
     "path": "game/main.tscn",
@@ -551,8 +556,8 @@
   },
   {
     "path": "game/tests/integration_gate.gd",
-    "bytes": 7365,
-    "sha256": "66f9cf3c746c1f6a532ec69489a3944da68715375cb271500d9db141c57ca52e"
+    "bytes": 7481,
+    "sha256": "3e27be50169cd1096c4609349f15b5f3b994ddc4a86b522b6643c839b85c216d"
   },
   {
     "path": "game/tests/lod_gate.gd",
@@ -571,8 +576,8 @@
   },
   {
     "path": "game/ui/hud.gd",
-    "bytes": 69908,
-    "sha256": "d2649228bd2fd169a21418f89eb341e10346651335cae18bc6e55e8ef7b6b82e"
+    "bytes": 70627,
+    "sha256": "1e48b9ffca986fc1cacfea57d45647000eb7fe03798b85bac113863ed967855b"
   },
   {
     "path": "game/ui/tests/README.md",
@@ -611,8 +616,8 @@
   },
   {
     "path": "tools/android_qa/ScrapStormGate.java",
-    "bytes": 13392,
-    "sha256": "da8c2215264389eb4d6fba7db292c16306116b19a95fe6e96596bb4c722ea5b5"
+    "bytes": 15383,
+    "sha256": "11899fd56b0c6f8a64c0e242eb669bb40f429496d1364341febe618a8aed2653"
   },
   {
     "path": "tools/android_qa/build_runner.py",
@@ -748,5 +753,10 @@
     "path": "tools/generate_sfx.py",
     "bytes": 2079,
     "sha256": "8d18499ec4cb5d7887604ba87de414880f02c29abeb3943f20f6d35fa5f5b405"
+  },
+  {
+    "path": "tools/web_qa/integrated_gate.cjs",
+    "bytes": 6949,
+    "sha256": "47829bcf876f481f32e0b6284a3efff01b824b9b984db86cb74a97f0cae0b1b3"
   }
 ]

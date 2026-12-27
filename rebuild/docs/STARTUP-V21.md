@@ -1,0 +1,12 @@
+# v20.1 startup and camera acceptance
+
+The v20 initial hardware gate did not pass. Firebase matrix-8il3ea4b266ka (Galaxy A13 SM-A135U, API 34, landscape) recorded a menu-state event at 10.288s but its native raster was still the Godot splash. The physical new_game tap at 06:35:30.063 was handled at 06:35:44.827, 14.764s later; state changed to cinematic, but no additional frame event arrived before the opening assertion timed out. This is an observed startup/render delay, not a proven GPU diagnosis and not evidence that FPP/TPP failed on hardware.
+
+v20.1 removes redundant 3D title preview creation, defers the world to story or challenge start, presents a branded loading panel before sector creation in graphical builds, releases world resources on return to title, persists camera settings even before spawning the player, defaults new Android installs to Performance while preserving chosen settings, and retains long frame intervals instead of silently omitting them. It adds native title-raster color sampling and requires real rendered frames with no preview world to avoid counting the engine logo as a menu. No game geometry, assets, or physics have been downgraded or removed. Performance profile uses the existing lower shadow/MSAA/LOD settings.
+
+Local v20.1: 577/577 basic and lifecycle checks; complete automated 10-chapter controller route (925.335m, 278 actions, 11,846 physics ticks, 197.433s simulation). WebGL integrated touch gate 25/25, 46 telemetry frames, no script errors (software rendering, not physical FPS). Actual title raster matches prior artistic presentation; game inputs and FPP↔TPP passed in browser. The loading event was verified, but the screenshot named 01b-loading can already be the cinematic due to capture timing; do not use it as proof of visual loading duration.
+
+Android app SHA256 7f383e151d5b6018353bb1cddb61e6e75b1d9fd38c21f8daf005b2bfa2e8cefe, APK code 21, package com.scrapstorm.rebuild.qa, v2/v3 signature and alignment passed. Runner SHA256 2e825a88c119289a16c62db1b3aa5a1b2051ffee4e0edfa0e373fcb69fdc6912. Second matrix: matrix-1q2wprk9wvsrh, same Android hardware/locale/orientation, Spark free, one device.
+https://console.firebase.google.com/project/ultra-pulse-qa/testlab/histories/bh.83a0e7d869fe7345/matrices/8916337244935374638/details
+
+Status at snapshot: pending hardware result. Original v19 main preserved. The build remains QA, not a production or AAA certification.

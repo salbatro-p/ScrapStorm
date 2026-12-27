@@ -590,6 +590,8 @@ func _rebuild() -> void:
 			_build_challenge()
 		"new_confirm":
 			_build_new_confirm()
+		"loading":
+			_build_loading()
 		"notice":
 			_build_notice()
 		"cinematic":
@@ -597,6 +599,10 @@ func _rebuild() -> void:
 			_refresh_cinematic()
 	if is_instance_valid(_focus_first) and _focus_first.is_visible_in_tree() and not touch_enabled and screen != "game":
 		_focus_first.grab_focus()
+
+func show_loading() -> void:
+	screen = "loading"
+	_rebuild()
 
 func show_menu(save_available: bool) -> void:
 	has_save = save_available
@@ -882,6 +888,15 @@ func _refresh_cinematic() -> void:
 	_set_label("cinematic_caption", _cinematic_caption)
 	var skip: Button = _hud["cinematic_skip"]
 	skip.visible = _cinematic_skippable
+
+func _build_loading() -> void:
+	_color_rect(Rect2(Vector2.ZERO, _virtual), Color("#0a151e"))
+	var mid := _virtual.x * 0.5
+	var center := _virtual.y * 0.5
+	_texture(_r(mid - 50, center - 176, 100, 100), MARK)
+	_label(_r(mid - 500, center - 58, 1000, 69), tr_ui("RESTORING SIGNAL", "استعادة الإشارة"), 44, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER)
+	_color_rect(_r(mid - 155, center + 30, 310, 3), AMBER)
+	_label(_r(mid - 530, center + 62, 1060, 75), tr_ui("Preparing the sector. Please wait.", "تهيئة القطاع، يرجى الانتظار."), 25, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
 
 func _build_notice() -> void:
 	_overlay_field()

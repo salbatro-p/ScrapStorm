@@ -101,11 +101,12 @@ func _ready()->void:
  qa_telemetry=OS.is_debug_build() and (OS.has_feature("android") or "--qa-telemetry" in OS.get_cmdline_user_args())
  touch_enabled=OS.has_feature("mobile") or "--touch-ui" in OS.get_cmdline_user_args()
  campaign.load_at()
- campaign.load_settings()
+ if not campaign.load_settings() and OS.has_feature("android"):
+  campaign.graphics="performance"
  _load_ui()
  if hud==null: get_tree().quit(1);return
- _load_sector(0,true)
  _menu()
+ _apply_runtime_preferences()
  print("SCRAPSTORM_REBUILD_BOOT version=0.1 engine=",Engine.get_version_info().string)
 
 func _load_ui()->void:
@@ -146,17 +147,19 @@ func _set_state(s:String)->void:
 func _menu()->void:
  _set_state("menu")
  if hud: hud.show_menu(campaign.has_checkpoint)
- # Render a real, static, composed world behind menu rather than a blank scene.
- if player:
-  if menu_camera:menu_camera.current=true
-  else:player.camera.current=true
-  player.set_perspective("tpp")
-  player.camera_pivot.rotation.x=-0.08
+ # The full-screen authored title art needs no 3D sector. Release world on return.
+ _release_sector()
 
-func _load_sector(index:int,preview:bool=false)->void:
+func _release_sector()->void:
  if is_instance_valid(live):
   if is_instance_valid(ambience):ambience.stop();ambience.stream=null
   remove_child(live);live.queue_free()
+ live=null;world=null;player=null;fx=null;ambience=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null
+ sector_data.clear();mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;companion=null;nora=null;_shield_mesh=null;held_debris=null
+ has_loaded=false
+
+func _load_sector(index:int,preview:bool=false)->void:
+ _release_sector()
  live=Node3D.new();live.name="SectorRuntime";add_child(live)
  mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
  mission_complete=false;end_pending=false;magnet_time=0;slow_time=0;wave_timer=0;challenge_time=0;challenge_score=0
@@ -388,7 +391,17 @@ func _advance()->void:
   _start_chapter()
 
 func _start_chapter(with_intro:bool=false)->void:
+ if state=="loading":return
+ _set_state("loading")
+ if hud:hud.show_loading()
+ # Present a real loading panel before expensive resource and shader work.
+ if DisplayServer.get_name()!="headless":
+  await get_tree().process_frame
+  await RenderingServer.frame_post_draw
  _load_sector(int(campaign.mission().sector))
+ if DisplayServer.get_name()!="headless":
+  await get_tree().process_frame
+  await RenderingServer.frame_post_draw
  if with_intro and campaign.chapter==0 and hud and hud.has_method("show_cinematic"):
   _start_cinematic("opening")
   return
@@ -401,10 +414,19 @@ func _show_briefing()->void:
   hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"))
 
 func _start_challenge(mode_:String)->void:
+ if state=="loading":return
+ _set_state("loading")
+ if hud:hud.show_loading()
+ if DisplayServer.get_name()!="headless":
+  await get_tree().process_frame
+  await RenderingServer.frame_post_draw
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
  challenge_duration=90.0 if mode_=="terror" else 75.0
  _load_sector(3 if mode_=="terror" else (0 if mode_=="challenge" else 1))
+ if DisplayServer.get_name()!="headless":
+  await get_tree().process_frame
+  await RenderingServer.frame_post_draw
  _set_state("play")
  if hud:hud.show_game()
  _notice(local("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_!="free" else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_!="free" else "استكشاف حر"),4.0)
@@ -417,6 +439,7 @@ func _restore_story()->void:
   campaign.mode="story"
 
 func _action(name:String,value:Variant=null)->void:
+ if state=="loading":return
  _qa_event("action",{"action":name,"value":value})
  match name:
   "new_game":
@@ -432,7 +455,7 @@ func _action(name:String,value:Variant=null)->void:
     if campaign.mode=="story":campaign.load_at();campaign.load_settings();_start_chapter()
     else:_start_challenge(campaign.mode)
    elif state in ["ending_done","challenge_done"]:
-    _restore_story();_load_sector(0,true);_menu()
+    _restore_story();_menu()
    elif state=="chapter":
     _set_state("play")
     if hud:hud.show_game()
@@ -444,7 +467,7 @@ func _action(name:String,value:Variant=null)->void:
     _set_state("play");if hud:hud.show_game()
   "menu":
    _restore_story()
-   _load_sector(0,true);_menu()
+   _menu()
   "settings":
    return_state=state
    _set_state("settings");if hud:hud.show_settings()
@@ -460,12 +483,12 @@ func _action(name:String,value:Variant=null)->void:
    else:campaign.difficulty=clampi(["easy","normal","hard"].find(str(value)),0,2)
    campaign.save_settings()
   "camera":
-   if player:
-    var mode:="fpp" if player.camera_mode=="tpp" else "tpp"
-    if str(value) in ["fpp","tpp"]:mode=str(value)
-    player.set_perspective(mode);campaign.camera_mode=mode
-    if hud and hud.has_method("set_camera"):hud.set_camera(mode)
-    campaign.save_settings()
+   var mode:="fpp" if campaign.camera_mode=="tpp" else "tpp"
+   if str(value) in ["fpp","tpp"]:mode=str(value)
+   if is_instance_valid(player):player.set_perspective(mode)
+   campaign.camera_mode=mode
+   if hud and hud.has_method("set_camera"):hud.set_camera(mode)
+   campaign.save_settings()
   "graphics":
    if str(value) in ["performance","balanced","quality"]:campaign.graphics=str(value);_apply_runtime_preferences();campaign.save_settings()
   "sensitivity":
@@ -977,14 +1000,15 @@ func _qa_tick(dt:float)->void:
  var now:=Time.get_ticks_usec()
  if qa_last_frame_usec>0 and state=="play":
   var interval:=float(now-qa_last_frame_usec)*0.001
-  if interval>0 and interval<2000.0:qa_intervals.append(interval)
+  if interval>0:qa_intervals.append(interval)
   if qa_intervals.size()>120:qa_intervals.pop_front()
  qa_last_frame_usec=now
  qa_clock-=dt
- if qa_clock>0 or not is_instance_valid(player) or hud==null:return
+ if qa_clock>0 or hud==null:return
  qa_clock=1.0
  var viewport:=get_viewport().get_visible_rect().size
- var positions:Vector3=player.global_position
+ var has_player:=is_instance_valid(player)
+ var positions:Vector3=player.global_position if has_player else Vector3.ZERO
  var target:=_navigation_target() if state=="play" else null
  var goal:=[] if target==null else [target.global_position.x,target.global_position.y,target.global_position.z]
  var sorted:=qa_intervals.duplicate();sorted.sort()
@@ -998,4 +1022,4 @@ func _qa_tick(dt:float)->void:
    if not is_instance_valid(b) or not b.is_visible_in_tree():continue
    var pos:Vector2=b.get_global_transform_with_canvas()* (b.size*.5)
    buttons.append({"a":str(b.get_meta("action_name","")),"v":b.get_meta("action_value") if b.has_meta("action_value") else null,"x":snappedf(pos.x,.1),"y":snappedf(pos.y,.1),"d":b.disabled})
- _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw,"pitch":player.pitch,"camera":player.camera_mode,"blend":player.camera_blend,"hp":player.health,"energy":player.energy,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ _qa_event("frame",{"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

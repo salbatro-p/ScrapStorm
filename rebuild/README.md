@@ -1,3 +1,7 @@
+# ScrapStorm: The Last Spark — v21.3 QA candidate
+
+[Performance and three-sector gate](docs/V33-PERFORMANCE-REVIEW.md). Exact native functional gate 337/338, sole failure 30 FPS on virtual ARM; physical device pending. Three arcs, 14 chapters, 7 sectors. Original main not changed.
+
 # ScrapStorm: The Last Spark — candidate v21.2
 Current QA gate: Folded Harbor (14 playable chapters); see [v32 QA](docs/FOLDED-HARBOR-V32-QA.md). Native functional gate succeeded up to first Afterlight signature but FPS acceptance failed on virtual Android. Original main remains untouched. No AAA or physical-device acceptance claim.
 

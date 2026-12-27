@@ -30,10 +30,51 @@ static func _atmosphere(w:Node)->void:
  # Actual submerged bed. The two channels are not an invisible flat plane.
  w._box_collision(Vector3(0,-3.25,0),Vector3(118,.45,110))
 
+## Shared world-scale authored surface across the three real deck colliders.
+## One mesh contains the entire three visible dock slabs (not an overlay over
+## their top faces). World-scale UVs, no overdraw from duplicate geometry.
+static func _deck_finish(w:Node)->void:
+ var mesh:=SurfaceTool.new();mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var ranges:=[Vector2(22,54),Vector2(-10,14),Vector2(-54,-18)]
+ var tint:=[Color("#e6f1ed"),Color("#d5d6bd"),Color("#b7d7e1")]
+ var box:=BoxMesh.new();box.size=Vector3.ONE
+ var arrays:=box.surface_get_arrays(0)
+ var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+ var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+ var indices:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+ for i in ranges.size():
+  var z:Vector2=ranges[i]
+  var size:=Vector3(114,1.2,z.y-z.x)
+  var center:=Vector3(0,-.45,(z.y+z.x)*.5)
+  for j in indices:
+   var v:=center+vertices[j]*size;var n:=normals[j]
+   var coord:=Vector2(v.x,v.z) if absf(n.y)>.5 else (Vector2(v.z,v.y) if absf(n.x)>.5 else Vector2(v.x,v.y))
+   var color:Color=tint[i] if n.y>.5 else tint[i].darkened(.28)
+   mesh.set_normal(n);mesh.set_uv(coord*.25);mesh.set_color(color);mesh.add_vertex(v)
+ w._counts["instances"]+=3
+ w._counts["deck_mesh_instances"]=3
+ mesh.generate_tangents()
+ var node:=MeshInstance3D.new();node.name="HarborDeckFinish";node.mesh=mesh.commit();node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ var mat:=StandardMaterial3D.new();mat.resource_name="Harbor deck authored world-scale finish";mat.vertex_color_use_as_albedo=true;mat.vertex_color_is_srgb=true
+ mat.albedo_texture=load("res://assets/environment/finishes/harbor_deck_albedo.png")
+ mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ mat.texture_repeat=true;mat.roughness=.82;mat.metallic=.12
+ node.material_override=mat;w._harbor_deck_material=mat;w._visuals.add_child(node)
+ apply_deck_profile(w,w.graphics_profile)
+
+static func apply_deck_profile(w:Node,profile:String)->void:
+ var m:StandardMaterial3D=w._harbor_deck_material
+ if m==null:return
+ var mobile:=profile=="performance"
+ m.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if mobile else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+ m.specular_mode=BaseMaterial3D.SPECULAR_DISABLED if mobile else BaseMaterial3D.SPECULAR_SCHLICK_GGX
+ m.normal_enabled=profile=="quality";m.normal_texture=load("res://assets/environment/finishes/harbor_deck_normal.png") if m.normal_enabled else null
+ m.roughness_texture=load("res://assets/environment/finishes/harbor_deck_rough.png") if profile=="quality" else null
+
 static func _deck(w:Node,z0:float,z1:float)->void:
  var center:=(z0+z1)*.5
  var span:=z1-z0
- w._box(Vector3(0,-.45,center),Vector3(114,1.2,span),"harbor_deck",true)
+ w._box_collision(Vector3(0,-.45,center),Vector3(114,1.2,span))
  # A visible thick concrete/ceramic outer wall and dock reinforcement under it.
  for side in [-1,1]:
   var z:=z0 if side<0 else z1
@@ -165,7 +206,7 @@ static func _mark_lanes(w:Node)->void:
 
 static func populate(w:Node)->Dictionary:
  _atmosphere(w)
- _deck(w,22,54.0);_deck(w,-10,14);_deck(w,-54,-18)
+ _deck(w,22,54.0);_deck(w,-10,14);_deck(w,-54,-18);_deck_finish(w)
  _gap_rail(w,22.10,-17);_gap_rail(w,13.90,-17);_gap_rail(w,-9.90,20);_gap_rail(w,-18.10,20)
  # Ends are physically bounded by quay walls and decorative structure.
  for edge in [-53.5,53.5]:w._box(Vector3(0,.95,edge),Vector3(114,1.6,.7),"harbor_edge",true)

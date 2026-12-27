@@ -177,7 +177,7 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    JSONObject first=latest();require(first!=null,"first render sample "+label);long start=first.optLong("ms"),frames=first.optLong("engine_frames_drawn");
    JSONObject last=awaitFrame(f->"play".equals(f.optString("state"))&&f.optLong("ms")>=start+seconds*1000,seconds*1000+12000,"steady "+label);
    double fps=(last.optLong("engine_frames_drawn")-frames)*1000.0/(last.optLong("ms")-start);
-   log("ACTUAL_FRAME_RATE",new JSONObject().put("label",label).put("fps",fps).put("elapsed_ms",last.optLong("ms")-start).put("rendered_frames",last.optLong("engine_frames_drawn")-frames).put("metrics",last.optJSONObject("metrics")));
+   log("ACTUAL_FRAME_RATE",new JSONObject().put("label",label).put("fps",fps).put("elapsed_ms",last.optLong("ms")-start).put("rendered_frames",last.optLong("engine_frames_drawn")-frames).put("metrics",last.optJSONObject("metrics")).put("scale",last.optDouble("scale_3d")));
    return fps;
  }
  private JSONObject newerFrame(long after,String label)throws Exception{
@@ -253,6 +253,7 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    tap("continue",null);waitScreen("episode");shot("11_episode_offer");
    tap("afterlight_begin",null);
    JSONObject arrival=awaitFrame(f->f.optInt("chapter")==11&&("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state"))),60000,"Afterlight actual arrival");
+   awaitEvent("load_cpu","sector","5",lastActionMs,8000);
    if("cinematic".equals(arrival.optString("state")))tap("cinematic_skip",null);
    awaitFrame(f->f.optInt("chapter")==11&&"chapter".equals(f.optString("state")),30000,"Afterlight actual briefing");
    shot("12_afterlight_briefing");tap("chapter_begin",null);
@@ -290,6 +291,54 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    tap("camera",null);awaitFrame(f->"fpp".equals(f.optString("camera"))&&f.optDouble("blend",1)<.02,20000,"Afterlight return FPP");
    return fps>=30.0&&third>=30.0;
  }
+ private void advanceToGoal(double range,int limit)throws Exception{
+   for(int step=0;step<limit;step++){
+    JSONObject f=awaitFrame(x->"play".equals(x.optString("state"))&&x.optJSONArray("goal")!=null,10000,"Harbor approach");
+    if(goalDistance(f)<range)return;
+    handleThreat(false);aimAtGoal(.85);
+    f=latest();float[] dim=deviceSize();JSONArray vp=f.getJSONArray("viewport");
+    long hold=(long)Math.max(180,Math.min(1350,(goalDistance(f)-range*.55)/5.3*1000));
+    drag(dim[0]*.08f,dim[1]*.85f,0,-(float)(70*dim[1]/vp.getDouble(1)),250,hold);
+    JSONObject moved=newerFrame(f.optLong("ms"),"Harbor motion");
+    require(moved.getJSONArray("pos").getDouble(1)>-.55,"stay on actual harbor deck");
+   }
+   require(goalDistance(latest())<range,"Harbor destination reached");
+ }
+ private boolean harborFixture()throws Exception{
+   waitState("play");tap("pause",null);waitState("pause");tap("menu",null);waitState("menu");
+   File save=new File(ctx.getFilesDir(),"scrapstorm-rebuild-v1.json");
+   require(save.isFile(),"real disposable checkpoint before Harbor");
+   JSONObject seed=new JSONObject("{\"afterlight_decision\":\"transmit\",\"camera\":\"fpp\",\"chapter\":11,\"difficulty\":1,\"echoes\":{},\"ending\":\"awaken\",\"graphics\":\"performance\",\"haptics\":true,\"harbor_decision\":\"\",\"has_checkpoint\":true,\"language\":\"en\",\"scrap\":93,\"sensitivity\":\"normal\",\"upgrades\":{\"armor\":3,\"battery\":3,\"cannon\":2,\"chronometer\":1,\"conductor\":1,\"shield\":3},\"version\":1,\"volume\":100}");
+   File staged=new File(ctx.getFilesDir(),"scrapstorm-harbor-lab-fixture.pending");
+   try(FileOutputStream stream=new FileOutputStream(staged)){stream.write(seed.toString().getBytes("UTF-8"));stream.getFD().sync();}
+   require(staged.renameTo(save),"disposable completed Afterlight fixture installed");
+   log("HARBOR_SCOPE","Actual v31 completed controller route checkpoint (561 earned scrap); 468 paid for production upgrades, 93 remaining; derived fixture SHA256 6bb8868443e36352a6d052efadb748003fa791671410a4fa9f3377e76ca91dbe. No direct poses/progress writes after start, not a whole native campaign.");
+   tap("continue",null);waitScreen("archive_review");tap("harbor_begin",null);
+   JSONObject arrival=awaitFrame(f->f.optInt("chapter")==13&&("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state"))),60000,"Harbor actual arrival");
+   awaitEvent("load_cpu","sector","6",lastActionMs,8000);
+   if("cinematic".equals(arrival.optString("state")))tap("cinematic_skip",null);
+   awaitFrame(f->f.optInt("chapter")==13&&"chapter".equals(f.optString("state")),30000,"Harbor briefing");
+   shot("16_harbor_briefing");tap("chapter_begin",null);
+   JSONObject start=awaitFrame(f->f.optInt("chapter")==13&&"play".equals(f.optString("state"))&&"fpp".equals(f.optString("camera")),30000,"Harbor FPP");
+   require(findButton(start,new String[]{"forge"},null)!=null,"new arc Forge button actually visible");
+   shot("17_harbor_fpp");double first=sampleFPS("harbor_fpp",5);
+   advanceToGoal(2.85,14);JSONObject near=latest();
+   require("span_a".equals(near.optString("goal_forge"))&&!near.optBoolean("forge_survey"),"reached first real unbuilt socket");
+   require(dist(start.getJSONArray("pos"),near.getJSONArray("pos"))>15,"meaningful real walk to harbor socket");
+   handleThreat(true);aimAtThread();
+   tap("forge",null);waitAbility("forge",lastActionMs);awaitEvent("forge_built","socket","span_a",lastActionMs,18000);
+   JSONObject ready=awaitFrame(f->"span_a".equals(f.optString("goal_forge"))&&f.optBoolean("forge_survey"),12000,"real bridge ready and far-bank marker");
+   require(ready.getJSONArray("pos").getDouble(2)>22,"player actually starts on near bank");
+   shot("18_harbor_bridge_ready");advanceToGoal(2.65,10);
+   JSONObject far=latest();require(far.getJSONArray("pos").getDouble(2)<14.0&&far.getJSONArray("pos").getDouble(1)>-.55,"normal touchscreen walk crosses actual channel");
+   log("HARBOR_CROSSING",new JSONObject().put("from",ready.getJSONArray("pos")).put("to",far.getJSONArray("pos")).put("distance",dist(ready.getJSONArray("pos"),far.getJSONArray("pos"))));
+   tap("interact",null);awaitFrame(f->f.optInt("chapter")==13&&f.optInt("progress")==1,12000,"crossing actually verified");
+   shot("19_harbor_far_bank");tap("camera",null);awaitFrame(f->"tpp".equals(f.optString("camera"))&&f.optDouble("blend",0)>.98,20000,"Harbor TPP");
+   shot("20_harbor_tpp");double third=sampleFPS("harbor_tpp",5);
+   tap("camera",null);awaitFrame(f->"fpp".equals(f.optString("camera"))&&f.optDouble("blend",1)<.02,20000,"Harbor return FPP");
+   log("HARBOR_RESULT",new JSONObject().put("functional",true).put("fpp_fps",first).put("tpp_fps",third));
+   return first>=30.0&&third>=30.0;
+ }
  public void testNativeEntryAndControls()throws Exception{
    ctx=getInstrumentation().getTargetContext();ui=getInstrumentation().getUiAutomation();
    require("true".equals(Settings.System.getString(ctx.getContentResolver(),"firebase.test.lab")),"disposable Firebase device");
@@ -304,7 +353,7 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     // Record what really happened on the screen, without mistaking periodic frame telemetry for an immediate action event.
     shot("01b_after_loading_event");
     JSONObject loaded=awaitFrame(f->("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state")))&&f.optLong("ms")>=loadingEvent.optLong("ms"),45000,"opening");
-    log("FIRST_SECTOR_FRAME_MS",loaded.optLong("ms")-loadingEvent.optLong("ms"));memoryWitness("first_sector");
+    log("FIRST_SECTOR_FRAME_MS",loaded.optLong("ms")-loadingEvent.optLong("ms"));awaitEvent("load_cpu","sector","0",loadingEvent.optLong("ms"),8000);memoryWitness("first_sector");
     JSONObject intro=latest();
     if("cinematic".equals(intro.optString("state"))){tap("cinematic_skip",null);}
     waitState("chapter");tap("chapter_begin",null);JSONObject f=waitState("play");require("fpp".equals(f.optString("camera")),"default first person");shot("04_fpp");
@@ -330,10 +379,11 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     tap("attack",null);waitAbility("arc",lastActionMs);
     shot("10_combat_after_arabic");
     boolean arcPerformance=afterlightFixture();
+    boolean harborPerformance=harborFixture();
     // A successful interaction is not a performance pass. Enforce a 30 FPS
     // average minimum independently after collecting both perspective witnesses.
     log("PERFORMANCE_SCOPE","two 5-second real gameplay windows; not a sustained thermal benchmark");
-    require(fppFPS>=30.0 && tppFPS>=30.0&&arcPerformance,"each real view mode in both sectors meets preliminary 30 FPS");
-   }finally{log("SUMMARY",new JSONObject().put("checks",checks).put("taps",taps).put("swipes",swipes).put("shots",shots).put("verified",new JSONArray(verified)).put("latest",latest()));}
+    require(fppFPS>=30.0 && tppFPS>=30.0&&arcPerformance&&harborPerformance,"each real view mode in all three sectors meets preliminary 30 FPS");
+   }finally{JSONArray scales=new JSONArray();for(JSONObject o:records())if("adaptive_scale".equals(o.optString("event")))scales.put(o);log("ADAPTIVE_SCALE_EVENTS",scales);log("SUMMARY",new JSONObject().put("checks",checks).put("taps",taps).put("swipes",swipes).put("shots",shots).put("verified",new JSONArray(verified)).put("latest",latest()));}
  }
 }

@@ -1,0 +1,16 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRAPSTORM_REBUILD_BOOT version=0.1 engine=4.8-stable (official)
+CHECK PASS real arrival begins afterlight_arrival
+CHECK PASS arrival controls locked without changing saves
+CHECK PASS camera pans, synchronized captions advance
+CHECK PASS cinematic does not modify progress
+CHECK PASS restores exact play camera to briefing
+CHECK PASS normal brief begins gameplay
+CHECK PASS real arrival begins harbor_arrival
+CHECK PASS arrival controls locked without changing saves
+CHECK PASS camera pans, synchronized captions advance
+CHECK PASS cinematic does not modify progress
+CHECK PASS restores exact play camera to briefing
+CHECK PASS normal brief begins gameplay
+ARRIVAL_CINEMATIC_GATE 12/12

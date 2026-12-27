@@ -84,7 +84,7 @@ static func _terrain(w:Node)->void:
  w._counts["colliders"]+=1
  w._counts["terrain_triangles"]=nx*nz*2
 
-static func _rough_rock(family:int=0,low:bool=false)->ArrayMesh:
+static func _rough_rock(family:int=0,low:bool=false,mobile:bool=false)->ArrayMesh:
  # Multi-layer fracture profile: 6 uneven strata and 13 radial points.
  # Geometry silhouettes are authored independently for basalt, shale and
  # jagged obsidian. The low overhead keeps geological variety on mobile.
@@ -101,7 +101,26 @@ static func _rough_rock(family:int=0,low:bool=false)->ArrayMesh:
    var distortion:=.50*float(widths[level])*(1.0+.19*sin(i*2.67+level*.81+family*1.8)+.06*cos(i*5.0+family))
    ring.append(Vector3(cos(a)*distortion+.09*level/float(levels.size()-1),float(levels[level])+.052*sin(a*2.0+level*.74+family),sin(a)*distortion))
   rings.append(ring)
- for level in range(levels.size()-1):
+ if mobile and not low:
+  # Retain samples from the actual high-detail strata, including top/bottom.
+  # Normalize only bounding extents back to the authored original. This does
+  # not alter transforms, the collision representation, or the Quality mesh.
+  var before:=AABB(rings[0][0],Vector3.ZERO)
+  for row:Array in rings:
+   for v:Vector3 in row:before=before.expand(v)
+  var reduced:Array[Array]=[]
+  for level in [0,1,2,4,5]:
+   var row:Array[Vector3]=[]
+   for index in [0,1,3,4,6,7,9,10,12]:row.append(rings[level][index])
+   reduced.append(row)
+  var after:=AABB(reduced[0][0],Vector3.ZERO)
+  for row:Array in reduced:
+   for v:Vector3 in row:after=after.expand(v)
+  var correction:=before.size/after.size
+  for row:Array in reduced:
+   for i in row.size():row[i]=before.position+(row[i]-after.position)*correction
+  rings=reduced;sides=9
+ for level in range(rings.size()-1):
   for i in range(sides):
    var n:=(i+1)%sides
    for p in [rings[level][i],rings[level][n],rings[level+1][i],rings[level][n],rings[level+1][n],rings[level+1][i]]:

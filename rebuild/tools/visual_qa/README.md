@@ -15,3 +15,6 @@ Copy render_profile_fixture.gd and its scene to the root of each isolated baseli
 
 ## Gauntlet atlas parity
 Copy gauntlet_visual_fixture.gd and its scene to an isolated game root, select it as run/main_scene and export Web QA. capture_gauntlet_profiles.cjs records ten actual frames: each of the five original animation clips at its midpoint, full versus mobile mesh resources with the same Performance lighting. The fixture freezes physics / animation intentionally. The production profile swap keeps the same live animation nodes.
+
+## v33 matched comparisons
+Copy `afterlight_geometry_fixture.gd/.tscn` or `harbor_deck_finish_fixture.gd/.tscn` into the root of a disposable copy of game, set its project main scene to the copied fixture, import/export Web QA, then run `capture_harbor_and_actors.cjs <export-directory> <output-directory>` with Chromium/Playwright. These fixtures freeze movement/AI and switch only rendered geometry/texture or independently measured 3D scale; they are not independent campaigns. Stages 0–3 are A–B–B–A, 4–7 close-up comparisons, 8–9 profile views. Do not ship fixture main scenes or reinterpret SwiftShader FPS as Android measurements.

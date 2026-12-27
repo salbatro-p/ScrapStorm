@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 5058,
-    "sha256": "977c040d990dee13b7e7c03d834e9054a5fdfe160729dd221ff05e8ab84a36ce"
+    "bytes": 5343,
+    "sha256": "dd6d8366dd309ea2c2e884d6740f57fa974231036a22ee1c93d4b28b44ef6489"
   },
   {
     "path": "docs/AAA-ENGINEERING-RESEARCH-AR.md",
@@ -88,6 +88,11 @@
     "path": "docs/STORY_REBUILD.md",
     "bytes": 1092,
     "sha256": "0690953ae1096684985abc86d1f15cda5e6cd5cbc7068e0da4155cd54dfe3550"
+  },
+  {
+    "path": "docs/V33-PERFORMANCE-REVIEW.md",
+    "bytes": 3866,
+    "sha256": "46b353d695145763c3773dd54732b5bf7134a06322817c295303a88d03d2c896"
   },
   {
     "path": "docs/actor-mobile-validation-v32.txt",
@@ -210,6 +215,11 @@
     "sha256": "e39890a0749336bb03d2b260211c5a1ee293bf51237d2b71f90964297f5d5acb"
   },
   {
+    "path": "docs/native-virtual-v33.txt",
+    "bytes": 4376,
+    "sha256": "2cf8e5759d06bdc8e50acd7fa370ff72ecd742f93ed21951217b1ec73c0c405c"
+  },
+  {
     "path": "docs/surface-comparison-v27.json",
     "bytes": 4640,
     "sha256": "1267ce5f3faf341198bcd91d68c4dd2d3583eff7840ae25fc27ca6f2ff438c7e"
@@ -258,6 +268,61 @@
     "path": "docs/v32-regression-summary.txt",
     "bytes": 3838,
     "sha256": "4e857f49f0c2b19ac079dec3154f62fcb850111f7f77f93320799f1edbb8dbb3"
+  },
+  {
+    "path": "docs/v33-cinematic-teardown-recheck.txt",
+    "bytes": 757,
+    "sha256": "f36536bd6f967baaa1c5ddf90aeef22bff1faffaad63ecd97da8cefe549b26ff"
+  },
+  {
+    "path": "docs/v33-deck-abba.json",
+    "bytes": 12052,
+    "sha256": "c882ba3950c46206b1a408dbb15ca3c6e688cb3b318b213d7d9a738fa62088d2"
+  },
+  {
+    "path": "docs/v33-expanded-soak.txt",
+    "bytes": 9428,
+    "sha256": "c3f76619d14565fd716e60c3c5b2385b7f058f175c5b1138f623c35a32ac5192"
+  },
+  {
+    "path": "docs/v33-fourteen_fpp-hard.txt",
+    "bytes": 8252,
+    "sha256": "9d778e3aceb5e1f014c7a7e9bfba46fe45cb5a64b613ba5b4c2bb61da163f801"
+  },
+  {
+    "path": "docs/v33-fourteen_fpp-normal.txt",
+    "bytes": 8006,
+    "sha256": "587946229ed3ea5f3ddf61dc3af6122cfbaaf97bdafa576918f7145f9fa40b99"
+  },
+  {
+    "path": "docs/v33-fourteen_tpp-alternate.txt",
+    "bytes": 8057,
+    "sha256": "e0bd480c3aae20e721518e3687771a1268e6d26688d66ea4709e95497606c39c"
+  },
+  {
+    "path": "docs/v33-fourteen_tpp_route.txt",
+    "bytes": 8003,
+    "sha256": "f8d8d02f3acfa31d43e29215886d148a14d9615ea7b6b3ed86031fa050c17578"
+  },
+  {
+    "path": "docs/v33-geometry-abba.json",
+    "bytes": 11721,
+    "sha256": "d88c74fc6c5ed8a8c8b0f13d8ab707aaef8fabfdd296061878e8b0a6a9185e07"
+  },
+  {
+    "path": "docs/v33-regression-summary.txt",
+    "bytes": 4133,
+    "sha256": "de3c6e3fd9f9e071a1cf6d4f9423bf109490d35fa4cde729d2d3798669c1c72f"
+  },
+  {
+    "path": "docs/v33-rejected-sky-profile.json",
+    "bytes": 5623,
+    "sha256": "945dba2f65a13d1d6664e90ad78af15ddef17e2e7bcf91015e2bfa6349bc9c91"
+  },
+  {
+    "path": "docs/v33-web-route.json",
+    "bytes": 6232,
+    "sha256": "360063ec63c1eb17373f6959e0f71a074e23ed99dec459252a013d001dc0f59d"
   },
   {
     "path": "game/assets/audio/ambient_0.wav",
@@ -805,6 +870,36 @@
     "sha256": "35f300c37716219c492aaeed84644367922a447dbcc7650eb7a4618650c036c4"
   },
   {
+    "path": "game/assets/environment/finishes/harbor_deck_albedo.png",
+    "bytes": 183988,
+    "sha256": "c6e70c9a2756aadeb489374c6d078be8d213544fe099fed9a0a39ff53c51ba7a"
+  },
+  {
+    "path": "game/assets/environment/finishes/harbor_deck_albedo.png.import",
+    "bytes": 1090,
+    "sha256": "91bf1828a8345b25dd5314ef2f08afbe66fee93769a8bc0476f2ae1ccec50c91"
+  },
+  {
+    "path": "game/assets/environment/finishes/harbor_deck_normal.png",
+    "bytes": 7597,
+    "sha256": "f197957722686dd41c0b6f0103443b8a572250f60a0e4683196c7b730bac7bc8"
+  },
+  {
+    "path": "game/assets/environment/finishes/harbor_deck_normal.png.import",
+    "bytes": 1090,
+    "sha256": "1adf25927344deffe7095e1bd78fc49be1cb0ecb26604cd09b772ac893a1ebb4"
+  },
+  {
+    "path": "game/assets/environment/finishes/harbor_deck_rough.png",
+    "bytes": 29184,
+    "sha256": "395f887287f099968e1efb8fad7d6a248e7a05599885419dfec14e034f7942b1"
+  },
+  {
+    "path": "game/assets/environment/finishes/harbor_deck_rough.png.import",
+    "bytes": 1087,
+    "sha256": "68e568671714a654fa75219794655912e92575cf79461d5c9b8628b99880c106"
+  },
+  {
     "path": "game/assets/environment/finishes/iron_city_albedo.png",
     "bytes": 31371,
     "sha256": "f4dc568c6d5c9ffd42c8c8c0ca2c5a3982264a16e1e5a2e7763a6c9eb290edae"
@@ -1201,8 +1296,13 @@
   },
   {
     "path": "game/export_presets.cfg",
-    "bytes": 1802,
-    "sha256": "3cb2b7d0276bb794662db9b11370d28b290e0c5941bc0c8b0ce9ec8a8c5f7908"
+    "bytes": 1807,
+    "sha256": "3bd5907b86086e4c0ce9f0b4f72e438e9d9acbc2c73b62f36e2e683ca6addca4"
+  },
+  {
+    "path": "game/gameplay/adaptive_resolution.gd",
+    "bytes": 1267,
+    "sha256": "7bd3bec6e995ab272b82e4a15bd480e42501a29530d37370984755e885ae1713"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -1251,8 +1351,8 @@
   },
   {
     "path": "game/main.gd",
-    "bytes": 91985,
-    "sha256": "2e41bf4f451d4fc611abf6d350a895cb3d12bc687e7f56046d352cc3d28b5f74"
+    "bytes": 93834,
+    "sha256": "9fe7781b9c0bc0fc9d76bd461eca334d685e25ec33294b5a51468cabbbf3faf9"
   },
   {
     "path": "game/main.tscn",
@@ -1280,9 +1380,19 @@
     "sha256": "56c562c23b6497cd07c8c08cf4779ade34fcc26db2c418f99c7a7fb601fefc40"
   },
   {
+    "path": "game/tests/adaptive_resolution_gate.gd",
+    "bytes": 2782,
+    "sha256": "01caa00def4987ff0983e4b596ea0419c1d07aa0fc639d89ab1607be5179d418"
+  },
+  {
     "path": "game/tests/afterlight_campaign_gate.gd",
     "bytes": 11318,
     "sha256": "6dc7eb9fa86aef8b74b08d3bd09244bbf694bd9d44af2f41c2142c83b85faa7e"
+  },
+  {
+    "path": "game/tests/afterlight_geometry_budget_gate.gd",
+    "bytes": 3085,
+    "sha256": "9a666b5616b9799745983041a9d6f87df055bacdaba3279f268b3de6ad685711"
   },
   {
     "path": "game/tests/afterlight_mesh_gate.gd",
@@ -1296,8 +1406,8 @@
   },
   {
     "path": "game/tests/arrival_cinematic_gate.gd",
-    "bytes": 2128,
-    "sha256": "44b9d6605ffbe5e2c02b97a11dbc3482f3a24cc1cf6440be7a2322fdbd545dea"
+    "bytes": 2226,
+    "sha256": "aab008f01f94f18ad692515f1db5f954c19faa22fa54f788d6513cec5e24343d"
   },
   {
     "path": "game/tests/camera_gate.gd",
@@ -1326,8 +1436,8 @@
   },
   {
     "path": "game/tests/derive_mobile_arc_fixture.gd",
-    "bytes": 644,
-    "sha256": "336ca176cef13ea87e575b86c3997fe9e02fc1165253ed2052709b717fee7d9d"
+    "bytes": 714,
+    "sha256": "b489bec1f6a311c60f5417220fcca5df7018058b1c12266211ede18861daa380"
   },
   {
     "path": "game/tests/downed_physics_gate.gd",
@@ -1355,14 +1465,19 @@
     "sha256": "9b41fcd1eedb62ce875dbd3b004dfea5164f3563902525e11ab448ad4d6567dc"
   },
   {
+    "path": "game/tests/expanded_lifecycle_soak.gd",
+    "bytes": 3922,
+    "sha256": "3ef5a8bc31240dcf0b2243111728f23a83bde53ae3fb0695ca430f323a97e9a1"
+  },
+  {
     "path": "game/tests/field_tips_gate.gd",
     "bytes": 2711,
     "sha256": "2034586ec506dd4fb929ad7804c006783efcb8520ffa4a9101770e5a17474f99"
   },
   {
     "path": "game/tests/fourteen_chapter_playthrough.gd",
-    "bytes": 14793,
-    "sha256": "d4f3885ae70e57c10aadea09d7f64209a1f981fb8e6adbf83270950ac9a03bb9"
+    "bytes": 15557,
+    "sha256": "57836d89b01e932f54974062e9c693a17ad29c26bb39c60d825b322e5e339d29"
   },
   {
     "path": "game/tests/gauntlet_mobile_gate.gd",
@@ -1370,9 +1485,19 @@
     "sha256": "8efb37f5d3894536a732bddd74d4f33eea3abf2fd38cbcbb81bc6bd3c68d7dc6"
   },
   {
+    "path": "game/tests/geometry_budget_report.gd",
+    "bytes": 897,
+    "sha256": "527c85360f1c468d67a556e46e0a3ea860e62aa509663d89e3a40d2c2f5f71d8"
+  },
+  {
     "path": "game/tests/harbor_campaign_gate.gd",
     "bytes": 8001,
     "sha256": "6c97f46ec82c6b873fe3e0bbfc048584e8ca03ccefa2cf1b769408e83ddee9b5"
+  },
+  {
+    "path": "game/tests/harbor_deck_finish_gate.gd",
+    "bytes": 2417,
+    "sha256": "cfbee3c90257abf12afb7a792908e1ccc6d53cd25e97e1ac021d242765979b86"
   },
   {
     "path": "game/tests/harbor_world_gate.gd",
@@ -1511,13 +1636,13 @@
   },
   {
     "path": "game/world/afterlight_design.gd",
-    "bytes": 21478,
-    "sha256": "0a8533812cc9d3a30e8a9ec83ffd3e51b50afb1f20b81a16f536e371fc7a2131"
+    "bytes": 22343,
+    "sha256": "1984997a55305e0507c273b90fcbab23f5cf8d44e05a7e1874095031e6abeff6"
   },
   {
     "path": "game/world/folded_harbor_design.gd",
-    "bytes": 11248,
-    "sha256": "67c6b1cf7e9e7057bc4f605e3ef68c0be60c37ab31938ebf00be74cb8fc1ac3c"
+    "bytes": 13817,
+    "sha256": "d712257784c4a493b76a7f51a6b68de38f173c79e20b41024056718c310f79f3"
   },
   {
     "path": "game/world/lattice_forge_system.gd",
@@ -1526,8 +1651,8 @@
   },
   {
     "path": "game/world/world.gd",
-    "bytes": 85885,
-    "sha256": "f8cf13ee3e3e13d7ec196833dc224e8a82658ad24230b11f0356cc74776badb0"
+    "bytes": 86849,
+    "sha256": "4ae51617ed572ad1d9319aa682710131b366a73ae631ac1504f08e7efadbc888"
   },
   {
     "path": "tools/android_qa/AndroidManifest.xml",
@@ -1536,8 +1661,8 @@
   },
   {
     "path": "tools/android_qa/ScrapStormGate.java",
-    "bytes": 27247,
-    "sha256": "74efb6ec43461a0997efae24ea0235b54cc6b794529ee3a4e8fff77a8fef077d"
+    "bytes": 32382,
+    "sha256": "237e28545d3f649c1767b4fa1984a736e7c5c62ced9bfd3f19066cd1ea7347b7"
   },
   {
     "path": "tools/android_qa/TelemetryDecoder.java",
@@ -1563,6 +1688,16 @@
     "path": "tools/android_qa/fixtures/base-route-v30.json",
     "bytes": 222,
     "sha256": "aff42b37d062e10837bb2d450cc27768f7a4af9dea06a5bce738e48afaa0d92e"
+  },
+  {
+    "path": "tools/android_qa/fixtures/base-route-v31.json",
+    "bytes": 256,
+    "sha256": "788a96e97c14b5ec1db2bd2d56a472e194c5f3f899a1bc2eb562074684d498fc"
+  },
+  {
+    "path": "tools/android_qa/fixtures/harbor-upgraded.json",
+    "bytes": 352,
+    "sha256": "6bb8868443e36352a6d052efadb748003fa791671410a4fa9f3377e76ca91dbe"
   },
   {
     "path": "tools/art/render_title.py",
@@ -1730,9 +1865,14 @@
     "sha256": "fbef3f934d5c13ec35beb898b87c68334e6a4c60a698ee9a12d41d84c1cd0555"
   },
   {
+    "path": "tools/materials/generate_harbor_deck.py",
+    "bytes": 2443,
+    "sha256": "721c6a760923c312be279787643390ff253785a8b7c9d009fbfdc147d4cbc447"
+  },
+  {
     "path": "tools/visual_qa/README.md",
-    "bytes": 2632,
-    "sha256": "0fd00982682ba2c39bf62df4afe7c2a4c99d0d63b21190293045b4c314d679d4"
+    "bytes": 3283,
+    "sha256": "232dc83b91b83e3a9399b1fca7ab59198ba4266100442e5e7ce3f9f711f669cf"
   },
   {
     "path": "tools/visual_qa/afterlight_gameplay_fixture.gd",
@@ -1743,6 +1883,16 @@
     "path": "tools/visual_qa/afterlight_gameplay_fixture.tscn",
     "bytes": 191,
     "sha256": "ea2ca314517d099be0e180cf36cfd29f3224adbd497c87b8728caec9e07d3180"
+  },
+  {
+    "path": "tools/visual_qa/afterlight_geometry_fixture.gd",
+    "bytes": 4485,
+    "sha256": "9da1f8e0484005d5d97c33167a6028d07fc5d4b1180e90bd2d5e10acaf26ae0f"
+  },
+  {
+    "path": "tools/visual_qa/afterlight_geometry_fixture.tscn",
+    "bytes": 187,
+    "sha256": "52beb0e8c1d24e59fbb684ad37c20f261fdfb266d80eeb7cb76a4a78148b4c9d"
   },
   {
     "path": "tools/visual_qa/capture_afterlight.cjs",
@@ -1793,6 +1943,16 @@
     "path": "tools/visual_qa/gauntlet_visual_fixture.tscn",
     "bytes": 183,
     "sha256": "d05ff41aa0d4cb62a00b54ba5365880889ba2919116bf5787cb5ed8d3345d426"
+  },
+  {
+    "path": "tools/visual_qa/harbor_deck_finish_fixture.gd",
+    "bytes": 4728,
+    "sha256": "40157f53416e6fc98439a9f154d89ef2ac9ff681ffdc0db1d919ca31ec4d76c6"
+  },
+  {
+    "path": "tools/visual_qa/harbor_deck_finish_fixture.tscn",
+    "bytes": 186,
+    "sha256": "b38d2b81c9fcb0aecd644befbb89bdb879caacf4e6bb1fcee9a17d43034034a5"
   },
   {
     "path": "tools/visual_qa/harbor_visual_fixture.gd",

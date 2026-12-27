@@ -5,6 +5,8 @@ const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
 const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
+const AdaptiveResolution=preload("res://gameplay/adaptive_resolution.gd")
+var adaptive_resolution:=AdaptiveResolution.new()
 const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1")}
 const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5}
 const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0}
@@ -155,6 +157,8 @@ func local(en:String,ar:String)->String:
  return ar if campaign.language=="ar" else en
 
 func _set_state(s:String)->void:
+ if s!=state:
+  qa_intervals.clear();qa_last_frame_usec=0
  state=s
  var is_active:=s=="play"
  if is_instance_valid(world) and is_instance_valid(world.forge_system):world.forge_system.set_physics_process(is_active)
@@ -200,7 +204,9 @@ func _release_sector()->void:
  has_loaded=false
 
 func _load_sector(index:int,preview:bool=false)->void:
+ var load_begin:=Time.get_ticks_usec()
  _release_sector()
+ var after_release:=Time.get_ticks_usec()
  live=Node3D.new();live.name="SectorRuntime";add_child(live)
  mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
  mission_complete=false;end_pending=false;magnet_time=0;slow_time=0;wave_timer=0;challenge_time=0;challenge_score=0
@@ -211,16 +217,19 @@ func _load_sector(index:int,preview:bool=false)->void:
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode=="story" and campaign.chapter>=1 and not preview
  sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST)
+ var after_world:=Time.get_ticks_usec()
  if index==6 and is_instance_valid(world.forge_system):
   world.forge_system.built.connect(_forge_built);world.forge_system.rejected.connect(_forge_rejected)
  if roof_breached and world.has_method("set_roof_open"):world.set_roof_open(true)
  fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
  player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
+ var after_player:=Time.get_ticks_usec()
  player.global_position=Vector3(sector_data.get("spawn",Vector3(0,0.15,32)))
  _apply_player_stats(true)
  player.set_perspective(campaign.camera_mode)
  _apply_runtime_preferences()
  _create_ambience(index)
+ var after_preferences:=Time.get_ticks_usec()
  if player.lamp:player.lamp.visible=lamp_on
  player.hurt.connect(_hurt)
  player.hurt_direction.connect(_hurt_direction)
@@ -242,6 +251,9 @@ func _load_sector(index:int,preview:bool=false)->void:
   menu_camera.look_at(player.global_position+Vector3(-0.7,1.08,0),Vector3.UP);menu_camera.current=true
  live.process_mode=Node.PROCESS_MODE_DISABLED
  player.active=false
+ if qa_telemetry:
+  var finish:=Time.get_ticks_usec()
+  _qa_event("load_cpu",{"sector":index,"release_ms":(after_release-load_begin)*.001,"world_ms":(after_world-after_release)*.001,"player_ms":(after_player-after_world)*.001,"preferences_ms":(after_preferences-after_player)*.001,"mission_ms":(finish-after_preferences)*.001,"total_ms":(finish-load_begin)*.001,"node_count":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))})
 
 func _actor(asset:String,position_:Vector3)->Node3D:
  var path:=Budget.actor_path(asset,campaign.graphics=="performance")
@@ -738,6 +750,7 @@ func _apply_runtime_preferences()->void:
  var viewport:=get_viewport()
  # Bilinear scales only 3D; HUD keeps original resolution.
  viewport.scaling_3d_scale=Budget.viewport_scale(campaign.graphics,OS.has_feature("android"),DisplayServer.window_get_size())
+ adaptive_resolution.configure(viewport.scaling_3d_scale)
  viewport.msaa_3d=Viewport.MSAA_DISABLED if campaign.graphics=="performance" else (Viewport.MSAA_4X if campaign.graphics=="quality" else Viewport.MSAA_2X)
  if is_instance_valid(fx):fx.set_graphics_profile(campaign.graphics)
  if is_instance_valid(world):
@@ -1292,6 +1305,13 @@ func _unhandled_input(event:InputEvent)->void:
    if hud and hud.has_method("set_touch_move"):hud.set_touch_move(player.touch_move)
 
 func _process(dt:float)->void:
+ # An adaptive pixel budget is opt-in through Performance on Android. Do not
+ # measure loading, menus, pauses or a camera transition. No resizing UI.
+ if OS.has_feature("android") and campaign.graphics=="performance":
+  var eligible:bool=state=="play" and is_instance_valid(player) and player.camera_transition>=1.0
+  var desired:=adaptive_resolution.tick(Time.get_ticks_usec(),eligible)
+  if not is_equal_approx(get_viewport().scaling_3d_scale,desired):
+   get_viewport().scaling_3d_scale=desired;_qa_event("adaptive_scale",{"scale":desired})
  if qa_telemetry:_qa_tick(dt)
  if state=="cinematic":_tick_cinematic(dt)
  if _screen_shake>0 and state=="play" and is_instance_valid(player):
@@ -1451,7 +1471,7 @@ func _qa_tick(dt:float)->void:
   var interval:=float(now-qa_last_frame_usec)*0.001
   if interval>0:qa_intervals.append(interval)
   if qa_intervals.size()>120:qa_intervals.pop_front()
- qa_last_frame_usec=now
+ qa_last_frame_usec=now if state=="play" else 0
  qa_clock-=dt
  if qa_clock>0 or hud==null:return
  qa_clock=1.0
@@ -1463,7 +1483,7 @@ func _qa_tick(dt:float)->void:
  var sorted:=qa_intervals.duplicate();sorted.sort()
  var metrics:Dictionary={}
  if not sorted.is_empty():
-  metrics={"samples":sorted.size(),"p95_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.95))-1)],0.01),"p99_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.99))-1)],0.01),"max_ms":snappedf(sorted.back(),0.01),"fps":Engine.get_frames_per_second(),"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"primitives":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))}
+  metrics={"samples":sorted.size(),"p50_ms":snappedf(sorted[int(sorted.size()/2.0)],.01),"over_100_ms":sorted.filter(func(v):return v>100.0).size(),"p95_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.95))-1)],0.01),"p99_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.99))-1)],0.01),"max_ms":snappedf(sorted.back(),0.01),"fps":Engine.get_frames_per_second(),"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"primitives":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))}
  var safe:Rect2=hud.get("_safe_rect")
  var buttons:Array=[]
  var nodes:Variant=hud.get("_buttons")
@@ -1484,6 +1504,7 @@ func _qa_tick(dt:float)->void:
     threat_distance=d
     var ep:Vector3=enemy.global_position;threat=[ep.x,ep.y+float(enemy.get("_profile").get("height",1.7))*.55,ep.z,enemy.health]
  var goal_center:Array=[]
- if target!=null and target.has_meta("thread_attuned"):
-  var center:=_thread_center(target);goal_center=[center.x,center.y,center.z]
- _qa_event("frame",{"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ if target!=null and (target.has_meta("thread_attuned") or target.has_meta("forge_id")):
+  var center:Vector3=_thread_center(target) if target.has_meta("thread_attuned") else target.global_position+Vector3.UP*1.26
+  goal_center=[center.x,center.y,center.z]
+ _qa_event("frame",{"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

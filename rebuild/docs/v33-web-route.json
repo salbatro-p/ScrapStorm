@@ -1,0 +1,346 @@
+{
+  "checks": [
+    {
+      "label": "actual entry cold menu",
+      "pass": true,
+      "state": "menu",
+      "ms": 1118
+    },
+    {
+      "label": "visible settings",
+      "pass": true,
+      "state": "menu",
+      "ms": 1118
+    },
+    {
+      "label": "title settings",
+      "pass": true,
+      "state": "settings",
+      "ms": 2097
+    },
+    {
+      "label": "visible settings_display",
+      "pass": true,
+      "state": "settings",
+      "ms": 2097
+    },
+    {
+      "label": "profile choice",
+      "pass": true,
+      "state": "settings",
+      "ms": 3138
+    },
+    {
+      "label": "visible graphics",
+      "pass": true,
+      "state": "settings",
+      "ms": 3138
+    },
+    {
+      "label": "visible settings_back",
+      "pass": true,
+      "state": "settings",
+      "ms": 4149
+    },
+    {
+      "label": "return to title",
+      "pass": true,
+      "state": "menu",
+      "ms": 5169
+    },
+    {
+      "label": "visible new_game",
+      "pass": true,
+      "state": "menu",
+      "ms": 5169
+    },
+    {
+      "label": "loading",
+      "pass": true,
+      "state": "cinematic",
+      "ms": 8657
+    },
+    {
+      "label": "opening",
+      "pass": true,
+      "state": "cinematic",
+      "ms": 8657
+    },
+    {
+      "label": "visible cinematic_skip",
+      "pass": true,
+      "state": "cinematic",
+      "ms": 9691
+    },
+    {
+      "label": "briefing",
+      "pass": true,
+      "state": "chapter",
+      "ms": 10833
+    },
+    {
+      "label": "visible chapter_begin",
+      "pass": true,
+      "state": "chapter",
+      "ms": 11920
+    },
+    {
+      "label": "FPP default",
+      "pass": true,
+      "state": "play",
+      "ms": 13046
+    },
+    {
+      "label": "real touchscreen movement",
+      "pass": true,
+      "state": "play",
+      "ms": 21858
+    },
+    {
+      "label": "visible camera",
+      "pass": true,
+      "state": "play",
+      "ms": 21858
+    },
+    {
+      "label": "TPP transition",
+      "pass": true,
+      "state": "play",
+      "ms": 23933
+    },
+    {
+      "label": "visible camera",
+      "pass": true,
+      "state": "play",
+      "ms": 24970
+    },
+    {
+      "label": "back to FPP",
+      "pass": true,
+      "state": "play",
+      "ms": 27104
+    },
+    {
+      "label": "visible pause",
+      "pass": true,
+      "state": "play",
+      "ms": 27104
+    },
+    {
+      "label": "pause",
+      "pass": true,
+      "state": "pause",
+      "ms": 28126
+    },
+    {
+      "label": "visible settings",
+      "pass": true,
+      "state": "pause",
+      "ms": 29219
+    },
+    {
+      "label": "settings",
+      "pass": true,
+      "state": "settings",
+      "ms": 30262
+    },
+    {
+      "label": "visible language",
+      "pass": true,
+      "state": "settings",
+      "ms": 30262
+    },
+    {
+      "label": "Arabic settings",
+      "pass": true,
+      "state": "settings",
+      "ms": 31253
+    },
+    {
+      "label": "actual live marker captions match",
+      "pass": true
+    },
+    {
+      "label": "Arabic glyphs in actual live marker",
+      "pass": true
+    },
+    {
+      "label": "visible settings_back",
+      "pass": true,
+      "state": "settings",
+      "ms": 32412
+    },
+    {
+      "label": "back pause",
+      "pass": true,
+      "state": "pause",
+      "ms": 34620
+    },
+    {
+      "label": "visible resume",
+      "pass": true,
+      "state": "pause",
+      "ms": 34620
+    },
+    {
+      "label": "Arabic gameplay",
+      "pass": true,
+      "state": "play",
+      "ms": 35740
+    },
+    {
+      "label": "visible shield",
+      "pass": true,
+      "state": "play",
+      "ms": 36832
+    },
+    {
+      "label": "shield activated",
+      "pass": true,
+      "state": "play",
+      "ms": 39105
+    },
+    {
+      "label": "hold attack",
+      "pass": true,
+      "state": "play",
+      "ms": 42216
+    },
+    {
+      "label": "roof lock damage visual",
+      "pass": true,
+      "progress": 1
+    }
+  ],
+  "errors": [],
+  "frames": 41,
+  "latest": {
+    "blend": 0,
+    "buttons": [
+      {
+        "a": "pause",
+        "d": false,
+        "v": null,
+        "x": 1212,
+        "y": 67
+      },
+      {
+        "a": "shop",
+        "d": false,
+        "v": null,
+        "x": 1081,
+        "y": 164
+      },
+      {
+        "a": "camera",
+        "d": false,
+        "v": null,
+        "x": 1212,
+        "y": 164
+      },
+      {
+        "a": "sprint",
+        "d": false,
+        "v": null,
+        "x": 270,
+        "y": 637
+      },
+      {
+        "a": "attack",
+        "d": false,
+        "v": null,
+        "x": 1200,
+        "y": 633
+      },
+      {
+        "a": "magnet",
+        "d": false,
+        "v": null,
+        "x": 1087.5,
+        "y": 626
+      },
+      {
+        "a": "pulse",
+        "d": false,
+        "v": null,
+        "x": 1191.5,
+        "y": 514
+      },
+      {
+        "a": "shield",
+        "d": false,
+        "v": null,
+        "x": 1087.5,
+        "y": 514
+      }
+    ],
+    "camera": "fpp",
+    "camera_pos": [
+      -0.165534973144531,
+      1.64166665077209,
+      18.8734397888184
+    ],
+    "chapter": 1,
+    "energy": 100,
+    "engine_frames_drawn": 582,
+    "event": "frame",
+    "forge_survey": false,
+    "goal": [
+      -17,
+      0.400000005960464,
+      10
+    ],
+    "goal_attuned": false,
+    "goal_center": [],
+    "goal_forge": "",
+    "goal_locked": false,
+    "goal_mode": "",
+    "graphics": "performance",
+    "hp": 63.6,
+    "lang": "ar",
+    "metrics": {
+      "draw_calls": 153,
+      "fps": 12,
+      "max_ms": 274.23,
+      "over_100_ms": 17,
+      "p50_ms": 84.57,
+      "p95_ms": 146.31,
+      "p99_ms": 212.45,
+      "primitives": 48392,
+      "samples": 120
+    },
+    "mode": "story",
+    "ms": 46465,
+    "nearest_threat": [
+      -3.08518743515015,
+      0.632724618241191,
+      14.7979345321655,
+      30
+    ],
+    "pitch": -0.117091039597988,
+    "pos": [
+      -0.165534973144531,
+      0.021666657179594,
+      18.8734397888184
+    ],
+    "progress": 1,
+    "safe_rect": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "scale_3d": 0.649999976158142,
+    "scrap": 0,
+    "screen": "game",
+    "shield_left": 0,
+    "state": "play",
+    "thread_active": false,
+    "viewport": [
+      1280,
+      720
+    ],
+    "world_loaded": true,
+    "yaw": -1.52150301361084
+  }
+}

@@ -1,0 +1,26 @@
+Firebase Test Lab Spark — virtual Medium Phone ARM API34, landscape en_US.
+27 Dec 2026 23:49 Istanbul, duration 3m8s, matrix-1keyuz0hb38kw. 
+https://console.firebase.google.com/project/ultra-pulse-qa/testlab/histories/bh.83a0e7d869fe7345/matrices/5472247122991613358/details
+Exact APK SHA256 8a78a9a9da46e8cb4eabe4e538f21d5575e2af3f2f99c66dee1a9480dd778a72, runner 747977aa918b344438c44aebaae242338218eb2e6d46e1866671102057ea1f07.
+ACTUAL_FRAME_RATE = {"label":"fpp","fps":7.121057985757884,"elapsed_ms":5898,"rendered_frames":42,"metrics":{"draw_calls":184,"fps":8,"max_ms":749.3,"over_100_ms":35,"p50_ms":122.63,"p95_ms":252.03,"p99_ms":749.3,"primitives":55756,"samples":50},"scale":0.550000011920929}
+ACTUAL_FRAME_RATE = {"label":"tpp","fps":8.622206581031145,"elapsed_ms":5683,"rendered_frames":49,"metrics":{"draw_calls":189,"fps":8,"max_ms":1402.41,"over_100_ms":92,"p50_ms":122.63,"p95_ms":233.51,"p99_ms":749.3,"primitives":65266,"samples":120},"scale":0.550000011920929}
+ACTUAL_FRAME_RATE = {"label":"afterlight_fpp","fps":5.32103582830791,"elapsed_ms":5638,"rendered_frames":30,"metrics":{"draw_calls":235,"fps":5,"max_ms":1398.25,"over_100_ms":25,"p50_ms":145.45,"p95_ms":363.68,"p99_ms":1398.25,"primitives":121524,"samples":37},"scale":0.550000011920929}
+ACTUAL_FRAME_RATE = {"label":"afterlight_tpp","fps":8.43585237258348,"elapsed_ms":5690,"rendered_frames":48,"metrics":{"draw_calls":158,"fps":9,"max_ms":998.62,"over_100_ms":101,"p50_ms":125.27,"p95_ms":222.85,"p99_ms":260.6,"primitives":89622,"samples":120},"scale":0.550000011920929}
+ACTUAL_FRAME_RATE = {"label":"harbor_fpp","fps":7.882882882882883,"elapsed_ms":5328,"rendered_frames":42,"metrics":{"draw_calls":205,"fps":8,"max_ms":323.35,"over_100_ms":34,"p50_ms":120.57,"p95_ms":239.57,"p99_ms":323.35,"primitives":59580,"samples":48},"scale":0.550000011920929}
+ACTUAL_FRAME_RATE = {"label":"harbor_tpp","fps":8.057453144158346,"elapsed_ms":5709,"rendered_frames":46,"metrics":{"draw_calls":193,"fps":8,"max_ms":795,"over_100_ms":93,"p50_ms":121.5,"p95_ms":229.98,"p99_ms":727.9,"primitives":83962,"samples":120},"scale":0.550000011920929}
+AFTERLIGHT_WALK_METERS = 27.707582373798196
+EVENT_WITNESS = {"chapter":11,"duration":0.950000000000001,"event":"thread_completed","index":0,"ms":102016,"target":"instrument"}
+AFTERLIGHT_RESULT = {"functional":true,"fpp_fps":5.32103582830791,"tpp_fps":8.43585237258348}
+EVENT_WITNESS = {"chapter":13,"event":"forge_built","ms":162081,"socket":"span_a"}
+HARBOR_CROSSING = {"from":[-18.4011611938477,0.1737150400877,22.7737407684326],"to":[-17.244270324707,0.1737150400877,13.2341566085815],"distance":9.60947773950193}
+HARBOR_RESULT = {"functional":true,"fpp_fps":7.882882882882883,"tpp_fps":8.057453144158346}
+ADAPTIVE_SCALE_EVENTS = [{"chapter":1,"event":"adaptive_scale","ms":30659,"scale":0.55},{"chapter":11,"event":"adaptive_scale","ms":81689,"scale":0.55},{"chapter":13,"event":"adaptive_scale","ms":135152,"scale":0.55}]
+LOAD_EVENT_DELAY_MS = 443; FIRST_SECTOR_FRAME_MS = 20342
+load_cpu = {"chapter":1,"mission_ms":33.972,"ms":4860,"node_count":390,"player_ms":71.082,"preferences_ms":2.101,"release_ms":0.007,"sector":0,"total_ms":214.327,"world_ms":107.165}
+load_cpu = {"chapter":11,"mission_ms":75.092,"ms":62996,"node_count":464,"player_ms":59.089,"preferences_ms":1.965,"release_ms":0.007,"sector":5,"total_ms":326.327,"world_ms":190.174}
+load_cpu = {"chapter":13,"mission_ms":79.908,"ms":115893,"node_count":355,"player_ms":69.589,"preferences_ms":2.263,"release_ms":0.008,"sector":6,"total_ms":247.487,"world_ms":95.719}
+SUMMARY checks=338, taps=38, swipes=32, shots=18; actual first signature, physical span_a completed, far bank progress=1, all 3 FPP→TPP→FPP, Arabic markers and Android Back.
+Latest chapter=13, pos [-16.9812717437744,0.1737150400877,11.3720264434814], hp=133, scrap=101, next goal=span_b.
+AssertionError: each real view mode in all three sectors meets preliminary 30 FPS
+SCRIPT ERROR search: no matching logs.
+Prior 337 assertions passed; final 30FPS assertion failed. Logs are console transcriptions from the actual execution, not a downloaded full logcat. Lab reached added sectors using isolated completed prior controller-route save fixtures with production upgrades paid from earned scrap; no direct poses/progress writes after starting each region. No full independent Android campaign or physical performance proof.

@@ -32,4 +32,5 @@ func run()->void:
   game._action("chapter_begin");await ticks(6)
   check(game.state=="play" and game.player.active,"normal brief begins gameplay")
   game._action("pause");game._action("menu");await ticks(3)
+ game.queue_free();await process_frame;await process_frame;OS.delay_msec(750);await process_frame
  print("ARRIVAL_CINEMATIC_GATE ",checks-failures,"/",checks);quit(0 if failures==0 else 1)

@@ -148,14 +148,23 @@ func fight(e:Node3D)->void:
 func run()->void:
  root.size=Vector2i(1280,720)
  var start_wall:=Time.get_ticks_msec()
+ var perspective:="tpp" if "--tpp-route" in OS.get_cmdline_user_args() else "fpp"
+ var hard:="--hard-route" in OS.get_cmdline_user_args()
+ var alternate:="--alternate-choices" in OS.get_cmdline_user_args()
+ var base_choice:="wait" if alternate else "awaken"
+ var archive_choice:="preserve" if alternate else "transmit"
+ var harbor_choice:="reserve" if alternate else "blueprints"
  game=Main.instantiate();root.add_child(game);await frame(6)
+ if hard:action("settings");action("difficulty","hard");action("settings_back");await frame(4)
  action("new_game");await frame(6)
  if game.state=="cinematic":action("cinematic_skip");await frame(3)
  for chapter in range(14):
+  if game.campaign.difficulty!=(2 if hard else 1):
+   failures.append("difficulty not preserved");break
   if game.campaign.chapter!=chapter or game.state!="chapter":
    failures.append("chapter entry %d"%chapter);break
   action("chapter_begin");await frame(10)
-  action("camera","fpp");await frame(4)
+  action("camera",perspective);await frame(36 if perspective=="tpp" else 4)
   previous=game.player.global_position
   var chapter_distance:=distance;var chapter_time:=elapsed_sim;var chapter_steps:=steps;var entry_scrap:int=game.campaign.scrap;var exit_health:=0.0;var exit_progress:=0
   grid()
@@ -258,29 +267,29 @@ func run()->void:
    failures.append("chapter %d did not reach extraction: state %s"%[chapter+1,game.state]);break
   if chapter==9:
    if game.state=="ending" and game.end_pending:
-    action("ending","awaken");await frame(6)
+    action("ending",base_choice);await frame(6)
     if game.state=="cinematic":action("cinematic_skip");await frame(4)
-    if game.campaign.ending!="awaken":failures.append("choice did not persist")
+    if game.campaign.ending!=base_choice:failures.append("choice did not persist")
     if game.state=="ending_done":action("afterlight_begin");await frame(8)
     if game.state=="cinematic":action("cinematic_skip");await frame(4)
     if game.campaign.chapter!=10:failures.append("episode did not begin");break
    else:failures.append("final decision not reached");break
   if chapter==11:
    if game.state=="archive_ending":
-    action("archive_decision","transmit");await frame(4)
-    if game.campaign.afterlight_decision!="transmit" or game.campaign.ending!="awaken":failures.append("both decisions not persisted")
+    action("archive_decision",archive_choice);await frame(4)
+    if game.campaign.afterlight_decision!=archive_choice or game.campaign.ending!=base_choice:failures.append("both decisions not persisted")
     if game.state=="ending_done":action("harbor_begin");await frame(8)
     if game.state=="cinematic":action("cinematic_skip");await frame(4)
     if game.campaign.chapter!=12:failures.append("harbor episode did not begin");break
    else:failures.append("archive decision not reached");break
   if chapter==13:
    if game.state=="harbor_ending":
-    action("harbor_decision","blueprints");await frame(4)
-    if game.campaign.harbor_decision!="blueprints" or game.campaign.afterlight_decision!="transmit" or game.campaign.ending!="awaken":failures.append("three independent decisions not persisted")
+    action("harbor_decision",harbor_choice);await frame(4)
+    if game.campaign.harbor_decision!=harbor_choice or game.campaign.afterlight_decision!=archive_choice or game.campaign.ending!=base_choice:failures.append("three independent decisions not persisted")
    else:failures.append("harbor decision not reached")
    break
  var wall:=Time.get_ticks_msec()-start_wall
- var result={"test":"autonomous controller route, actual movement/action input; no teleport, HP writes or debug grants","chapters":chapter_records,"failures":failures,"distance_m":distance,"simulation_seconds":elapsed_sim,"action_count":action_count,"physics_ticks":samples,"wall_ms":wall}
+ var result={"perspective":perspective,"difficulty":"hard" if hard else "normal","decisions":[base_choice,archive_choice,harbor_choice],"test":"autonomous controller route, actual movement/action input; no teleport, HP writes or debug grants","chapters":chapter_records,"failures":failures,"distance_m":distance,"simulation_seconds":elapsed_sim,"action_count":action_count,"physics_ticks":samples,"wall_ms":wall}
  print("PLAYTHROUGH_RESULT ",JSON.stringify(result))
  game.queue_free();await process_frame;OS.delay_msec(750);await process_frame
  quit(0 if failures.is_empty() and chapter_records.size()==14 else 1)

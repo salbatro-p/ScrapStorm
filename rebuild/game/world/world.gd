@@ -36,6 +36,8 @@ var _props: Node3D
 var _meshes: Dictionary = {}
 var _materials: Dictionary = {}
 var _batches: Dictionary = {}
+var _performance_meshes:Dictionary={}
+var _harbor_deck_material:StandardMaterial3D
 var _sector := -1
 var forge_system:Node3D
 var _roof_shutters: Array[Node3D] = []
@@ -79,6 +81,8 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false) -> 
 	_materials.clear()
 	_surface_maps.clear()
 	_batches.clear()
+	_performance_meshes.clear()
+	_harbor_deck_material=null
 	_render_batch_nodes.clear()
 	_profile_applied=""
 	_counts = {"instances": 0, "colliders": 0, "labels": 0, "destructibles": 0}
@@ -415,7 +419,7 @@ func _flush_batches() -> void:
 			var rec:Dictionary=groups[group]
 			var mat:=ShaderMaterial.new();mat.shader=BATCH_MOBILE
 			mat.set_shader_parameter("glow",0.4 if rec["glow"] else 0.0)
-			_add_render_batch(str(group),rec["mesh"],mat,rec["transforms"],rec["colors"])
+			_add_render_batch(str(group),_performance_mesh(str(group),rec["mesh"]),mat,rec["transforms"],rec["colors"])
 		return
 	var names: Array = _batches.keys()
 	names.sort()
@@ -423,6 +427,20 @@ func _flush_batches() -> void:
 		var record: Dictionary = _batches[key]
 		var transforms: Array = record["transforms"]
 		_add_render_batch(str(key),record["mesh"],record["material"],record["transforms"],[])
+
+## Selective mobile geometry budget: only costly Afterlight rock strata
+## and thin luminous veins use a lower geometry mesh. Quality is unchanged.
+func _performance_mesh(group:String,source:Mesh)->Mesh:
+	if _sector!=5:return source
+	if _performance_meshes.has(group):return _performance_meshes[group]
+	var kind:=group.get_slice(":",0)
+	var result:Mesh=source
+	var family:=[ "basalt_rock","shale_rock","obsidian_rock" ].find(kind)
+	if family>=0:result=AFTERLIGHT._rough_rock(family,false,true)
+	elif group=="cylinder:glow":
+		var cylinder:=CylinderMesh.new();cylinder.top_radius=.5;cylinder.bottom_radius=.5;cylinder.height=1.0;cylinder.radial_segments=8;cylinder.rings=0;result=cylinder
+	_performance_meshes[group]=result
+	return result
 
 func _add_render_batch(key:String,mesh:Mesh,material:Material,transforms:Array,colors:Array)->void:
 	var multimesh=MultiMesh.new()
@@ -535,6 +553,8 @@ func set_graphics_profile(profile:String)->void:
 	if not is_instance_valid(_generated) or _profile_applied==next:return
 	var low:=next=="performance"
 	_apply_surface_finish(next)
+	if _sector==6:
+		HARBOR.apply_deck_profile(self,next)
 	_set_support_render_profile(low)
 	_set_static_sign_range(low)
 	if rebatch:_flush_batches()

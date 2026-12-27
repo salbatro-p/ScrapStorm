@@ -23,6 +23,7 @@ var active_boss:Node3D
 var companion:Node3D
 var cooldowns:Dictionary={}
 var hp_notice:=""
+var notice_texts:=PackedStringArray()
 var notice_time:=0.0
 var magnet_time:=0.0
 var slow_time:=0.0
@@ -70,6 +71,7 @@ var nora_spoken:=false
 var bonus_markers:Array[Node3D]=[]
 var radio_speaker:=""
 var radio_line:=""
+var radio_texts:=PackedStringArray()
 var radio_time:=0.0
 var last_radio_progress:=-1
 var held_debris:RigidBody3D
@@ -82,7 +84,7 @@ const RADIO:=[
  ["BLACK BOX","Attempt eleven terminated. Initiate twelve.","الصندوق الأسود","أُنهيت المحاولة الحادية عشرة. ابدأ الثانية عشرة.","The roof's locks broadcast the same identifier.","أقفال السقف تبث الرقم نفسه."],
  ["UNIDENTIFIED RELAY","That sky is a projection. The relays will prove it.","مرحّل مجهول","تلك السماء مجرد إسقاط. المرحلات ستثبت ذلك.","An unauthorized transmission is trying to reach us.","إرسال غير مصرح به يحاول الوصول إلينا."],
  ["RUST","Unauthorized identity detected. Again.","الصدأ","هوية غير مصرح بها. مجدداً.","Circle its armor; strike when it recovers.","التف حول درعه واضربه أثناء التعافي."],
- ["ZEZ","Eleven attempts. Yours is the twelfth.","زيز","إحدى عشرة محاولة. نتا المحاولة الثانية عشرة.","One more record recovered. The sequence is intact.","استُعيد سجل آخر. التسلسل ما زال سليماً."],
+ ["ZEZ","Eleven attempts. Yours is the twelfth.","زيز","إحدى عشرة محاولة. أنت المحاولة الثانية عشرة.","One more record recovered. The sequence is intact.","استُعيد سجل آخر. التسلسل ما زال سليماً."],
  ["TECH RELAY","Capsules: ten thousand. Occupancy: confirmed.","محطة الصيانة","الحجرات: عشرة آلاف. الإشغال: مؤكد.","The manifest connects this district to a ship.","يربط سجل الركاب هذا الحي بسفينة."],
  ["ERASED","You were supposed to remember.","الممسوح","كان ينبغي أن تتذكر.","Do not chase into the dark. Listen for its tell.","لا تطارده في الظلام. انتبه لإشارة هجومه."],
  ["ZEZ","Containment triggered. Hold until I unlock the channel.","زيز","فُعّل الاحتواء. اصمد حتى أفتح القناة.","The channel is almost open.","القناة على وشك الانفتاح."],
@@ -179,7 +181,7 @@ func _release_sector()->void:
 func _load_sector(index:int,preview:bool=false)->void:
  _release_sector()
  live=Node3D.new();live.name="SectorRuntime";add_child(live)
- mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
+ mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
  mission_complete=false;end_pending=false;magnet_time=0;slow_time=0;wave_timer=0;challenge_time=0;challenge_score=0
  cooldowns.clear();for a:String in BASE_CD:cooldowns[a]=0.0
  sprint_left=0.0
@@ -189,7 +191,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  sector_data=world.build_sector(index)
  if index==0 and campaign.chapter>=1 and not preview and world.has_method("set_roof_open"):world.set_roof_open(true)
  fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
- player=Player.new();live.add_child(player)
+ player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
  player.global_position=Vector3(sector_data.get("spawn",Vector3(0,0.15,32)))
  player.restore_stats(int(campaign.upgrades.get("armor",0)),true,int(campaign.upgrades.get("battery",0)))
  player.set_perspective(campaign.camera_mode)
@@ -240,7 +242,7 @@ func _populate_mission(index:int)->void:
   var echo_id:=str(index)+":signal"
   if not campaign.echoes.has(echo_id):
    var pos:Vector3=positions[3]
-   var echo:=_waypoint(pos,local("ARCHIVE ECHO","صدى الأرشيف"),Color("#b8a0ff"));echo.set_meta("echo_id",echo_id);echo.set_meta("echo_sector",index);bonus_markers.append(echo)
+   var echo:=_waypoint(pos,"ARCHIVE ECHO","صدى الأرشيف",Color("#b8a0ff"));echo.set_meta("echo_id",echo_id);echo.set_meta("echo_sector",index);bonus_markers.append(echo)
  if campaign.mode in ["challenge","terror"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
@@ -253,10 +255,11 @@ func _populate_mission(index:int)->void:
  elif m.task=="relay":
   for i in range(int(m.goal)):
    var mode_:String=str(m.get("relay_mode","archive"))
-   var label_:String=local("RELAY %02d"%(i+1),"مرحّل %02d"%(i+1))
-   if mode_=="archive":label_=local("MEMORY %02d"%(i+1),"ذاكرة %02d"%(i+1))
-   if mode_=="frozen":label_=local("FROZEN · PULSE","متجمد · نبضة")
-   var marker:=_waypoint(positions[i],label_,Color("#5ee9c8"))
+   var en:="RELAY %02d"%(i+1)
+   var ar:="مرحّل %02d"%(i+1)
+   if mode_=="archive":en="MEMORY %02d"%(i+1);ar="ذاكرة %02d"%(i+1)
+   if mode_=="frozen":en="FROZEN · PULSE";ar="متجمد · نبضة"
+   var marker:=_waypoint(positions[i],en,ar,Color("#5ee9c8"))
    marker.set_relay_visual(mode_,mode_=="frozen" or (mode_=="sequence" and i>0),i)
    mission_markers.append(marker)
   for i in range(mini(3,enemy_positions.size())):
@@ -270,12 +273,43 @@ func _populate_mission(index:int)->void:
   var boss_pos:Vector3=enemy_positions.back()
   active_boss=_spawn_enemy(String(m.boss),boss_pos)
   if active_boss:
-   var marker:=_waypoint(boss_pos,local("LOCK GUARDIAN","حارس القفل"),Color("#ffab50"))
+   var marker:=_waypoint(boss_pos,"LOCK GUARDIAN","حارس القفل",Color("#ffab50"))
    marker.set_meta("boss_marker",true);mission_markers.append(marker)
 
-func _waypoint(pos:Vector3,title:String,color:Color)->Node3D:
- var marker=Waypoint.new();marker.title=title;marker.target_color=color;live.add_child(marker);marker.global_position=pos
+## Keep semantic caption pairs on the live marker rather than rebuilding the
+## world or losing its damage, relay lock, completion or position on language change.
+func _set_marker_caption(marker:Node3D,en:String,ar:String)->void:
+ marker.set_meta("caption_en",en);marker.set_meta("caption_ar",ar)
+ marker.set_caption(local(en,ar))
+
+func _waypoint(pos:Vector3,en:String,ar:String,color:Color)->Node3D:
+ var marker=Waypoint.new();marker.target_color=color
+ _set_marker_caption(marker,en,ar)
+ live.add_child(marker);marker.global_position=pos
  return marker
+
+func _refresh_live_language()->void:
+ var markers:Array=mission_markers.duplicate()
+ markers.append_array(bonus_markers)
+ markers.append_array(demolition_markers.values())
+ if is_instance_valid(exit_marker):markers.append(exit_marker)
+ var observed:=0
+ var matching:=0
+ var sample:=""
+ for marker in markers:
+  if not is_instance_valid(marker) or not marker.has_meta("caption_en") or not marker.has_meta("caption_ar"):continue
+  var expected:=local(str(marker.get_meta("caption_en")),str(marker.get_meta("caption_ar")))
+  marker.set_caption(expected)
+  if marker.completed or not is_instance_valid(marker.label) or not marker.label.visible:continue
+  observed+=1
+  if marker.label.text==expected:matching+=1
+  if sample.is_empty():sample=marker.label.text
+ if notice_time>0 and notice_texts.size()==2:hp_notice=local(notice_texts[0],notice_texts[1])
+ if radio_time>0 and radio_texts.size()==4:
+  radio_speaker=local(radio_texts[0],radio_texts[1])
+  radio_line=local(radio_texts[2],radio_texts[3])
+ _qa_event("localized_live",{"lang":campaign.language,"visible_markers":observed,"matching_markers":matching,"sample":sample,
+  "radio_speaker":radio_speaker if radio_time>0 else "","notice":hp_notice if notice_time>0 else ""})
 
 func _prepare_demolition(anchors:Array,count:int)->void:
  var candidates:Array[Node3D]=[]
@@ -293,7 +327,7 @@ func _prepare_demolition(anchors:Array,count:int)->void:
   if closest:
    candidates.erase(closest);picked+=1
    closest.set_meta("mission_target",true)
-   demolition_markers[closest.get_instance_id()]=_waypoint(closest.global_position+Vector3.UP*0.4,local("SUPPORT %02d"%picked,"دعامة %02d"%picked),Color("#ffab50"))
+   demolition_markers[closest.get_instance_id()]=_waypoint(closest.global_position+Vector3.UP*0.4,"SUPPORT %02d"%picked,"دعامة %02d"%picked,Color("#ffab50"))
  if picked<count:push_error("Insufficient actual destructibles for mission: "+str(picked))
 
 func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
@@ -321,7 +355,7 @@ func _enemy_defeated(enemy:Node3D,reward:int)->void:
 func _hurt(_amount:float)->void:
  _screen_shake=0.16
  if is_instance_valid(_shield_mesh):_shield_flash=0.20
- _notice(local("Integrity damaged","تضرر الهيكل"),1.0)
+ _notice("Integrity damaged","تضرر الهيكل",1.0)
  fx.sound("warning",player.global_position)
 
 func _hurt_direction(source:Vector3,shielded:bool)->void:
@@ -338,11 +372,13 @@ func _downed()->void:
   if hud.has_method("show_notice"):hud.show_notice(name,body,local("RETRY","أعد المحاولة"),"chapter_begin")
   else:hud.show_chapter(campaign.chapter+1,name,body)
 
-func _notice(message:String,duration:float=2.0)->void:
- hp_notice=message;notice_time=duration
+func _notice(en:String,ar:String,duration:float=2.0)->void:
+ notice_texts=PackedStringArray([en,ar]);notice_time=duration
+ hp_notice=local(en,ar)
 
-func _speak(speaker:String,line:String,duration:float=4.5)->void:
- radio_speaker=speaker;radio_line=line;radio_time=duration
+func _speak(speaker_en:String,speaker_ar:String,line_en:String,line_ar:String,duration:float=4.5)->void:
+ radio_texts=PackedStringArray([speaker_en,speaker_ar,line_en,line_ar]);radio_time=duration
+ radio_speaker=local(speaker_en,speaker_ar);radio_line=local(line_en,line_ar)
  if fx and player:fx.sound("radio",player.global_position)
 
 func _story_beats()->void:
@@ -350,10 +386,10 @@ func _story_beats()->void:
  var dialogue:Array=RADIO[campaign.chapter]
  if last_radio_progress<0:
   last_radio_progress=0
-  _speak(dialogue[2] if campaign.language=="ar" else dialogue[0],dialogue[3] if campaign.language=="ar" else dialogue[1])
+  _speak(dialogue[0],dialogue[2],dialogue[1],dialogue[3])
  elif campaign.progress>0 and last_radio_progress==0:
   last_radio_progress=campaign.progress
-  _speak(local("ZEZ","زيز") if campaign.chapter>=3 else local("BLACK BOX","الصندوق الأسود"),dialogue[5] if campaign.language=="ar" else dialogue[4])
+  _speak("ZEZ" if campaign.chapter>=3 else "BLACK BOX","زيز" if campaign.chapter>=3 else "الصندوق الأسود",dialogue[4],dialogue[5])
 
 
 func _nearest_interaction()->Node3D:
@@ -375,34 +411,34 @@ func _nearest_interaction()->Node3D:
 func _interact()->void:
  var marker:=_nearest_interaction()
  if marker==null:
-  _notice(local("Move closer to an active relay","اقترب من مرحّل نشط"));return
+  _notice("Move closer to an active relay","اقترب من مرحّل نشط");return
  if marker==exit_marker:
   _advance();return
  if marker==nora:
-  nora_spoken=true;_speak(local("NORA","نورا"),local("That seal carries your serial number. The maintenance archive is yours to read.","يحمل ذلك الختم رقمك التسلسلي. أرشيف الصيانة في انتظارك."),5.5)
+  nora_spoken=true;_speak("NORA","نورا","That seal carries your serial number. The maintenance archive is yours to read.","يحمل ذلك الختم رقمك التسلسلي. أرشيف الصيانة في انتظارك.",5.5)
   fx.sound("relay",nora.global_position)
   return
  if marker.has_meta("echo_id"):
   if campaign.discover_echo(str(marker.get_meta("echo_id"))):
    marker.mark_done()
    var memory:Array=ECHOES[int(marker.get_meta("echo_sector"))]
-   _speak(local("ARCHIVE ECHO","صدى الأرشيف"),memory[1] if campaign.language=="ar" else memory[0],6.0)
+   _speak("ARCHIVE ECHO","صدى الأرشيف",memory[0],memory[1],6.0)
    fx.ring(marker.global_position,2.0,Color("#b8a0ff"));fx.sound("relay",marker.global_position)
-   _notice(local("Memory recovered · +7 scrap","استُعيدت الذاكرة · +٧ خردة"))
+   _notice("Memory recovered · +7 scrap","استُعيدت الذاكرة · +٧ خردة")
   return
  if bool(marker.get_meta("relay_locked",false)):
-  if str(marker.get_meta("relay_mode"))=="frozen":_notice(local("Use Pulse to thaw the conduit","استعمل النبضة لإذابة الجليد"));return
-  _notice(local("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1)));return
+  if str(marker.get_meta("relay_mode"))=="frozen":_notice("Use Pulse to thaw the conduit","استعمل النبضة لإذابة الجليد");return
+  _notice("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1));return
  marker.mark_done()
  if str(marker.get_meta("relay_mode",""))=="sequence" and campaign.progress+1<mission_markers.size():
   mission_markers[campaign.progress+1].set_relay_visual("sequence",false,campaign.progress+1)
  if str(marker.get_meta("relay_mode",""))=="archive":
-  _speak(local("ZEZ","زيز"),local("Record %02d decrypted. Purge operations trace back to command."%(campaign.progress+1),"فُكّت شفرة السجل %02d. أوامر المحو صادرة من القيادة."%(campaign.progress+1)))
+  _speak("ZEZ","زيز","Record %02d decrypted. Purge operations trace back to command."%(campaign.progress+1),"فُكّت شفرة السجل %02d. أوامر المحو صادرة من القيادة."%(campaign.progress+1))
  if int(campaign.upgrades.get("repair",0))>0:player.health=minf(player.max_health,player.health+12.0*int(campaign.upgrades.repair))
  fx.ring(marker.global_position,3.0,Color("#5ee9c8"));fx.sound("relay",marker.global_position)
  campaign.record("relay")
  campaign.add_scrap(5)
- _notice(local("Relay restored · +5 scrap","تم تشغيل المرحّل · +٥ خردة"))
+ _notice("Relay restored · +5 scrap","تم تشغيل المرحّل · +٥ خردة")
 
 func _on_mission_complete()->void:
  if mission_complete:return
@@ -410,9 +446,9 @@ func _on_mission_complete()->void:
  if campaign.chapter==0 and world.has_method("set_roof_open"):world.set_roof_open(true)
  var points:Array=sector_data.get("objective_positions",[])
  var pos:Vector3=points.back() if not points.is_empty() else player.global_position+Vector3(0,0,-6)
- exit_marker=_waypoint(pos,local("EXTRACTION","بوابة العبور"),Color("#c6f38e"))
+ exit_marker=_waypoint(pos,"EXTRACTION","بوابة العبور",Color("#c6f38e"))
  fx.sound("relay",player.global_position)
- _notice(local("Objective complete. Reach extraction.","اكتمل الهدف. بلغ بوابة العبور."),4.0)
+ _notice("Objective complete. Reach extraction.","اكتمل الهدف. بلغ بوابة العبور.",4.0)
 
 func _advance()->void:
  if not campaign.ready_to_advance() or state!="play":return
@@ -469,7 +505,7 @@ func _start_challenge(mode_:String)->void:
   await RenderingServer.frame_post_draw
  _set_state("play")
  if hud:hud.show_game()
- _notice(local("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_!="free" else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_!="free" else "استكشاف حر"),4.0)
+ _notice("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_!="free" else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_!="free" else "استكشاف حر",4.0)
 
 func _restore_story()->void:
  if campaign.mode!="story":
@@ -519,6 +555,7 @@ func _action(name:String,value:Variant=null)->void:
     _menu()
   "language":
    campaign.language="ar" if str(value)=="ar" else "en"
+   _refresh_live_language()
    if hud:hud.set_language(campaign.language);hud.show_settings()
    campaign.save_settings()
   "difficulty":
@@ -549,7 +586,7 @@ func _action(name:String,value:Variant=null)->void:
    if state=="shop":
     if campaign.buy(str(value)):
      player.restore_stats(int(campaign.upgrades.get("armor",0)),false,int(campaign.upgrades.get("battery",0)))
-     _notice(local("Upgrade fitted","تم تركيب الترقية"))
+     _notice("Upgrade fitted","تم تركيب الترقية")
     if hud:hud.show_shop(campaign.shop_items(),campaign.scrap)
   "ending":
    if end_pending and str(value) in ["awaken","wait"]:
@@ -569,7 +606,7 @@ func _action(name:String,value:Variant=null)->void:
   "lamp":
    if state=="play" and lamp_available and player:
     lamp_on=not lamp_on;player.lamp.visible=lamp_on;fx.sound("relay",player.global_position)
-    _notice(local("Signal lamp active","مصباح الإشارة يعمل") if lamp_on else local("Signal lamp off","مصباح الإشارة مطفأ"))
+    _notice("Signal lamp active" if lamp_on else "Signal lamp off","مصباح الإشارة يعمل" if lamp_on else "مصباح الإشارة مطفأ")
   "sprint":
    if player and state=="play" and sprint_left<=0 and player.pay_energy(7.0):
     sprint_left=1.4;player.touch_sprint=true;fx.ring(player.global_position,1.8,COLORS.magnet,0.30)
@@ -594,6 +631,7 @@ func _apply_runtime_preferences()->void:
    light.directional_shadow_max_distance=40.0 if campaign.graphics=="performance" else (82.0 if campaign.graphics=="quality" else 56.0)
  if is_instance_valid(player):
   Budget.apply_actor(player.avatar,campaign.graphics=="performance")
+  player.set_gear_render_profile(campaign.graphics=="performance")
   Budget.apply_actor(player.first_person_gear,campaign.graphics=="performance")
  for actor in [nora,companion]:
   if is_instance_valid(actor):Budget.apply_actor(actor,campaign.graphics=="performance")
@@ -637,7 +675,9 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
   target.set_meta("hp",hp)
   if hud:hud.confirm_damage("break" if hp<=0 else "hit")
   var indicator:Variant=demolition_markers.get(target.get_instance_id())
-  if is_instance_valid(indicator) and indicator.label!=null:indicator.set_caption(local("LOCK","قفل")+"  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72))))
+  if is_instance_valid(indicator) and indicator.label!=null:
+   var amount_text:="  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72)))
+   _set_marker_caption(indicator,"LOCK"+amount_text,"قفل"+amount_text)
   fx.pop(impact,Color("#ffab61"),0.42);fx.sound("impact",impact)
   if hp<=0 and not bool(target.get_meta("broken",false)):
    target.set_meta("broken",true);target.remove_from_group("destructible")
@@ -662,11 +702,11 @@ func _ability(kind:String)->void:
  if kind=="arc" and is_instance_valid(held_debris):
   _launch_scrap();return
  if kind=="slow" and int(campaign.upgrades.get("chronometer",0))==0:
-  _notice(local("Unlock Chronometer in the workshop","افتح مقياس الزمن في الورشة"));return
+  _notice("Unlock Chronometer in the workshop","افتح مقياس الزمن في الورشة");return
  if kind=="meteor" and int(campaign.upgrades.get("meteor",0))==0:
-  _notice(local("Unlock Falling Star in the workshop","افتح النجمة الساقطة في الورشة"));return
+  _notice("Unlock Falling Star in the workshop","افتح النجمة الساقطة في الورشة");return
  if not player.pay_energy(float(COST[kind])):
-  _notice(local("Recharge your spark","أعد شحن شرارتك"),0.8);return
+  _notice("Recharge your spark","أعد شحن شرارتك",0.8);return
  cooldowns[kind]=BASE_CD[kind];player.animate_attack(kind)
  _qa_event("ability",{"kind":kind,"energy":player.energy})
  if campaign.haptics and OS.has_feature("mobile"):Input.vibrate_handheld(18 if kind=="arc" else 30)
@@ -691,9 +731,9 @@ func _ability(kind:String)->void:
    if not is_instance_valid(marker) or not bool(marker.get_meta("relay_locked",false)) or str(marker.get_meta("relay_mode",""))!="frozen":continue
    if marker.global_position.distance_to(player.global_position)<=radius and _target_visible(marker,center,marker.global_position+Vector3.UP*0.8):
     marker.set_relay_visual("frozen",false,int(marker.get_meta("relay_index",0)))
-    marker.set_caption(local("CONDUIT · OPEN","القناة · مفتوحة"))
+    _set_marker_caption(marker,"CONDUIT · OPEN","القناة · مفتوحة")
     fx.ring(marker.global_position,1.8,Color("#9be9ff"),0.35);fx.sound("relay",marker.global_position)
-    _notice(local("Ice shattered · Activate conduit","تكسر الجليد · فعّل القناة"))
+    _notice("Ice shattered · Activate conduit","تكسر الجليد · فعّل القناة")
  elif kind=="magnet":
   magnet_time=3.0;fx.signal_wave(player.global_position,11.0,COLORS.magnet,"magnet",0.84);fx.sound("magnet",center);_try_hold_scrap()
  elif kind=="shield":
@@ -722,7 +762,7 @@ func _try_hold_scrap()->void:
    nearest=b;dist=d
  if nearest:
   held_debris=nearest;held_time=8.0;held_debris.set_meta("held",true);held_debris.sleeping=false;held_debris.linear_damp=3.0
-  _notice(local("SCRAP CAPTURED · Strike to throw","تم جذب الخردة · اضرب لرميها"),3.0)
+  _notice("SCRAP CAPTURED · Strike to throw","تم جذب الخردة · اضرب لرميها",3.0)
   fx.arc(center,held_debris.global_position,COLORS.magnet)
 
 func _update_held(dt:float)->void:
@@ -767,7 +807,7 @@ func _launch_scrap()->void:
 func _update_lamp(dt:float)->void:
  if not lamp_available or not lamp_on:return
  if not player.pay_energy(dt*1.5):
-  lamp_on=false;player.lamp.visible=false;_notice(local("Lamp depleted","نفدت شحنة المصباح"));return
+  lamp_on=false;player.lamp.visible=false;_notice("Lamp depleted","نفدت شحنة المصباح");return
  lamp_tick-=dt
  if lamp_tick>0.0:return
  lamp_tick=0.2
@@ -816,7 +856,7 @@ func _physics_process(dt:float)->void:
  _update_held(dt);_update_lamp(dt)
  var got:int=fx.move_loot(player,dt,magnet_time>0,18.0+3.0*int(campaign.upgrades.get("collector",0)))
  if got>0:
-  campaign.add_scrap(got);fx.sound("collect",player.global_position);_notice(local("+%d scrap"%got,"+%d خردة"%got),1.2)
+  campaign.add_scrap(got);fx.sound("collect",player.global_position);_notice("+%d scrap"%got,"+%d خردة"%got,1.2)
  if campaign.mode=="story":
   if campaign.mission().task=="survive" and not mission_complete:
    campaign.elapsed+=dt

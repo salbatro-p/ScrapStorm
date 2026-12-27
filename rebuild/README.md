@@ -40,3 +40,6 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 20.8 Mobile draw budget candidate
 [Measured mobile submission budget](docs/MOBILE-DRAW-BUDGET-V28.md), including the isolated reproducible renderer profiling fixture. Run mobile_draw_budget_gate.gd in addition to all prior runtime checks. Balanced/Quality retain their visual treatment. Physical-device gate remains independent.
+
+## 20.9 Live language and articulated mobile material candidate
+[Runtime localization and exact material experiment](docs/LIVE-LANGUAGE-GAUNTLET-V29.md). Actual mobile virtual language assertions passed; the 30 FPS threshold remains failed and this run was slower than v20.8. Keep the prior candidate as performance fallback. Run live_localization_gate.gd and gauntlet_mobile_gate.gd and the independent GLB array validator.

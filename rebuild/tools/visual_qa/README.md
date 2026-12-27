@@ -12,3 +12,6 @@ For the before/after material gate, copy `surface_fixture.gd` and its scene to t
 
 ## Matched mobile submission budget
 Copy render_profile_fixture.gd and its scene to the root of each isolated baseline/candidate game and set run/main_scene to res://render_profile_fixture.tscn. Import and export Web QA. Use capture_draw_profile.cjs with web directory/evidence directory; profiling hides each render group in isolation, not cumulatively. Use capture_steady_profile.cjs for 80 post-draw frame intervals after 30 warm-up frames. Run A–B–B–A in separate browser processes on the same machine, resolution and software renderer. Do not infer real device FPS; the fixed scene is a renderer workload, not a playthrough.
+
+## Gauntlet atlas parity
+Copy gauntlet_visual_fixture.gd and its scene to an isolated game root, select it as run/main_scene and export Web QA. capture_gauntlet_profiles.cjs records ten actual frames: each of the five original animation clips at its midpoint, full versus mobile mesh resources with the same Performance lighting. The fixture freezes physics / animation intentionally. The production profile swap keeps the same live animation nodes.

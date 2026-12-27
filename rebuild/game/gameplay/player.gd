@@ -5,6 +5,8 @@ signal downed
 signal perspective_changed(mode:String)
 signal footfall(sprinting:bool)
 const HERO_PATH:="res://assets/characters/hero.glb"
+const GEAR_FULL:="res://assets/characters/hero_gauntlet.glb"
+const GEAR_MOBILE:="res://assets/characters/hero_gauntlet_mobile.glb"
 const WALK:=5.3
 const RUN:=8.0
 var health:=100.0
@@ -36,6 +38,8 @@ var lamp:SpotLight3D
 var gear_base:=Vector3(0.40,-0.33,-0.42)
 var gear_animation:AnimationPlayer
 var gear_authored:=false
+var gear_model:Node3D
+var gear_mobile:=false
 var animation:AnimationPlayer
 var attack_motion:=0.0
 var impulse:=Vector3.ZERO
@@ -74,13 +78,13 @@ func _ready()->void:
  camera=Camera3D.new(); camera.fov=72;camera.near=0.08;camera.far=160;camera.current=true;spring.add_child(camera)
  lamp=SpotLight3D.new();lamp.name="WristSignalLamp";lamp.light_color=Color("#a6e1ee");lamp.light_energy=1.9;lamp.spot_range=14.0;lamp.spot_angle=22;lamp.spot_angle_attenuation=1.6;lamp.shadow_enabled=false;camera.add_child(lamp);lamp.position=Vector3(0.22,0.06,0);lamp.visible=false
  first_person_gear=Node3D.new(); first_person_gear.name="SparkGauntlet";camera.add_child(first_person_gear); first_person_gear.position=gear_base
- var gear_path:="res://assets/characters/hero_gauntlet.glb"
+ var gear_path:=GEAR_MOBILE if str(get_meta("graphics_preset","balanced"))=="performance" and ResourceLoader.exists(GEAR_MOBILE,"PackedScene") else GEAR_FULL
  if ResourceLoader.exists(gear_path,"PackedScene"):
   var pack:=load(gear_path) as PackedScene
   if pack:
    var arm:=pack.instantiate()
    if arm is Node3D:
-    first_person_gear.add_child(arm);gear_animation=_find_animation(arm);gear_authored=true
+    first_person_gear.add_child(arm);gear_model=arm;gear_mobile=gear_path==GEAR_MOBILE;gear_animation=_find_animation(arm);gear_authored=true
     first_person_gear.rotation=Vector3(0.12,0.27,-0.06)
     if gear_animation:
      for clip in gear_animation.get_animation_list():
@@ -92,6 +96,40 @@ func _ready()->void:
   # Isolated QA fallback; not an accepted production asset.
   gear_base=Vector3(0.43,-0.33,-0.72);first_person_gear.position=gear_base;_make_gear()
  set_perspective(camera_mode)
+
+## Switch immutable mesh resources while retaining the live articulated nodes,
+## current animation, clip timing, camera transform and input state.
+## Quality and Balanced always restore the original textured geometry.
+func set_gear_render_profile(low:bool)->bool:
+ if not gear_authored or not is_instance_valid(gear_model):return false
+ if gear_mobile==low:return true
+ var path:=GEAR_MOBILE if low else GEAR_FULL
+ var pack:=load(path) as PackedScene if ResourceLoader.exists(path,"PackedScene") else null
+ if pack==null:return false
+ var source:=pack.instantiate() as Node3D
+ if source==null:return false
+ var swaps:Array[Dictionary]=[]
+ for n in gear_model.find_children("*","MeshInstance3D",true,false):
+  var relative:=gear_model.get_path_to(n)
+  var reference:=source.get_node_or_null(relative) as MeshInstance3D
+  if reference==null or reference.mesh==null:
+   source.free();push_warning("Gauntlet profile mesh mismatch: "+str(relative));return false
+  var old_box:AABB=n.mesh.get_aabb()
+  var new_box:=reference.mesh.get_aabb()
+  if old_box.position.distance_to(new_box.position)>.0001 or old_box.size.distance_to(new_box.size)>.0001:
+   source.free();push_warning("Gauntlet atlas bounds mismatch: "+str(relative));return false
+  swaps.append({"node":n,"mesh":reference.mesh})
+ if swaps.size()!=11:
+  source.free();push_warning("Gauntlet atlas expected 11 rigid nodes");return false
+ for entry in swaps:
+  var part:MeshInstance3D=entry.node
+  for index in part.mesh.get_surface_count():part.set_surface_override_material(index,null)
+  for key in part.get_meta_list():
+   if str(key).begins_with("budget_original_") or str(key).begins_with("budget_fast_"):part.remove_meta(key)
+  part.mesh=entry.mesh
+ source.free()
+ gear_mobile=low
+ return true
 
 func _find_animation(n:Node)->AnimationPlayer:
  if n is AnimationPlayer: return n

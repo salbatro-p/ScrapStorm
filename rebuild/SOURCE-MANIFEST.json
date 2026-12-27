@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 4720,
-    "sha256": "c04963a3e55a60d3af4ee3bc7a53fc51b067c350dee3e945c9c2fc322ed47697"
+    "bytes": 5146,
+    "sha256": "7080aa4852b8cd422d5da700e17aed83106414366effbab44b0b6450899ad827"
   },
   {
     "path": "docs/AAA-ENGINEERING-RESEARCH-AR.md",
@@ -18,6 +18,11 @@
     "path": "docs/LANDSCAPE-V25.md",
     "bytes": 1840,
     "sha256": "533adf30208452f1c4cadd9e50606552ce20de70b974259c6b51d01bb68813b6"
+  },
+  {
+    "path": "docs/LIVE-LANGUAGE-GAUNTLET-V29.md",
+    "bytes": 3026,
+    "sha256": "fcaab34072918181303e6e91bfb590c25019abccd6e5febddb26898b19a5208e"
   },
   {
     "path": "docs/MOBILE-DRAW-BUDGET-V28.md",
@@ -105,6 +110,21 @@
     "sha256": "f1599c0058e94a83a584b3c926c700087af594f9ad8be04f1c4f69c6831befd6"
   },
   {
+    "path": "docs/gauntlet-mobile-metrics-v29.json",
+    "bytes": 464,
+    "sha256": "60607575efcb6a91feb984e4ab29bb819ada32cbf735969a4a2cb0fed6e088c3"
+  },
+  {
+    "path": "docs/gauntlet-mobile-validation-v29.json",
+    "bytes": 21830,
+    "sha256": "68454a9012cbb8834ba79dab8fdc7f1156f13ea9539be9b3fa67d88f2f0a2ca3"
+  },
+  {
+    "path": "docs/gauntlet-mobile-visual-v29.json",
+    "bytes": 1097,
+    "sha256": "88101805b20e636c08db9e4b5b770a5106583adb3f842dd4201139e7b42d4e12"
+  },
+  {
     "path": "docs/mobile-draw-profile-v28.json",
     "bytes": 10295,
     "sha256": "5646ff16a268779ccd71485a5190866ca1aff745e3594f182dd0c95a10eb1759"
@@ -115,6 +135,11 @@
     "sha256": "3c0177c6146df2aee2517e576275632898463105f98a1d3d26bfe6600018ca06"
   },
   {
+    "path": "docs/native-virtual-v29.txt",
+    "bytes": 4534,
+    "sha256": "5947a50029e7b479ae2a723335596be56f7c827bd339539b4346c64d84fad081"
+  },
+  {
     "path": "docs/surface-comparison-v27.json",
     "bytes": 4640,
     "sha256": "1267ce5f3faf341198bcd91d68c4dd2d3583eff7840ae25fc27ca6f2ff438c7e"
@@ -123,6 +148,11 @@
     "path": "docs/v28-regression-summary.txt",
     "bytes": 2383,
     "sha256": "82b8e74e4363869480c1b0ebd4c88fe3979f9743388a36ec87dee31861fdd38a"
+  },
+  {
+    "path": "docs/v29-regression-summary.txt",
+    "bytes": 2562,
+    "sha256": "3a885de520dcf707796f74fb77099e9e2715dbca6e0331e1f1b70fb3ac14f268"
   },
   {
     "path": "game/assets/audio/ambient_0.wav",
@@ -328,6 +358,11 @@
     "path": "game/assets/characters/hero_gauntlet.glb",
     "bytes": 1196168,
     "sha256": "05bb992293b45a08c7e50c6d7624229621b1335639d8c63d5bba7a30cf5a4c5f"
+  },
+  {
+    "path": "game/assets/characters/hero_gauntlet_mobile.glb",
+    "bytes": 1208564,
+    "sha256": "272ab813e06b310bab9e370bd30c7c16182ef399cbf18d561bd3df8080ba50d2"
   },
   {
     "path": "game/assets/characters/lod1/beast.glb",
@@ -852,7 +887,7 @@
   {
     "path": "game/export_presets.cfg",
     "bytes": 1807,
-    "sha256": "ac5f1bc34ea064509a0cfc7ba8a87aa273f9603818e2cec7cf23755f49d2bca9"
+    "sha256": "aec42b6ba95fc819c0f33dfbd4d718cfe440a0f8b99e3b2acdb565ebf9d7fb24"
   },
   {
     "path": "game/gameplay/campaign.gd",
@@ -876,8 +911,8 @@
   },
   {
     "path": "game/gameplay/player.gd",
-    "bytes": 11938,
-    "sha256": "127c158a524ff9c6ace85cc7cd6a8c44217262ff17983605abb58722e9c96788"
+    "bytes": 14016,
+    "sha256": "e7b0bb7bf40033231a6ad58878407ed71906b30f7cca8681c07f1a2c10dc501a"
   },
   {
     "path": "game/gameplay/render_budget.gd",
@@ -896,8 +931,8 @@
   },
   {
     "path": "game/main.gd",
-    "bytes": 64827,
-    "sha256": "40f8f8f747e3d9b78486cbd7acb92756f265b09db182b401f49b95d01fdc3d57"
+    "bytes": 66630,
+    "sha256": "8966ebe65edde2c6bf7a1e6b1250446676c567699f01a9bb91c1d42cba5b0414"
   },
   {
     "path": "game/main.tscn",
@@ -970,6 +1005,11 @@
     "sha256": "9b41fcd1eedb62ce875dbd3b004dfea5164f3563902525e11ab448ad4d6567dc"
   },
   {
+    "path": "game/tests/gauntlet_mobile_gate.gd",
+    "bytes": 4344,
+    "sha256": "28246ed7a5572360d41036c6e33e606224b1ad9b16f7ba1be020160a314d8a20"
+  },
+  {
     "path": "game/tests/incoming_feedback_gate.gd",
     "bytes": 2286,
     "sha256": "abaa4193a13f6afce121893960f2ef2204dc6c90c63aa5f3790cde10f2b9b7f1"
@@ -978,6 +1018,11 @@
     "path": "game/tests/integration_gate.gd",
     "bytes": 7773,
     "sha256": "f485c771f3cec75c0628f871935752ab4c70d702a2831698185c3039f6a5eceb"
+  },
+  {
+    "path": "game/tests/live_localization_gate.gd",
+    "bytes": 6000,
+    "sha256": "cc7ebb4a7490eda5f6a50e85566c067085ac33cf927f745eb595c2b01d566913"
   },
   {
     "path": "game/tests/lod_gate.gd",
@@ -1091,8 +1136,8 @@
   },
   {
     "path": "tools/android_qa/ScrapStormGate.java",
-    "bytes": 19526,
-    "sha256": "b619f8741cd0a710110615648fabdf9cf21edf02da94c07f42e20e37ca1a4cab"
+    "bytes": 19914,
+    "sha256": "63e4fa9c724120941ad6f13018951429e8ca2104ad54e47224a4f03329697755"
   },
   {
     "path": "tools/android_qa/TelemetryDecoder.java",
@@ -1145,6 +1190,11 @@
     "sha256": "3a8a6c62c5cf8ab57a17d6a7de9c44ee50e8faf726b3fdbc650143d7e305acc0"
   },
   {
+    "path": "tools/characters/pack_gauntlet_mobile.py",
+    "bytes": 9268,
+    "sha256": "28c1cfeb6606a73dc414ec78158a55e30f1fafa853cf9b1a604b0c2b65a79343"
+  },
+  {
     "path": "tools/characters/render_characters.py",
     "bytes": 4303,
     "sha256": "6a9b1abebda476ff2780e06be50011e57d3faccd3bcdfb1be77bc65a22ff09af"
@@ -1168,6 +1218,11 @@
     "path": "tools/characters/validate_gauntlet.py",
     "bytes": 3116,
     "sha256": "28fa123b4a339aefcadf8d49ebcadfcbaeb744ebb7efb87f8f025f5c8018c521"
+  },
+  {
+    "path": "tools/characters/validate_gauntlet_mobile.py",
+    "bytes": 4879,
+    "sha256": "1ecf272ee5267175326ada64c00039473735b827cb611f398efd24e856f2d7d9"
   },
   {
     "path": "tools/characters/validate_gauntlet_runtime.gd",
@@ -1251,13 +1306,18 @@
   },
   {
     "path": "tools/visual_qa/README.md",
-    "bytes": 2181,
-    "sha256": "83a5a275c9354b4ba5b60cc81c5c1062b4c01fa884a8aa761cd14be2281c2cb8"
+    "bytes": 2632,
+    "sha256": "0fd00982682ba2c39bf62df4afe7c2a4c99d0d63b21190293045b4c314d679d4"
   },
   {
     "path": "tools/visual_qa/capture_draw_profile.cjs",
     "bytes": 2659,
     "sha256": "8712d670c296e242f226a14bc192f44508202505ad9a3e7f5a9325efefe5c3ad"
+  },
+  {
+    "path": "tools/visual_qa/capture_gauntlet_profiles.cjs",
+    "bytes": 2660,
+    "sha256": "ea438268e687b9208e55fbde79e7e7d70d86232779b6f70fa2683e8417430591"
   },
   {
     "path": "tools/visual_qa/capture_steady_profile.cjs",
@@ -1275,6 +1335,16 @@
     "sha256": "626fb91e50c6fd5408e8fe8f94d7c612f703a03c753eb82e3b23246ea178632f"
   },
   {
+    "path": "tools/visual_qa/gauntlet_visual_fixture.gd",
+    "bytes": 1647,
+    "sha256": "1363e25572ab1f7af1c3d56bfc0f32849e58e901b7598ea0ec541b0b54279ed6"
+  },
+  {
+    "path": "tools/visual_qa/gauntlet_visual_fixture.tscn",
+    "bytes": 183,
+    "sha256": "d05ff41aa0d4cb62a00b54ba5365880889ba2919116bf5787cb5ed8d3345d426"
+  },
+  {
     "path": "tools/visual_qa/render_profile_fixture.gd",
     "bytes": 3429,
     "sha256": "152f3c03892ec00c38578c59d2e512bd787e9474d3985a9e8c93d52526354531"
@@ -1283,6 +1353,11 @@
     "path": "tools/visual_qa/render_profile_fixture.tscn",
     "bytes": 181,
     "sha256": "4a882b4f8088c30e2d6389ea092bad07ff77650420f1ac2b64becf31604075a1"
+  },
+  {
+    "path": "tools/visual_qa/route_live_localization.cjs",
+    "bytes": 7900,
+    "sha256": "df9ca62ccea50d702e08b4f7c16d9e49c91e59673b51b009d51a20722fcca682"
   },
   {
     "path": "tools/visual_qa/surface_fixture.gd",

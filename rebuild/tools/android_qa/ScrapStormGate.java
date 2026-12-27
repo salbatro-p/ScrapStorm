@@ -223,6 +223,9 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     awaitEvent("system_back","state","play",backMs,8000);
     waitState("pause");require(true,"native system back opens pause without process death");
     tap("settings",null);waitScreen("settings");tap("language","ar");awaitFrame(x->"ar".equals(x.optString("lang"))&&"settings".equals(x.optString("screen")),15000,"Arabic settings");shot("08_ar_settings");
+    JSONObject localized=awaitEvent("localized_live","lang","ar",lastActionMs,8000);
+    require(localized.optInt("visible_markers")>=3&&localized.optInt("matching_markers")==localized.optInt("visible_markers"),"live world marker captions change language");
+    require(localized.optString("sample").matches("(?s).*[\\u0600-\\u08FF].*"),"actual live marker text contains Arabic glyphs");
     tap("settings_back",null);waitState("pause");tap("resume",null);awaitFrame(x->"play".equals(x.optString("state"))&&"ar".equals(x.optString("lang")),15000,"Arabic resume");shot("09_ar_game");
     tap("shield",null);waitAbility("shield",lastActionMs);
     tap("attack",null);waitAbility("arc",lastActionMs);

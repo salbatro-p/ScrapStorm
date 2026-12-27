@@ -1,0 +1,23 @@
+FIREBASE TEST LAB UI — transcribed filtered native log lines, not full logcat.
+matrix-1zxrtrd4hs43v; SCRAPSTORM-V29-GAUNTLET-ATLAS-LIVE-AR-VIRTUAL
+https://console.firebase.google.com/project/ultra-pulse-qa/testlab/histories/bh.83a0e7d869fe7345/matrices/8529606374945789822/details
+Medium Phone ARM, virtual API34, landscape en_US. Matrix device duration 1m9s; one test failed.
+APK SHA256 913f6cd26ee9912a12de48e5b1f0d02c9951b3f396cff7492e965eee2c5cc5f6
+Runner SHA256 2d6d8bad36ad6c6b7bf9453a8143d418c1c6bb824f1227b8a15ed9d47009fc61
+12-27 11:04:34.411 7537 7559 I ScrapStormNativeGate: FIRST_SECTOR_FRAME_MS=24079
+12-27 11:04:45.858 7537 7559 I ScrapStormNativeGate: ACTUAL_FRAME_RATE={"label":"fpp","fps":6.071929005137786,"elapsed_ms":6423,"rendered_frames":39,"metrics":{"draw_calls":187,"fps":4,"max_ms":1635.26,"p95_ms":435.28,"p99_ms":1635.26,"primitives":59870,"samples":47}}
+12-27 11:04:48.683 7537 7559 I ScrapStormNativeGate: WALK_METERS=8.386496267620918
+12-27 11:04:54.719 7537 7559 I ScrapStormNativeGate: ACTUAL_FRAME_RATE={"label":"tpp","fps":6.967292432746275,"elapsed_ms":5167,"rendered_frames":36,"metrics":{"draw_calls":203,"fps":7,"max_ms":1635.26,"p95_ms":279.69,"p99_ms":993.9,"primitives":63790,"samples":109}}
+12-27 11:05:02.119 7537 7559 I ScrapStormNativeGate: EVENT_WITNESS={"chapter":1,"event":"localized_live","lang":"ar","matching_markers":4,"ms":55122,"notice":"","radio_speaker":"","sample":"صدى الأرشيف","visible_markers":4}
+12-27 11:05:02.121 7537 7559 I ScrapStormNativeGate: CHECK actual live marker text contains Arabic glyphs=PASS
+12-27 11:05:07.634 7537 7559 I ScrapStormNativeGate: CHECK both real view modes meet preliminary 30 FPS=FAIL
+12-27 11:05:07.670 7537 7559 I ScrapStormNativeGate: SUMMARY={"checks":93,"taps":11,"swipes":1,"shots":8,"verified":["Arabic resume","Arabic settings","ability:arc","ability:shield","action:new_game","actual locomotion","button:attack","button:camera","button:chapter_begin","button:cinematic_skip","button:language","button:new_game","button:resume","button:settings","button:settings_back","button:shield","chapter","entry menu","footfall:true","localized_live:ar","opening","pause","play","screen:settings","smooth switch TPP","state:loading","steady fpp","steady tpp","switch FPP","system_back:play"],"latest":{"blend":0,"buttons":[{"a":"pause","d":false,"v":null,"x":1440.9,"y":94.3},{"a":"shop","d":false,"v":null,"x":1322.4,"y":194.3},{"a":"camera","d":false,"v":null,"x":1440.9,"y":194.3},{"a":"sprint","d":false,"v":null,"x":320.4,"y":563.9},{"a":"attack","d":false,"v":null,"x":1439.2,"y":560.5},{"a":"magnet","d":false,"v":null,"x":1344.7,"y":554.6},{"a":"pulse","d":false,"v":null,"x":1432.1,"y":460.6},{"a":"shield","d":false,"v":null,"x":1344.7,"y":460.6}],"camera":"fpp","chapter":1,"energy":100,"engine_frames_drawn":218,"event":"frame","goal":[3,0.400000005960464,19],"graphics":"performance","hp":65,"lang":"ar","metrics":{"draw_calls":178,"fps":7,"max_ms":993.9,"p95_ms":257.7,"p99_ms":435.28,"primitives":57266,"samples":120},"mode":"story","ms":59011,"pitch":-0.1,"pos":[-0.0200763829052448,0.021666657179594,20.7260265350342],"progress":0,"safe_rect":[93.5999984741211,28.8000011444092,1412.80004882812,604.800048828125],"scale_3d":0.600000023841858,"scrap":0,"screen":"game","state":"play","viewport":[1600,720],"world_loaded":true,"yaw":0}}
+SCREENSHOT={"name":"01_menu","sha256_jpeg":"c046168385632e83aed07b820836ea8e083d33f7af12f47c3425163c82d922a9"}
+SCREENSHOT={"name":"01b_after_loading_event","sha256_jpeg":"e699bc0b05f2d8fdebe3dd35f760219a3ab00fa487afb9431dc7283add46579e"}
+SCREENSHOT={"name":"04_fpp","sha256_jpeg":"c7efbce6d3db62cfcba77c1ad8fe7136ad3d71edff4e525819fc86f9c41333c3"}
+SCREENSHOT={"name":"06_tpp","sha256_jpeg":"43d30882b5f8cedf09195be5aba7c2e0a71dbbb04eceb8d4880a21480e6ccbbf"}
+SCREENSHOT={"name":"07_return_fpp","sha256_jpeg":"acd78ce843012bdbd7109b47934fd3853151aa073a1c4478b8d662005e510d4b"}
+SCREENSHOT={"name":"08_ar_settings","sha256_jpeg":"0cabf1614e7a3317a8ff59451c46d8be08561c3f8234fd4937f380a97f641bea"}
+SCREENSHOT={"name":"09_ar_game","sha256_jpeg":"5e17e888cca9dd01eb9a7ead388155b0aa3461ede1f62c50659a535bfee1b31f"}
+SCREENSHOT={"name":"10_combat_after_arabic","sha256_jpeg":"e86e729e064fffb7bf9d99c858c568b67a133a7d7ae4642d9e105a6b0f92abb5"}
+Functional checks 92 of 93, only 30 FPS threshold failed. Actual FPS lower than v28 even though FPP draws 200→187 and same primitives. TPP and loading slower as well; cannot attribute cause or claim FPS improvement. Physical acceptance pending.

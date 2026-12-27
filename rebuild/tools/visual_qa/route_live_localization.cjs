@@ -1,0 +1,62 @@
+const {chromium}=require(process.env.SCRAPSTORM_PLAYWRIGHT_MODULE||'playwright');
+const fs=require('fs'),path=require('path'),http=require('http');
+const variant=process.argv[2]||'v22'; const dir=path.resolve(__dirname,'web-'+variant),out=path.resolve(__dirname,'perf-web-'+variant);fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html','.js':'application/javascript','.wasm':'application/wasm','.pck':'application/octet-stream','.png':'image/png'};
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');let f=path.join(dir,u.pathname==='/'?'index.html':u.pathname.slice(1));
+ if(!f.startsWith(dir+path.sep)||!fs.existsSync(f)){res.writeHead(404);res.end();return;}
+ let bytes=fs.readFileSync(f);if(f.endsWith('.html'))bytes=Buffer.from(bytes.toString().replace('"args":[]','"args":["--","--touch-ui","--qa-telemetry"]'));
+ res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cross-Origin-Resource-Policy':'same-origin','Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp','Content-Length':bytes.length});res.end(bytes);
+});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+ const b=await chromium.launch({...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--autoplay-policy=no-user-gesture-required']});
+ const c=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:1,hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'});
+ const p=await c.newPage(),cdp=await c.newCDPSession(p),frames=[],events=[],logs=[],errors=[],checks=[];
+ p.on('console',m=>{const s=m.text();logs.push(m.type()+': '+s);const k=s.indexOf('SCRAPSTORM_QA ');if(k>=0)try{let o=JSON.parse(s.slice(k+14));events.push(o);if(o.event==='frame')frames.push(o)}catch(e){errors.push('telemetry parse '+s.slice(0,150))};if(m.type()==='error'&&/SCRIPT ERROR|ERROR:|Failed/.test(s))errors.push(s);if(s.includes('BOOT'))console.log(s)});
+ p.on('pageerror',e=>errors.push(e.message));
+ const latest=()=>frames.at(-1);
+ const wait=async(pred,label,timeout=40000)=>{const until=Date.now()+timeout;while(Date.now()<until){let f=latest();if(f&&pred(f)){checks.push({label,pass:true,state:f.state,ms:f.ms});console.log('PASS',label,f.state,f.camera,f.progress);return f}await sleep(180);}throw new Error('wait failed '+label+' frame '+JSON.stringify(latest()))};
+ const snap=async(name)=>{await p.screenshot({path:path.join(out,name+'.png'),timeout:120000});console.log('SHOT',name)};
+ const coord=async (frame,x,y)=>{const rect=await p.locator('canvas').boundingBox();return {x:rect.x+x*rect.width/frame.viewport[0],y:rect.y+y*rect.height/frame.viewport[1]}};
+ const find=(f,a,v)=>(f.buttons||[]).find(b=>b.a===a&&!b.d&&(v===undefined||String(b.v)===String(v)));
+ const tap=async(a,v)=>{const f=await wait(f=>!!find(f,a,v),'visible '+a);const btn=find(f,a,v),xy=await coord(f,btn.x,btn.y);await p.touchscreen.tap(xy.x,xy.y);return f.ms};
+ const drag=async(f,x,y,dx,dy,hold=700)=>{const a=await coord(f,x,y),z=await coord(f,x+dx,y+dy);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});for(let i=1;i<=8;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a.x+(z.x-a.x)*i/8,y:a.y+(z.y-a.y)*i/8,id:1}]});await sleep(35)}await sleep(hold);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+ const hold=async(a,ms)=>{const f=await wait(f=>!!find(f,a),'hold '+a),btn=find(f,a);const xy=await coord(f,btn.x,btn.y);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:xy.x,y:xy.y,id:2}]});await sleep(ms);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});return f.ms};
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
+ try{
+  await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
+  await wait(f=>f.state==='menu'&&!f.world_loaded,'actual entry cold menu',70000);await snap('01-menu');
+  await tap('settings');await wait(f=>f.state==='settings','title settings');await tap('settings_display');await wait(f=>!!find(f,'graphics','performance'),'profile choice');await tap('graphics','performance');await sleep(1100);await tap('settings_back');await wait(f=>f.state==='menu','return to title');await tap('new_game');await wait(f=>f.state==='loading'||f.state==='cinematic','loading');if(latest().state==='loading')await snap('01b-loading');await wait(f=>f.state==='cinematic'||f.state==='chapter','opening');if(latest().state==='cinematic'){await snap('02-opening');await tap('cinematic_skip')}
+  await wait(f=>f.state==='chapter','briefing');await snap('03-briefing');
+  await tap('chapter_begin');let f=await wait(f=>f.state==='play'&&f.camera==='fpp','FPP default');await snap('04-fpp');await sleep(1200);await snap('04b-fixed-view');
+  let origin=f.pos;await drag(f,105,555,0,-74,1250);
+  await wait(f=>distance(f.pos,origin)>2.5,'real touchscreen movement');
+  await tap('camera');await wait(f=>f.camera==='tpp'&&f.blend>.98,'TPP transition');await snap('05-tpp');await tap('camera');await wait(f=>f.camera==='fpp'&&f.blend<.02,'back to FPP');
+  await tap('pause');await wait(f=>f.state==='pause','pause');await snap('07-pause');
+  await tap('settings');await wait(f=>f.state==='settings','settings');
+  await tap('language','ar');await wait(f=>f.lang==='ar'&&f.screen==='settings','Arabic settings');await snap('08-settings-ar');
+  const localized=events.find(e=>e.event==='localized_live'&&e.lang==='ar');
+  const localizedChecks=[['actual live marker captions match',!!localized&&localized.visible_markers>=3&&localized.matching_markers===localized.visible_markers],['Arabic glyphs in actual live marker',!!localized&&/[\u0600-\u08ff]/u.test(localized.sample)]];
+  for(const [label,pass] of localizedChecks){checks.push({label,pass});if(!pass)throw Error(label);console.log('PASS',label);}
+
+  await tap('settings_back');await wait(f=>f.state==='pause','back pause');await tap('resume');await wait(f=>f.state==='play'&&f.lang==='ar','Arabic gameplay');await snap('09-game-ar');
+  // Do not loiter next to active enemies while performing a UI test.
+  await tap('shield');await wait(f=>f.energy<100,'shield activated');
+  // Controller-based look at live mission marker, no transform writes.
+  for(let retry=0;retry<2&&latest().progress===0&&latest().state==="play";retry++){
+   f=latest();if(!f.goal?.length)break;
+   let dx=f.goal[0]-f.pos[0],dz=f.goal[2]-f.pos[2],y=Math.atan2(-dx,-dz)-f.yaw;while(y>Math.PI)y-=Math.PI*2;while(y<-Math.PI)y+=Math.PI*2;
+   let pp=Math.atan2(f.goal[1]+.85-(f.pos[1]+1.62),Math.hypot(dx,dz))-f.pitch;
+   await drag(f,f.viewport[0]*.65,f.viewport[1]*.52,-y/.0042,-pp/.0042,40);
+   await sleep(250);
+   await hold('attack',1600);await sleep(250);
+  }
+  if(latest().progress>0)checks.push({label:'roof lock damage visual',pass:true,progress:latest().progress});
+  else checks.push({label:'roof lock damage visual',pass:false,progress:latest().progress});
+  await snap('06-aimed-strike');
+
+ }catch(e){errors.push(e.message);console.error(e.message)}finally{
+   fs.writeFileSync(path.join(out,'qa-events.json'),JSON.stringify(events,null,2));fs.writeFileSync(path.join(out,'logs.txt'),logs.join('\n'));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({checks,errors,frames:frames.length,latest:latest()},null,2));console.log('FINAL',JSON.stringify({checks:checks.length,errors,frames:frames.length}));await c.close();await b.close();server.close();
+ }
+})().catch(e=>{console.error(e);server.close();process.exit(1)});

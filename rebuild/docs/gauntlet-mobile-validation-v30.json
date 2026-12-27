@@ -1,0 +1,1126 @@
+{
+  "checks": 279,
+  "passed": 279,
+  "failed": [],
+  "triangles": 19776,
+  "animation_channels": 44,
+  "max_uv_reverse_error": 1.755543053150177e-07,
+  "checks_detail": [
+    {
+      "pass": true,
+      "label": "exact original 22 nodes, transforms, hierarchy and mesh links"
+    },
+    {
+      "pass": true,
+      "label": "same scene graph"
+    },
+    {
+      "pass": true,
+      "label": "eleven articulated meshes"
+    },
+    {
+      "pass": true,
+      "label": "one shared diffuse atlas and exact original amber lens material"
+    },
+    {
+      "pass": true,
+      "label": "single embedded periodic albedo texture; no extra emission/ORM samplers"
+    },
+    {
+      "pass": true,
+      "label": "pixel exact original base color repeat tile 0"
+    },
+    {
+      "pass": true,
+      "label": "pixel exact original base color repeat tile 1"
+    },
+    {
+      "pass": true,
+      "label": "pixel exact original base color repeat tile 2"
+    },
+    {
+      "pass": true,
+      "label": "pixel exact original base color repeat tile 3"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Saqr FPP • carbon core underframe.001"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Saqr FPP • carbon core underframe.001 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.009"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.009 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.010"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.010 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.011"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.011 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.012"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.012 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.013"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.013 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.014"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.014 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Mechanical palm carbon core.001"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Mechanical palm carbon core.001 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.015"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.015 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Sphere.016"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.016 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.016 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.016 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.016 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.016 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Sphere.016 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "same mesh identity and expected GPU surfaces Wrist armored bearing.001"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 correct material split"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact POSITION"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact NORMAL"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact COLOR_0"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 affine UVs reversible or unchanged amber UV"
+    },
+    {
+      "pass": true,
+      "label": "Wrist armored bearing.001 exact indexed topology"
+    },
+    {
+      "pass": true,
+      "label": "every original triangle retained"
+    },
+    {
+      "pass": true,
+      "label": "five original animation clips"
+    },
+    {
+      "pass": true,
+      "label": "exact clip channels Idle"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 0 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 0 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 0"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 1 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 1 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 1"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 2 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 2 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 2"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 3 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 3 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 3"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 4 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 4 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 4"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 5 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 5 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 5"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 6 input"
+    },
+    {
+      "pass": true,
+      "label": "Idle sampler 6 output"
+    },
+    {
+      "pass": true,
+      "label": "Idle interpolation 6"
+    },
+    {
+      "pass": true,
+      "label": "exact clip channels Strike"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 0 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 0 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 0"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 1 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 1 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 1"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 2 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 2 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 2"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 3 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 3 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 3"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 4 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 4 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 4"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 5 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 5 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 5"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 6 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 6 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 6"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 7 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 7 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 7"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 8 input"
+    },
+    {
+      "pass": true,
+      "label": "Strike sampler 8 output"
+    },
+    {
+      "pass": true,
+      "label": "Strike interpolation 8"
+    },
+    {
+      "pass": true,
+      "label": "exact clip channels Magnet"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 0 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 0 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 0"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 1 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 1 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 1"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 2 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 2 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 2"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 3 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 3 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 3"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 4 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 4 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 4"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 5 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 5 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 5"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 6 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 6 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 6"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 7 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 7 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 7"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 8 input"
+    },
+    {
+      "pass": true,
+      "label": "Magnet sampler 8 output"
+    },
+    {
+      "pass": true,
+      "label": "Magnet interpolation 8"
+    },
+    {
+      "pass": true,
+      "label": "exact clip channels Pulse"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 0 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 0 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 0"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 1 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 1 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 1"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 2 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 2 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 2"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 3 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 3 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 3"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 4 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 4 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 4"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 5 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 5 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 5"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 6 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 6 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 6"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 7 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 7 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 7"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 8 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 8 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 8"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 9 input"
+    },
+    {
+      "pass": true,
+      "label": "Pulse sampler 9 output"
+    },
+    {
+      "pass": true,
+      "label": "Pulse interpolation 9"
+    },
+    {
+      "pass": true,
+      "label": "exact clip channels Shield"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 0 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 0 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 0"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 1 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 1 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 1"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 2 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 2 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 2"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 3 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 3 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 3"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 4 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 4 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 4"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 5 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 5 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 5"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 6 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 6 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 6"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 7 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 7 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 7"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 8 input"
+    },
+    {
+      "pass": true,
+      "label": "Shield sampler 8 output"
+    },
+    {
+      "pass": true,
+      "label": "Shield interpolation 8"
+    }
+  ]
+}

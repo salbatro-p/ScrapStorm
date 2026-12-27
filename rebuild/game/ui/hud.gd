@@ -43,6 +43,7 @@ var _shop_page := 0
 var _chapter_number := 1
 var _chapter_title := ""
 var _chapter_body := ""
+var _chapter_tip := ""
 var _ending_body := ""
 var _notice_title := ""
 var _notice_body := ""
@@ -757,10 +758,11 @@ func show_shop(items: Array, scrap: int) -> void:
 	screen = "shop"
 	_rebuild()
 
-func show_chapter(number: int, title: String, body: String) -> void:
+func show_chapter(number: int, title: String, body: String, tip: String = "") -> void:
 	_chapter_number = number
 	_chapter_title = title
 	_chapter_body = body
+	_chapter_tip = tip
 	screen = "chapter"
 	_rebuild()
 
@@ -1133,8 +1135,12 @@ func _build_chapter() -> void:
 	_label(_r(mid - 390, 182, 780, 34), tr_ui("TRANSMISSION  /  CHAPTER ", "إرسال  /  الفصل ") + ("%02d" % _chapter_number), 24, AMBER, true, HORIZONTAL_ALIGNMENT_CENTER)
 	_color_rect(_r(mid - 150, 228, 300, 2), AMBER)
 	_label(_r(mid - 535, 251, 1070, 91), _chapter_title, 57, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER)
-	_panel(_r(mid - 510, 363, 1020, 185), Color(0.04, 0.09, 0.11, 0.93), Color(0.38, 0.56, 0.54, 0.52))
-	_label(_r(mid - 482, 381, 964, 149), _chapter_body, 27, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
+	var has_tip := not _chapter_tip.is_empty()
+	_panel(_r(mid - 510, 363, 1020, 174 if has_tip else 185), Color(0.04, 0.09, 0.11, 0.93), Color(0.38, 0.56, 0.54, 0.52))
+	_hud["chapter_body"] = _label(_r(mid - 482, 381, 964, 138 if has_tip else 149), _chapter_body, 27, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
+	if has_tip:
+		var strip=_panel(_r(mid - 510, 543, 1020, 43), Color(0.037,0.11,0.12,0.96), Color(0.38,0.65,0.60,0.66),4)
+		_hud["chapter_tip"] = _label(_r(13,2,994,39), tr_ui("FIELD TIP  ·  ","إرشاد ميداني  ·  ")+_chapter_tip, 22, TEAL, false, HORIZONTAL_ALIGNMENT_CENTER, strip, true)
 	_button(_r(mid - 245, h - 123, 490, 88), tr_ui("BEGIN TRANSMISSION", "ابدأ الإرسال"), "chapter_begin", _chapter_number, "arrow", AMBER, true, true, true, 25)
 
 func _build_ending() -> void:

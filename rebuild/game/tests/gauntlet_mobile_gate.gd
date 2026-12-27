@@ -35,7 +35,7 @@ func run()->void:
  if not is_instance_valid(p.gear_model):
   quit(1);return
  var low:=metrics(p.gear_model)
- check(low.surfaces==11 and low.triangles==19776,"11 rigid surfaces and all original triangles")
+ check(low.surfaces==12 and low.triangles==19776,"12 surfaces including original amber lens and all triangles")
  var animator:AnimationPlayer=p.gear_animation
  var camera_id:int=p.camera.get_instance_id()
  game._action("pause")
@@ -58,14 +58,20 @@ func run()->void:
   check(same_pose and is_equal_approx(animator.current_animation_position,stamp),"actual clip time and pose preserved "+clip)
   check(p.set_gear_render_profile(true),"switch to atlas "+clip)
   Budget.apply_actor(p.first_person_gear,true)
-  check(metrics(p.gear_model).surfaces==11 and p.camera.get_instance_id()==camera_id,"atlas restored, same camera "+clip)
+  check(metrics(p.gear_model).surfaces==12 and p.camera.get_instance_id()==camera_id,"atlas restored, same camera "+clip)
+  var opaque:=0
+  var emissive:=0
   for n:MeshInstance3D in meshes(p.gear_model):
-   var mat:Material=n.get_surface_override_material(0)
-   check(mat is BaseMaterial3D and mat.albedo_texture!=null and mat.emission_texture!=null,"real atlas material and emission "+str(n.name))
+   for surface in n.mesh.get_surface_count():
+    var mat:Material=n.get_surface_override_material(surface)
+    check(mat is BaseMaterial3D and mat.emission_texture==null and mat.roughness_texture==null,"no redundant emission or roughness sampler "+str(n.name))
+    if mat.emission_enabled:emissive+=1
+    elif mat.albedo_texture!=null:opaque+=1
+  check(opaque==11 and emissive==1,"eleven diffuse atlas surfaces and one original emissive lens "+clip)
  game._action("settings");game._action("graphics","quality")
  check(not p.gear_mobile and metrics(p.gear_model).surfaces==24,"real settings chooses original quality")
  game._action("graphics","performance")
- check(p.gear_mobile and metrics(p.gear_model).surfaces==11,"real settings restores atlas")
+ check(p.gear_mobile and metrics(p.gear_model).surfaces==12,"real settings restores atlas")
  game._action("settings_back");game._action("resume")
  check(p.camera_mode=="fpp" and p.first_person_gear.visible,"default FPP remains visible")
  game._action("camera","tpp")

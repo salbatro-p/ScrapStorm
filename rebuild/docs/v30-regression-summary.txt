@@ -1,0 +1,30 @@
+campaign_gate exit=0 engine_errors=0 CAMPAIGN_GATE 158/158
+mechanics_gate exit=0 engine_errors=0 MECHANICS_GATE 23/23
+integration_gate exit=0 engine_errors=0 INTEGRATION_GATE 30/30
+stability_gate exit=0 engine_errors=0 STABILITY_GATE 313/313 orphan_before=0 orphan_after=0
+lod_gate exit=0 engine_errors=0 LOD_GATE 44/44
+camera_gate exit=0 engine_errors=0 CAMERA_GATE 11/11
+render_budget_gate exit=0 engine_errors=0 RENDER_BUDGET_GATE 35/35
+camera_moving_gate exit=0 engine_errors=0 MOVING_CAMERA_GATE 10/10
+waypoint_transform_gate exit=0 engine_errors=0 WAYPOINT_TRANSFORM_GATE 29/29
+actor_material_cache_gate exit=0 engine_errors=0 ACTOR_MATERIAL_CACHE_GATE 85/85
+actor_material_real_gate exit=0 engine_errors=0 
+persistence_recovery_gate exit=0 engine_errors=1 PERSISTENCE_RECOVERY_GATE 18/18
+safe_hud_gate exit=0 engine_errors=0 SAFE_HUD_GATE 6796/6796
+system_back_gate exit=0 engine_errors=0 SYSTEM_BACK_GATE 11/11
+enemy_behavior_test exit=0 engine_errors=0 ENEMY_SUMMARY checks=154 passed=154 failed=0
+enemy_world_integration exit=0 engine_errors=0 ENEMY_WORLD_SUMMARY checks=125 passed=125 failed=0
+enemy_boss_combat_gate exit=0 engine_errors=0 BOSS_GATE_SUMMARY checks=41 passed=41 failed=0
+signal_vfx_gate exit=0 engine_errors=0 SIGNAL_VFX_GATE 32/32 full_vertices=924 mobile_vertices=666
+combat_feedback_gate exit=0 engine_errors=0 COMBAT_FEEDBACK_GATE 15/15
+downed_physics_gate exit=0 engine_errors=0 DOWNED_PHYSICS_GATE 6/6 ticks_to_death=110
+persistent_vfx_gate exit=0 engine_errors=0 PERSISTENT_VFX_GATE 11/11
+surface_finish_gate exit=0 engine_errors=0 SURFACE_FINISH_GATE 100/100
+spatial_audio_gate exit=0 engine_errors=0 SPATIAL_AUDIO_GATE 45/45 walk_m=5.70166397094727 footfalls=2
+incoming_feedback_gate exit=0 engine_errors=0 INCOMING_FEEDBACK_GATE 10/10
+mobile_draw_budget_gate exit=0 engine_errors=0 MOBILE_DRAW_BUDGET_GATE 107/107
+live_localization_gate exit=0 engine_errors=0 LIVE_LOCALIZATION_GATE 45/45
+gauntlet_mobile_gate exit=0 engine_errors=0 GAUNTLET_MOBILE_GATE 107/107 triangles=19776 surfaces=24→12
+roof_continuity_gate exit=0 engine_errors=0 ROOF_CONTINUITY_GATE 41/41 early=0.01030325889587 midway=1.41270160675049 full=5.88000011444092
+field_tips_gate exit=0 engine_errors=0 FIELD_TIPS_GATE 1680/1680 screens=240
+ui_gate exit=0 engine_errors=0 UI_GATE_RESULT {"checks":11490,"failed":0,"failures":[],"method":"Godot native headless Control layout/font metrics and actual SubViewport touch/mouse input; no pixel render/Android assertion","screen_states":160,"states":[{"buttons":3,"screen":"720x405/en/touch/menu-fresh","text_risks":[]},{"buttons":4,"screen":"720x405/en/touch/menu-progress","text_risks":[]},{"buttons":4,"screen":"720x405/en/touch/challenge","text_risks":[]},{"buttons":2,"screen":"720x405/en/touch/restart-confirmation","text_

@@ -188,8 +188,9 @@ func _load_sector(index:int,preview:bool=false)->void:
  if not ResourceLoader.exists("res://world/world.gd"):
   push_error("Missing production world.");return
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
- sector_data=world.build_sector(index)
- if index==0 and campaign.chapter>=1 and not preview and world.has_method("set_roof_open"):world.set_roof_open(true)
+ var roof_breached:bool=index==0 and campaign.mode=="story" and campaign.chapter>=1 and not preview
+ sector_data=world.build_sector(index,roof_breached)
+ if roof_breached and world.has_method("set_roof_open"):world.set_roof_open(true)
  fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
  player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
  player.global_position=Vector3(sector_data.get("spawn",Vector3(0,0.15,32)))
@@ -443,7 +444,7 @@ func _interact()->void:
 func _on_mission_complete()->void:
  if mission_complete:return
  mission_complete=true
- if campaign.chapter==0 and world.has_method("set_roof_open"):world.set_roof_open(true)
+ if campaign.chapter==0 and world.has_method("set_roof_open"):world.set_roof_open(true,true)
  var points:Array=sector_data.get("objective_positions",[])
  var pos:Vector3=points.back() if not points.is_empty() else player.global_position+Vector3(0,0,-6)
  exit_marker=_waypoint(pos,"EXTRACTION","بوابة العبور",Color("#c6f38e"))
@@ -487,7 +488,8 @@ func _show_briefing()->void:
  _set_state("chapter")
  if hud:
   var d:Dictionary=campaign.mission()
-  hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"))
+  var tip:Array=Campaign.FIRST_TOUCH_TIP if campaign.chapter==0 and touch_enabled else (Campaign.FIRST_DESKTOP_TIP if campaign.chapter==0 else Campaign.FIELD_TIPS[campaign.chapter])
+  hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"),local(tip[0],tip[1]))
 
 func _start_challenge(mode_:String)->void:
  if state=="loading":return

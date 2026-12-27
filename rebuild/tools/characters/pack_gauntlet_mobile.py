@@ -1,5 +1,7 @@
 """Pack the original Saqr gauntlet into one material per articulated rigid mesh.
 
+V30 packs only the non-emissive materials. The original amber emissive
+surface is kept separate so other fragments do not sample emission/ORM maps.
 No geometry decimation, no baked animation or modified rest pose. Original UVs
 are affine mapped into periodic padded tiles so UVs outside [0,1] continue to
 sample the same repeated grain. Original colors and all animation channels
@@ -65,43 +67,48 @@ def pack(source,dest):
     # Four 192x192 slots. GPU still samples original 128x128 texel density.
     w=128;pad=32;slot=w+2*pad;atlas_size=2*slot
     atlas=np.zeros((atlas_size,atlas_size,3),dtype=np.uint8)
-    emission=np.zeros_like(atlas);orm=np.zeros_like(atlas)
-    em_color=linear_to_srgb(src['materials'][3]['emissiveFactor'])
     for i,cell in enumerate(cells):
         x=(i%2)*slot;y=(i//2)*slot
         atlas[y:y+slot,x:x+slot]=np.pad(cell,((pad,pad),(pad,pad),(0,0)),mode='wrap')
-        if i==3:emission[y:y+slot,x:x+slot]=em_color
-        rough=src['materials'][i]['pbrMetallicRoughness']['roughnessFactor']
-        orm[y:y+slot,x:x+slot]=[255,round(255*rough),0]
     triangles=vertices=0;max_uv_overflow=0.0
     for mesh in doc['meshes']:
-        all_pos=[];all_norm=[];all_uv=[];all_col=[];all_idx=[];base=0
-        for prim in mesh['primitives']:
-            assert prim.get('mode',4)==4
-            i=prim['material'];a=prim['attributes']
-            assert set(a)=={'POSITION','NORMAL','TEXCOORD_0','COLOR_0'}
-            pos=accessor(src,bin0,a['POSITION']);norm=accessor(src,bin0,a['NORMAL'])
-            uv=accessor(src,bin0,a['TEXCOORD_0']);color=accessor(src,bin0,a['COLOR_0'])
-            ix=accessor(src,bin0,prim['indices']).reshape(-1).astype(np.uint32)
-            assert color.dtype==np.uint16 and src['accessors'][a['COLOR_0']]['normalized']
-            overflow=max(0.,-float(uv.min()),float(uv.max())-1.)
-            max_uv_overflow=max(max_uv_overflow,overflow)
-            assert overflow*w<pad-2,(mesh['name'],overflow)
-            uv=(uv*w+np.array([(i%2)*slot+pad,(i//2)*slot+pad],dtype=np.float32))/atlas_size
-            all_pos.append(pos);all_norm.append(norm);all_uv.append(uv);all_col.append(color)
-            all_idx.append(ix+base);base+=len(pos);triangles+=len(ix)//3;vertices+=len(pos)
-        attrs={'POSITION':append_acc(np.concatenate(all_pos),5126,'VEC3',extents=True),
-               'NORMAL':append_acc(np.concatenate(all_norm),5126,'VEC3'),
-               'TEXCOORD_0':append_acc(np.concatenate(all_uv),5126,'VEC2'),
-               'COLOR_0':append_acc(np.concatenate(all_col),5123,'VEC4',normalized=True)}
-        indices=np.concatenate(all_idx)
-        ix=append_acc(indices,5123 if base<65536 else 5125,'SCALAR',target=34963)
-        mesh['primitives']=[{'attributes':attrs,'indices':ix,'material':0,'mode':4}]
-    doc['images']=[{'name':name,'bufferView':append_view(png(image)),'mimeType':'image/png'} for name,image in [('Saqr periodic base atlas',atlas),('Saqr emissive atlas',emission),('Saqr roughness atlas',orm)]]
+        packed=[]
+        # A single atlas material on each rigid node. Only the root's original
+        # amber lens retains a second, emissive, material surface.
+        for emissive in (False,True):
+            group=[prim for prim in mesh['primitives'] if (prim['material']==3)==emissive]
+            if not group:continue
+            all_pos=[];all_norm=[];all_uv=[];all_col=[];all_idx=[];base=0
+            for prim in group:
+                assert prim.get('mode',4)==4
+                i=prim['material'];a=prim['attributes']
+                assert set(a)=={'POSITION','NORMAL','TEXCOORD_0','COLOR_0'}
+                pos=accessor(src,bin0,a['POSITION']);norm=accessor(src,bin0,a['NORMAL'])
+                uv=accessor(src,bin0,a['TEXCOORD_0']);color=accessor(src,bin0,a['COLOR_0'])
+                ix=accessor(src,bin0,prim['indices']).reshape(-1).astype(np.uint32)
+                assert color.dtype==np.uint16 and src['accessors'][a['COLOR_0']]['normalized']
+                overflow=max(0.,-float(uv.min()),float(uv.max())-1.)
+                max_uv_overflow=max(max_uv_overflow,overflow)
+                assert overflow*w<pad-2,(mesh['name'],overflow)
+                if not emissive:uv=(uv*w+np.array([(i%2)*slot+pad,(i//2)*slot+pad],dtype=np.float32))/atlas_size
+                all_pos.append(pos);all_norm.append(norm);all_uv.append(uv);all_col.append(color)
+                all_idx.append(ix+base);base+=len(pos);triangles+=len(ix)//3;vertices+=len(pos)
+            attrs={'POSITION':append_acc(np.concatenate(all_pos),5126,'VEC3',extents=True),
+                   'NORMAL':append_acc(np.concatenate(all_norm),5126,'VEC3'),
+                   'TEXCOORD_0':append_acc(np.concatenate(all_uv),5126,'VEC2'),
+                   'COLOR_0':append_acc(np.concatenate(all_col),5123,'VEC4',normalized=True)}
+            indices=np.concatenate(all_idx)
+            ix=append_acc(indices,5123 if base<65536 else 5125,'SCALAR',target=34963)
+            packed.append({'attributes':attrs,'indices':ix,'material':1 if emissive else 0,'mode':4})
+        mesh['primitives']=packed
+    doc['images']=[{'name':'Saqr periodic base atlas','bufferView':append_view(png(atlas)),'mimeType':'image/png'}]
     doc['samplers']=[{'magFilter':9729,'minFilter':9987,'wrapS':33071,'wrapT':33071}]
-    doc['textures']=[{'sampler':0,'source':i} for i in range(3)]
-    doc['materials']=[{'name':'Saqr mobile atlas material','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicRoughnessTexture':{'index':2},'roughnessFactor':1.0,'metallicFactor':0.0},
-                       'emissiveTexture':{'index':1},'emissiveFactor':[1.,1.,1.],'extensions':{'KHR_materials_emissive_strength':{'emissiveStrength':2.0}}}]
+    doc['textures']=[{'sampler':0,'source':0}]
+    # The Performance profile disables specular and uses vertex shading;
+    # preserve the exact base texels and original lens. No extra texture
+    # read for roughness or emission on the diffuse parts.
+    doc['materials']=[{'name':'Saqr mobile diffuse atlas','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'roughnessFactor':0.5,'metallicFactor':0.0}},
+                      copy.deepcopy(src['materials'][3])]
     # Compact unused geometry/texture data; preserve animation bytes by remapping
     # accessor identifiers only, never resampling or changing actual tracks.
     used=set()
@@ -133,7 +140,7 @@ def pack(source,dest):
     dest.parent.mkdir(exist_ok=True,parents=True);dest.write_bytes(raw)
     assert hashlib.sha256(source.read_bytes()).hexdigest()==source_hash
     return {'source_sha256':source_hash,'mobile_sha256':hashlib.sha256(raw).hexdigest(),'source_bytes':source.stat().st_size,'mobile_bytes':len(raw),
-            'vertex_count':vertices,'triangles':triangles,'source_surfaces':sum(len(m['primitives']) for m in src['meshes']),'mobile_surfaces':len(doc['meshes']),
+            'vertex_count':vertices,'triangles':triangles,'source_surfaces':sum(len(m['primitives']) for m in src['meshes']),'mobile_surfaces':sum(len(m['primitives']) for m in doc['meshes']),'mobile_texture_count':len(doc['textures']),
             'animation_channels':sum(len(a['channels']) for a in src['animations']),'max_uv_overflow':max_uv_overflow,'atlas_px':[atlas_size,atlas_size],'periodic_padding_px':pad}
 
 if __name__=='__main__':

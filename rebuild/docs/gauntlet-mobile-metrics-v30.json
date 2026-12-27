@@ -1,0 +1,18 @@
+{
+  "source_sha256": "05bb992293b45a08c7e50c6d7624229621b1335639d8c63d5bba7a30cf5a4c5f",
+  "mobile_sha256": "96d1d6ffe2902940dbde073c940f0ec8fa4f67d35a0b72ec58efd4edd4f5a29f",
+  "source_bytes": 1196168,
+  "mobile_bytes": 1207568,
+  "vertex_count": 24097,
+  "triangles": 19776,
+  "source_surfaces": 24,
+  "mobile_surfaces": 12,
+  "mobile_texture_count": 1,
+  "animation_channels": 44,
+  "max_uv_overflow": 0.1103999987244606,
+  "atlas_px": [
+    384,
+    384
+  ],
+  "periodic_padding_px": 32
+}

@@ -57,7 +57,7 @@ const FINISH_PATH := "res://assets/environment/finishes/"
 var _surface_maps:Dictionary = {}
 
 
-func build_sector(index: int) -> Dictionary:
+func build_sector(index: int, roof_breached := false) -> Dictionary:
 	if index < 0 or index >= SECTOR_NAMES.size():
 		push_warning("ScrapStorm: invalid sector index %s; world left unchanged." % index)
 		return {}
@@ -106,7 +106,7 @@ func build_sector(index: int) -> Dictionary:
 		4: _edge_of_ship()
 	# A different resource distribution per sector, on clear side courts.
 	_salvage_caches(index)
-	_demolition_landmarks(index)
+	_demolition_landmarks(index, roof_breached)
 	_flush_batches()
 	set_graphics_profile(graphics_profile)
 	build_report = _counts.duplicate()
@@ -1058,14 +1058,15 @@ func _cache(pos: Vector3, i: int, index: int) -> void:
 	_counts["destructibles"] += 1
 
 
-func _demolition_landmarks(index: int) -> void:
-	# The Promise breaks three actual roof-lock supports, not storage crates.
-	# Other sectors contain distinctive optional destructible machinery. They
-	# use the same damage/drop contract and can produce their own debris.
+func _demolition_landmarks(index: int, roof_breached := false) -> void:
+	# Signal 12 breaks three actual roof-lock supports. The subsequent story
+	# revisits the same district with their scars, not magically rebuilt locks.
+	# Other sectors retain their own optional destructibles and rewards.
 	if index == 0:
-		_support(Vector3(3.0,0,19.0),0,index, true)
-		_support(Vector3(-17.0,0,10.0),1,index, true)
-		_support(Vector3(17.0,0,-1.0),2,index, true)
+		var lock_sites:Array[Vector3]=[Vector3(3,0,19),Vector3(-17,0,10),Vector3(17,0,-1)]
+		for serial in lock_sites.size():
+			if roof_breached:_roof_lock_scar(lock_sites[serial],serial)
+			else:_support(lock_sites[serial],serial,index,true)
 	else:
 		for i in range(2):
 			var positions = [
@@ -1075,6 +1076,28 @@ func _demolition_landmarks(index: int) -> void:
 				[Vector3(-5.1,0,9.8),Vector3(5.2,0,-10.8)]
 			]
 			_support(positions[index-1][i],i,index,false)
+
+## Irreversible story consequence, reconstructed from the validated chapter
+## checkpoint. The already-destroyed bodies are not respawned for extra reward.
+## Flush deck scars represent the sheared sockets (visual-only, deliberately
+## walkable like the clear collision space after the actual destruction).
+func _roof_lock_scar(pos:Vector3,serial:int)->void:
+	var scar=Node3D.new()
+	scar.name="SeveredRoofLock_%02d"%(serial+1)
+	scar.position=pos
+	scar.set_meta("roof_lock_scar",true)
+	_visuals.add_child(scar)
+	# Use the shared static batching pipeline for shallow exposed base, charred
+	# socket, bent trim and four flush attachment plates. No collision layer.
+	_include("octagon",pos+Vector3.UP*.012,Vector3(2.12,.024,2.12),"dark")
+	_include("ring",pos+Vector3.UP*.030,Vector3(1.67,.07,1.67),"oxide")
+	_include("octagon",pos+Vector3.UP*.035,Vector3(1.08,.05,1.08),"inset")
+	for k in range(4):
+		var a:=float(k)*TAU/4.0+PI*.25
+		var off:=Vector3(cos(a),0,sin(a))
+		_include("cube",pos+off*.77+Vector3.UP*.043,Vector3(.28,.045,.12),"burnished",Vector3(0,-a,0))
+		_include("cube",pos+off*.99+Vector3.UP*.023,Vector3(.08,.018,.34),"danger",Vector3(0,-a,0))
+	_counts["roof_lock_scars"]=int(_counts.get("roof_lock_scars",0))+1
 
 func _support(pos: Vector3, serial: int, sector: int, story_support: bool) -> void:
 	var body = StaticBody3D.new()

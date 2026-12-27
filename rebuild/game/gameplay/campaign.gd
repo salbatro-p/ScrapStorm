@@ -14,6 +14,21 @@ const CHAPTERS := [
  {"title":"Iteration Zero","ar":"النسخة صفر","sector":4,"task":"boss","goal":1,"boss":"zero","body":"The first version of Saqr blocks the final bridge. He isn't a clone without purpose: he authored the initial quarantine. His memory is the missing key. Break his adaptive guard; recover what he chose to hide.","body_ar":"تسد النسخة الأولى من صقر الجسر الأخير. ليس نسخة بلا هدف؛ بل واضع الحجر الأصلي. ذاكرته هي المفتاح المفقود. تجاوز دفاعه المتكيف واستعد ما اختار إخفاءه.","objective":"Overcome Iteration Zero","objective_ar":"تغلّب على النسخة صفر"},
  {"title":"Captain's Override","ar":"أمر القبطان الأخير","sector":4,"task":"boss","goal":1,"boss":"captain","body":"Asterion is an ark. It reached a habitable planet, but an unidentified signal arrived first. The Captain erased every attempt to open quarantine. Reach the handover console: awaken the passengers, or preserve containment while broadcasting the recovered truth.","body_ar":"أستيريون سفينة نجاة. بلغت كوكباً صالحاً للحياة، لكن إشارة مجهولة سبقتها. محا القبطان كل محاولة لرفع الحجر. بلغ وحدة القيادة: أيقظ الركاب، أو حافظ على الاحتواء وأرسل الحقيقة المستعادة.","objective":"Defeat the Captain, then decide","objective_ar":"اهزم القبطان ثم اتخذ القرار"}
 ]
+## Short actionable field tips separate the task from the narrative.
+const FIRST_TOUCH_TIP := ["Left thumb: move · drag right: look · aim at a gold lock and hold STRIKE.","الإبهام الأيسر للحركة · اسحب يميناً للنظر · صوّب نحو قفل ذهبي واضغط مطولاً على اضرب."]
+const FIRST_DESKTOP_TIP := ["WASD to move · mouse to aim · hold left click on a gold lock.","استخدم WASD للحركة · الفأرة للتصويب · اضغط مطولاً على القفل الذهبي بزر الفأرة الأيسر."]
+const FIELD_TIPS := [
+ ["Aim at the marked roof locks.","صوّب نحو أقفال السقف المحددة."],
+ ["Activate the numbered relays in order; the next one unlocks.","فعّل المرحّلات المرقمة بالترتيب؛ سينفتح المرحّل التالي."],
+ ["Wait for Rust to recover, then attack its flank.","انتظر تعافي الصدأ ثم هاجم جانبه."],
+ ["Approach an archive record and activate it.","اقترب من سجل الأرشيف وفعّله."],
+ ["Send a Pulse near the frozen conduit, then activate it.","أرسل نبضة قرب القناة المتجمدة ثم فعّلها."],
+ ["Read the attack warning; dodge, shield and counter.","راقب إشارة الهجوم؛ تفادَ واضرب واستعمل الدرع."],
+ ["Keep moving and save enough charge for your shield.","استمر في الحركة واحتفظ بشحنة كافية للدرع."],
+ ["Attack when the memory barrier is down.","هاجم حين ينخفض حاجز الذاكرة."],
+ ["Vary your attack angle; Zero learns repeated strikes.","غيّر زاوية الهجوم؛ النسخة صفر تتعلم الضربات المتكررة."],
+ ["Watch the Captain's attack tells, then choose the ark's fate.","انتبه لإشارات هجوم القبطان ثم قرر مصير السفينة."]
+]
 const UPGRADES := {
  "armor":{"title":"Titanium lattice","ar":"هيكل تيتانيوم","description":"+20 maximum integrity","desc_ar":"٢٠ نقطة إضافية للسلامة","cost":18,"limit":3},
  "conductor":{"title":"Arc conductor","ar":"موصل الشرارة","description":"+15% arc damage / level","desc_ar":"زيادة ضرر الشرارة ١٥٪","cost":20,"limit":3},

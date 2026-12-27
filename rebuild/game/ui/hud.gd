@@ -40,6 +40,10 @@ var _data: Dictionary = {}
 var _shop_items: Array = []
 var _shop_scrap := 0
 var _shop_page := 0
+var _archive_rows:Array=[]
+var _archive_filter:="story"
+var _archive_page:=0
+var _archive_selected:=0
 var _chapter_number := 1
 var _chapter_title := ""
 var _chapter_body := ""
@@ -65,6 +69,7 @@ var _icon_cache: Dictionary = {}
 var _hud: Dictionary = {}
 var _abilities: Dictionary = {}
 var _last_unlocks: Dictionary = {}
+var _harbor_available:=false
 var _last_lamp_available := false
 var _focus_first: Button
 var _viewport_size := Vector2.ZERO
@@ -76,7 +81,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -532,6 +537,16 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 				show_pause()
 			else:
 				show_menu(has_save)
+		"archive_filter":
+			if str(event_value) in ["story","echo","relic","decision"]:
+				_archive_filter=str(event_value);_archive_page=0;_archive_selected=0;_rebuild()
+			return
+		"archive_entry":
+			_archive_selected=int(event_value);_rebuild();return
+		"archive_next":
+			_archive_page+=1;_archive_selected=_archive_page*3;_rebuild();return
+		"archive_prev":
+			_archive_page=maxi(0,_archive_page-1);_archive_selected=_archive_page*3;_rebuild();return
 		"shop_next":
 			_shop_page += 1
 			_rebuild()
@@ -686,6 +701,8 @@ func _rebuild() -> void:
 			_build_settings()
 		"shop":
 			_build_shop()
+		"archive":
+			_build_archive()
 		"chapter":
 			_build_chapter()
 		"ending":
@@ -696,6 +713,10 @@ func _rebuild() -> void:
 			_build_archive_choice()
 		"archive_review":
 			_build_archive_review()
+		"harbor_choice":
+			_build_harbor_choice()
+		"harbor_review":
+			_build_harbor_review()
 		"challenge":
 			_build_challenge()
 		"new_confirm":
@@ -754,6 +775,11 @@ func show_settings() -> void:
 	screen = "settings"
 	_rebuild()
 
+func show_archive(rows:Array)->void:
+	_archive_rows=rows.duplicate(true)
+	_archive_filter="story";_archive_page=0;_archive_selected=0
+	screen="archive";_rebuild()
+
 func show_shop(items: Array, scrap: int) -> void:
 	var was_shop := screen == "shop"
 	_shop_items = items.duplicate(true)
@@ -782,10 +808,17 @@ func show_episode_offer(body:String) -> void:
 	screen="episode"
 	_rebuild()
 
-func show_archive_review(body:String) -> void:
+func show_archive_review(body:String,harbor_available:=false) -> void:
+	_harbor_available=harbor_available
 	_ending_body=body
 	screen="archive_review"
 	_rebuild()
+
+func show_harbor_choice(body:String)->void:
+	_ending_body=body;screen="harbor_choice";_rebuild()
+
+func show_harbor_review(body:String)->void:
+	_ending_body=body;screen="harbor_review";_rebuild()
 
 func show_archive_choice(body:String) -> void:
 	_ending_body=body
@@ -968,11 +1001,52 @@ func _build_pause() -> void:
 	_overlay_header(tr_ui("SIGNAL HELD", "الإشارة معلقة"), tr_ui("Take a moment. The world will wait.", "خذ لحظة. العالم سينتظر."), "PAUSE")
 	var mid := _virtual.x * 0.5
 	var x := mid - 280
-	var y := 276.0
-	_button(_r(x, y, 560, 92), tr_ui("RESUME", "استمرار"), "resume", null, "continue", AMBER, true, true, false, 28)
-	_button(_r(x, y + 110, 560, 86), tr_ui("SETTINGS", "الإعدادات"), "settings", null, "settings", TEAL, false, true, false, 24)
-	_button(_r(x, y + 214, 560, 86), tr_ui("RETURN TO TITLE", "العودة للقائمة"), "menu", null, "back", MUTED, false, true, false, 24)
-	_label(_r(mid - 350, _virtual.y - 84, 700, 32), tr_ui("Progress is stored at campaign checkpoints.", "يتم حفظ التقدم عند نقاط التفتيش في القصة."), 18, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER)
+	var width:=minf(1040.0,_virtual.x-116.0)
+	var left:=mid-width*.5
+	var col:=(width-22.0)*.5
+	var y:=283.0
+	_button(_r(left,y,col,110),tr_ui("RESUME","استمرار"),"resume",null,"continue",AMBER,true,true,false,28)
+	_button(_r(left+col+22,y,col,110),tr_ui("SIGNAL ARCHIVE","أرشيف الإشارات"),"archive",null,"archive",TEAL,false,true,false,26)
+	_button(_r(left,y+128,col,110),tr_ui("SETTINGS","الإعدادات"),"settings",null,"settings",TEAL,false,true,false,26)
+	_button(_r(left+col+22,y+128,col,110),tr_ui("RETURN TO TITLE","العودة للقائمة"),"menu",null,"back",MUTED,false,true,false,26)
+	_label(_r(mid-350,_virtual.y-83,700,31),tr_ui("Progress is stored at campaign checkpoints.","يتم حفظ التقدم عند نقاط التفتيش في القصة."),18,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+
+func _build_archive()->void:
+	_overlay_header(tr_ui("SIGNAL ARCHIVE","أرشيف الإشارات"),tr_ui("Your discoveries, decisions and abilities. No unrecovered records.","اكتشافاتك وقراراتك وقدراتك. لا سجلات غير مستعادة."),"LOG")
+	var width:=_virtual.x-116.0
+	var tabs:=[["story",tr_ui("STORY","القصة")],["echo",tr_ui("ECHOES","الأصداء")],["relic",tr_ui("RELICS","الآثار")],["decision",tr_ui("CHOICES","القرارات")]]
+	var tab_width:=(width-36)/4.0
+	for i in range(tabs.size()):
+		var row:Array=tabs[i]
+		_button(_r(58+i*(tab_width+12),263,tab_width,80),row[1],"archive_filter",row[0],"",AMBER if _archive_filter==row[0] else TEAL,_archive_filter==row[0],true,true,21)
+	var filtered:Array=[]
+	for row:Dictionary in _archive_rows:
+		if row.get("category")==_archive_filter:filtered.append(row)
+	var last_page:=maxi(0,ceili(filtered.size()/3.0)-1)
+	_archive_page=clampi(_archive_page,0,last_page)
+	_archive_selected=clampi(_archive_selected,0,maxi(0,filtered.size()-1))
+	var left:=width*.43
+	var right_x:=58+left+18
+	var right_w:=width-left-18
+	if filtered.is_empty():
+		_panel(_r(58,349,width,244),Color(.04,.09,.11,.95),EDGE)
+		_label(_r(81,384,width-46,148),tr_ui("No discoveries in this collection yet.","لا توجد اكتشافات في هذه المجموعة بعد."),28,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	else:
+		for i in range(_archive_page*3,mini(_archive_page*3+3,filtered.size())):
+			var row:Dictionary=filtered[i]
+			var y:=354.0+float(i-_archive_page*3)*87.0
+			_button(_r(58,y,left,82),str(row.title),"archive_entry",i,"",AMBER if _archive_selected==i else TEAL,_archive_selected==i,true,false,20)
+		var current:Dictionary=filtered[_archive_selected]
+		_panel(_r(right_x,349,right_w,261),Color(.04,.09,.11,.94),EDGE)
+		_label(_r(right_x+21,361,right_w-42,32),str(current.subtitle),17,TEAL,true)
+		_label(_r(right_x+21,399,right_w-42,47),str(current.title),28,BRIGHT,true)
+		_color_rect(_r(right_x+21,453,right_w-42,1),EDGE)
+		_hud["archive_body"]=_label(_r(right_x+21,462,right_w-42,135),str(current.body),22,MUTED,false,-1,null,true)
+	if filtered.size()>3:
+		_button(_r(58,_virtual.y-102,132,86),tr_ui("PREV","السابق"),"archive_prev",null,"",EDGE,false,_archive_page>0,true,18)
+		_label(_r(196,_virtual.y-96,100,70),"%d / %d"%[_archive_page+1,last_page+1],19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
+		_button(_r(302,_virtual.y-102,132,86),tr_ui("NEXT","التالي"),"archive_next",null,"",EDGE,false,_archive_page<last_page,true,18)
+	_button(_r(_virtual.x-268,_virtual.y-102,210,86),tr_ui("RETURN","رجوع"),"archive_back",null,"back",AMBER,false,true,true,22)
 
 func _build_challenge() -> void:
 	_overlay_header(tr_ui("BEYOND THE CAMPAIGN", "خارج القصة"), tr_ui("Choose a standalone run. Your story checkpoints remain intact.", "اختر تجربة مستقلة. تبقى نقاط حفظ قصتك كما هي."), "MODES")
@@ -1193,9 +1267,38 @@ func _build_archive_review() -> void:
 	var width:=_virtual.x-116.0
 	_panel(_r(58,265,width,207),Color(0.04,0.08,0.10,0.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
-	var half:=(width-30)*0.5
-	_button(_r(58,_virtual.y-168,half,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",AMBER,true,true,true,24)
-	_button(_r(58+half+30,_virtual.y-168,half,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",TEAL,false,true,true,24)
+	if _harbor_available:
+		var each:=(width-36)/3.0
+		_button(_r(58,_virtual.y-168,each,94),tr_ui("FOLLOW COORDINATES","اتبع الإحداثيات"),"harbor_begin",null,"arrow",AMBER,true,true,true,22)
+		_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",TEAL,false,true,true,22)
+		_button(_r(58+2*(each+18),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,22)
+	else:
+		var half:=(width-30)*0.5
+		_button(_r(58,_virtual.y-168,half,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",AMBER,true,true,true,24)
+		_button(_r(58+half+30,_virtual.y-168,half,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",TEAL,false,true,true,24)
+
+func _build_harbor_choice()->void:
+	_overlay_header(tr_ui("THE TIDE LEDGER","سجل المد"),tr_ui("Repair together, or protect the reserve.","أصلحوا معاً أو احموا الاحتياط."),"14")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,171),Color(0.04,0.08,0.10,0.96),EDGE)
+	_label(_r(83,282,width-50,135),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*.5
+	for i in range(2):
+		var x:=58.0+i*(half+30.0);var color:=AMBER if i==0 else TEAL
+		_panel(_r(x,460,half,175),Color(0.07,0.13,0.16,0.94),color)
+		_label(_r(x+20,474,half-40,44),tr_ui("SHARE BLUEPRINTS","شارك المخططات") if i==0 else tr_ui("RESERVE MATERIAL","احتفظ بالمواد"),27,color,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(x+20,520,half-40,34),tr_ui("Forge costs 4 less charge.","تكلفة النسج أقل بأربع شحنات.") if i==0 else tr_ui("+15 maximum integrity.","١٥ نقطة سلامة إضافية."),19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+		_button(_r(x+24,548,half-48,86),tr_ui("CHOOSE","اختر"),"harbor_decision","blueprints" if i==0 else "reserve","choice",color,i==0,true,true,24)
+
+func _build_harbor_review()->void:
+	_overlay_header(tr_ui("FOLDED HARBOR · COMPLETE","المرفأ المطوي · مكتمل"),tr_ui("The ledger has a new entry.","للسجل قيد جديد."),"14")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(0.04,0.08,0.10,0.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var each:=(width-36)/3.0
+	_button(_r(58,_virtual.y-168,each,94),tr_ui("RETURN TO HARBOR","العودة للمرفأ"),"harbor_explore",null,"interact",AMBER,true,true,true,22)
+	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO BASIN","العودة للحوض"),"afterlight_explore",null,"interact",TEAL,false,true,true,22)
+	_button(_r(58+2*(each+18),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,22)
 
 func _build_archive_choice() -> void:
 	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")
@@ -1314,7 +1417,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor", "thread"]:
+	if name in ["slow", "meteor", "thread", "forge"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -1425,6 +1528,8 @@ func _build_game() -> void:
 			_ability(_r(226, h - 234, 88, 94), "lamp", tr_ui("LAMP", "مصباح"), "lamp", TEAL, false, true)
 		if _is_unlocked("thread"):
 			_ability(_r(226,h-(338.0 if _is_unlocked("lamp") else 234.0),88,94),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
+		if _is_unlocked("forge"):
+			_ability(_r(226,h-338,88,94),"forge",tr_ui("FORGE","نسج"),"forge",Color("#9ce0b1"),false,true)
 		_ability(_r(w - 135, h - 146, 110, 118), "attack", tr_ui("STRIKE", "اضرب"), "attack", AMBER, true)
 		_ability(_r(w - 239, h - 146, 93, 104), "magnet", tr_ui("MAGNET", "مغناطيس"), "magnet", TEAL)
 		_ability(_r(w - 135, h - 258, 93, 104), "pulse", tr_ui("PULSE", "نبضة"), "pulse", TEAL)
@@ -1444,6 +1549,8 @@ func _build_game() -> void:
 			desktop_names.append("lamp")
 		if _is_unlocked("thread"):
 			desktop_names.append("thread")
+		if _is_unlocked("forge"):
+			desktop_names.append("forge")
 		var start_x := w - 24.0 - desktop_names.size() * 84.0
 		for i: int in range(desktop_names.size()):
 			var id: String = desktop_names[i]
@@ -1452,6 +1559,7 @@ func _build_game() -> void:
 
 func _ability_name(id: String) -> String:
 	match id:
+		"forge": return tr_ui("FORGE","نسج")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
 		"magnet": return tr_ui("MAGNET", "مغناطيس")

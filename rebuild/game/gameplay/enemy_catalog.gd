@@ -83,6 +83,17 @@ const ACTORS: Dictionary = {
 			{"style":"shock","reach":5.3,"radius":4.85,"windup":1.48,"recover":1.65,"damage":23.0,"speed":0.0},
 			{"style":"charge","reach":8.8,"radius":1.8,"windup":1.34,"recover":1.5,"damage":20.0,"speed":8.8,"active":0.64}
 		]
+	},
+	"tidewarden": {
+		"name":"Tide Warden","health":630.0,"scrap":150,"speed":2.7,
+		"radius":1.23,"height":2.28,"range":44.0,"preferred":8.0,
+		"turn":5.2,"cooldown":1.85,"boss":true,
+		"tone":Color("#8dc2ad"),"telegraph":Color("#f5c88d"),
+		"attacks":[
+			{"style":"pulse","reach":17.0,"radius":1.65,"windup":1.38,"recover":1.65,"damage":22.0,"speed":0.0},
+			{"style":"shock","reach":5.4,"radius":4.8,"windup":1.51,"recover":1.70,"damage":25.0,"speed":0.0},
+			{"style":"charge","reach":10.0,"radius":2.12,"windup":1.35,"recover":1.62,"damage":24.0,"speed":9.25,"active":0.65}
+		]
 	}
 }
 

@@ -92,7 +92,7 @@ def generate(index,name):
         tint=np.stack([lum+.01*abrasion,lum-.007*abrasion,lum-.017*abrasion],-1)
         rough=.65+.21*abrasion+.063*weave
         bump=3.7
-    else:
+    elif index==5:
         # Echolight basalt and mineral cake. Periodic layered veins and
         # granular weathered fracture; no sourced photographic texture.
         stratum=.5+.5*np.sin(2*np.pi*(X*5+Y*3+.13*broad))
@@ -103,6 +103,17 @@ def generate(index,name):
         tint=np.stack([lum+.015*stratum,lum-.045*veins,lum+.025*veins],-1)
         rough=.78+.15*pores-.17*veins+.045*micro
         bump=5.5
+    else:
+        # Folded Harbor tide-stained masonry: oxidized marine seams, calcium
+        # deposits, intermittent dark exposed aggregate. Original periodic tile.
+        streaks=noise(rng,8,2)
+        salt=sigmoid(broad*.62+streaks*.38,.51,.77)
+        pits=sigmoid(fine*.65+micro*.35,.66,.91)
+        erosion=sigmoid(noise(rng,9,15),.63,.88)
+        h=.48+.18*salt-.21*pits-.11*erosion
+        lum=.87+.11*salt-.14*pits-.08*erosion
+        tint=np.stack([lum-.035*salt,lum+.015*salt,lum-.025*erosion],-1)
+        rough=.79+.14*salt+.06*pits-.08*erosion;bump=6.0
     stats=[save(name+'_albedo.png',tint),save(name+'_normal.png',positive_y_normal(h,bump)),save(name+'_rough.png',rough)]
     # Height field periodic by construction; verify border neighbor jump is in
     # the same distribution as other pixel edges, not a separate seam.
@@ -111,7 +122,7 @@ def generate(index,name):
     return stats
 
 if __name__=='__main__':
-    names=['iron_city','rust_desert','frost_garden','pressure_deep','edge_of_ship','echolight']
+    names=['iron_city','rust_desert','frost_garden','pressure_deep','edge_of_ship','echolight','folded_harbor']
     stats={name:generate(i,name) for i,name in enumerate(names)}
     (OUT/'material_manifest.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(json.dumps({'materials':len(names),'maps':len(list(OUT.glob('*.png'))),'bytes':sum(p.stat().st_size for p in OUT.glob('*.png')),'seam_summary':{n:v[-1] for n,v in stats.items()}},indent=2))

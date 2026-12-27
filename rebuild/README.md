@@ -1,3 +1,6 @@
+# ScrapStorm: The Last Spark — candidate v21.2
+Current QA gate: Folded Harbor (14 playable chapters); see [v32 QA](docs/FOLDED-HARBOR-V32-QA.md). Native functional gate succeeded up to first Afterlight signature but FPS acceptance failed on virtual Android. Original main remains untouched. No AAA or physical-device acceptance claim.
+
 # ScrapStorm: The Last Spark — v20.1 rebuild candidate
 
 This is the new Godot 4.8 Compatibility project, staged beside the original v19 Android source. The original app and save data are preserved; this independent QA package uses com.scrapstorm.rebuild.qa. Do not replace the official main project or publish this build before the owner accepts the gameplay and device gate.

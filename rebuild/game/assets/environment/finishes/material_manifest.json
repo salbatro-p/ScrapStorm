@@ -202,5 +202,39 @@
       "resolution": 256,
       "seed": 175226
     }
+  ],
+  "folded_harbor": [
+    {
+      "file": "folded_harbor_albedo.png",
+      "sha256": "5ae9d45d005c4e3bdd4c4978b9a0fd8e6bab886ad135f2c1f7d636053c7c3dc8",
+      "bytes": 63029,
+      "min": 159,
+      "max": 254,
+      "mean": 221.85
+    },
+    {
+      "file": "folded_harbor_normal.png",
+      "sha256": "92084c020f0af4093f970e4a8fce4bc2f796e2463fb08efade5f5889ab5e5051",
+      "bytes": 106907,
+      "min": 40,
+      "max": 255,
+      "mean": 169.13
+    },
+    {
+      "file": "folded_harbor_rough.png",
+      "sha256": "fad3923994934170f1c29838e4b2c4a25d406c65b8922ee6558a7a1896663503",
+      "bytes": 24883,
+      "min": 181,
+      "max": 252,
+      "mean": 206.6
+    },
+    {
+      "edge_neighbor_delta_x": 0.01487715423700431,
+      "edge_neighbor_delta_y": 0.02425928053237467,
+      "interior_dx_mean": 0.01853948186576293,
+      "interior_dy_mean": 0.019711536896852073,
+      "resolution": 256,
+      "seed": 176235
+    }
   ]
 }

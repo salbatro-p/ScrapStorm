@@ -180,17 +180,56 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    log("ACTUAL_FRAME_RATE",new JSONObject().put("label",label).put("fps",fps).put("elapsed_ms",last.optLong("ms")-start).put("rendered_frames",last.optLong("engine_frames_drawn")-frames).put("metrics",last.optJSONObject("metrics")));
    return fps;
  }
- private void aimAtGoal()throws Exception{aimAtGoal(.85);}
+ private JSONObject newerFrame(long after,String label)throws Exception{
+   return awaitFrame(f->f.optLong("ms")>after&&"play".equals(f.optString("state")),8000,label);
+ }
+ private double wrapAngle(double value){while(value>Math.PI)value-=2*Math.PI;while(value<-Math.PI)value+=2*Math.PI;return value;}
  private void aimAtGoal(double goalHeight)throws Exception{
-   JSONObject f=latest();JSONArray pos=f.optJSONArray("pos"),goal=f.optJSONArray("goal"),vp=f.optJSONArray("viewport");
-   if(goal==null||goal.length()<3)return;
+   for(int i=0;i<6;i++){
+    JSONObject f=latest();JSONArray goal=f.optJSONArray("goal");if(goal==null||goal.length()<3)return;
+    JSONArray center=new JSONArray().put(goal.getDouble(0)).put(goal.getDouble(1)+goalHeight).put(goal.getDouble(2));
+    if(aimStep(f,center))return;
+   }
+ }
+ private void aimAtThread()throws Exception{
+   for(int i=0;i<6;i++){
+    JSONObject f=latest();JSONArray center=f.optJSONArray("goal_center");
+    require(center!=null&&center.length()==3,"exact visible instrument target");
+    if(aimStep(f,center))return;
+   }
+ }
+ private boolean aimStep(JSONObject f,JSONArray goal)throws Exception{
+   JSONArray pos=f.getJSONArray("camera_pos"),vp=f.getJSONArray("viewport");
    double dx=goal.getDouble(0)-pos.getDouble(0),dz=goal.getDouble(2)-pos.getDouble(2);
-   double desiredYaw=Math.atan2(-dx,-dz),dyaw=desiredYaw-f.optDouble("yaw");while(dyaw>Math.PI)dyaw-=2*Math.PI;while(dyaw<-Math.PI)dyaw+=2*Math.PI;
-   double desiredPitch=Math.atan2(goal.getDouble(1)+goalHeight-(pos.getDouble(1)+1.62),Math.hypot(dx,dz)),dp=desiredPitch-f.optDouble("pitch");
-   float[] dim=deviceSize();float scaleX=(float)(dim[0]/vp.getDouble(0)),scaleY=(float)(dim[1]/vp.getDouble(1));float mx=(float)(-dyaw/.0042*scaleX),my=(float)(-dp/.0042*scaleY);
-   int n=Math.max(1,(int)Math.ceil(Math.max(Math.abs(mx),Math.abs(my))/(dim[0]*.18f)));
-   for(int i=0;i<n;i++)drag(dim[0]*.65f,dim[1]*.53f,mx/n,my/n,260,0);
-   SystemClock.sleep(900);log("AIM_INPUT",new JSONObject().put("yaw_target",desiredYaw).put("pitch_target",desiredPitch).put("dx",mx).put("dy",my));
+   double dyaw=wrapAngle(Math.atan2(-dx,-dz)-f.optDouble("yaw"));
+   double dp=Math.atan2(goal.getDouble(1)-pos.getDouble(1),Math.hypot(dx,dz))-f.optDouble("pitch");
+   if(Math.abs(dyaw)<.055&&Math.abs(dp)<.04)return true;
+   float[] dim=deviceSize();
+   double correction=Math.max(1.0,Math.max(Math.abs(dyaw),Math.abs(dp))/.78);
+   float mx=(float)(-dyaw/correction/.0042*dim[0]/vp.getDouble(0)),my=(float)(-dp/correction/.0042*dim[1]/vp.getDouble(1));
+   drag(dim[0]*.63f,dim[1]*.51f,mx,my,280,0);
+   JSONObject next=newerFrame(f.optLong("ms"),"closed-loop look sample");
+   log("AIM_INPUT",new JSONObject().put("yaw_error",dyaw).put("pitch_error",dp).put("dx",mx).put("dy",my).put("new_yaw",next.optDouble("yaw")).put("new_pitch",next.optDouble("pitch")));
+   return false;
+ }
+ private boolean tapReady(String action,long hold)throws Exception{
+   JSONObject f=latest();if(f==null||!"play".equals(f.optString("state"))||findButton(f,new String[]{action},null)==null)return false;
+   tapActions(new String[]{action},null,hold);return true;
+ }
+ private void handleThreat(boolean nearInstrument)throws Exception{
+   JSONObject f=latest();JSONArray enemy=f.optJSONArray("nearest_threat");
+   if(enemy==null||enemy.length()<4)return;
+   double distance=dist(f.getJSONArray("pos"),enemy);
+   if(distance>9.0)return;
+   if(f.optDouble("shield_left")<1.0&&f.optDouble("energy")>=24)tapReady("shield",90);
+   if(distance<5.2&&latest().optDouble("energy")>=25&&!nearInstrument)tapReady("pulse",90);
+   if(nearInstrument && distance>3.5)return;
+   for(int k=0;k<3;k++){
+    f=latest();enemy=f.optJSONArray("nearest_threat");
+    if(enemy==null||enemy.length()<4||dist(f.getJSONArray("pos"),enemy)>8.0)break;
+    if(aimStep(f,enemy))break;
+   }
+   if(latest().optDouble("energy")>=14)tapReady("attack",1000);
  }
  private double goalDistance(JSONObject f)throws Exception{
    JSONArray goal=f.optJSONArray("goal");return goal==null||goal.length()<3?Double.POSITIVE_INFINITY:dist(f.getJSONArray("pos"),goal);
@@ -206,35 +245,37 @@ public final class ScrapStormGate extends InstrumentationTestCase {
    try(DataInputStream in=new DataInputStream(new FileInputStream(save))){in.readFully(bytes);}
    JSONObject original=new JSONObject(new String(bytes,"UTF-8"));
    require(original.optInt("version")==1,"verified prior QA checkpoint format");
-   JSONObject seed=new JSONObject().put("version",1).put("chapter",9).put("ending","awaken").put("upgrades",new JSONObject()).put("scrap",0).put("echoes",new JSONObject()).put("has_checkpoint",true).put("language","en").put("camera","fpp").put("graphics","performance");
+   JSONObject seed=new JSONObject("{\"afterlight_decision\":\"\",\"camera\":\"fpp\",\"chapter\":9,\"difficulty\":1,\"echoes\":{},\"ending\":\"awaken\",\"graphics\":\"performance\",\"haptics\":true,\"harbor_decision\":\"\",\"has_checkpoint\":true,\"language\":\"en\",\"scrap\":22,\"sensitivity\":\"normal\",\"upgrades\":{\"armor\":3,\"battery\":3,\"cannon\":2,\"chronometer\":1,\"conductor\":1,\"shield\":3},\"version\":1,\"volume\":100}");
    File staged=new File(ctx.getFilesDir(),"scrapstorm-afterlight-lab-fixture.pending");
    try(FileOutputStream stream=new FileOutputStream(staged)){stream.write(seed.toString().getBytes("UTF-8"));stream.getFD().sync();}
    require(staged.renameTo(save),"disposable QA legacy completion fixture installed");
-   log("AFTERLIGHT_SCOPE","Isolated completed-arc fixture, not an independent base playthrough; no position/progress writes after launch.");
+   log("AFTERLIGHT_SCOPE","Isolated completed v30 automated-route checkpoint (490 earned scrap); upgrades purchased through production Campaign.buy, 22 remaining; derived fixture SHA256 48e37d6d5552db6461154c6e6acabd62729d488f4f4029edbbf5e17919bbbfcd; no position/progress writes after launch.");
    tap("continue",null);waitScreen("episode");shot("11_episode_offer");
    tap("afterlight_begin",null);
-   awaitFrame(f->f.optInt("chapter")==11&&"chapter".equals(f.optString("state")),60000,"Afterlight actual briefing");
+   JSONObject arrival=awaitFrame(f->f.optInt("chapter")==11&&("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state"))),60000,"Afterlight actual arrival");
+   if("cinematic".equals(arrival.optString("state")))tap("cinematic_skip",null);
+   awaitFrame(f->f.optInt("chapter")==11&&"chapter".equals(f.optString("state")),30000,"Afterlight actual briefing");
    shot("12_afterlight_briefing");tap("chapter_begin",null);
    JSONObject start=awaitFrame(f->f.optInt("chapter")==11&&"play".equals(f.optString("state"))&&"fpp".equals(f.optString("camera")),30000,"Afterlight FPP");
    require(findButton(start,new String[]{"thread"},null)!=null,"one actual newly unlocked Thread touch button");
    shot("13_afterlight_fpp");double fps=sampleFPS("afterlight_fpp",5);memoryWitness("afterlight_fpp");
    JSONArray from=start.getJSONArray("pos");
-   for(int step=0;step<8;step++){
+   for(int step=0;step<14;step++){
      JSONObject current=awaitFrame(f->"play".equals(f.optString("state"))&&f.optJSONArray("goal")!=null,15000,"Afterlight route step");
-     if(goalDistance(current)<3.05)break;
+     if(goalDistance(current)<2.8)break;
+     handleThreat(false);
      aimAtGoal(.85);
      current=latest();JSONArray vp=current.getJSONArray("viewport");float[] dim=deviceSize();
-     long hold=(long)Math.max(250,Math.min(1850,(goalDistance(current)-2.0)/5.3*1000));
+     long hold=(long)Math.max(180,Math.min(1450,(goalDistance(current)-1.85)/5.3*1000));
      drag(dim[0]*.08f,dim[1]*.85f,0,-(float)(72*dim[1]/vp.getDouble(1)),280,hold);
-     if(current.optDouble("hp")<65&&findButton(current,new String[]{"shield"},null)!=null){tap("shield",null);}
-     SystemClock.sleep(500);
+     newerFrame(current.optLong("ms"),"movement complete");
    }
    JSONObject near=awaitFrame(f->"play".equals(f.optString("state"))&&goalDistance(f)<4.8,15000,"reachable real instrument");
    log("AFTERLIGHT_WALK_METERS",dist(near.getJSONArray("pos"),from));
    require(dist(near.getJSONArray("pos"),from)>12.0,"meaningful movement in new terrain");
-   tap("pulse",null);awaitEvent("instrument_tuned","index","0",lastActionMs,12000);
+   if(near.optBoolean("goal_locked")){tap("pulse",null);awaitEvent("instrument_tuned","index","0",lastActionMs,12000);}
    awaitFrame(f->!f.optBoolean("goal_locked"),10000,"first instrument tuned");
-   for(int k=0;k<2;k++){aimAtGoal(1.26);SystemClock.sleep(250);}
+   handleThreat(true);aimAtThread();
    tap("thread",null);waitAbility("thread",lastActionMs);
    JSONObject woven=awaitEvent("thread_completed","target","instrument",lastActionMs,15000);
    require(woven.optInt("index")==0&&woven.optDouble("duration")>=.95,"real sustained Echo Thread completed");

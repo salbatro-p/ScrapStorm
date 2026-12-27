@@ -866,6 +866,21 @@ def hooks(typ):
                         if key=="Forearm.R":r[0]=-.45*sweep
                         if key=="Arm.L":r=[-.12*sweep,-.21*sweep,.10*sweep]
                         if key=="Torso":r[2]=.30*sweep
+                elif typ=="tidewarden":
+                    wave=sin(2*pi*t);open_wave=sin(pi*t)**1.4
+                    if clip=="Walk":
+                        if key.startswith(("Leg.","Shin.")):
+                            phase=side*(-1 if ".1." in key else 1)
+                            r[0]=.27*phase*wave if key.startswith("Leg.") else .18*max(0,phase*wave)
+                            r[1]=side*.08*phase*wave
+                        if key=="Torso":l[2]=.035*cos(4*pi*t);r[2]=.018*wave
+                    elif clip=="Attack":
+                        if key.startswith("Arm."):r=[-.24*open_wave,side*.42*open_wave,side*.22*open_wave]
+                        if key.startswith("Forearm."):r[0]=-.36*open_wave
+                        if key=="Torso":r[0]=.14*open_wave
+                    elif clip=="Death":
+                        if key=="Torso":l[2]=-.26*t*t
+                        if key.startswith("Leg."):r[1]=side*.32*t*t
                 elif typ=="witness":
                     wave=sin(2*pi*t);open_wave=sin(pi*t)**1.5
                     if clip=="Idle":

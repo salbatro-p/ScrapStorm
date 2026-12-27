@@ -5,9 +5,9 @@ const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
 const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
-const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff")}
-const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5}
-const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0}
+const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1")}
+const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5}
+const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0}
 var campaign=Campaign.new()
 var live:Node3D
 var world
@@ -80,6 +80,8 @@ var lamp_available:=false
 var lamp_on:=false
 var lamp_tick:=0.0
 var held_time:=0.0
+var forge_markers:Dictionary={}
+var forge_spending:Dictionary={}
 var thread_visual:Node3D
 var thread_target:Node3D
 var thread_elapsed:=0.0
@@ -97,7 +99,9 @@ const RADIO:=[
  ["ZERO","I remember the planet. You do not.","صفر","أنا أتذكر الكوكب. أنت لا.","His guard adapts to repeated attacks. Change your angle.","يتكيف دفاعه مع الضربات المتكررة. غيّر زاويتك."],
  ["CAPTAIN","Quarantine holds by my order.","القبطان","الحجر قائم بأمري.","Handover console online. Decide for yourself.","وحدة تسليم القيادة تعمل. قرر بنفسك."],
  ["ZEZ","Three instruments. Three different fields. Do not force them.","زيز","ثلاث آلات. ثلاثة مجالات مختلفة. لا تجبرها.","The records do not agree on the order of events.","لا تتفق السجلات على ترتيب الأحداث."],
- ["WITNESS","I preserve evidence, not allegiance.","الشاهد","أحفظ الأدلة لا الولاء.","The shell drops after each verification wave.","تنخفض القشرة بعد كل موجة تحقق."]
+ ["WITNESS","I preserve evidence, not allegiance.","الشاهد","أحفظ الأدلة لا الولاء.","The shell drops after each verification wave.","تنخفض القشرة بعد كل موجة تحقق."],
+ ["ZEZ","The harbor accepts your signature as a repair permit. We can rebuild, not destroy.","زيز","يقبل المرفأ بصمتك كتصريح للإصلاح. يمكننا البناء لا التدمير.","The ledger was migrated here from an earlier expedition.","نُقل السجل إلى هنا من بعثة سابقة."],
+ ["TIDE AUTHORITY","Your credential is valid. Your claim to personhood is not in the ledger.","سلطة المد","تصريحك صالح. طلب الاعتراف بشخصك غير مسجل.","The gate is open. Read who was left behind.","البوابة مفتوحة. اقرأ أسماء من تُركوا."]
  ]
 const RESONANCE := [
  {"power":"pulse","en":"OBSERVATORY · PULSE","ar":"المرصد · نبضة","hint":"Send Pulse near the observatory","hint_ar":"أرسل نبضة قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
@@ -110,7 +114,8 @@ const ECHOES:=[
  ["The frozen manifest lists ten thousand sleeping passengers.","يذكر السجل المتجمد عشرة آلاف مسافر نائم."],
  ["A voiceprint matches Saqr's own archived signal.","تطابق البصمة الصوتية إشارة صقر المؤرشفة."],
  ["The final navigation log identifies a blue planet.","يحدد سجل الملاحة الأخير كوكباً أزرق."],
- ["A fractured lens contains a twelve-part signature, dated before the ark's construction.","تحوي عدسة مكسورة بصمة من اثني عشر جزءاً مؤرخة قبل بناء السفينة."]
+ ["A fractured lens contains a twelve-part signature, dated before the ark's construction.","تحوي عدسة مكسورة بصمة من اثني عشر جزءاً مؤرخة قبل بناء السفينة."],
+ ["A maintenance crew debited its own evacuation fuel to keep the tide gate powered.","خصم طاقم الصيانة وقود إجلائه لإبقاء بوابة المد قيد التشغيل."]
  ]
 
 
@@ -152,6 +157,7 @@ func local(en:String,ar:String)->String:
 func _set_state(s:String)->void:
  state=s
  var is_active:=s=="play"
+ if is_instance_valid(world) and is_instance_valid(world.forge_system):world.forge_system.set_physics_process(is_active)
  if is_instance_valid(live):
   # A hostile hit can down the player from inside its own physics callback.
   # Godot removes collision bodies when process_mode becomes disabled; doing
@@ -185,7 +191,7 @@ func _menu()->void:
  _release_sector()
 
 func _release_sector()->void:
- _cancel_thread(false);thread_visual=null
+ _cancel_thread(false);thread_visual=null;forge_markers.clear();forge_spending.clear()
  if is_instance_valid(live):
   if is_instance_valid(ambience):ambience.stop();ambience.stream=null
   remove_child(live);live.queue_free()
@@ -204,7 +210,9 @@ func _load_sector(index:int,preview:bool=false)->void:
   push_error("Missing production world.");return
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode=="story" and campaign.chapter>=1 and not preview
- sector_data=world.build_sector(index,roof_breached)
+ sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST)
+ if index==6 and is_instance_valid(world.forge_system):
+  world.forge_system.built.connect(_forge_built);world.forge_system.rejected.connect(_forge_rejected)
  if roof_breached and world.has_method("set_roof_open"):world.set_roof_open(true)
  fx=Effects.new();fx.graphics_profile=campaign.graphics;live.add_child(fx)
  player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
@@ -236,11 +244,11 @@ func _load_sector(index:int,preview:bool=false)->void:
  player.active=false
 
 func _actor(asset:String,position_:Vector3)->Node3D:
- var path:="res://assets/characters/"+asset+".glb"
+ var path:=Budget.actor_path(asset,campaign.graphics=="performance")
  if not ResourceLoader.exists(path):return null
  var n:Variant=load(path).instantiate()
  if not n is Node3D:return null
- live.add_child(n);n.global_position=position_;Budget.apply_actor(n,campaign.graphics=="performance")
+ live.add_child(n);n.global_position=position_;Budget.mark_actor(n,asset,path);Budget.apply_actor(n,campaign.graphics=="performance")
  return n
 
 func _populate_mission(index:int)->void:
@@ -262,7 +270,8 @@ func _populate_mission(index:int)->void:
  if campaign.mode in ["challenge","terror"]:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
- if campaign.mode in ["free","afterlight_free"]:
+ if campaign.mode in ["free","afterlight_free","harbor_free"]:
+  if index==6:_prepare_forge_markers(false)
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy(["patrol","beast","erased"][i%3],enemy_positions[i])
   return
  if m.task=="demolish":
@@ -282,6 +291,9 @@ func _populate_mission(index:int)->void:
    mission_markers.append(marker)
   for i in range(mini(3,enemy_positions.size())):
    _spawn_enemy("erased" if index>=2 else "patrol",enemy_positions[i])
+ elif m.task=="forge":
+  _prepare_forge_markers(true)
+  for i in range(3):_spawn_enemy(["patrol","erased","beast"][i],enemy_positions[i])
  elif m.task=="kill":
   for i in range(int(m.goal)):_spawn_enemy("erased",enemy_positions[i%enemy_positions.size()])
  elif m.task=="survive":
@@ -290,8 +302,10 @@ func _populate_mission(index:int)->void:
  elif m.task=="boss":
   var boss_pos:Vector3=enemy_positions.back()
   active_boss=_spawn_enemy(String(m.boss),boss_pos)
+  if index==6:_prepare_forge_markers(false)
   if active_boss:
    var marker:=_waypoint(boss_pos,"THE FIRST WITNESS" if m.boss=="witness" else "LOCK GUARDIAN","الشاهد الأول" if m.boss=="witness" else "حارس القفل",Color("#ffab50"))
+   if m.boss=="tidewarden":_set_marker_caption(marker,"TIDE WARDEN","حارس المد")
    marker.set_meta("boss_marker",true);mission_markers.append(marker)
 
 ## Keep semantic caption pairs on the live marker rather than rebuilding the
@@ -309,6 +323,8 @@ func _waypoint(pos:Vector3,en:String,ar:String,color:Color)->Node3D:
 func _refresh_live_language()->void:
  var markers:Array=mission_markers.duplicate()
  markers.append_array(bonus_markers)
+ for utility in forge_markers.values():
+  if not markers.has(utility):markers.append(utility)
  markers.append_array(demolition_markers.values())
  if is_instance_valid(exit_marker):markers.append(exit_marker)
  var observed:=0
@@ -351,6 +367,7 @@ func _prepare_demolition(anchors:Array,count:int)->void:
 func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
  if not ResourceLoader.exists("res://gameplay/enemy.gd"):return null
  var e:Node3D=load("res://gameplay/enemy.gd").new()
+ e.position=live.to_local(pos)
  e.configure(kind,player,[0.78,1.0,1.23][campaign.difficulty])
  live.add_child(e);e.global_position=pos
  e.defeated.connect(_enemy_defeated)
@@ -407,6 +424,9 @@ func _story_beats()->void:
   if campaign.chapter==Campaign.AFTERLIGHT_FIRST:
    if campaign.ending=="awaken":_speak("ZEZ","زيز","The sleepers are awake. You can hear their reply now. The basin answered before they spoke.","استيقظ النائمون. يمكنك سماع ردهم. أجاب الحوض قبل أن يتكلموا.",6.0)
    else:_speak("ZEZ","زيز","Quarantine remains. The basin replied to the ledger, not the passengers.","الحجر مستمر. أجاب الحوض السجل لا الركاب.",6.0)
+  elif campaign.chapter==Campaign.HARBOR_FIRST:
+   if campaign.afterlight_decision=="transmit":_speak("ZEZ","زيز","The ark authenticated your transmission. The harbor is replying to both of us.","صدّقت السفينة إرسالك. يرد المرفأ علينا معاً.",6.0)
+   else:_speak("ZEZ","زيز","The sealed record opens an offline repair permit. No signal leaves this harbor yet.","يفتح السجل المحفوظ تصريح إصلاح دون اتصال. لا تغادر إشارة المرفأ بعد.",6.0)
   else:_speak(dialogue[0],dialogue[2],dialogue[1],dialogue[3])
  elif campaign.progress>0 and last_radio_progress==0:
   last_radio_progress=campaign.progress
@@ -438,6 +458,16 @@ func _interact()->void:
  if marker==nora:
   nora_spoken=true;_speak("NORA","نورا","That seal carries your serial number. The maintenance archive is yours to read.","يحمل ذلك الختم رقمك التسلسلي. أرشيف الصيانة في انتظارك.",5.5)
   fx.sound("relay",nora.global_position)
+  return
+ if marker.has_meta("forge_id"):
+  var id:=str(marker.get_meta("forge_id"))
+  if not world.forge_system.is_ready(id):
+   _notice("Aim Lattice Forge at the socket","صوّب نسج الشبكة نحو المقبس");return
+  if not bool(marker.get_meta("forge_survey",false)):return
+  if campaign.record("forge"):
+   marker.mark_done();campaign.add_scrap(8)
+   _speak("HARBOR LOG","سجل المرفأ","Crossing verified. The material ledger records a postponed evacuation.","تم التحقق من المعبر. يسجل سجل المواد تأجيل الإجلاء.",5.5)
+   fx.sound("relay",marker.global_position);_notice("Crossing verified · +8 scrap","تم التحقق من المعبر · +٨ خردة")
   return
  if marker.has_meta("echo_id"):
   if campaign.discover_echo(str(marker.get_meta("echo_id"))):
@@ -479,6 +509,10 @@ func _on_mission_complete()->void:
 
 func _advance()->void:
  if not campaign.ready_to_advance() or state!="play":return
+ if campaign.chapter==Campaign.HARBOR_LAST:
+  end_pending=true;_set_state("harbor_ending")
+  if hud:hud.show_harbor_choice(local("The ledger confirms the harbor deferred evacuation to power the tide gate. Share repair blueprints with Asterion, or reserve the material for the people still here.","يؤكد السجل تأجيل إجلاء المرفأ لإبقاء بوابة المد قيد التشغيل. شارك مخططات الإصلاح مع أستيريون أو احتفظ بالمواد لمن لا يزالون هنا."))
+  return
  if campaign.chapter==Campaign.AFTERLIGHT_LAST:
   end_pending=true;_set_state("archive_ending")
   if hud:hud.show_archive_choice(local("The witness record predates the ark. Transmit the full record to the sleepers and risk an uncertain response, or seal it locally so the evidence survives without changing the ark's decision.","يسبق سجل الشاهد السفينة. بث السجل كاملاً للنائمين مع احتمال رد مجهول، أو احفظه محلياً ليبقى الدليل دون تغيير قرار السفينة."))
@@ -509,8 +543,8 @@ func _start_chapter(with_intro:bool=false)->void:
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  _qa_event("sector_first_render_return",{"duration_ms":Time.get_ticks_msec()-load_begin})
- if with_intro and campaign.chapter==0 and hud and hud.has_method("show_cinematic"):
-  _start_cinematic("opening")
+ if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST] and hud and hud.has_method("show_cinematic"):
+  _start_cinematic("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else "harbor_arrival"))
   return
  _show_briefing()
 
@@ -522,7 +556,7 @@ func _show_briefing()->void:
   hud.show_chapter(campaign.chapter+1,campaign.localized(d,"title","ar"),campaign.localized(d,"body","body_ar"),local(tip[0],tip[1]))
 
 func _start_challenge(mode_:String)->void:
- if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()):return
+ if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()) or (mode_=="harbor_free" and campaign.harbor_decision.is_empty()):return
  _set_state("loading")
  if hud:hud.show_loading()
  if DisplayServer.get_name()!="headless":
@@ -531,7 +565,7 @@ func _start_challenge(mode_:String)->void:
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
  challenge_duration=90.0 if mode_=="terror" else 75.0
- _load_sector(5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1)))
+ _load_sector(6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1))))
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
@@ -555,9 +589,10 @@ func _action(name:String,value:Variant=null)->void:
   "continue":
    if campaign.has_checkpoint:
     campaign.load_at();campaign.load_settings()
-    if campaign.ending.is_empty() or (campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.afterlight_decision.is_empty()):_start_chapter()
+    if campaign.ending.is_empty() or (campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.afterlight_decision.is_empty()) or (campaign.chapter>=Campaign.HARBOR_FIRST and campaign.harbor_decision.is_empty()):_start_chapter()
     elif campaign.afterlight_decision.is_empty():_show_afterlight_offer()
-    else:_show_archive_outcome()
+    elif campaign.harbor_decision.is_empty():_show_archive_outcome()
+    else:_show_harbor_outcome()
   "chapter_begin":
    if state=="downed":
     if campaign.mode=="story":campaign.load_at();campaign.load_settings();_start_chapter()
@@ -567,6 +602,11 @@ func _action(name:String,value:Variant=null)->void:
    elif state=="chapter":
     _set_state("play")
     if hud:hud.show_game()
+  "archive":
+   if state=="pause":
+    _set_state("archive");if hud:hud.show_archive(campaign.archive_entries(ECHOES))
+  "archive_back":
+   if state=="archive":_set_state("pause");if hud:hud.show_pause()
   "pause":
    if state=="play":
     _set_state("pause");if hud:hud.show_pause()
@@ -622,9 +662,16 @@ func _action(name:String,value:Variant=null)->void:
     if hud:hud.show_shop(campaign.shop_items(),campaign.scrap)
   "afterlight_begin":
    if state=="ending_done" and campaign.begin_afterlight():
-    campaign.save_at();_start_chapter()
+    campaign.save_at();_start_chapter(true)
   "afterlight_explore":
    if state=="ending_done" and not campaign.afterlight_decision.is_empty():_start_challenge("afterlight_free")
+  "harbor_begin":
+   if state=="ending_done" and campaign.begin_harbor():campaign.save_at();_start_chapter(true)
+  "harbor_explore":
+   if state=="ending_done" and not campaign.harbor_decision.is_empty():_start_challenge("harbor_free")
+  "harbor_decision":
+   if state=="harbor_ending" and end_pending and campaign.choose_harbor(str(value)):
+    campaign.save_at();end_pending=false;_show_harbor_outcome()
   "archive_decision":
    if state=="archive_ending" and end_pending and campaign.choose_archive(str(value)):
     campaign.save_at();end_pending=false;_show_archive_outcome()
@@ -639,7 +686,7 @@ func _action(name:String,value:Variant=null)->void:
    if state=="play":
     attack_hold=bool(value)
     if attack_hold:_ability("arc")
-  "attack","arc","pulse","magnet","shield","slow","meteor","thread":
+  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge":
    if state=="play":_ability("arc" if name=="attack" else name)
   "interact":
    if state=="play":_interact()
@@ -663,12 +710,23 @@ func _show_archive_outcome()->void:
  if hud:
   var body:=local("The record travels through the ark. A new reply contains coordinates beyond the basin: a witness older than memory.","يعبر السجل السفينة. يحوي الرد الجديد إحداثيات وراء الحوض: شاهد أقدم من الذاكرة.") if campaign.afterlight_decision=="transmit" else local("The record remains intact in the sanctuary. Zez discovers coordinates hidden in its oldest layer: a witness beyond the basin.","يبقى السجل سليماً في المزار. يكتشف زيز إحداثيات مخفية في طبقته الأقدم: شاهد وراء الحوض.")
   var reward:=local(" Reward: Signal Capacitor · +10% charge regeneration."," المكافأة: مكثف الإشارة · زيادة تجدد الشحنة ١٠٪.") if campaign.afterlight_decision=="transmit" else local(" Reward: Archive Aegis · +1.25 seconds of shield duration."," المكافأة: درع الأرشيف · زيادة مدة الدرع ١٫٢٥ ثانية.")
-  hud.show_archive_review(body+reward)
+  hud.show_archive_review(body+reward,true)
+
+func _show_harbor_outcome()->void:
+ _set_state("ending_done")
+ if hud:
+  var body:=local("The ark receives a repair method rather than another order. Reward: Blueprint Matrix · Forge charge cost reduced by 4.","تتلقى السفينة طريقة إصلاح لا أمراً آخر. المكافأة: مصفوفة المخطط · تخفيض تكلفة النسج ٤ شحنات.") if campaign.harbor_decision=="blueprints" else local("The harbor reserves its materials for a new evacuation. Reward: Tide Armor · +15 maximum integrity.","يحتفظ المرفأ بمواده لإجلاء جديد. المكافأة: درع المد · زيادة السلامة القصوى ١٥ نقطة.")
+  hud.show_harbor_review(body)
 
 func _apply_player_stats(fill:bool)->void:
  if not is_instance_valid(player):return
+ var previous_health:float=player.health
  player.restore_stats(int(campaign.upgrades.get("armor",0)),fill,int(campaign.upgrades.get("battery",0)))
  if campaign.afterlight_decision=="transmit":player.energy_recovery*=1.10
+ if campaign.harbor_decision=="reserve":
+  player.max_health+=15.0
+  if fill:player.health=player.max_health
+  else:player.health=minf(previous_health,player.max_health)
 
 func _apply_runtime_preferences()->void:
  var ratio:=float(campaign.volume)/100.0
@@ -688,11 +746,11 @@ func _apply_runtime_preferences()->void:
    light.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if campaign.graphics=="performance" else (DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if campaign.graphics=="quality" else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS)
    light.directional_shadow_max_distance=40.0 if campaign.graphics=="performance" else (82.0 if campaign.graphics=="quality" else 56.0)
  if is_instance_valid(player):
-  Budget.apply_actor(player.avatar,campaign.graphics=="performance")
+  if not player.set_avatar_render_profile(campaign.graphics=="performance"):Budget.apply_actor(player.avatar,campaign.graphics=="performance")
   player.set_gear_render_profile(campaign.graphics=="performance")
   Budget.apply_actor(player.first_person_gear,campaign.graphics=="performance")
  for actor in [nora,companion]:
-  if is_instance_valid(actor):Budget.apply_actor(actor,campaign.graphics=="performance")
+  if is_instance_valid(actor):Budget.set_actor_profile(actor,campaign.graphics=="performance")
  for actor in get_tree().get_nodes_in_group("enemy"):
   if is_instance_valid(actor) and actor.has_method("set_render_budget"):actor.set_render_budget(campaign.graphics=="performance")
  if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
@@ -758,6 +816,7 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
 func _ability(kind:String)->void:
  if not is_instance_valid(player) or not BASE_CD.has(kind) or float(cooldowns.get(kind,0))>0.01:return
  if kind=="thread":_start_thread();return
+ if kind=="forge":_start_forge();return
  if kind=="arc" and is_instance_valid(held_debris):
   _launch_scrap();return
  if kind=="slow" and int(campaign.upgrades.get("chronometer",0))==0:
@@ -831,6 +890,66 @@ func _try_resonance(kind:String,center:Vector3)->void:
   _notice("Instrument tuned · Aim Echo Thread","تم ضبط الجهاز · صوّب خيط الصدى")
   _qa_event("instrument_tuned",{"power":kind,"index":int(marker.get_meta("relay_index"))})
   return
+
+func _forge_unlocked()->bool:
+ return campaign.chapter>=Campaign.HARBOR_FIRST and campaign.afterlight_decision in ["transmit","preserve"] and is_instance_valid(world) and is_instance_valid(world.forge_system)
+
+func _prepare_forge_markers(spans:bool)->void:
+ for spec:Dictionary in sector_data.get("forge_sockets",[]):
+  if (spec.type=="span")!=spans:continue
+  var id:=str(spec.id)
+  if world.forge_system.is_ready(id):continue
+  var marker:=_waypoint(spec.socket,"FORGE · SPAN" if spans else "FORGE · COVER","نسج · جسر" if spans else "نسج · ساتر",Color("#9ce0b1"))
+  marker.set_meta("forge_id",id);marker.set_meta("forge_survey",false)
+  forge_markers[id]=marker
+  if spans:mission_markers.append(marker)
+
+func _start_forge()->void:
+ if not _forge_unlocked():
+  _notice("Lattice Forge requires a harbor socket","يتطلب نسج الشبكة مقبساً في المرفأ");return
+ var origin:Vector3=player.camera.global_position
+ var direction:Vector3=-player.camera.global_basis.z
+ var candidate:Node3D=null;var best:=-1.0
+ for marker:Node3D in forge_markers.values():
+  if not is_instance_valid(marker) or marker.completed or bool(marker.get_meta("forge_survey",false)):continue
+  var id:=str(marker.get_meta("forge_id"))
+  if world.forge_system.status(id)!="empty":continue
+  var center:=marker.global_position+Vector3.UP*1.26
+  var score:=origin.direction_to(center).dot(direction)
+  if player.global_position.distance_to(marker.global_position)>7.0 or score<.985 or score<=best:continue
+  if not _target_visible(marker,player.global_position+Vector3.UP*1.28,center) or not _target_visible(marker,origin,center):continue
+  candidate=marker;best=score
+ if candidate==null:_notice("Aim at an unbuilt Forge socket","صوّب نحو مقبس نسج غير مبني");return
+ var cost:float=float(COST.forge)-(4.0 if campaign.harbor_decision=="blueprints" else 0.0)
+ if player.energy+0.001<cost:_notice("Recharge your spark","أعد شحن شرارتك");return
+ var id:=str(candidate.get_meta("forge_id"))
+ var result:String=world.forge_system.request(id)
+ if result!="started":
+  _notice("Construction space occupied","مساحة البناء مشغولة");return
+ player.pay_energy(cost);forge_spending[id]=cost;cooldowns.forge=BASE_CD.forge;player.animate_attack("forge")
+ _set_marker_caption(candidate,"FORGE · BUILDING","نسج · بناء")
+ fx.ring(candidate.global_position,2.4,COLORS.forge,.7);fx.sound("forge",candidate.global_position)
+ _notice("Reconstructing physical lattice","إعادة بناء الشبكة المادية")
+ _qa_event("ability",{"kind":"forge","energy":player.energy,"socket":id})
+
+func _forge_built(id:String)->void:
+ forge_spending.erase(id)
+ if not forge_markers.has(id):return
+ var marker:Node3D=forge_markers[id];var spec:Dictionary=world.forge_system.specs[id]
+ if spec.type=="span":
+  marker.global_position=spec.survey;marker.set_meta("forge_survey",true)
+  _set_marker_caption(marker,"CROSSING · VERIFY","المعبر · تحقق")
+  _notice("Crossing ready · Walk across and verify","المعبر جاهز · اعبر وتحقق")
+ else:
+  marker.mark_done();_notice("Physical cover ready","الساتر المادي جاهز")
+ fx.ring(Vector3(spec.center)+Vector3.UP*.4,2.8,COLORS.forge,.65);fx.sound("relay",Vector3(spec.center))
+ _qa_event("forge_built",{"socket":id})
+
+func _forge_rejected(id:String)->void:
+ if is_instance_valid(player) and forge_spending.has(id):player.energy=minf(player.max_energy,player.energy+float(forge_spending[id]))
+ forge_spending.erase(id);cooldowns.forge=.5
+ if forge_markers.has(id):_set_marker_caption(forge_markers[id],"FORGE · CLEAR SITE","نسج · أخل الموقع")
+ _notice("Construction interrupted · Charge refunded","توقف البناء · استعيدت الشحنة")
 
 func _thread_unlocked()->bool:
  return campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.ending in ["awaken","wait"]
@@ -1036,6 +1155,8 @@ func _physics_process(dt:float)->void:
     if hud.has_method("show_notice"):hud.show_notice(title,body,local("RETURN TO TITLE","العودة للقائمة"),"chapter_begin")
     else:hud.show_chapter(0,title,body)
  # A fall is impossible on normal ground, but recover cleanly on geometry regressions.
+ if is_instance_valid(world) and world._sector==6 and player.global_position.y<-1.25 and player.invincible_left<=0:
+  player.take_damage(20.0,player.global_position);_notice("Tidal hazard · Stay on the deck","خطر المد · ابق على السطح")
  if player.global_position.y < -8.0:player.take_damage(player.health+1,player.global_position)
  hud_timer-=dt
  if hud_timer<=0:
@@ -1061,6 +1182,7 @@ func _refresh_hud()->void:
  if interaction!=null:
   if interaction==exit_marker:prompt=local("Enter extraction","ادخل بوابة العبور")
   elif interaction==nora:prompt=local("Talk with Nora","تحدث مع نورا")
+  elif interaction.has_meta("forge_id"):prompt=local("Verify crossing","تحقق من المعبر") if bool(interaction.get_meta("forge_survey",false)) else local("Aim and use Lattice Forge","صوّب واستعمل نسج الشبكة")
   elif interaction.has_meta("echo_id"):prompt=local("Recover memory","استعد الذاكرة")
   elif bool(interaction.get_meta("relay_locked",false)):
    if str(interaction.get_meta("relay_mode"))=="resonance":
@@ -1072,9 +1194,9 @@ func _refresh_hud()->void:
  var objective:=campaign.localized(mission,"objective","objective_ar")
  if mission_complete:objective=local("Reach extraction","بلغ بوابة العبور")
  if campaign.mode!="story":
-  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free"] else ("تحدي %d ثانية"%int(challenge_duration)))
+  active_title=local("Free roam" if campaign.mode in ["free","afterlight_free","harbor_free"] else ("%d-second challenge"%int(challenge_duration)),"استكشاف حر" if campaign.mode in ["free","afterlight_free","harbor_free"] else ("تحدي %d ثانية"%int(challenge_duration)))
   objective=local("Survive · %02ds"%maxi(0,int(challenge_duration-challenge_time)),"اصمد · %02d ث"%maxi(0,int(challenge_duration-challenge_time))) if campaign.mode in ["challenge","terror"] else local("Explore and salvage","استكشف واجمع الخردة")
- var index:int=int(mission.sector) if campaign.mode=="story" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1)))
+ var index:int=int(mission.sector) if campaign.mode=="story" else (6 if campaign.mode=="harbor_free" else (5 if campaign.mode=="afterlight_free" else (3 if campaign.mode=="terror" else (0 if campaign.mode=="challenge" else 1))))
  var boss_hp:=0.0;var boss_name:="";var boss_max:=1.0
  if is_instance_valid(active_boss):
   boss_hp=float(active_boss.health);boss_max=maxf(1.0,float(active_boss.max_health));boss_name=_enemy_label(active_boss)
@@ -1099,11 +1221,11 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":campaign.progress if campaign.mode=="story" else challenge_score,"objective_total":int(mission.goal) if campaign.mode=="story" else 0,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
- return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد"}.get(str(enemy.kind),enemy.display_name))
+ return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد"}.get(str(enemy.kind),enemy.display_name))
 
 func _navigation_target()->Node3D:
  if is_instance_valid(exit_marker):return exit_marker
@@ -1130,6 +1252,7 @@ func _unhandled_input(event:InputEvent)->void:
   if event.physical_keycode==KEY_ESCAPE:
    if state=="cinematic":_finish_cinematic()
    elif state=="play":_action("pause")
+   elif state=="archive":_action("archive_back")
    elif state in ["pause","shop"]:_action("resume")
    elif state=="settings":_action("settings_back")
    return
@@ -1142,6 +1265,7 @@ func _unhandled_input(event:InputEvent)->void:
     KEY_T:_ability("slow")
     KEY_G:_ability("meteor")
     KEY_H:_ability("thread")
+    KEY_J:_ability("forge")
     KEY_V:_action("camera")
     KEY_L:_action("lamp")
     KEY_TAB:_action("shop")
@@ -1180,7 +1304,7 @@ func _process(dt:float)->void:
 func _start_cinematic(kind:String)->void:
  cinematic_kind=kind
  cinematic_elapsed=0.0;cinematic_last_caption=-1
- cinematic_duration=12.0 if kind=="opening" else 10.0
+ cinematic_duration=12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival"] else 10.0)
  cinematic_anchor=player.global_position
  if kind=="finale" and is_instance_valid(exit_marker):cinematic_anchor=exit_marker.global_position
  cinematic_camera=Camera3D.new();cinematic_camera.name="CinematicCamera";cinematic_camera.fov=56;cinematic_camera.near=0.08;cinematic_camera.far=180;live.add_child(cinematic_camera)
@@ -1230,6 +1354,23 @@ func _tick_cinematic(dt:float)->void:
   var text_en:=["ASTERION // DORMANT SIGNAL","ATTEMPT 11 TERMINATED","MEMORY PURGE COMPLETE","UNAUTHORIZED OVERRIDE · INITIATE 12"]
   var text_ar:=["أستيريون // إشارة خامدة","أُنهيت المحاولة ١١","اكتمل محو الذاكرة","تجاوز غير مصرح به · ابدأ ١٢"]
   caption=text_ar[index] if campaign.language=="ar" else text_en[index]
+ elif cinematic_kind in ["afterlight_arrival","harbor_arrival"]:
+  # Authored scene camera uses actual terrain and architecture. No pre-rendered
+  # movie or external assets. Branch captions retain the previous decisions.
+  var a:=smoothstep(0.0,1.0,t)
+  var basin:=cinematic_kind=="afterlight_arrival"
+  if basin:
+   eye=at+Vector3(4.8,10.0,6.4).lerp(Vector3(-3.8,3.2,-4.4),a)
+   look=Vector3(-23,4.9,22).lerp(Vector3(-12,2.2,28),a)
+   var en:=["ASTERION // SURVEY TRANSMISSION","COORDINATES MATCH THE OLD SIGNAL","ECHOLIGHT BASIN · ARC II","THE VALLEY REMEMBERS"]
+   var ar:=["أستيريون // إرسال المسح","تتطابق الإحداثيات مع الإشارة القديمة","حوض صدى الضوء · القوس الثاني","يتذكر الوادي"]
+   caption=ar[index] if campaign.language=="ar" else en[index]
+  else:
+   eye=at+Vector3(8.5,13.5,5.5).lerp(Vector3(1.8,4.2,-4.0),a)
+   look=Vector3(0,3.0,-22).lerp(Vector3(-17,1.3,18),a)
+   var en:=["THE WITNESS COORDINATES","AN INDUSTRY BELOW THE TIDE","FOLDED HARBOR · ARC III","REPAIR PERMIT ACCEPTED"]
+   var ar:=["إحداثيات الشاهد","صناعة تحت المد","المرفأ المطوي · القوس الثالث","قُبل تصريح الإصلاح"]
+   caption=ar[index] if campaign.language=="ar" else en[index]
  else:
   var a:=smoothstep(0.0,1.0,t)
   eye=at+Vector3(4.0,2.4,7.0).lerp(Vector3(-4.5,5.2,9.0),a)
@@ -1256,7 +1397,7 @@ func _finish_cinematic()->void:
   player.camera.current=true
   if player.animation:player.animation.process_mode=Node.PROCESS_MODE_INHERIT
  if is_instance_valid(cinematic_camera):cinematic_camera.queue_free();cinematic_camera=null
- if cinematic_kind=="opening":_show_briefing()
+ if cinematic_kind in ["opening","afterlight_arrival","harbor_arrival"]:_show_briefing()
  else:_show_afterlight_offer()
  cinematic_kind=""
 
@@ -1269,6 +1410,7 @@ func _system_back()->void:
  match state:
   "play":_action("pause")
   "pause","shop":_action("resume")
+  "archive":_action("archive_back")
   "settings":_action("settings_back")
   "cinematic":_finish_cinematic()
   "chapter","ending_done","challenge_done":_action("menu")
@@ -1331,4 +1473,17 @@ func _qa_tick(dt:float)->void:
    var pos:Vector2=b.get_global_transform_with_canvas()* (b.size*.5)
    buttons.append({"a":str(b.get_meta("action_name","")),"v":b.get_meta("action_value") if b.has_meta("action_value") else null,"x":snappedf(pos.x,.1),"y":snappedf(pos.y,.1),"d":b.disabled})
  var goal_mode:="" if target==null else str(target.get_meta("relay_mode",""))
- _qa_event("frame",{"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ var camera_pos:Vector3=player.camera.global_position if has_player else Vector3.ZERO
+ var threat:Array=[]
+ var threat_distance:=INF
+ if state=="play" and has_player:
+  for enemy in get_tree().get_nodes_in_group("enemy"):
+   if not is_instance_valid(enemy) or not live.is_ancestor_of(enemy) or enemy.health<=0.0:continue
+   var d:float=positions.distance_to(enemy.global_position)
+   if d<threat_distance:
+    threat_distance=d
+    var ep:Vector3=enemy.global_position;threat=[ep.x,ep.y+float(enemy.get("_profile").get("height",1.7))*.55,ep.z,enemy.health]
+ var goal_center:Array=[]
+ if target!=null and target.has_meta("thread_attuned"):
+  var center:=_thread_center(target);goal_center=[center.x,center.y,center.z]
+ _qa_event("frame",{"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

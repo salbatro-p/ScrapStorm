@@ -1,0 +1,140 @@
+{
+  "stages": [
+    {
+      "stage": 0,
+      "chapter": 12,
+      "draws": 26,
+      "forge": {},
+      "primitives": 2650,
+      "progress": 0,
+      "state": "ending_done"
+    },
+    {
+      "stage": 1,
+      "chapter": 13,
+      "draws": 274,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "empty",
+        "span_b": "empty"
+      },
+      "primitives": 92064,
+      "progress": 0,
+      "state": "cinematic"
+    },
+    {
+      "stage": 2,
+      "chapter": 13,
+      "draws": 422,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "empty",
+        "span_b": "empty"
+      },
+      "primitives": 128444,
+      "progress": 0,
+      "state": "play"
+    },
+    {
+      "stage": 3,
+      "chapter": 13,
+      "draws": 606,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "empty",
+        "span_b": "empty"
+      },
+      "primitives": 210626,
+      "progress": 0,
+      "state": "play"
+    },
+    {
+      "stage": 4,
+      "chapter": 13,
+      "draws": 658,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "building",
+        "span_b": "empty"
+      },
+      "primitives": 240482,
+      "progress": 0,
+      "state": "play"
+    },
+    {
+      "stage": 5,
+      "chapter": 13,
+      "draws": 581,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "ready",
+        "span_b": "empty"
+      },
+      "primitives": 241068,
+      "progress": 1,
+      "state": "play"
+    },
+    {
+      "stage": 6,
+      "chapter": 14,
+      "draws": 653,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "ready",
+        "span_b": "ready"
+      },
+      "primitives": 274508,
+      "progress": 0,
+      "state": "play"
+    },
+    {
+      "stage": 7,
+      "chapter": 14,
+      "draws": 153,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "ready",
+        "span_b": "ready"
+      },
+      "primitives": 57426,
+      "progress": 0,
+      "state": "play"
+    },
+    {
+      "stage": 8,
+      "chapter": 14,
+      "draws": 92,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "ready",
+        "span_b": "ready"
+      },
+      "primitives": 51084,
+      "progress": 0,
+      "state": "archive"
+    },
+    {
+      "stage": 9,
+      "chapter": 14,
+      "draws": 114,
+      "forge": {
+        "cover_a": "empty",
+        "cover_b": "empty",
+        "span_a": "ready",
+        "span_b": "ready"
+      },
+      "primitives": 52294,
+      "progress": 0,
+      "state": "archive"
+    }
+  ],
+  "errors": []
+}

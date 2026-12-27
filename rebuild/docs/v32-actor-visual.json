@@ -1,0 +1,75 @@
+{
+  "stages": [
+    {
+      "stage": 0,
+      "draws": 39,
+      "kind": "hero",
+      "packed": false,
+      "primitives": 27064
+    },
+    {
+      "stage": 1,
+      "draws": 19,
+      "kind": "hero",
+      "packed": true,
+      "primitives": 27064
+    },
+    {
+      "stage": 2,
+      "draws": 39,
+      "kind": "erased",
+      "packed": false,
+      "primitives": 25086
+    },
+    {
+      "stage": 3,
+      "draws": 20,
+      "kind": "erased",
+      "packed": true,
+      "primitives": 25086
+    },
+    {
+      "stage": 4,
+      "draws": 11,
+      "kind": "zez",
+      "packed": false,
+      "primitives": 7344
+    },
+    {
+      "stage": 5,
+      "draws": 8,
+      "kind": "zez",
+      "packed": true,
+      "primitives": 7344
+    },
+    {
+      "stage": 6,
+      "draws": 21,
+      "kind": "witness",
+      "packed": false,
+      "primitives": 3730
+    },
+    {
+      "stage": 7,
+      "draws": 15,
+      "kind": "witness",
+      "packed": true,
+      "primitives": 3730
+    },
+    {
+      "stage": 8,
+      "draws": 36,
+      "kind": "tidewarden",
+      "packed": false,
+      "primitives": 14664
+    },
+    {
+      "stage": 9,
+      "draws": 22,
+      "kind": "tidewarden",
+      "packed": true,
+      "primitives": 14664
+    }
+  ],
+  "errors": []
+}

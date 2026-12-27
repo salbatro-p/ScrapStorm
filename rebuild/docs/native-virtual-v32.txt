@@ -1,0 +1,17 @@
+Firebase Test Lab Spark, 27 Dec 2026 23:28 Istanbul.
+SCRAPSTORM-V32-HARBOR-CLOSED-LOOP-THREAD matrix-39y94n2e55tmg (virtual Medium Phone ARM API34 landscape en_US).
+https://console.firebase.google.com/project/ultra-pulse-qa/testlab/histories/bh.83a0e7d869fe7345/matrices/8202306838710276176/details
+Native test 1 failed, duration 2 min. Actual app signed APK SHA256 ce41cb67025aa16a4a6f915d5052a99c8927bd139f91042cbe4f870fa96073ec; runner SHA256 b220338423c515a43f2da52dc5bdf16780ebece6ff6ca8f8a022a8c9d5fea323.
+Source lab fixture based on real v30 completed autonomous controller route (490 earned scrap), 468 spent via production Campaign.buy, 22 remaining. No player/progress writes after app launch.
+ACTUAL_FRAME_RATE = {"label":"fpp","fps":7.347538574577516,"elapsed_ms":5444,"rendered_frames":40,"metrics":{"draw_calls":184,"fps":8,"max_ms":632.77,"p95_ms":245.88,"p99_ms":632.77,"primitives":55756,"samples":49}}
+ACTUAL_FRAME_RATE = {"label":"tpp","fps":8.344149823845726,"elapsed_ms":5393,"rendered_frames":45,"metrics":{"draw_calls":186,"fps":9,"max_ms":1190.64,"p95_ms":230.84,"p99_ms":632.77,"primitives":64730,"samples":120}}
+ACTUAL_FRAME_RATE = {"label":"afterlight_fpp","fps":5.633395926621407,"elapsed_ms":6923,"rendered_frames":39,"metrics":{"draw_calls":242,"fps":5,"max_ms":1358.31,"p95_ms":268.89,"p99_ms":1155.75,"primitives":133348,"samples":120}}
+ACTUAL_FRAME_RATE = {"label":"afterlight_tpp","fps":8.414239482200648,"elapsed_ms":6180,"rendered_frames":52,"metrics":{"draw_calls":142,"fps":9,"max_ms":870.75,"p95_ms":234.96,"p99_ms":253.91,"primitives":98954,"samples":120}}
+AFTERLIGHT_WALK_METERS =30.858703398036962
+EVENT_WITNESS={"chapter":11,"duration":0.950000000000001,"event":"thread_completed","index":0,"ms":104072,"target":"instrument"}
+AFTERLIGHT_RESULT ={"functional":true,"fpp_fps":5.633395926621407,"tpp_fps":8.414239482200648}
+SUMMARY checks=233, taps=28, swipes=16, shots=13; verified signature actually recovered, Afterlight FPP→TPP→FPP, Arabic settings/play, Back pause, pulse, instrument tuned, real Thread.
+Latest frame: chapter=11, state=play, progress=1, HP=142, energy=145, scrap=39, position [-23.3682880401611,0.302154779434204,21.8460254669189].
+AssertionError: each real view mode in both sectors meets preliminary 30 FPS
+Search SCRIPT ERROR: no matching rows. These are console transcriptions of native output, not raw downloaded full logcat.
+232 prior assertions passed; only final performance assertion failed. Not a physical device or whole mobile campaign.

@@ -1,0 +1,63 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRAPSTORM_REBUILD_BOOT version=0.1 engine=4.8-stable (official)
+GRID blocked=1643
+CHAPTER_START 1 Signal 12 hp=100.0 scrap=0
+CHAPTER_RESULT {"chapter":1,"distance":70.8730266783386,"health_at_exit":98.6,"progress_at_exit":3,"scrap_after":42,"scrap_before":0,"seconds":18.1000000000002,"state":"chapter"}
+GRID blocked=1616
+CHAPTER_START 2 Unscheduled Dawn hp=100.0 scrap=42
+CHAPTER_RESULT {"chapter":2,"distance":85.7412348953076,"health_at_exit":100.0,"progress_at_exit":3,"scrap_after":85,"scrap_before":42,"seconds":17.399999999999,"state":"chapter"}
+GRID blocked=1729
+CHAPTER_START 3 The Rust Directive hp=100.0 scrap=85
+PROGRESS 3 time=3.8 pos=(0.000379, 0.021667, 12.60671) progress=0 hp=100.0 energy=100.0 enemies=1
+PROGRESS 3 time=8.8 pos=(-4.590979, 0.021667, -11.81194) progress=0 hp=100.0 energy=49.3000000000003 enemies=1
+PROGRESS 3 time=13.8 pos=(-2.742575, 0.021667, -18.22966) progress=1 hp=100.0 energy=55.2999999999993 enemies=0
+CHAPTER_RESULT {"chapter":3,"distance":71.7717933179811,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":97,"scrap_before":85,"seconds":14.5999999999992,"state":"chapter"}
+GRID blocked=1729
+CHAPTER_START 4 The Erasure Ledger hp=100.0 scrap=97
+CHAPTER_RESULT {"chapter":4,"distance":89.7996953409165,"health_at_exit":100.0,"progress_at_exit":3,"scrap_after":148,"scrap_before":97,"seconds":18.099999999999,"state":"chapter"}
+GRID blocked=1587
+CHAPTER_START 5 Cold Manifest hp=100.0 scrap=148
+CHAPTER_RESULT {"chapter":5,"distance":73.7245379760861,"health_at_exit":100.0,"progress_at_exit":3,"scrap_after":199,"scrap_before":148,"seconds":15.4999999999991,"state":"chapter"}
+GRID blocked=1681
+CHAPTER_START 6 Echo Bodies hp=100.0 scrap=199
+PROGRESS 6 time=4.9 pos=(-0.273904, 0.021667, 15.22963) progress=3 hp=100.0 energy=100.0 enemies=2
+PROGRESS 6 time=9.9 pos=(3.179538, 0.021667, -6.938707) progress=5 hp=100.0 energy=100.0 enemies=0
+CHAPTER_RESULT {"chapter":6,"distance":65.3812030162662,"health_at_exit":100.0,"progress_at_exit":5,"scrap_after":211,"scrap_before":199,"seconds":12.9999999999993,"state":"chapter"}
+GRID blocked=1587
+CHAPTER_START 7 Blackout Protocol hp=100.0 scrap=211
+CHAPTER_RESULT {"chapter":7,"distance":185.588740749052,"health_at_exit":100.0,"progress_at_exit":40,"scrap_after":223,"scrap_before":211,"seconds":39.8000000000064,"state":"chapter"}
+GRID blocked=1681
+CHAPTER_START 8 The Silent Archive hp=100.0 scrap=223
+CHAPTER_RESULT {"chapter":8,"distance":83.2326785903424,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":293,"scrap_before":223,"seconds":17.1000000000136,"state":"chapter"}
+GRID blocked=1164
+CHAPTER_START 9 Iteration Zero hp=100.0 scrap=293
+PROGRESS 9 time=4.3 pos=(0.000352, 0.021667, 9.956715) progress=0 hp=100.0 energy=100.0 enemies=1
+PROGRESS 9 time=9.3 pos=(-1.14385, 0.021667, -3.641845) progress=0 hp=100.0 energy=43.0 enemies=1
+PROGRESS 9 time=14.3 pos=(3.0, 0.021667, -15.02409) progress=1 hp=100.0 energy=69.9999999999992 enemies=0
+CHAPTER_RESULT {"chapter":9,"distance":79.1713179200888,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":380,"scrap_before":293,"seconds":15.7000000000125,"state":"chapter"}
+GRID blocked=1164
+CHAPTER_START 10 Captain's Override hp=100.0 scrap=380
+CHAPTER_RESULT {"chapter":10,"distance":78.9287696788087,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":490,"scrap_before":380,"seconds":15.9000000000127,"state":"ending"}
+GRID blocked=1687
+CHAPTER_START 11 The Three Signatures hp=100.0 scrap=490
+CHAPTER_RESULT {"chapter":11,"distance":187.209598708432,"health_at_exit":97.6,"progress_at_exit":3,"scrap_after":553,"scrap_before":490,"seconds":47.1000000000375,"state":"chapter"}
+GRID blocked=1687
+CHAPTER_START 12 The First Witness hp=100.0 scrap=553
+PROGRESS 12 time=4.9 pos=(-2.9999, 0.30488, 18.54489) progress=0 hp=100.0 energy=100.0 enemies=1
+PROGRESS 12 time=9.9 pos=(-0.999927, 0.106022, -6.992504) progress=0 hp=100.0 energy=100.0 enemies=1
+PROGRESS 12 time=14.9 pos=(-1.834397, 0.219972, -20.6767) progress=0 hp=100.0 energy=25.7000000000002 enemies=1
+PROGRESS 12 time=19.9 pos=(-3.731526, 0.023181, -18.89128) progress=0 hp=81.0 energy=10.7000000000003 enemies=1
+PROGRESS 12 time=24.9 pos=(0.612698, 0.019089, -15.16534) progress=0 hp=81.0 energy=9.70000000000033 enemies=1
+PROGRESS 12 time=29.9 pos=(-3.737338, 0.018439, -15.05899) progress=1 hp=81.0 energy=8.70000000000039 enemies=0
+PROGRESS 12 time=34.9 pos=(-1.32593, -0.000569, -39.1796) progress=1 hp=81.0 energy=63.6999999999998 enemies=0
+CHAPTER_RESULT {"chapter":12,"distance":170.260751056485,"health_at_exit":81.0,"progress_at_exit":1,"scrap_after":553,"scrap_before":553,"seconds":35.0000000000038,"state":"archive_ending"}
+GRID blocked=2660
+CHAPTER_START 13 The Broken Harbor hp=100.0 scrap=553
+GRID blocked=2633
+GRID blocked=2606
+CHAPTER_RESULT {"chapter":13,"distance":138.824802616611,"health_at_exit":100.0,"progress_at_exit":2,"scrap_after":612,"scrap_before":553,"seconds":29.4999999999732,"state":"chapter"}
+GRID blocked=2606
+CHAPTER_START 14 A Debt in the Flood hp=100.0 scrap=612
+CHAPTER_RESULT {"chapter":14,"distance":168.538635978475,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":612,"scrap_before":612,"seconds":34.3999999999687,"state":"harbor_ending"}
+PLAYTHROUGH_RESULT {"action_count":429,"chapters":[{"chapter":1,"distance":70.8730266783386,"health_at_exit":98.6,"progress_at_exit":3,"scrap_after":42,"scrap_before":0,"seconds":18.1000000000002,"state":"chapter"},{"chapter":2,"distance":85.7412348953076,"health_at_exit":100.0,"progress_at_exit":3,"scrap_after":85,"scrap_before":42,"seconds":17.399999999999,"state":"chapter"},{"chapter":3,"distance":71.7717933179811,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":97,"scrap_before":85,"seconds":14.5999999999992,"state":"chapter"},{"chapter":4,"distance":89.7996953409165,"health_at_exit":100.0,"progress_at_exit":3,"scrap_after":148,"scrap_before":97,"seconds":18.099999999999,"state":"chapter"},{"chapter":5,"distance":73.7245379760861,"health_at_exit":100.0,"progress_at_exit":3,"scrap_after":199,"scrap_before":148,"seconds":15.4999999999991,"state":"chapter"},{"chapter":6,"distance":65.3812030162662,"health_at_exit":100.0,"progress_at_exit":5,"scrap_after":211,"scrap_before":199,"seconds":12.9999999999993,"state":"chapter"},{"chapter":7,"distance":185.588740749052,"health_at_exit":100.0,"progress_at_exit":40,"scrap_after":223,"scrap_before":211,"seconds":39.8000000000064,"state":"chapter"},{"chapter":8,"distance":83.2326785903424,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":293,"scrap_before":223,"seconds":17.1000000000136,"state":"chapter"},{"chapter":9,"distance":79.1713179200888,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":380,"scrap_before":293,"seconds":15.7000000000125,"state":"chapter"},{"chapter":10,"distance":78.9287696788087,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":490,"scrap_before":380,"seconds":15.9000000000127,"state":"ending"},{"chapter":11,"distance":187.209598708432,"health_at_exit":97.6,"progress_at_exit":3,"scrap_after":553,"scrap_before":490,"seconds":47.1000000000375,"state":"chapter"},{"chapter":12,"distance":170.260751056485,"health_at_exit":81.0,"progress_at_exit":1,"scrap_after":553,"scrap_before":553,"seconds":35.0000000000038,"state":"archive_ending"},{"chapter":13,"distance":138.824802616611,"health_at_exit":100.0,"progress_at_exit":2,"scrap_after":612,"scrap_before":553,"seconds":29.4999999999732,"state":"chapter"},{"chapter":14,"distance":168.538635978475,"health_at_exit":100.0,"progress_at_exit":1,"scrap_after":612,"scrap_before":612,"seconds":34.3999999999687,"state":"harbor_ending"}],"distance_m":1550.84345345083,"failures":[],"physics_ticks":20068,"simulation_seconds":334.466666666691,"test":"autonomous controller route, actual movement/action input; no teleport, HP writes or debug grants","wall_ms":16463}

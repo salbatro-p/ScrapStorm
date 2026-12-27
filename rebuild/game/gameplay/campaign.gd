@@ -1,10 +1,12 @@
 extends RefCounted
 ## Data-driven progression. Old Java saves are never read or overwritten.
-const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin"]
-const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء"]
+const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor"]
+const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي"]
 const BASE_LAST_CHAPTER := 9
 const AFTERLIGHT_FIRST := 10
 const AFTERLIGHT_LAST := 11
+const HARBOR_FIRST:=12
+const HARBOR_LAST:=13
 const CHAPTERS := [
  {"title":"Signal 12","ar":"الإشارة ١٢","sector":0,"task":"demolish","goal":3,"body":"You awaken alone in Asterion's salvage district. Your serial number reads 12; the previous eleven records have been erased. An unauthorized signal points to three roof-lock pylons. Break the seal and discover what the dome hides.","body_ar":"تستيقظ وحيداً في حي الخردة بأستيريون. رقمك التسلسلي ١٢، والسجلات الإحدى عشرة السابقة ممسوحة. تقودك إشارة مجهولة إلى ثلاث دعامات لقفل السقف. اكسر الختم واكتشف ما تخفيه القبة.","objective":"Break the three marked roof locks","objective_ar":"حطّم أقفال السقف الثلاثة المحددة"},
  {"title":"Unscheduled Dawn","ar":"فجر خارج الجدول","sector":0,"task":"relay","relay_mode":"sequence","goal":3,"body":"The roof opens onto a manufactured sky. The custodians activate an emergency reset. Restore the three sky relays before they erase the evidence.","body_ar":"ينفتح السقف على سماء مصطنعة. يفعّل الحراس إعادة ضبط طارئة. أعد تشغيل مرحلات السماء الثلاثة قبل محو الأدلة.","objective":"Restore the sky relays in order","objective_ar":"أعد تشغيل مرحلات السماء بالترتيب"},
@@ -17,7 +19,9 @@ const CHAPTERS := [
  {"title":"Iteration Zero","ar":"النسخة صفر","sector":4,"task":"boss","goal":1,"boss":"zero","body":"The first version of Saqr blocks the final bridge. He isn't a clone without purpose: he authored the initial quarantine. His memory is the missing key. Break his adaptive guard; recover what he chose to hide.","body_ar":"تسد النسخة الأولى من صقر الجسر الأخير. ليس نسخة بلا هدف؛ بل واضع الحجر الأصلي. ذاكرته هي المفتاح المفقود. تجاوز دفاعه المتكيف واستعد ما اختار إخفاءه.","objective":"Overcome Iteration Zero","objective_ar":"تغلّب على النسخة صفر"},
  {"title":"Captain's Override","ar":"أمر القبطان الأخير","sector":4,"task":"boss","goal":1,"boss":"captain","body":"Asterion is an ark. It reached a habitable planet, but an unidentified signal arrived first. The Captain erased every attempt to open quarantine. Reach the handover console: awaken the passengers, or preserve containment while broadcasting the recovered truth.","body_ar":"أستيريون سفينة نجاة. بلغت كوكباً صالحاً للحياة، لكن إشارة مجهولة سبقتها. محا القبطان كل محاولة لرفع الحجر. بلغ وحدة القيادة: أيقظ الركاب، أو حافظ على الاحتواء وأرسل الحقيقة المستعادة.","objective":"Defeat the Captain, then decide","objective_ar":"اهزم القبطان ثم اتخذ القرار"},
  {"title":"The Three Signatures","ar":"البصمات الثلاث","sector":5,"task":"relay","relay_mode":"resonance","goal":3,"body":"Asterion receives a reply from the valley beneath its hull. Three ancient instruments record the consequences of a choice, not its words. Tune the instruments, then weave their witness records with your new Echo Thread.","body_ar":"تتلقى أستيريون رداً من الوادي أسفل هيكلها. تسجل ثلاث آلات قديمة نتائج القرار لا كلماته. اضبط الآلات ثم انسج سجلاتها بقدرتك الجديدة، خيط الصدى.","objective":"Recover three distinct witness signatures","objective_ar":"استعد بصمات الشهود الثلاث المختلفة"},
- {"title":"The First Witness","ar":"الشاهد الأول","sector":5,"task":"boss","goal":1,"boss":"witness","body":"The records prove a physical imprint older than the ark's launch. At the sanctuary, a guardian tests whether Saqr can distinguish protection from obedience. Survive its verification and choose how much truth to release.","body_ar":"تثبت السجلات وجود أثر مادي أقدم من إطلاق السفينة. في المزار يختبر حارس قدرة صقر على التمييز بين الحماية والطاعة. اجتز اختباره وقرر مقدار الحقيقة التي ستكشفها.","objective":"Defeat the Witness, then decide","objective_ar":"اهزم الشاهد ثم اتخذ القرار"}
+ {"title":"The First Witness","ar":"الشاهد الأول","sector":5,"task":"boss","goal":1,"boss":"witness","body":"The records prove a physical imprint older than the ark's launch. At the sanctuary, a guardian tests whether Saqr can distinguish protection from obedience. Survive its verification and choose how much truth to release.","body_ar":"تثبت السجلات وجود أثر مادي أقدم من إطلاق السفينة. في المزار يختبر حارس قدرة صقر على التمييز بين الحماية والطاعة. اجتز اختباره وقرر مقدار الحقيقة التي ستكشفها.","objective":"Defeat the Witness, then decide","objective_ar":"اهزم الشاهد ثم اتخذ القرار"},
+ {"title":"The Broken Harbor","ar":"المرفأ المكسور","sector":6,"task":"forge","goal":2,"body":"Beyond the basin lies a harbor whose gates recognize Saqr as an engineering credential. Two flooded channels divide the abandoned terraces. Use Lattice Forge at the illuminated sockets, cross the rebuilt spans and verify the old ledger.","body_ar":"وراء الحوض مرفأ تتعرف بواباته على صقر كتصريح هندسي. تقسم قناتان مغمورتان المصاطب المهجورة. استعمل نسج الشبكة عند المقابس المضيئة، واعبر الجسرين المستعادين وتحقق من السجل.","objective":"Forge and verify two real crossings","objective_ar":"أعد بناء معبرين وتحقق منهما"},
+ {"title":"A Debt in the Flood","ar":"دين في الطوفان","sector":6,"task":"boss","goal":1,"boss":"tidewarden","body":"The maintenance authority calls the evacuated people an accounting error. The Tide Warden holds the final admission ledger. Reconstruct cover at the optional sockets and recover the choice that stranded the harbor.","body_ar":"تسمّي سلطة الصيانة السكان الذين أُجلوا خطأ محاسبياً. يحتفظ حارس المد بالسجل النهائي. أعد بناء الغطاء في المقابس الاختيارية واستعد القرار الذي ترك المرفأ عالقاً.","objective":"Defeat the Tide Warden and open the ledger","objective_ar":"اهزم حارس المد وافتح السجل"}
 ]
 ## Short actionable field tips separate the task from the narrative.
 const FIRST_TOUCH_TIP := ["Left thumb: move · drag right: look · aim at a gold lock and hold STRIKE.","الإبهام الأيسر للحركة · اسحب يميناً للنظر · صوّب نحو قفل ذهبي واضغط مطولاً على اضرب."]
@@ -34,7 +38,9 @@ const FIELD_TIPS := [
  ["Vary your attack angle; Zero learns repeated strikes.","غيّر زاوية الهجوم؛ النسخة صفر تتعلم الضربات المتكررة."],
  ["Watch the Captain's attack tells, then choose the ark's fate.","انتبه لإشارات هجوم القبطان ثم قرر مصير السفينة."],
  ["Tune with Pulse, Magnet or Shield. Aim Echo Thread to weave; activate.","اضبط الجهاز بالنبضة أو المغناطيس أو الدرع. صوّب خيط الصدى ثم فعّل."],
- ["Avoid the verification wave. Strike during the exposed recovery.","تفادَ موجة التحقق. اضرب في فترة التعافي المكشوفة."]
+ ["Avoid the verification wave. Strike during the exposed recovery.","تفادَ موجة التحقق. اضرب في فترة التعافي المكشوفة."],
+ ["Aim Forge at a socket. Wait for the rail to open; cross and verify.","صوّب النسج نحو المقبس. انتظر فتح الحاجز ثم اعبر وتحقق."],
+ ["Forge physical cover at marked sockets. Use the Warden recovery.","انسج غطاءً مادياً عند المقابس المحددة. استغل تعافي الحارس."]
 ]
 const UPGRADES := {
  "armor":{"title":"Titanium lattice","ar":"هيكل تيتانيوم","description":"+20 maximum integrity","desc_ar":"٢٠ نقطة إضافية للسلامة","cost":18,"limit":3},
@@ -64,6 +70,7 @@ var volume := 100
 var haptics := true
 var ending := ""
 var afterlight_decision := ""
+var harbor_decision:=""
 var has_checkpoint := false
 var mode := "story"
 var elapsed := 0.0
@@ -75,6 +82,7 @@ func restart() -> void:
  upgrades.clear();echoes.clear()
  ending = ""
  afterlight_decision = ""
+ harbor_decision=""
  has_checkpoint = true
  mode = "story"
  elapsed = 0
@@ -83,7 +91,7 @@ func mission() -> Dictionary:
  return CHAPTERS[clampi(chapter, 0, CHAPTERS.size()-1)]
 
 func record(event:String, amount:int=1) -> bool:
- if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or not afterlight_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
+ if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or (chapter<=AFTERLIGHT_LAST and not afterlight_decision.is_empty()) or not harbor_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
   return false
  progress = mini(int(mission().goal),progress+amount)
  return true
@@ -95,7 +103,7 @@ func ready_to_advance() -> bool:
  return progress >= int(mission().goal)
 
 func advance() -> bool:
- if mode!="story" or not ready_to_advance() or chapter==BASE_LAST_CHAPTER or chapter >= CHAPTERS.size()-1:
+ if mode!="story" or not ready_to_advance() or chapter in [BASE_LAST_CHAPTER,AFTERLIGHT_LAST] or chapter >= CHAPTERS.size()-1:
   return false
  chapter += 1
  progress = 0
@@ -110,6 +118,16 @@ func begin_afterlight()->bool:
 func choose_archive(decision:String)->bool:
  if mode!="story" or chapter!=AFTERLIGHT_LAST or not ready_to_advance() or not afterlight_decision.is_empty() or decision not in ["transmit","preserve"]:return false
  afterlight_decision=decision
+ return true
+
+func begin_harbor()->bool:
+ if mode!="story" or chapter!=AFTERLIGHT_LAST or afterlight_decision not in ["transmit","preserve"] or not harbor_decision.is_empty():return false
+ chapter=HARBOR_FIRST;progress=0;elapsed=0
+ return true
+
+func choose_harbor(decision:String)->bool:
+ if mode!="story" or chapter!=HARBOR_LAST or not ready_to_advance() or not harbor_decision.is_empty() or decision not in ["blueprints","reserve"]:return false
+ harbor_decision=decision
  return true
 
 func shop_items() -> Array:
@@ -146,8 +164,30 @@ func discover_echo(id:String)->bool:
 func localized(record:Dictionary,en_key:String,ar_key:String) -> String:
  return String(record.get(ar_key,record.get(en_key,""))) if language=="ar" else String(record.get(en_key,""))
 
+## Derived, read-only record book. No new save mutations, duplicate rewards,
+## or spoilers: expose only entered chapters and genuinely recovered echoes.
+func archive_entries(echo_catalog:Array)->Array:
+ var rows:Array=[]
+ for i in range(mini(chapter+1,CHAPTERS.size())):
+  var m:Dictionary=CHAPTERS[i]
+  rows.append({"category":"story","title":("%02d · "%(i+1))+localized(m,"title","ar"),"body":localized(m,"body","body_ar"),"subtitle":SECTORS_AR[m.sector] if language=="ar" else SECTORS[m.sector]})
+ for i in range(echo_catalog.size()):
+  if not echoes.has("%d:signal"%i):continue
+  rows.append({"category":"echo","title":("صدى %02d"%(i+1)) if language=="ar" else ("ARCHIVE ECHO %02d"%(i+1)),"body":echo_catalog[i][1] if language=="ar" else echo_catalog[i][0],"subtitle":SECTORS_AR[i] if language=="ar" else SECTORS[i]})
+ if not ending.is_empty():
+  rows.append({"category":"decision","title":"قرار السفينة" if language=="ar" else "THE ARK DECISION","body":("أيقظت الركاب." if ending=="awaken" else "حافظت على الحجر وبثثت الأدلة.") if language=="ar" else ("You awakened the sleepers." if ending=="awaken" else "You maintained quarantine and broadcast the evidence."),"subtitle":"القوس الأول" if language=="ar" else "ARC I"})
+ if chapter>=AFTERLIGHT_FIRST:
+  rows.append({"category":"relic","title":"خيط الصدى" if language=="ar" else "ECHO THREAD","body":"ثبّت التصويب ٠٫٩٥ ثانية لنسج البصمة أو كشف الخصم. تكلفة ١٨ شحنة." if language=="ar" else "Hold aim for 0.95 seconds to weave a tuned signature or trace an enemy. 18 charge. Exposed hits +15% for six seconds.","subtitle":"أفترلايت" if language=="ar" else "AFTERLIGHT"})
+ if not afterlight_decision.is_empty():
+  rows.append({"category":"decision","title":"اختيار الشاهد" if language=="ar" else "THE WITNESS DECISION","body":("مكثف الإشارة: زيادة تجدد الشحنة ١٠٪." if afterlight_decision=="transmit" else "درع الأرشيف: زيادة مدة الدرع ١٫٢٥ ثانية.") if language=="ar" else ("Signal Capacitor: +10% charge regeneration." if afterlight_decision=="transmit" else "Archive Aegis: +1.25 seconds shield duration."),"subtitle":"القوس الثاني" if language=="ar" else "ARC II"})
+ if chapter>=HARBOR_FIRST:
+  rows.append({"category":"relic","title":"نسج الشبكة" if language=="ar" else "LATTICE FORGE","body":"صوّب نحو مقبس بناء. يتشكل الجسر أو الساتر مادياً بعد التأكد من خلو الموقع." if language=="ar" else "Aim at an authored socket. Reconstruct a real bridge or protective cover after a clearance check. Base cost: 22 charge.","subtitle":"المرفأ المطوي" if language=="ar" else "FOLDED HARBOR"})
+ if not harbor_decision.is_empty():
+  rows.append({"category":"decision","title":"اختيار المد" if language=="ar" else "THE TIDE DECISION","body":("مصفوفة المخطط: تخفيض تكلفة النسج بأربع شحنات." if harbor_decision=="blueprints" else "درع المد: زيادة السلامة القصوى ١٥ نقطة.") if language=="ar" else ("Blueprint Matrix: Forge costs four fewer charge." if harbor_decision=="blueprints" else "Tide Armor: +15 maximum integrity."),"subtitle":"القوس الثالث" if language=="ar" else "ARC III"})
+ return rows
+
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"ending":ending,"afterlight_decision":afterlight_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -172,7 +212,11 @@ func _valid_snapshot(data:Variant)->bool:
  if idx>=AFTERLIGHT_FIRST and data.get("ending","") not in ["awaken","wait"]:return false
  var decision:Variant=data.get("afterlight_decision","")
  if decision not in ["","transmit","preserve"]:return false
- return decision=="" or idx==AFTERLIGHT_LAST
+ if decision!="" and idx<AFTERLIGHT_LAST:return false
+ if idx>=HARBOR_FIRST and decision not in ["transmit","preserve"]:return false
+ var harbor:Variant=data.get("harbor_decision","")
+ if harbor not in ["","blueprints","reserve"]:return false
+ return harbor=="" or idx==HARBOR_LAST
 
 func restore(data:Dictionary) -> bool:
  if not _valid_snapshot(data):return false
@@ -188,11 +232,12 @@ func restore(data:Dictionary) -> bool:
  _restore_runtime_preferences(data)
  ending=str(data.get("ending","")) if data.get("ending","") in ["awaken","wait"] else ""
  afterlight_decision=str(data.get("afterlight_decision",""))
+ harbor_decision=str(data.get("harbor_decision",""))
  has_checkpoint=bool(data.get("has_checkpoint",false)) if data.get("has_checkpoint",false) is bool else false
  echoes.clear();var read_echoes:Variant=data.get("echoes",{})
  if read_echoes is Dictionary:
   for key in read_echoes:
-   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal"] and read_echoes[key]==true:echoes[str(key)]=true
+   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal","6:signal"] and read_echoes[key]==true:echoes[str(key)]=true
  progress=0; elapsed=0; mode="story"
  return true
 

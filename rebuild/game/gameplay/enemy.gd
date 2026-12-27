@@ -209,55 +209,60 @@ func _setup() -> void:
 	_play_animation("Idle")
 	set_physics_process(true)
 
+func _distance_threshold(profile:String)->float:
+	var d:=12.0 if profile=="performance" else (29.0 if profile=="quality" else 22.0)
+	return d+8.0 if is_boss else d
+
 func _make_visual() -> void:
-	_model = Node3D.new()
-	_model.name = "ActorVisual"
-	add_child(_model)
-	var scene_path := "res://assets/characters/%s.glb" % kind
-	visual_source = ""
-	if ResourceLoader.exists(scene_path, "PackedScene"):
-		_detail_pack = ResourceLoader.load(scene_path, "PackedScene") as PackedScene
-		if _detail_pack:
-			var instance := _detail_pack.instantiate()
-			if instance is Node3D:
-				_model.add_child(instance)
-				_asset_instance = instance
-				_animation = _search_animation(instance)
-				visual_source = scene_path
-			else:
-				instance.free()
+	visual_source=""
+	_model=Node3D.new();_model.name="ActorVisual";add_child(_model)
+	var preset:=str(player.get_meta("graphics_preset","balanced")) if is_instance_valid(player) else "balanced"
+	_mobile_budget=preset=="performance"
+	var lod_path:="res://assets/characters/lod1/%s.glb"%kind
+	if ResourceLoader.exists(lod_path,"PackedScene"):_distance_pack=ResourceLoader.load(lod_path,"PackedScene") as PackedScene
+	var distance:=global_position.distance_to(player.global_position) if is_instance_valid(player) else 0.0
+	var use_far:=_distance_pack!=null and _mobile_budget and distance>_distance_threshold(preset)
+	var scene_path:=lod_path if use_far else RenderBudget.actor_path(kind,_mobile_budget)
+	var pack:=_distance_pack if use_far else (load(scene_path) as PackedScene if ResourceLoader.exists(scene_path,"PackedScene") else null)
+	if pack:
+		var instance:=pack.instantiate()
+		if instance is Node3D:
+			_model.add_child(instance);_asset_instance=instance;_animation=_search_animation(instance)
+			visual_source=scene_path;lod_level=1 if use_far else 0
+			if not use_far:RenderBudget.mark_actor(instance,kind,scene_path)
+		else:instance.free()
 	if visual_source.is_empty():
-		# QA-safe fallback only; shipped characters should use actual original GLBs.
-		_visual_base_height = 0.0
-		_make_fallback()
-		visual_source = "fallback"
-	_visual_base_height = _model.position.y
-	var lod_path := "res://assets/characters/lod1/%s.glb" % kind
-	if ResourceLoader.exists(lod_path, "PackedScene"):
-		_distance_pack = ResourceLoader.load(lod_path,"PackedScene") as PackedScene
-	set_render_budget(is_instance_valid(player) and str(player.get_meta("graphics_preset","balanced"))=="performance")
+		_visual_base_height=0.0;_make_fallback();visual_source="fallback"
+	_visual_base_height=_model.position.y
+	set_render_budget(_mobile_budget)
 
 func set_render_budget(low:bool)->void:
 	_mobile_budget=low
+	if is_instance_valid(_asset_instance) and lod_level==0:
+		if RenderBudget.set_actor_profile(_asset_instance,low):
+			visual_source=str(_asset_instance.get_meta("actor_mesh_profile",visual_source))
+			return
 	if is_instance_valid(_model):RenderBudget.apply_actor(_model,low)
 
 func _update_lod(distance:float,delta:float)->void:
-	if _distance_pack==null or _detail_pack==null or not is_instance_valid(_asset_instance) or state==State.DEAD:return
+	if _distance_pack==null or not is_instance_valid(_asset_instance) or state==State.DEAD:return
 	_lod_clock-=delta
 	if _lod_clock>0.0:return
 	_lod_clock=0.34
 	var preset:=str(player.get_meta("graphics_preset","balanced"))
-	var far_threshold:float=16.0 if preset=="performance" else (29.0 if preset=="quality" else 22.0)
-	if is_boss:far_threshold+=8.0
+	var far_threshold:=_distance_threshold(preset)
 	var next:=lod_level
 	if lod_level==0 and distance>far_threshold:next=1
 	elif lod_level==1 and distance<far_threshold-4.0:next=0
 	if next==lod_level:return
 	# Preserve animation phase, custom torso offsets, collision and AI state.
 	# Swapping the child only never moves the actor or modifies its capsule.
-	var pack:=_distance_pack if next==1 else _detail_pack
+	var path:=("res://assets/characters/lod1/%s.glb"%kind) if next==1 else RenderBudget.actor_path(kind,_mobile_budget)
+	var pack:=_distance_pack if next==1 else (load(path) as PackedScene)
+	if pack==null:return
 	var instance:=pack.instantiate()
 	if not instance is Node3D:instance.free();return
+	if next==0:RenderBudget.mark_actor(instance,kind,path)
 	var next_animation:=_search_animation(instance)
 	if next_animation==null:instance.free();return
 	var clip:=_animation_clip
@@ -282,7 +287,7 @@ func _update_lod(distance:float,delta:float)->void:
 	_animation.speed_scale=0.0 if _animation_locked else _animation_rate*slow_factor
 	_animation.active=old_active
 	lod_level=next;lod_switches+=1
-	visual_source="res://assets/characters/%s%s.glb"%["lod1/" if next==1 else "",kind]
+	visual_source=path
 
 func _make_fallback() -> void:
 	var h := float(_profile["height"])
@@ -819,9 +824,9 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 		intended = direction
 		if kind == "erased" and distance > 3.1:
 			intended = (direction + side*(0.2 + 0.14*sin(_elapsed*3.4))).normalized()
-	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness"]:
+	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness","tidewarden"]:
 		intended = (-direction + side*0.45).normalized()
-	elif kind in ["patrol","silence","captain","zero","witness"] or not candidate.is_empty():
+	elif kind in ["patrol","silence","captain","zero","witness","tidewarden"] or not candidate.is_empty():
 		intended = (side + direction*0.12).normalized() * 0.55
 	elif distance > preferred+0.05:
 		intended = direction*0.65
@@ -878,8 +883,8 @@ func _select_attack(distance: float) -> Dictionary:
 			order.append((index+offset)%available.size())
 	else:
 		order = [0]
-	if phase >= 2 and kind in ["silence","captain","witness"] and distance < 3.8:
-		order = [1,0,2] if kind in ["captain","witness"] else [1,0]
+	if phase >= 2 and kind in ["silence","captain","witness","tidewarden"] and distance < 3.8:
+		order = [1,0,2] if kind in ["captain","witness","tidewarden"] else [1,0]
 	# Bosses in phase one deliberately keep their signature move.
 	for index: int in order:
 		if index >= available.size():

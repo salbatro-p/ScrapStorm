@@ -8,7 +8,7 @@ func check(x:bool,label:String)->void:
 func _initialize()->void:
  var c=Campaign.new()
  check(not c.has_checkpoint,"fresh state")
- check(Campaign.BASE_LAST_CHAPTER==9 and Campaign.CHAPTERS.size()==12,"ten original chapters plus two Afterlight chapters")
+ check(Campaign.BASE_LAST_CHAPTER==9 and Campaign.CHAPTERS.size()==14,"ten original chapters plus Afterlight and Harbor")
  c.restart()
  check(c.has_checkpoint,"new game available")
  check(not c.advance(),"cannot skip mission")

@@ -233,6 +233,7 @@ func run()->void:
     if game.state=="cinematic":action("cinematic_skip");await frame(4)
     if game.campaign.ending!="awaken":failures.append("choice did not persist")
     if game.state=="ending_done":action("afterlight_begin");await frame(8)
+    if game.state=="cinematic":action("cinematic_skip");await frame(4)
     if game.campaign.chapter!=10:failures.append("episode did not begin");break
    else:failures.append("final decision not reached");break
   if chapter==11:

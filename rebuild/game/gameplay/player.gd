@@ -4,6 +4,7 @@ signal hurt_direction(source:Vector3, shielded:bool)
 signal downed
 signal perspective_changed(mode:String)
 signal footfall(sprinting:bool)
+const Budget=preload("res://gameplay/render_budget.gd")
 const HERO_PATH:="res://assets/characters/hero.glb"
 const GEAR_FULL:="res://assets/characters/hero_gauntlet.glb"
 const GEAR_MOBILE:="res://assets/characters/hero_gauntlet_mobile.glb"
@@ -33,6 +34,7 @@ var camera:Camera3D
 var camera_pivot:Node3D
 var spring:SpringArm3D
 var avatar:Node3D
+var hero_actor:Node3D
 var first_person_gear:Node3D
 var lamp:SpotLight3D
 var gear_base:=Vector3(0.40,-0.33,-0.42)
@@ -58,10 +60,12 @@ func _ready()->void:
  capsule.radius=0.38; capsule.height=1.75
  collider.position.y=0.875; collider.shape=capsule; add_child(collider)
  avatar=Node3D.new(); avatar.name="Avatar"; add_child(avatar)
- if ResourceLoader.exists(HERO_PATH):
-  var scene:Variant=load(HERO_PATH)
+ var actor_path:=Budget.actor_path("hero",str(get_meta("graphics_preset","balanced"))=="performance")
+ if ResourceLoader.exists(actor_path):
+  var scene:Variant=load(actor_path)
   if scene is PackedScene:
    var body:Node=scene.instantiate(); avatar.add_child(body)
+   if body is Node3D:hero_actor=body;Budget.mark_actor(hero_actor,"hero",actor_path)
    animation=_find_animation(body)
    if animation:
     for clip:String in animation.get_animation_list():
@@ -100,6 +104,10 @@ func _ready()->void:
 ## Switch immutable mesh resources while retaining the live articulated nodes,
 ## current animation, clip timing, camera transform and input state.
 ## Quality and Balanced always restore the original textured geometry.
+func set_avatar_render_profile(low:bool)->bool:
+ if not is_instance_valid(hero_actor):return false
+ return Budget.set_actor_profile(hero_actor,low)
+
 func set_gear_render_profile(low:bool)->bool:
  if not gear_authored or not is_instance_valid(gear_model):return false
  if gear_mobile==low:return true
@@ -239,7 +247,7 @@ func _play_gear(wanted:String)->void:
 func animate_attack(kind:String="arc")->void:
  attack_motion=0.18
  if animation: _play_clip(["Attack","attack","Hit"])
- if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet"}.get(kind,"Strike"))
+ if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse"}.get(kind,"Strike"))
 
 func _play_clip(names:Array)->bool:
  if not animation:return false

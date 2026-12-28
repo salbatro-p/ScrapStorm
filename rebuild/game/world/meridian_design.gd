@@ -9,10 +9,11 @@ const ENEMIES:Array[Vector3]=[Vector3(-7,.15,30),Vector3(26,.15,17),Vector3(-26,
 static func _atmosphere(w:Node)->void:
  var env:=Environment.new();env.background_mode=Environment.BG_SKY
  var sky:=Sky.new();var mat:=ProceduralSkyMaterial.new()
- mat.sky_top_color=Color("#11182b");mat.sky_horizon_color=Color("#62576f");mat.ground_bottom_color=Color("#1b2131");mat.ground_horizon_color=Color("#45414e");mat.sun_angle_max=0;sky.sky_material=mat
+ mat.sky_top_color=Color("#11182b");mat.sky_horizon_color=Color("#62576f");mat.ground_bottom_color=Color("#1b2131");mat.ground_horizon_color=Color("#45414e");mat.sun_angle_max=0;sky.sky_material=mat;sky.set_meta("meridian_original_sky",mat)
  env.sky=sky;env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#c5cce5");env.ambient_light_energy=.37
  env.tonemap_mode=Environment.TONE_MAPPER_FILMIC;env.fog_enabled=true;env.fog_density=.0031;env.fog_light_color=Color("#535267");env.fog_sky_affect=.16
  w._sector_environment=env;w._closed_sky=sky
+ _apply_dome_profile(w,w.graphics_profile)
  var ambient:=WorldEnvironment.new();ambient.name="MeridianAtmosphere";ambient.environment=env;w._generated.add_child(ambient)
  var sun:=DirectionalLight3D.new();sun.name="MeridianKey";sun.rotation_degrees=Vector3(-29,39,0);sun.light_color=Color("#ffe0b7");sun.light_energy=.71;sun.shadow_enabled=true;sun.directional_shadow_max_distance=65;sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS;w._generated.add_child(sun)
 static func _ground(w:Node)->void:
@@ -52,6 +53,22 @@ static func apply_floor_profile(w:Node,profile:String)->void:
  m.normal_scale=.38
  m.roughness_texture=load("res://assets/environment/finishes/meridian_archival_rough.png") if m.normal_enabled else null
  _apply_lens_profile(w,profile)
+ _apply_dome_profile(w,profile)
+## An original baked chart projection. Ambient lighting stays explicitly
+## authored; the high panorama is loaded only on the Quality preset.
+static func _apply_dome_profile(w:Node,profile:String)->void:
+ if not is_instance_valid(w._sector_environment) or not is_instance_valid(w._sector_environment.sky):return
+ var sky:Sky=w._sector_environment.sky
+ var path:="res://assets/environment/finishes/meridian_dome_projection_quality.png" if profile=="quality" else "res://assets/environment/finishes/meridian_dome_projection.png"
+ var texture:=load(path) as Texture2D if ResourceLoader.exists(path) else null
+ if not is_instance_valid(texture):
+  if sky.has_meta("meridian_original_sky"):sky.sky_material=sky.get_meta("meridian_original_sky")
+  return
+ var panorama:=sky.sky_material as PanoramaSkyMaterial
+ if panorama==null:
+  panorama=PanoramaSkyMaterial.new();panorama.panorama=texture;sky.sky_material=panorama
+ elif panorama.panorama!=texture:panorama.panorama=texture
+
 ## A single decorative mesh well above the physical puzzle. Quality geometry
 ## is created only on demand and cached; profile changes do not add nodes.
 static func _add_archive_lens(w:Node)->void:

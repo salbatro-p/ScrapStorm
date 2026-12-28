@@ -30,6 +30,9 @@ var _poll:=0.0
 var _color_dim:StandardMaterial3D
 var _color_live:StandardMaterial3D
 var _color_outer:StandardMaterial3D
+var _flow_material:ShaderMaterial
+var signal_clock:=0.0
+var reduced_motion:=false
 var _color_core:StandardMaterial3D
 var _color_case:StandardMaterial3D
 var _color_ward:StandardMaterial3D
@@ -80,6 +83,12 @@ func setup(restored:=false,battle:=false,profile:="balanced")->void:
  _color_dim=_mat(Color("#374c5a"))
  _color_live=_mat(Color("#73cfc8"),.16)
  _color_outer=_mat(Color(.38,.66,.83,.13),.08,true)
+ signal_clock=0.0
+ if _flow_material==null:
+  var shader:=load("res://assets/effects/meridian_signal_halo.gdshader") as Shader
+  if shader!=null:
+   _flow_material=ShaderMaterial.new();_flow_material.shader=shader
+ if _flow_material!=null:_flow_material.set_shader_parameter("signal_clock",signal_clock)
  _color_core=_mat(Color("#b8eae8"),.12)
  _color_case=_mat(Color("#9a8767"));_color_case.metallic=.62;_color_case.roughness=.48
  _color_ward=_mat(Color("#cf94e1"),.19)
@@ -104,7 +113,7 @@ func setup(restored:=false,battle:=false,profile:="balanced")->void:
   if id.begins_with("ward") and not battle_mode:continue
   _endpoint(id)
  for i in range(6):
-  var outer:=_mesh(self,_beam_mesh,_color_outer,Vector3.ZERO)
+  var outer:=_mesh(self,_beam_mesh,_flow_material if _flow_material!=null else _color_outer,Vector3.ZERO)
   var inner:=_mesh(self,_beam_mesh,_color_core,Vector3.ZERO)
   outer.hide();inner.hide();beams.append({"outer":outer,"inner":inner})
  set_language(language);set_physics_process(true)
@@ -155,7 +164,15 @@ func seal_route()->bool:
  if sealed or not solved:return false
  sealed=true
  return true
+func set_reduced_motion(value:bool)->void:
+ reduced_motion=value
+
 func _physics_process(dt:float)->void:
+ # Shared cosmetic clock updates only while this system is really simulating.
+ # No new geometry, no per-beam allocations and no changes to ray clipping.
+ if not reduced_motion and _flow_material!=null and not route_segments.is_empty():
+  signal_clock=fmod(signal_clock+dt,100.)
+  _flow_material.set_shader_parameter("signal_clock",signal_clock)
  if not turns.is_empty():
   var done:Array[String]=[]
   for id in turns:

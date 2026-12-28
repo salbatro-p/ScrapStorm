@@ -288,7 +288,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  sprint_left=0.0
  if not ResourceLoader.exists("res://world/world.gd"):
   push_error("Missing production world.");return
- world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
+ world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;world.world_language=campaign.language;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode in ["story","expedition"] and campaign.chapter>=1 and not preview
  sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST,index==8 and campaign.mode=="story" and campaign.chapter>=Campaign.CINDER_LAST,index==10 and campaign.mode=="story" and campaign.chapter==Campaign.ORISON_LAST)
  if index==10 and campaign.mode=="expedition" and campaign.chapter>=Campaign.ORISON_LAST:world.orison_system.restore_completed()
@@ -304,6 +304,7 @@ func _load_sector(index:int,preview:bool=false)->void:
   world.forge_system.built.connect(_forge_built);world.forge_system.rejected.connect(_forge_rejected)
  if index==7 and is_instance_valid(world.prism_system):
   world.prism_system.set_language(campaign.language)
+  world.prism_system.set_reduced_motion(campaign.reduced_motion)
   world.prism_system.turned.connect(_prism_turned)
   world.prism_system.route_changed.connect(_prism_route_changed)
   world.prism_system.ward_changed.connect(_prism_ward_changed)
@@ -480,6 +481,7 @@ func _waypoint(pos:Vector3,en:String,ar:String,color:Color)->Node3D:
  return marker
 
 func _refresh_live_language()->void:
+ if is_instance_valid(world):world.set_static_sign_language(campaign.language)
  if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_language(campaign.language)
  if is_instance_valid(world) and is_instance_valid(world.inertia_system):world.inertia_system.set_language(campaign.language)
  var markers:Array=mission_markers.duplicate()
@@ -1306,6 +1308,7 @@ func _apply_runtime_preferences()->void:
  if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
 
 func _apply_comfort_preferences()->void:
+ if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_reduced_motion(campaign.reduced_motion)
  if is_instance_valid(counterpart_visual):counterpart_visual.set_reduced_motion(campaign.reduced_motion)
  if is_instance_valid(player):
   player.reduced_motion=campaign.reduced_motion

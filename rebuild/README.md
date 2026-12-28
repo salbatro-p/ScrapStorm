@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.15 / code55 QA candidate
+
+Bilingual in-world signs, corrected physical plaques, original Meridian dome and live optical signal flow. [Engineering](docs/V55-WORLD-READABILITY.md) | [Exact local QA](docs/V55-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.14 / code54 QA candidate
 
 Meridian original archival art, suspended lens, prism mesh resource reuse and preserved physics. [Engineering](docs/V54-MERIDIAN-ART.md) | [Exact local QA](docs/V54-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.

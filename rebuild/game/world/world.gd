@@ -20,6 +20,7 @@ const FORGE_SYSTEM=preload("res://world/lattice_forge_system.gd")
 const HARBOR=preload("res://world/folded_harbor_design.gd")
 const AFTERLIGHT = preload("res://world/afterlight_design.gd")
 const SpatialPartition=preload("res://world/spatial_batch_partition.gd")
+const WorldSigns=preload("res://world/world_sign_catalog.gd")
 const MERIDIAN=preload("res://world/meridian_design.gd")
 const PRISM_SYSTEM=preload("res://world/prism_link_system.gd")
 const FOUNDRY=preload("res://world/iteration_foundry_design.gd")
@@ -88,6 +89,7 @@ const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_dee
 const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar","basalt","shale","obsidian","harbor_deck","harbor_trim","harbor_body","harbor_edge","meridian_porcelain","meridian_stone","cinder_steel","cinder_char","cinder_brass"]
 const FINISH_PATH := "res://assets/environment/finishes/"
 var _surface_maps:Dictionary = {}
+var world_language:="en"
 
 
 func build_sector(index: int, roof_breached := false,harbor_restored:=false,meridian_restored:=false,cinder_restored:=false,orison_final:=false) -> Dictionary:
@@ -516,8 +518,19 @@ func _label(value: String, pos: Vector3, size: float, tint: String, yaw := 0.0) 
 	label.modulate = (_materials[tint] as StandardMaterial3D).albedo_color
 	label.outline_modulate = Color(0.016,0.022,0.028,1.0)
 	label.double_sided = false
+	WorldSigns.register(label);WorldSigns.apply(label,world_language)
 	_visuals.add_child(label)
 	_counts["labels"] += 1
+
+## Translate existing in-world signs without recreating the level. Numeric
+## equipment identifiers and intentional dual-language plaques remain intact.
+func set_static_sign_language(language:String)->void:
+	var next:="ar" if language=="ar" else "en"
+	if next==world_language:return
+	world_language=next
+	if not is_instance_valid(_generated):return
+	for label:Label3D in _generated.find_children("*","Label3D",true,false):
+		if label.has_meta("sign_original"):WorldSigns.apply(label,world_language)
 
 func _flush_batches() -> void:
 	for node in _render_batch_nodes:
@@ -965,7 +978,7 @@ func _iron_city() -> void:
 			_box(Vector3(side*24,4.0,z),Vector3(1.05,8,1.05),"body",true)
 			_box(Vector3(side*24,2.0,z),Vector3(1.3,1.6,1.3),"inset")
 	# Foundry Lock: layered blast door and a large suspended ring.
-	_gate_base("FOUNDRY / 01", "warm", 11.5, 12.0, -33.0)
+	_gate_base("FOUNDRY / 01", "warm", 11.5, 12.0, -33.0, true)
 	_box(Vector3(0,5.2,-35.4),Vector3(8.1,10.4,2.9),"dark",true)
 	_ring(Vector3(0,6.9,-33.8),10.2,"body")
 	_ring(Vector3(0,6.9,-33.4),8.8,"warm")
@@ -974,7 +987,10 @@ func _iron_city() -> void:
 		_beam(Vector3(x,2,-33.1),Vector3(x*.62,10.9,-33.1),.8,"trim")
 		_box(Vector3(x,1.4,-32.2),Vector3(2.1,2.8,2.1),"body",true)
 	_box(Vector3(0,3.2,-32.0),Vector3(1.55,.72,.26),"cool")
-	_label("LOCK  0 1",Vector3(0,12.2,-32.2),.62,"symbol")
+	# Separate the lock identifier from the already existing gate title; the
+	# actual A/B render showed the old co-centred text overlapping.
+	_box(Vector3(4.0,11.25,-32.02),Vector3(3.6,.65,.14),"inset")
+	_label("LOCK  0 1",Vector3(4.0,11.25,-31.92),.48,"symbol")
 	# Large radial pin housings and angular crown break a generic glowing circle.
 	for k in range(10):
 		var a = TAU*float(k)/10.0
@@ -996,7 +1012,7 @@ func _iron_city() -> void:
 		_maintenance_bundle(Vector3(side*18.8,0,-28.1),side)
 		_maintenance_bundle(Vector3(side*19.4,0,19.3),-side)
 
-func _gate_base(title: String, tint: String, width: float, height: float, z: float) -> void:
+func _gate_base(title: String, tint: String, width: float, height: float, z: float, forward_title:bool=false) -> void:
 	for side in [-1,1]:
 		var x = side*width*.53
 		_box(Vector3(x,.56,z),Vector3(3.25,1.12,5.3),"dark",true)
@@ -1005,7 +1021,11 @@ func _gate_base(title: String, tint: String, width: float, height: float, z: flo
 		_box(Vector3(x,height*.56,z+1.04),Vector3(.48,height*.49,.16),tint)
 	_box(Vector3(0,height,z-1.3),Vector3(width+3.0,1.2,3.0),"trim")
 	_box(Vector3(0,height,z+.32),Vector3(width,0.63,.35),"dark")
-	_label(title, Vector3(0,height,z+.62),.42,"symbol")
+	if forward_title:
+		_box(Vector3(0,height+.34,z+.97),Vector3(4.6,.66,.14),"dark")
+		_label(title,Vector3(0,height+.34,z+1.07),.42,"symbol")
+	else:
+		_label(title, Vector3(0,height,z+.62),.42,"symbol")
 
 func _rust_desert() -> void:
 	for side in [-1,1]:
@@ -1100,7 +1120,10 @@ func _frost_garden() -> void:
 		var a = TAU*float(i)/8.0
 		_beam(Vector3(cos(a)*6.0,2.2,-36.3+sin(a)*6.0),Vector3(cos(a)*3.4,10.1,-36.3+sin(a)*3.4),.38,"light")
 	_include("cone",Vector3(0,13.8,-36.3),Vector3(2.15,5.5,2.15),"crystal")
-	_label("DORMANCY  / 03",Vector3(0,8.3,-30.5),.44,"symbol")
+	# The old label was behind the foreground ring, visibly clipped from the
+	# normal front view. Mount the visual plaque in front, high above travel.
+	_box(Vector3(0,8.3,-29.62),Vector3(4.2,.65,.14),"inset")
+	_label("DORMANCY  / 03",Vector3(0,8.3,-29.52),.44,"symbol")
 
 func _greenhouse(cx: float, z: float) -> void:
 	# Open rib greenhouse with opaque raised planters. No misleading glass
@@ -1489,6 +1512,7 @@ func _support(pos: Vector3, serial: int, sector: int, story_support: bool) -> vo
 	label.outline_size = 8
 	label.modulate = Color("#ffe3a2")
 	label.double_sided = false
+	WorldSigns.register(label);WorldSigns.apply(label,world_language)
 	body.add_child(label)
 	_counts["destructibles"] += 1
 	_counts["colliders"] += 1

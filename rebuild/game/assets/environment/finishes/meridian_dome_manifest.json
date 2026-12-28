@@ -1,0 +1,18 @@
+{
+  "meridian_dome_projection.png": {
+    "bytes": 44530,
+    "pixels": [
+      1024,
+      512
+    ],
+    "sha256": "b6d3f8006a0ea20e599956421e6d89f3254ee8f82fc3a9ce2da5139e395ff7f6"
+  },
+  "meridian_dome_projection_quality.png": {
+    "bytes": 68354,
+    "pixels": [
+      2048,
+      1024
+    ],
+    "sha256": "19373736ae1f17b00fcb24df2d0ed1589de59acd5ec62581ab4e15365cec5268"
+  }
+}

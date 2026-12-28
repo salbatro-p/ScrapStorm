@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 10234,
-    "sha256": "a541e4b7c01e30357e81d722577fdc0e33d5a050b89dd56cd6e924b24a263328"
+    "bytes": 10614,
+    "sha256": "4246c23250ab4b161768f04f8e39222ff7b94d480ed912cf02edd0b0e38c55e0"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -222,6 +222,14 @@
   "docs/V54-MERIDIAN-ART.md": {
     "bytes": 4197,
     "sha256": "44d96e986653f39e28832573820c568dbb5c02107ac782df48aa80fce2296522"
+  },
+  "docs/V55-EXACT-LOCAL-QA.md": {
+    "bytes": 2477,
+    "sha256": "42d80fb23be865033b2c03597995133a648c864a896f1bd793f53bb335ce8497"
+  },
+  "docs/V55-WORLD-READABILITY.md": {
+    "bytes": 5218,
+    "sha256": "b52acad648b0d9b44a48a7e94c5abae6b26856ba5eeea80d059ab65a4eaf8317"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -1951,6 +1959,14 @@
     "bytes": 20,
     "sha256": "6f34361f22a7c8d2fc2c13f13934a6182cd43183b62124d86f035914c45c7736"
   },
+  "game/assets/effects/meridian_signal_halo.gdshader": {
+    "bytes": 658,
+    "sha256": "5c46f997e1510a7aae7a1ef1ed462805d10c1d05908c312b4893fd4522c593b1"
+  },
+  "game/assets/effects/meridian_signal_halo.gdshader.uid": {
+    "bytes": 19,
+    "sha256": "32d2441dea6687c09db744adc0b6b4d81748f073b0f5a494a905203b02c3678a"
+  },
   "game/assets/effects/orison_reply_signal.gdshader": {
     "bytes": 879,
     "sha256": "e201a59300a00055f2b86f3793a028af6d33eae669b58f3af3627f66ac056b8f"
@@ -2302,6 +2318,26 @@
   "game/assets/environment/finishes/meridian_archival_rough.png.import": {
     "bytes": 1106,
     "sha256": "ae31ba90859393e985765621cd2df994e13900bc04724e147a4c0302c94c881b"
+  },
+  "game/assets/environment/finishes/meridian_dome_manifest.json": {
+    "bytes": 386,
+    "sha256": "ea50b61baef230f3b25af03729ab27fc211730f677ea1b6969d389ead37c2ded"
+  },
+  "game/assets/environment/finishes/meridian_dome_projection.png": {
+    "bytes": 44530,
+    "sha256": "b6d3f8006a0ea20e599956421e6d89f3254ee8f82fc3a9ce2da5139e395ff7f6"
+  },
+  "game/assets/environment/finishes/meridian_dome_projection.png.import": {
+    "bytes": 1109,
+    "sha256": "bc69487088cd7f0b3ea6b9a4ba401a0cfca9e477208b181b67edb54b9f9ca09f"
+  },
+  "game/assets/environment/finishes/meridian_dome_projection_quality.png": {
+    "bytes": 68354,
+    "sha256": "19373736ae1f17b00fcb24df2d0ed1589de59acd5ec62581ab4e15365cec5268"
+  },
+  "game/assets/environment/finishes/meridian_dome_projection_quality.png.import": {
+    "bytes": 1133,
+    "sha256": "6b169ccf20a227d3de405b8ff0f9e9b25c2e9fb175b449c66fc17a37629f2748"
   },
   "game/assets/environment/finishes/meridian_material_manifest.json": {
     "bytes": 553,
@@ -3128,8 +3164,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1820,
-    "sha256": "2cfa77541eafc4fe5d4231227afa216b177eaf2f784bc9ede47e60d3b7747dd9"
+    "bytes": 1817,
+    "sha256": "c422a914ddb1c0ce31312e6d110d3f338505d8f35487c20260f3f7b2b726cda3"
   },
   "game/fixtures/hud_before_dial_trial.gd": {
     "bytes": 121563,
@@ -3162,6 +3198,18 @@
   "game/fixtures/meridian_final_visual_review.tscn": {
     "bytes": 203,
     "sha256": "58a54cd6b5172e0dbf30d337b6b1ed3617abe056706369237d4397e6ddfaee32"
+  },
+  "game/fixtures/meridian_live_flow_visual.gd": {
+    "bytes": 2423,
+    "sha256": "941494217f68f9cd104851594ec8b6763fbb518bcc085c7f10ceaff8c6bea2f7"
+  },
+  "game/fixtures/meridian_live_flow_visual.gd.uid": {
+    "bytes": 20,
+    "sha256": "35a75b32901a4fbfd802421d2da083ea22907e33b166ec870c980713ed46de1a"
+  },
+  "game/fixtures/meridian_live_flow_visual.tscn": {
+    "bytes": 197,
+    "sha256": "d7d60652b87f8c2bf917c2fc3f76dccf2fe49e2d1cbd45dc3a83660bf6d14ead"
   },
   "game/fixtures/orison_reply_visual_review.gd": {
     "bytes": 2538,
@@ -3234,6 +3282,30 @@
   "game/fixtures/wave_support_visual.tscn": {
     "bytes": 184,
     "sha256": "ddd8ffd0f8d80c24087076afa947b00d4a27c8723c37f387ef49411bbb5993b8"
+  },
+  "game/fixtures/world_sign_fix_visual_review.gd": {
+    "bytes": 1926,
+    "sha256": "3d19611a5cc607e7dc134e2703238ef1284a219560c854e57df3b77f29fe8ac3"
+  },
+  "game/fixtures/world_sign_fix_visual_review.gd.uid": {
+    "bytes": 20,
+    "sha256": "3d28c9ed83231840faa46987ebe09db538029c07529a4ed38004c7369e96e9a9"
+  },
+  "game/fixtures/world_sign_fix_visual_review.tscn": {
+    "bytes": 202,
+    "sha256": "0c0b232f68ddc8d5e9b832c4605267435049459e94e7915c679cf20239d89104"
+  },
+  "game/fixtures/world_sign_visual_review.gd": {
+    "bytes": 2031,
+    "sha256": "95606bd516cd0b87e785fb9dffd63e8b2fc63cc7c8091d62fb2b0e53ef2e5cba"
+  },
+  "game/fixtures/world_sign_visual_review.gd.uid": {
+    "bytes": 20,
+    "sha256": "7c2da2d34ff0d98174841a4d00bf295a9c8dffc8462612e616818a98300141e9"
+  },
+  "game/fixtures/world_sign_visual_review.tscn": {
+    "bytes": 195,
+    "sha256": "fd762c21138a02fa42d4b04d5008e9210e57f8abc34dd46ec0b488d725ea92de"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
@@ -3428,8 +3500,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 160824,
-    "sha256": "7ce06cd336ba857c0fca606bece7b59713f3520c529d1591a898d74197111b7a"
+    "bytes": 161141,
+    "sha256": "fe3cdaf8ca3d1de3d451a7fcbd46abe72209ebb60f5c7dddac577529ba504d93"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3440,8 +3512,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1011,
-    "sha256": "62ba8fbb6e6cf82a908dc6da4f6cbfe3485f485a4a9bf90d7137a3ee2c118ac7"
+    "bytes": 1008,
+    "sha256": "18516c66a8a50d73eec2c3243b27c25d99b416674dc720690876a1ae14f5565b"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3556,8 +3628,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1271,
-    "sha256": "287cc7f2940a0af9bdf6747a078e3a8a7d1aae372392644aaef7a729c6593f47"
+    "bytes": 1268,
+    "sha256": "266f6f588cb9a7d0eb4457698cbcdc1b998e0cd04387ceef03c93a37186a1db5"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4291,6 +4363,14 @@
     "bytes": 20,
     "sha256": "c0eeed9af200717cd6fdefdd59d4b627b6154f9e40176a8ab8d1986419aab592"
   },
+  "game/tests/meridian_dome_flow_gate.gd": {
+    "bytes": 4197,
+    "sha256": "fc1533c58c816219dc7410b9ad8dd5203ec815beb12db668784e5ebaca54a73e"
+  },
+  "game/tests/meridian_dome_flow_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "1ba630d131bb2a36134529d9c5d65cd89818ed6b2c86c40e05afc8b745464621"
+  },
   "game/tests/meridian_safe_area_gate.gd": {
     "bytes": 5251,
     "sha256": "39cc53095bf6a11bc9f9d1bc7755aa49073ca72b85aeeb97ae3a7f7f0c9099f9"
@@ -4731,6 +4811,14 @@
     "bytes": 19,
     "sha256": "16268dc70b2b679afa61e9f7bb1a783ed9172e4484f9236c52c34fda617f845c"
   },
+  "game/tests/world_sign_localization_gate.gd": {
+    "bytes": 6354,
+    "sha256": "7c90eed37fd781b32ce681dcdfec4306a5fc7db032eddce192c63f8718a2a761"
+  },
+  "game/tests/world_sign_localization_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "bf8afd6d2240fe2cbbeeea8983343e1459bf592a813c75c2675a5f9612bd2a72"
+  },
   "game/ui/hud.gd": {
     "bytes": 124507,
     "sha256": "ad7d7ada1d25da9eb72d09c5db0386d3e951e0a8de724e2cb9b1100f3ee79cdf"
@@ -5000,8 +5088,8 @@
     "sha256": "547fba0cfbcf6fec37a44011f3c2e3b609af4e630e55dff181ae33cfe7d800a9"
   },
   "game/world/meridian_design.gd": {
-    "bytes": 12055,
-    "sha256": "f301bf1bc08d191d52424493fef125968647d5b0802247e080105c46d945c57f"
+    "bytes": 13145,
+    "sha256": "5b736425eabc2c4f548a4d02e31a76ab6e946842d217363beab9cf8be4f5b36a"
   },
   "game/world/meridian_design.gd.uid": {
     "bytes": 20,
@@ -5040,8 +5128,8 @@
     "sha256": "9722fbb7458329856a5f5fddaac59cb1c2b6b42ef9a70785706969399ff0bd15"
   },
   "game/world/prism_link_system.gd": {
-    "bytes": 12750,
-    "sha256": "098bd5bd9e7c323a8c49fbb60039dc582eb4c83b40cbd1742d0a797f9feb5883"
+    "bytes": 13592,
+    "sha256": "0f64381c7f725bcbb591ebd8a7265d3d78a7ee3de72225ef37d8b11ea09ccfff"
   },
   "game/world/prism_link_system.gd.uid": {
     "bytes": 19,
@@ -5056,12 +5144,20 @@
     "sha256": "d392dea3fe6f73e840dec622395c20625db6dbbab2ad8de3da400c20e3cee3df"
   },
   "game/world/world.gd": {
-    "bytes": 101606,
-    "sha256": "f5695afc41cf9ee73deb0b0462a2f238412246040a5daef389c551cae79e3ce3"
+    "bytes": 102921,
+    "sha256": "094e7791cbb8979cfffddabe915f4037566e07b2a3c9beca2ced504884864820"
   },
   "game/world/world.gd.uid": {
     "bytes": 20,
     "sha256": "354a817daf938431a1d36e3e007122e4594cca76802886d823a4edfb89f94a96"
+  },
+  "game/world/world_sign_catalog.gd": {
+    "bytes": 4731,
+    "sha256": "2fbcb965d276d3c275f88724615f161d4308777cc481fb6fc396a698d6fe4b44"
+  },
+  "game/world/world_sign_catalog.gd.uid": {
+    "bytes": 20,
+    "sha256": "35aa3ee0075cd30e9575d808fa532d6e7469e8ad380565d0eaa5c0b1bffa606f"
   },
   "tools/android_qa/AndroidManifest.xml": {
     "bytes": 659,
@@ -5346,6 +5442,10 @@
   "tools/environment/build_frost_detail.py": {
     "bytes": 1965,
     "sha256": "01602cedf34b784b8d5464206ddbc9fcb6f5f90edf32df84fb9edc3dfa0b8576"
+  },
+  "tools/environment/build_meridian_dome.py": {
+    "bytes": 3457,
+    "sha256": "50c6902f9aab9b383861b97aa4e500180c256d95d2aaf46e2026755c1849b22d"
   },
   "tools/environment/build_meridian_porcelain.py": {
     "bytes": 3461,

@@ -46,12 +46,14 @@ func run()->void:
   for lang in ["en","ar"]:
    c.language=lang;ui.set_language(lang)
    ui.show_archive(c.archive_entries(game.ECHOES))
-   for page in range(5):
-    for j in range(3):
-     var n:=page*3+j
+   var per_page:int=ui._archive_page_size()
+   var pages:=ceili(14.0/per_page)
+   for page in range(pages):
+    for j in range(per_page):
+     var n:=page*per_page+j
      if n<14:
       ui._dispatch("archive_entry",n);assert_layout(ui,str(sz)+lang+" story "+str(n))
-    if page<4:ui._dispatch("archive_next",null)
+    if page<pages-1:ui._dispatch("archive_next",null)
    for category in ["echo","relic","decision"]:
     ui._dispatch("archive_filter",category)
     assert_layout(ui,str(sz)+lang+category)

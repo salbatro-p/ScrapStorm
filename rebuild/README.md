@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.32 / code72 QA candidate
+
+Connected narrative, read-only Trace Connections and adaptive archive touch targets. [Engineering](docs/V72-RESPONSIVE-ARCHIVE.md) | [Exact local QA](docs/V72-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.31 / code71 QA candidate
 
 Trace Connections dossier links eleven earlier and later discoveries without exposing unearned records. [Engineering](docs/V71-TRACE-LEDGER.md) | [Exact local QA](docs/V71-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Known compact archive issue; successor addresses it. Original saves and main preserved.

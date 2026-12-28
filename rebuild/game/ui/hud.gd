@@ -57,6 +57,7 @@ var _expedition_unlocked:Array[int]=[]
 var _expedition_stats:Dictionary={}
 var _archive_filter:="story"
 var _archive_page:=0
+var _archive_page_size_last:=0
 var _archive_selected:=0
 var _chapter_number := 1
 var _chapter_title := ""
@@ -597,9 +598,9 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 		"archive_entry":
 			_archive_selected=int(event_value);_rebuild();return
 		"archive_next":
-			_archive_page+=1;_archive_selected=_archive_page*3;_rebuild();return
+			_archive_page+=1;_archive_selected=_archive_page*_archive_page_size();_rebuild();return
 		"archive_prev":
-			_archive_page=maxi(0,_archive_page-1);_archive_selected=_archive_page*3;_rebuild();return
+			_archive_page=maxi(0,_archive_page-1);_archive_selected=_archive_page*_archive_page_size();_rebuild();return
 		"shop_next":
 			_shop_page += 1
 			_rebuild()
@@ -886,7 +887,7 @@ func restore_settings_view(origin:String,page:String)->void:
 
 func show_archive(rows:Array)->void:
 	_archive_rows=rows.duplicate(true)
-	_archive_filter="story";_archive_page=0;_archive_selected=0
+	_archive_filter="story";_archive_page=0;_archive_selected=0;_archive_page_size_last=0
 	screen="archive";_rebuild()
 
 ## Informational counters only: the authoritative reward is the separately
@@ -1198,42 +1199,69 @@ func _build_pause() -> void:
 	else:
 		_label(_r(mid-350,_virtual.y-83,700,31),tr_ui("Progress is stored at campaign checkpoints.","يتم حفظ التقدم عند نقاط التفتيش في القصة."),18,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
 
+func _archive_touch_height()->float:
+	# Reserve actual screen pixels, not only virtual coordinates.
+	return maxf(104.0,ceilf(48.0/maxf(_scale,.1))+2.0)
+
+func _archive_page_size()->int:
+	if _scale>=.60:return 3
+	var h:=_archive_touch_height()
+	var body_top:=250.0+h+10.0
+	var body_bottom:=_virtual.y-h-22.0
+	return clampi(floori((body_bottom-body_top+6.0)/(h+6.0)),1,3)
+
 func _build_archive()->void:
 	_overlay_header(tr_ui("SIGNAL ARCHIVE","أرشيف الإشارات"),tr_ui("Your discoveries, decisions and abilities. No unrecovered records.","اكتشافاتك وقراراتك وقدراتك. لا سجلات غير مستعادة."),"LOG")
 	var width:=_virtual.x-116.0
+	var compact:=_scale<.60
+	var touch_h:=_archive_touch_height() if compact else 80.0
+	var filter_y:=250.0 if compact else 263.0
+	var body_top:=filter_y+touch_h+10.0 if compact else 349.0
+	var footer_y:=_virtual.y-touch_h-12.0 if compact else _virtual.y-102.0
+	var body_h:=footer_y-10.0-body_top if compact else 261.0
+	var row_h:=touch_h if compact else 82.0
+	var row_gap:=6.0 if compact else 5.0
 	var tabs:=[["story",tr_ui("STORY","القصة")],["echo",tr_ui("ECHOES","الأصداء")],["relic",tr_ui("RELICS","الآثار")],["decision",tr_ui("CHOICES","القرارات")]]
 	var tab_width:=(width-36)/4.0
 	for i in range(tabs.size()):
 		var row:Array=tabs[i]
-		_button(_r(58+i*(tab_width+12),263,tab_width,80),row[1],"archive_filter",row[0],"",AMBER if _archive_filter==row[0] else TEAL,_archive_filter==row[0],true,true,21)
+		_button(_r(58+i*(tab_width+12),filter_y,tab_width,touch_h),row[1],"archive_filter",row[0],"",AMBER if _archive_filter==row[0] else TEAL,_archive_filter==row[0],true,true,21)
 	var filtered:Array=[]
 	for row:Dictionary in _archive_rows:
 		if row.get("category")==_archive_filter:filtered.append(row)
-	var last_page:=maxi(0,ceili(filtered.size()/3.0)-1)
-	_archive_page=clampi(_archive_page,0,last_page)
+	var per_page:=_archive_page_size()
 	_archive_selected=clampi(_archive_selected,0,maxi(0,filtered.size()-1))
-	var left:=width*.43
+	# Preserve the selected discovery when the safe viewport changes.
+	if _archive_page_size_last!=0 and _archive_page_size_last!=per_page:
+		_archive_page=floori(float(_archive_selected)/per_page)
+	_archive_page_size_last=per_page
+	var last_page:=maxi(0,ceili(float(filtered.size())/per_page)-1)
+	_archive_page=clampi(_archive_page,0,last_page)
+	var left:=width*(.36 if compact else .43)
 	var right_x:=58+left+18
 	var right_w:=width-left-18
 	if filtered.is_empty():
-		_panel(_r(58,349,width,244),Color(.04,.09,.11,.95),EDGE)
-		_label(_r(81,384,width-46,148),tr_ui("No discoveries in this collection yet.","لا توجد اكتشافات في هذه المجموعة بعد."),28,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+		_panel(_r(58,body_top,width,body_h),Color(.04,.09,.11,.95),EDGE)
+		_label(_r(81,body_top+35,width-46,minf(148,body_h-45)),tr_ui("No discoveries in this collection yet.","لا توجد اكتشافات في هذه المجموعة بعد."),28,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
 	else:
-		for i in range(_archive_page*3,mini(_archive_page*3+3,filtered.size())):
+		for i in range(_archive_page*per_page,mini(_archive_page*per_page+per_page,filtered.size())):
 			var row:Dictionary=filtered[i]
-			var y:=354.0+float(i-_archive_page*3)*87.0
-			_button(_r(58,y,left,82),str(row.title),"archive_entry",i,"",AMBER if _archive_selected==i else TEAL,_archive_selected==i,true,false,20)
+			var y:=body_top+(0.0 if compact else 5.0)+float(i-_archive_page*per_page)*(row_h+row_gap)
+			_button(_r(58,y,left,row_h),str(row.title),"archive_entry",i,"",AMBER if _archive_selected==i else TEAL,_archive_selected==i,true,false,20)
 		var current:Dictionary=filtered[_archive_selected]
-		_panel(_r(right_x,349,right_w,261),Color(.04,.09,.11,.94),EDGE)
-		_label(_r(right_x+21,361,right_w-42,32),str(current.subtitle),17,TEAL,true)
-		_label(_r(right_x+21,399,right_w-42,47),str(current.title),28,BRIGHT,true)
-		_color_rect(_r(right_x+21,453,right_w-42,1),EDGE)
-		_hud["archive_body"]=_label(_r(right_x+21,462,right_w-42,135),str(current.body),22,MUTED,false,-1,null,true)
-	if filtered.size()>3:
-		_button(_r(58,_virtual.y-102,132,86),tr_ui("PREV","السابق"),"archive_prev",null,"",EDGE,false,_archive_page>0,true,18)
-		_label(_r(196,_virtual.y-96,100,70),"%d / %d"%[_archive_page+1,last_page+1],19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
-		_button(_r(302,_virtual.y-102,132,86),tr_ui("NEXT","التالي"),"archive_next",null,"",EDGE,false,_archive_page<last_page,true,18)
-	_button(_r(_virtual.x-268,_virtual.y-102,210,86),tr_ui("RETURN","رجوع"),"archive_back",null,"back",AMBER,false,true,true,22)
+		_panel(_r(right_x,body_top,right_w,body_h),Color(.04,.09,.11,.94),EDGE)
+		_label(_r(right_x+21,body_top+12,right_w-42,32),str(current.subtitle),17,TEAL,true)
+		_label(_r(right_x+21,body_top+(43 if compact else 50),right_w-42,42 if compact else 47),str(current.title),28,BRIGHT,true)
+		_color_rect(_r(right_x+21,body_top+(88 if compact else 104),right_w-42,1),EDGE)
+		var body_offset:=96.0 if compact else 113.0
+		_hud["archive_body"]=_label(_r(right_x+21,body_top+body_offset,right_w-42,body_h-body_offset-13.0),str(current.body),22,MUTED,false,-1,null,true)
+	var footer_h:=touch_h if compact else 86.0
+	var nav_w:=maxf(132.0,footer_h)
+	if filtered.size()>per_page:
+		_button(_r(58,footer_y,nav_w,footer_h),tr_ui("PREV","السابق"),"archive_prev",null,"",EDGE,false,_archive_page>0,true,18)
+		_label(_r(64+nav_w,footer_y+6,100,footer_h-16),"%d / %d"%[_archive_page+1,last_page+1],19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
+		_button(_r(170+nav_w,footer_y,nav_w,footer_h),tr_ui("NEXT","التالي"),"archive_next",null,"",EDGE,false,_archive_page<last_page,true,18)
+	_button(_r(_virtual.x-268,footer_y,210,footer_h),tr_ui("RETURN","رجوع"),"archive_back",null,"back",AMBER,false,true,true,22)
 
 func _build_challenge() -> void:
 	_overlay_header(tr_ui("BEYOND THE CAMPAIGN", "خارج القصة"), tr_ui("Choose a standalone run. Your story checkpoints remain intact.", "اختر تجربة مستقلة. تبقى نقاط حفظ قصتك كما هي."), "MODES")

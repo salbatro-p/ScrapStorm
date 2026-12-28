@@ -86,6 +86,8 @@ var _sweep_core:MeshInstance3D
 var _sweep_core_mat:StandardMaterial3D
 var _sweep_voice:AudioStreamPlayer3D
 var _sweep_voice_rate:=1.0
+const PALIMPSEST_WARN_AUDIO="res://assets/audio/palimpsest_warn.wav"
+const PALIMPSEST_SWEEP_AUDIO="res://assets/audio/palimpsest_sweep.wav"
 const TIDE_CHARGE_AUDIO="res://assets/audio/tide_charge.wav"
 const TIDE_SWEEP_AUDIO="res://assets/audio/tide_sweep.wav"
 const MERIDIAN_WARNING_AUDIO="res://assets/audio/meridian_warning.wav"
@@ -105,6 +107,9 @@ var _ringwave_radius:=0.0
 var _ringwave_player_distance:=0.0
 var prism_exposed:=false
 var inertia_exposed:=false
+var palimpsest_exposed:=false
+var _palimpsest_lateral_bias:=0.0
+var _palimpsest_pattern_time:=0.0
 var _cone: MeshInstance3D
 var _lane: MeshInstance3D
 var _area_mat: StandardMaterial3D
@@ -468,7 +473,7 @@ func _make_telegraphs() -> void:
 	_lane = null
 	for attack: Dictionary in _profile["attacks"]:
 		if attack["style"] in ["melee","sweep"] and not is_instance_valid(_cone):
-			if kind=="tidewarden":
+			if kind in ["tidewarden","palimpsest"]:
 				if not is_instance_valid(_shared_sweep_cone_mesh):
 					_shared_sweep_cone_mesh = _sweep_cone_mesh()
 				_cone = _make_marker("IncomingCone",_shared_sweep_cone_mesh,_area_mat)
@@ -480,12 +485,13 @@ func _make_telegraphs() -> void:
 			if not is_instance_valid(_shared_lane_mesh):
 				_shared_lane_mesh = _lane_mesh()
 			_lane = _make_marker("ChargeLane",_shared_lane_mesh,_area_mat)
-	if kind=="tidewarden":
+	if kind in ["tidewarden","palimpsest"]:
 		_sweep_core_mat=_material(Color("#e1fff5"),true)
 		_sweep_core=_make_marker("TideSweepCore",_shared_guide_mesh,_sweep_core_mat)
-	if kind in ["tidewarden","cartographer","gyrekeeper"]:
+	if kind in ["tidewarden","cartographer","gyrekeeper","palimpsest"]:
 		# One cancellable spatial voice follows attack state, not generic effects.
 		_sweep_voice=AudioStreamPlayer3D.new()
+		_sweep_voice.bus=&"Cues"
 		_sweep_voice.name="TideSignatureVoice" if kind=="tidewarden" else ("GyreSignatureVoice" if kind=="gyrekeeper" else "MeridianSignatureVoice")
 		_sweep_voice.unit_size=7.0
 		_sweep_voice.max_distance=26.0
@@ -598,14 +604,14 @@ func _lane_mesh() -> ArrayMesh:
 	return _ground_mesh(vertices,colors)
 
 func _make_guard() -> void:
-	if kind not in ["silence","rust","zero","witness","cartographer","gyrekeeper"]:
+	if kind not in ["silence","rust","zero","witness","cartographer","gyrekeeper","palimpsest"]:
 		return
 	_guard_shell = Node3D.new()
-	_guard_shell.name = "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else ("MeridianWard" if kind=="cartographer" else ("InertiaWard" if kind=="gyrekeeper" else "CounterGuard")))
+	_guard_shell.name = "TemplateWard" if kind=="palimpsest" else "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else ("MeridianWard" if kind=="cartographer" else ("InertiaWard" if kind=="gyrekeeper" else "CounterGuard")))
 	add_child(_guard_shell)
 	var radius := float(_profile["radius"])
 	var height := float(_profile["height"])
-	_guard_tone = Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind in ["rust","gyrekeeper"] else Color("#d5b4ff"))
+	_guard_tone = Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind in ["rust","gyrekeeper"] else (Color("#a2ebda") if kind=="palimpsest" else Color("#d5b4ff")))
 	_guard_fill = _material(_guard_tone,true)
 	_guard_fill.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,0.09)
 	_guard_fill.emission_energy_multiplier = 0.15
@@ -644,6 +650,10 @@ func _make_guard() -> void:
 		# spherical shield or the Cartographer's optical triangles.
 		for level in [.28,.53,.78]:
 			_guard_band(hoop,Vector3(0,height*level,0),Vector3(radius*1.40,.24,radius*1.40),Vector3(0,PI*.25,0))
+	elif kind=="palimpsest":
+		# Offset indexing rails distinguish the template ward from prior bosses.
+		for level in [.27,.58,.80]:
+			_guard_band(hoop,Vector3(0,height*level,0),Vector3(radius*1.37,.20,radius*1.25),Vector3(.18,PI*.25,0))
 	elif kind=="rust":
 		# The planar copper hex is visibly frontal; no deceptive full-body shield.
 		var shield := MeshInstance3D.new()
@@ -698,6 +708,9 @@ func _update_guard(delta: float) -> void:
 	elif kind=="gyrekeeper":
 		guarded = state!=State.DEAD and not inertia_exposed
 		guard_status = "inertia_ward" if guarded else "exposed"
+	elif kind=="palimpsest":
+		guarded=state!=State.DEAD and not palimpsest_exposed
+		guard_status="template_ward" if guarded else "exposed"
 	elif kind=="rust":
 		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP]
 		guard_status = "frontal_bulwark" if guarded else "exposed"
@@ -726,6 +739,7 @@ func _guard_scale(impulse: Vector3) -> float:
 	if kind=="witness":return 0.30
 	if kind=="cartographer":return 0.16
 	if kind=="gyrekeeper":return 0.18
+	if kind=="palimpsest":return 0.0
 	if kind=="silence":
 		return 0.40
 	# Rust and Zero use directional guard. The existing take_damage impulse
@@ -751,6 +765,24 @@ func set_inertia_exposed(exposed:bool)->void:
 	if kind!="gyrekeeper" or state==State.DEAD:return
 	inertia_exposed=exposed
 	_update_guard(0.0)
+
+func set_palimpsest_exposed(exposed:bool)->void:
+	if kind!="palimpsest" or state==State.DEAD:return
+	palimpsest_exposed=exposed;_update_guard(0.0)
+
+func _observe_palimpsest_pattern(direction:Vector3,distance:float,dt:float)->void:
+	if kind!="palimpsest" or state!=State.SEEK:return
+	if distance>18.0 or not _line_of_sight(player.global_position):
+		_palimpsest_pattern_time=0.0;_palimpsest_lateral_bias=move_toward(_palimpsest_lateral_bias,0.0,dt);return
+	var speed:Variant=player.get("velocity")
+	if not speed is Vector3:return
+	var lateral:float=speed.dot(direction.cross(Vector3.UP))
+	if absf(lateral)>.8:
+		_palimpsest_pattern_time=minf(2.0,_palimpsest_pattern_time+dt)
+		_palimpsest_lateral_bias=lerpf(_palimpsest_lateral_bias,signf(lateral),clampf(dt*2.2,0.0,1.0))
+	else:
+		_palimpsest_pattern_time=maxf(0.0,_palimpsest_pattern_time-dt)
+		_palimpsest_lateral_bias=move_toward(_palimpsest_lateral_bias,0.0,dt*.65)
 
 func _observe_zero_hit(impulse: Vector3) -> void:
 	# Three repeated frontal hits in phase two/three teach Zero a prediction.
@@ -846,6 +878,7 @@ func _physics_process(delta: float) -> void:
 		_update_guard(delta)
 		return
 	var direction := toward.normalized() if distance > 0.001 else -global_transform.basis.z
+	_observe_palimpsest_pattern(direction,distance,local_delta)
 	var next_phase := 3 if health <= max_health*0.23 else (2 if health <= max_health*0.56 else 1)
 	if is_boss and next_phase > phase and state != State.SPAWNING:
 		phase = next_phase
@@ -936,9 +969,9 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 		intended = direction
 		if kind == "erased" and distance > 3.1:
 			intended = (direction + side*(0.2 + 0.14*sin(_elapsed*3.4))).normalized()
-	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness","tidewarden","cartographer","gyrekeeper"]:
+	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness","tidewarden","cartographer","gyrekeeper","palimpsest"]:
 		intended = (-direction + side*0.45).normalized()
-	elif kind in ["patrol","silence","captain","zero","witness","tidewarden","cartographer","gyrekeeper"] or not candidate.is_empty():
+	elif kind in ["patrol","silence","captain","zero","witness","tidewarden","cartographer","gyrekeeper","palimpsest"] or not candidate.is_empty():
 		intended = (side + direction*0.12).normalized() * 0.55
 	elif distance > preferred+0.05:
 		intended = direction*0.65
@@ -994,9 +1027,9 @@ func _select_attack(distance: float) -> Dictionary:
 		for offset in available.size():
 			order.append((index+offset)%available.size())
 	else:
-		order = [0,1] if kind in ["tidewarden","cartographer","gyrekeeper"] else [0]
+		order = [0,1] if kind in ["tidewarden","cartographer","gyrekeeper","palimpsest"] else [0]
 	if kind=="tidewarden" and phase>=2 and distance<3.8:order=[2,0,1,3]
-	elif kind in ["cartographer","gyrekeeper"] and phase>=2 and distance<3.8:order=[2,0,1]
+	elif kind in ["cartographer","gyrekeeper","palimpsest"] and phase>=2 and distance<3.8:order=[2,0,1]
 	elif phase >= 2 and kind in ["silence","captain","witness","tidewarden"] and distance < 3.8:
 		order = [1,0,2] if kind in ["captain","witness","tidewarden"] else [1,0]
 	# Bosses in phase one deliberately keep their signature move.
@@ -1021,13 +1054,17 @@ func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
 	_attack_number += 1
 	if attack_style=="sweep":
 		_sweep_sign=1.0 if _attack_number%2==1 else -1.0
+		# Learn only an established lateral trend before commitment; the
+		# telegraph and entire sweep retain that one selected direction.
+		if kind=="palimpsest" and _palimpsest_pattern_time>.65 and absf(_palimpsest_lateral_bias)>.55:
+			_sweep_sign=signf(_palimpsest_lateral_bias)
 		_sweep_prev_angle=-SWEEP_HALF*_sweep_sign
 	_remaining = float(_attack["windup"]) * (0.96 if phase == 3 else 1.0)
 	state = State.WINDUP
 	_set_attack_pose(0.0)
 	_face(_attack_direction,1.0)
 	_update_telegraph()
-	if attack_style=="sweep":_play_tide_voice(TIDE_CHARGE_AUDIO,_remaining)
+	if attack_style=="sweep":_play_tide_voice(PALIMPSEST_WARN_AUDIO if kind=="palimpsest" else TIDE_CHARGE_AUDIO,_remaining)
 	if attack_style=="ringwave":_play_tide_voice(MERIDIAN_WARNING_AUDIO,_remaining)
 	if attack_style=="piston":_play_tide_voice(GYRE_WARNING_AUDIO,_remaining)
 
@@ -1067,7 +1104,7 @@ func _commit_attack() -> void:
 	_set_attack_pose(0.5)
 	if attack_style=="piston":_commit_piston();return
 	if attack_style=="sweep":
-		state=State.ACTIVE;_remaining=float(_attack.get("active",1.05));_play_tide_voice(TIDE_SWEEP_AUDIO,_remaining);_update_sweep();return
+		state=State.ACTIVE;_remaining=float(_attack.get("active",1.05));_play_tide_voice(PALIMPSEST_SWEEP_AUDIO if kind=="palimpsest" else TIDE_SWEEP_AUDIO,_remaining);_update_sweep();return
 	if attack_style=="ringwave":
 		state=State.ACTIVE;_remaining=float(_attack.get("active",1.75))
 		_play_tide_voice(MERIDIAN_RING_AUDIO,_remaining)

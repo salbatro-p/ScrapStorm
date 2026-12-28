@@ -117,6 +117,17 @@ const ACTORS: Dictionary = {
 			{"style":"charge","reach":10.5,"radius":1.92,"windup":1.40,"recover":1.78,"damage":25.0,"speed":8.6,"active":.69},
 			{"style":"shock","reach":4.8,"radius":4.1,"windup":1.42,"recover":1.70,"damage":23.0,"speed":0.0}
 		]
+	},
+	"palimpsest":{
+		"name":"The Palimpsest","health":740.0,"scrap":185,"speed":2.65,
+		"radius":1.20,"height":3.48,"range":42.0,"preferred":8.8,
+		"turn":4.8,"cooldown":1.85,"boss":true,
+		"tone":Color("#95cdbb"),"telegraph":Color("#e4b979"),
+		"attacks":[
+			{"style":"sweep","reach":16.0,"radius":.60,"windup":1.62,"recover":1.82,"damage":23.0,"speed":0.0,"active":1.25},
+			{"style":"pulse","reach":17.5,"radius":1.42,"windup":1.45,"recover":1.75,"damage":22.0,"speed":0.0},
+			{"style":"shock","reach":4.9,"radius":4.2,"windup":1.46,"recover":1.82,"damage":24.0,"speed":0.0}
+		]
 	}
 }
 

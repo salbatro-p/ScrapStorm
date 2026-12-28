@@ -80,3 +80,7 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## 22.1 Expedition journal and Deep art QA candidate
 [Journal](docs/EXPEDITION-JOURNAL-V41.md) · [Deep visual and measured iterations](docs/DEEP-ART-DIRECTION-V40.md). Story-safe recovery counters, new Deep architecture, exact sampled bounds retained; original failed optimization preserved in evidence. Native phone acceptance remains independent.
+
+
+## v22.7 — Arc VI QA candidate
+20 story chapters / 10 sectors, new original Iteration Foundry, Foldframe and Palimpsest, EN/AR, FPP default and smooth TPP. See `docs/ARC-VI-FOUNDRY-IMPLEMENTATION.md`. Prior v22.6 sources and saves remain intact. Physical phone acceptance remains pending.

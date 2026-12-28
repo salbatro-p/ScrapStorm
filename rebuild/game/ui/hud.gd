@@ -91,7 +91,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K","foldframe":"K"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -665,7 +665,7 @@ func _input(event: InputEvent) -> void:
 		if event.pressed and not event.canceled:
 			var hit := _button_at(event.position)
 			if is_instance_valid(hit):
-				var holding_attack := screen == "game" and str(hit.get_meta("action_name")) == "attack"
+				var holding_attack := screen == "game" and str(hit.get_meta("action_name")) == "attack" and not bool(_data.get("foldframe_compact",false))
 				_touches[event.index] = {"button": hit, "dispatched": screen == "game", "attack_hold": holding_attack}
 				_suppressed[hit.get_instance_id()] = Time.get_ticks_msec()
 				get_viewport().set_input_as_handled()
@@ -781,6 +781,10 @@ func _rebuild() -> void:
 			_build_cinder_choice()
 		"cinder_review":
 			_build_cinder_review()
+		"foundry_choice":
+			_build_foundry_choice()
+		"foundry_review":
+			_build_foundry_review()
 		"challenge":
 			_build_challenge()
 		"expeditions":
@@ -902,6 +906,11 @@ func show_cinder_choice(body:String)->void:
 func show_cinder_review(body:String)->void:
 	_ending_body=body;screen="cinder_review";_rebuild()
 
+func show_foundry_choice(body:String)->void:
+	_ending_body=body;screen="foundry_choice";_rebuild()
+func show_foundry_review(body:String)->void:
+	_ending_body=body;screen="foundry_review";_rebuild()
+
 func show_archive_choice(body:String) -> void:
 	_ending_body=body
 	screen="archive_choice"
@@ -998,6 +1007,8 @@ func set_camera(value: String) -> void:
 		_refresh_hud()
 
 func update_hud(data: Dictionary) -> void:
+	# A held finger must not resume attacking after a compact stance ends.
+	if bool(data.get("foldframe_compact",false)):_cancel_attack_holds()
 	# Merge so callers can update the status or one value without resetting everything else.
 	_data.merge(data, true)
 	var unlocks: Dictionary = _data.get("unlocks", {}) if _data.get("unlocks", {}) is Dictionary else {}
@@ -1173,8 +1184,8 @@ func _build_challenge() -> void:
 
 func _build_expeditions()->void:
 	_overlay_header(tr_ui("RETURN TO THE WORLDS","العودة إلى العوالم"),tr_ui("Recover missed records. Story checkpoints and choices stay intact.","استعد السجلات الفائتة. تبقى نقاط الحفظ والقرارات سليمة."),"EXPEDITION")
-	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6","e2b276"]
-	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism","inertia"]
+	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6","e2b276","7fd8b5"]
+	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism","inertia","foldframe"]
 	var width:=_virtual.x-116.0
 	var cols:=5 if CampaignCatalog.SECTORS.size()>8 else 4
 	var each:=(width-14.0*(cols-1))/cols
@@ -1562,10 +1573,33 @@ func _build_cinder_review()->void:
 	var width:=_virtual.x-116.0
 	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var each:=(width-28)/3.0
+	_button(_r(58,_virtual.y-168,each,94),tr_ui("NEXT · FOUNDRY","التالي · المسبك"),"foundry_begin",null,"foldframe",AMBER,true,true,true,21)
+	_button(_r(58+each+14,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",TEAL,false,true,true,21)
+	_button(_r(58+2*(each+14),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,21)
+
+
+func _build_foundry_choice()->void:
+	_overlay_header(tr_ui("A FORM OF YOUR OWN","شكل من اختيارك"),tr_ui("The template is not your identity.","القالب ليس هويتك."),"20")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,171),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,135),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*.5
+	for i in range(2):
+		var x:=58.0+i*(half+30.0);var tone:=AMBER if i==0 else TEAL
+		_panel(_r(x,444,half,230),Color(.07,.13,.16,.94),tone)
+		_label(_r(x+20,452,half-40,62),tr_ui("SHARE FORMS","شارك الأشكال") if i==0 else tr_ui("KEEP TEMPLATES","احفظ القوالب"),27,tone,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(x+20,520,half-40,44),tr_ui("Share repairs · +35 salvage.","شارك الإصلاحات · +٣٥ خردة.") if i==0 else tr_ui("Fold costs 2 fewer charge.","تكلفة الطي أقل بشحنتين."),19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+		_button(_r(x+24,576,half-48,86),tr_ui("CHOOSE","اختر"),"foundry_decision","share_forms" if i==0 else "keep_templates","choice",tone,i==0,true,true,24)
+
+func _build_foundry_review()->void:
+	_overlay_header(tr_ui("ITERATION FOUNDRY · COMPLETE","مسبك التكرار · مكتمل"),tr_ui("Keep the forms people choose.","احفظ الأشكال التي يختارها الناس."),"20")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
 	var each:=(width-18)/2.0
 	_button(_r(58,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,23)
 	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,23)
-
 
 func _build_archive_choice() -> void:
 	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")
@@ -1685,7 +1719,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor", "thread", "forge", "prism","inertia"]:
+	if name in ["slow", "meteor", "thread", "forge", "prism","inertia","foldframe"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -1814,6 +1848,9 @@ func _build_game() -> void:
 		elif _is_unlocked("inertia"):
 			uy-=120.0
 			_ability(_r(215,uy,110,110),"inertia",tr_ui("ANCHOR","مرساة"),"inertia",Color("#f2b966"),false,true)
+		elif _is_unlocked("foldframe"):
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"foldframe",tr_ui("FOLD","اطوِ"),"foldframe",Color("#7fd8b5"),false,true)
 		_ability(_r(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
 		_ability(_r(w-262,h-134,110,110),"magnet",tr_ui("MAGNET","مغناطيس"),"magnet",TEAL)
 		_ability(_r(w-135,h-274,110,110),"pulse",tr_ui("PULSE","نبضة"),"pulse",TEAL)
@@ -1839,6 +1876,8 @@ func _build_game() -> void:
 			desktop_names.append("prism")
 		if _is_unlocked("inertia"):
 			desktop_names.append("inertia")
+		if _is_unlocked("foldframe"):
+			desktop_names.append("foldframe")
 		var start_x := w - 24.0 - desktop_names.size() * 84.0
 		for i: int in range(desktop_names.size()):
 			var id: String = desktop_names[i]
@@ -1850,6 +1889,7 @@ func _ability_name(id: String) -> String:
 		"forge": return tr_ui("FORGE","نسج")
 		"prism": return tr_ui("PRISM","منشور")
 		"inertia": return tr_ui("ANCHOR","مرساة")
+		"foldframe":return tr_ui("FOLD","اطوِ")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
 		"magnet": return tr_ui("MAGNET", "مغناطيس")
@@ -1978,6 +2018,8 @@ func _refresh_hud() -> void:
 					maximum = remaining
 					detail["previous_max"] = maximum
 		var allowed := _is_unlocked(id)
+		var compact:bool=bool(_data.get("foldframe_compact",false))
+		if compact and id in ["attack","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","sprint"]:allowed=false
 		var button: Button = detail["button"]
 		var disabled := not allowed or remaining > 0.04
 		if button.disabled != disabled:
@@ -1997,6 +2039,10 @@ func _refresh_hud() -> void:
 				button.tooltip_text = desired
 				button.accessibility_name = desired
 				icon.texture = _icon("throw" if holding else "attack")
+		if id=="foldframe":
+			var text_:=tr_ui("STAND","قف") if compact else tr_ui("FOLD","اطوِ")
+			if ability_caption.text!=text_:
+				_fit_label(ability_caption,text_);button.accessibility_name=text_;button.tooltip_text=text_
 		if id == "lamp" and not bool(_data.get("lamp_on", false)):
 			accent = MUTED
 		var on_solid := primary and not button.disabled
@@ -2022,6 +2068,8 @@ func _refresh_hud() -> void:
 			caption_state=tr_ui("CANCEL","إلغاء")
 		elif not allowed:
 			caption_state = tr_ui("LOCKED", "مغلق")
+		elif id=="foldframe" and compact:
+			caption_state=tr_ui("COMPACT","مطوي")
 		elif id == "shield" and bool(_data.get("shield", false)):
 			caption_state = tr_ui("ACTIVE", "نشط")
 		elif remaining > 0.04:

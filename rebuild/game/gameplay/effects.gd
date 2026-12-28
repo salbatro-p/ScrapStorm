@@ -177,7 +177,7 @@ func sound(key:String,at:Vector3)->bool:
  selected.family=family;selected.priority=priority;selected.sequence=audio_sequence
  p.stream=source
  # A reused pooled voice must be routed on every play, not just allocation.
- p.bus=&"Cues" if family in ["warning","radio","relay","collect"] else &"Effects"
+ p.bus=&"Cues" if family in ["warning","radio","relay","collect","foldframe_lock"] else &"Effects"
  p.global_position=at
  p.max_distance=14.0 if family=="step" else 42.0
  p.volume_db=-12.0 if family=="step" else float(AUDIO_GAIN.get(family,-9.0))

@@ -1,8 +1,8 @@
 extends RefCounted
 ## Data-driven progression. Old Java saves are never read or overwritten.
 const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
-const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor","Meridian Vault","Cinder Gyre"]
-const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي","خزانة الزوال","دوامة الجمر"]
+const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor","Meridian Vault","Cinder Gyre","Iteration Foundry"]
+const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي","خزانة الزوال","دوامة الجمر","مسبك التكرار"]
 const BASE_LAST_CHAPTER := 9
 const AFTERLIGHT_FIRST := 10
 const AFTERLIGHT_LAST := 11
@@ -12,6 +12,8 @@ const MERIDIAN_FIRST:=14
 const MERIDIAN_LAST:=15
 const CINDER_FIRST:=16
 const CINDER_LAST:=17
+const FOUNDRY_FIRST:=18
+const FOUNDRY_LAST:=19
 const CHAPTERS := [
  {"title":"Signal 12","ar":"الإشارة ١٢","sector":0,"task":"demolish","goal":3,"body":"You awaken alone in Asterion's salvage district. Your serial number reads 12; the previous eleven records have been erased. An unauthorized signal points to three roof-lock pylons. Break the seal and discover what the dome hides.","body_ar":"تستيقظ وحيداً في حي الخردة بأستيريون. رقمك التسلسلي ١٢، والسجلات الإحدى عشرة السابقة ممسوحة. تقودك إشارة مجهولة إلى ثلاث دعامات لقفل السقف. اكسر الختم واكتشف ما تخفيه القبة.","objective":"Break the three marked roof locks","objective_ar":"حطّم أقفال السقف الثلاثة المحددة"},
  {"title":"Unscheduled Dawn","ar":"فجر خارج الجدول","sector":0,"task":"relay","relay_mode":"sequence","goal":3,"body":"The roof opens onto a manufactured sky. The custodians activate an emergency reset. Restore the three sky relays before they erase the evidence.","body_ar":"ينفتح السقف على سماء مصطنعة. يفعّل الحراس إعادة ضبط طارئة. أعد تشغيل مرحلات السماء الثلاثة قبل محو الأدلة.","objective":"Restore the sky relays in order","objective_ar":"أعد تشغيل مرحلات السماء بالترتيب"},
@@ -30,7 +32,9 @@ const CHAPTERS := [
  {"title":"The Unanswered Meridian","ar":"خط الزوال بلا جواب","sector":7,"task":"prism","goal":1,"body":"The harbor ledger contains a map drawn before its own evacuation was proposed. Its archive misread a possible future as an order. Use your new Prism Link to turn three optical junctions, follow the continuous signal and reach the receiver.","body_ar":"يحوي سجل المرفأ خريطة رُسمت قبل اقتراح الإجلاء. قرأ الأرشيف مستقبلاً محتملاً كأنه أمر. استعمل قدرتك الجديدة رابط المنشور لتدوير ثلاث وصلات ضوئية، واتبع الإشارة المتصلة حتى المستقبل.","objective":"Complete the signal route and verify receiver","objective_ar":"أكمل مسار الإشارة وتحقق من المستقبل"},
  {"title":"The Last Reply","ar":"الرد الأخير","sector":7,"task":"boss","goal":1,"boss":"cartographer","body":"The Cartographer maintained one authorised future by deleting alternatives. Its ward can be redirected temporarily with Prism Link. Survive the moving ringwaves, recover the draft maps and decide whether the next generation should see every route or keep one corridor beyond the archive.","body_ar":"حافظ رسام الخرائط على مستقبل مصرح به عبر حذف البدائل. يمكن إعادة توجيه حاجزه مؤقتاً برابط المنشور. تفادَ الحلقات المتحركة، واستعد خرائط المسودات، ثم قرر هل يرى الجيل التالي كل الطرق أم يبقى ممر خارج سلطة الأرشيف.","objective":"Defeat the Cartographer, then decide","objective_ar":"اهزم رسام الخرائط ثم اتخذ القرار"},
  {"title":"The Burden of Motion","ar":"عبء الحركة","sector":8,"task":"anchor","goal":2,"body":"The published or sheltered maps lead to Asterion’s hidden energy foundry. Its quotas keep the machinery moving even when the crossings are unsafe. Use a new Inertia Anchor at each marked station when the deck aligns. Traverse both physical trenches and reach the engine.","body_ar":"تقود خرائط الزوال إلى مسبك الطاقة المخفي في أستيريون. تجبر الحصص الآلات على الحركة حتى حين يصبح العبور خطراً. استخدم مرساة القصور عند كل محطة حين يتحاذى السطح المتحرك. اعبر الخندقين الحقيقيين وبلغ المحرك.","objective":"Anchor both moving decks and cross","objective_ar":"ثبّت السطحين المتحركين واعبر"},
- {"title":"A Share of the Fire","ar":"نصيب من النار","sector":8,"task":"boss","goal":1,"boss":"gyrekeeper","body":"The Gyre Keeper enforced a schedule which excluded every unregistered shift. Its shield actuator is a moving load, not a command. Hold it at alignment, survive the alternating strikes and recover the engine allocation records.","body_ar":"فرض حارس الدوامة جدولاً يستبعد كل وردية غير مسجلة. مشغّل درعه حمولة متحركة لا أمر. ثبّته عند المحاذاة وتفادَ الضربات المتبادلة واستعد سجلات توزيع طاقة المحرك.","objective":"Defeat the Gyre Keeper","objective_ar":"اهزم حارس الدوامة"}
+ {"title":"A Share of the Fire","ar":"نصيب من النار","sector":8,"task":"boss","goal":1,"boss":"gyrekeeper","body":"The Gyre Keeper enforced a schedule which excluded every unregistered shift. Its shield actuator is a moving load, not a command. Hold it at alignment, survive the alternating strikes and recover the engine allocation records.","body_ar":"فرض حارس الدوامة جدولاً يستبعد كل وردية غير مسجلة. مشغّل درعه حمولة متحركة لا أمر. ثبّته عند المحاذاة وتفادَ الضربات المتبادلة واستعد سجلات توزيع طاقة المحرك.", "objective":"Defeat the Gyre Keeper","objective_ar":"اهزم حارس الدوامة"},
+ {"title":"The Eighteenth Chassis","ar":"الهيكل الثامن عشر","sector":9,"task":"foldframe","goal":3,"body":"Asterion’s isolated repair foundry treats every deviation from its template as damage. A discarded service frame still remembers a different shape. Activate Foldframe to lower your chassis, traverse the three real maintenance ducts and reach the template archive. Stand only where there is clearance.","body_ar":"يعدّ مسبك الإصلاح المعزول في أستيريون كل اختلاف عن قالبه ضرراً. لا يزال هيكل خدمة مهمل يتذكر شكلاً آخر. فعّل الهيكل المطوي لخفض قامتك، واعبر قنوات الخدمة الثلاث الحقيقية حتى أرشيف القوالب. قف فقط حيث توجد مساحة كافية.","objective":"Fold and traverse all three maintenance ducts","objective_ar":"اطوِ الهيكل واعبر قنوات الصيانة الثلاث"},
+ {"title":"The Form That Refused","ar":"الشكل الذي رفض الأمر","sector":9,"task":"boss","goal":1,"boss":"palimpsest","body":"The Palimpsest was trained to treat difference as malfunction. Its maintenance memory contains eleven erased versions of Saqr and a final rejected template. Read its committed attack tells, defeat it, and decide what the foundry should preserve for those who follow.","body_ar":"دُرّب حارس الطروس على اعتبار الاختلاف خللاً. تحوي ذاكرته إحدى عشرة نسخة ممحوة من صقر وقالباً أخيراً مرفوضاً. راقب إشارات هجماته وتغلب عليه، ثم قرر ما يجب أن يحفظه المسبك للقادمين.","objective":"Defeat the Palimpsest","objective_ar":"اهزم حارس الطروس"}
 ]
 ## Short actionable field tips separate the task from the narrative.
 const FIRST_TOUCH_TIP := ["Left thumb: move · drag right: look · aim at a gold lock and hold STRIKE.","الإبهام الأيسر للحركة · اسحب يميناً للنظر · صوّب نحو قفل ذهبي واضغط مطولاً على اضرب."]
@@ -53,7 +57,9 @@ const FIELD_TIPS := [
  ["Aim at a prism and use Prism Link to turn it. Follow the lit route.","صوّب نحو المنشور واستعمل رابط المنشور لتدويره. اتبع المسار المضيء."],
  ["Redirect the ward prism. Move across the ringwave after it passes.","أعد توجيه منشور الحاجز. اعبر الحلقة بعد مرورها."],
  ["Wait until the moving deck aligns. Aim at its station and use Inertia Anchor; cross before it releases.","انتظر محاذاة السطح المتحرك. صوّب نحو محطته وثبّته بمرساة القصور ثم اعبر."],
- ["Wait for the shield actuator to align, anchor it, then strike during the opened ward.","انتظر محاذاة مشغّل الدرع وثبّته ثم اضرب حين ينفتح الحاجز."]
+ ["Wait for the shield actuator to align, anchor it, then strike during the opened ward.","انتظر محاذاة مشغّل الدرع وثبّته ثم اضرب حين ينفتح الحاجز."],
+ ["Fold to enter the low service duct. Stand only after reaching the other side.","اطوِ الهيكل لدخول قناة الخدمة المنخفضة. قف بعد الوصول إلى الجهة الأخرى."],
+ ["Read the direction of the committed sweep. Use cover and strike in recovery.","راقب اتجاه المسح المثبت. احتمِ بالغطاء واضرب خلال التعافي."]
 ]
 const UPGRADES := {
  "armor":{"title":"Titanium lattice","ar":"هيكل تيتانيوم","description":"+20 maximum integrity","desc_ar":"٢٠ نقطة إضافية للسلامة","cost":18,"limit":3},
@@ -93,6 +99,7 @@ var afterlight_decision := ""
 var harbor_decision:=""
 var meridian_decision:=""
 var cinder_decision:=""
+var foundry_decision:=""
 var has_checkpoint := false
 var mode := "story"
 var elapsed := 0.0
@@ -107,6 +114,7 @@ func restart() -> void:
  harbor_decision=""
  meridian_decision=""
  cinder_decision=""
+ foundry_decision=""
  has_checkpoint = true
  mode = "story"
  elapsed = 0
@@ -115,7 +123,7 @@ func mission() -> Dictionary:
  return CHAPTERS[clampi(chapter, 0, CHAPTERS.size()-1)]
 
 func record(event:String, amount:int=1) -> bool:
- if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or (chapter<=AFTERLIGHT_LAST and not afterlight_decision.is_empty()) or (chapter<=HARBOR_LAST and not harbor_decision.is_empty()) or (chapter<=MERIDIAN_LAST and not meridian_decision.is_empty()) or not cinder_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
+ if mode != "story" or (chapter<=BASE_LAST_CHAPTER and not ending.is_empty()) or (chapter<=AFTERLIGHT_LAST and not afterlight_decision.is_empty()) or (chapter<=HARBOR_LAST and not harbor_decision.is_empty()) or (chapter<=MERIDIAN_LAST and not meridian_decision.is_empty()) or (chapter<=CINDER_LAST and not cinder_decision.is_empty()) or not foundry_decision.is_empty() or amount <= 0 or progress >= int(mission().goal) or event != String(mission().task):
   return false
  progress = mini(int(mission().goal),progress+amount)
  return true
@@ -127,7 +135,7 @@ func ready_to_advance() -> bool:
  return progress >= int(mission().goal)
 
 func advance() -> bool:
- if mode!="story" or not ready_to_advance() or chapter in [BASE_LAST_CHAPTER,AFTERLIGHT_LAST,HARBOR_LAST,MERIDIAN_LAST] or chapter >= CHAPTERS.size()-1:
+ if mode!="story" or not ready_to_advance() or chapter in [BASE_LAST_CHAPTER,AFTERLIGHT_LAST,HARBOR_LAST,MERIDIAN_LAST,CINDER_LAST] or chapter >= CHAPTERS.size()-1:
   return false
  chapter += 1
  progress = 0
@@ -172,6 +180,17 @@ func begin_cinder()->bool:
 func choose_cinder(decision:String)->bool:
  if mode!="story" or chapter!=CINDER_LAST or not ready_to_advance() or not cinder_decision.is_empty() or decision not in ["cadence","reserve_motion"]:return false
  cinder_decision=decision
+ return true
+
+func begin_foundry()->bool:
+ if mode!="story" or chapter!=CINDER_LAST or cinder_decision not in ["cadence","reserve_motion"] or not foundry_decision.is_empty():return false
+ chapter=FOUNDRY_FIRST;progress=0;elapsed=0
+ return true
+
+func choose_foundry(decision:String)->bool:
+ if mode!="story" or chapter!=FOUNDRY_LAST or not ready_to_advance() or not foundry_decision.is_empty() or decision not in ["share_forms","keep_templates"]:return false
+ foundry_decision=decision
+ if decision=="share_forms":add_scrap(35)
  return true
 
 func shop_items() -> Array:
@@ -283,10 +302,14 @@ func archive_entries(echo_catalog:Array)->Array:
   rows.append({"category":"decision","title":"اختيار الزوال" if language=="ar" else "THE MERIDIAN DECISION","body":("عدسة الأفق: تخفيض تكلفة رابط المنشور إلى ٥." if meridian_decision=="broadcast" else "الحماية المتأخرة: تمديد حماية ما بعد الإصابة إلى ٠٫٥ ثانية.") if language=="ar" else ("Horizon Lens: Prism Link costs 5 charge." if meridian_decision=="broadcast" else "Quiet Corridor: 0.50s post-hit grace."),"subtitle":"القوس الرابع" if language=="ar" else "ARC IV"})
  if not cinder_decision.is_empty():
   rows.append({"category":"decision","title":"اختيار الدوامة" if language=="ar" else "THE CINDER DECISION","body":("إيقاع موزع: تكلفة مرساة القصور أقل بثلاث شحنات." if cinder_decision=="cadence" else "احتياطي الحركة: تثبيت إضافي لثلاث ثوانٍ.") if language=="ar" else ("Distributed Cadence: Anchor costs three fewer charge." if cinder_decision=="cadence" else "Motion Reserve: +3s anchor hold."),"subtitle":"القوس الخامس" if language=="ar" else "ARC V"})
+ if chapter>=FOUNDRY_FIRST:
+  rows.append({"category":"relic","title":"الهيكل المطوي" if language=="ar" else "FOLDFRAME","body":"اطوِ الهيكل لعبور قنوات منخفضة. لا تقف دون مساحة كافية. تكلفة أساسية ١٢ شحنة." if language=="ar" else "Fold the chassis to traverse low ducts. Stand only with physical clearance. Base cost 12 charge.","subtitle":"مسبك التكرار" if language=="ar" else "ITERATION FOUNDRY"})
+ if not foundry_decision.is_empty():
+  rows.append({"category":"decision","title":"اختيار المسبك" if language=="ar" else "THE FOUNDRY DECISION","body":("مخططات مشتركة: مُنحت ٣٥ خردة." if foundry_decision=="share_forms" else "حفظ القوالب: تكلفة الطي أقل بشحنتين.") if language=="ar" else ("Shared Forms: +35 salvage awarded." if foundry_decision=="share_forms" else "Preserved Templates: Fold costs 2 fewer charge."),"subtitle":"القوس السادس" if language=="ar" else "ARC VI"})
  return rows
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"foundry_decision":foundry_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -323,7 +346,11 @@ func _valid_snapshot(data:Variant)->bool:
  if idx>=CINDER_FIRST and meridian not in ["broadcast","shelter"]:return false
  var cinder:Variant=data.get("cinder_decision","")
  if cinder not in ["","cadence","reserve_motion"]:return false
- return cinder=="" or idx==CINDER_LAST
+ if cinder!="" and idx<CINDER_LAST:return false
+ if idx>=FOUNDRY_FIRST and cinder not in ["cadence","reserve_motion"]:return false
+ var foundry:Variant=data.get("foundry_decision","")
+ if foundry not in ["","share_forms","keep_templates"]:return false
+ return foundry=="" or idx==FOUNDRY_LAST
 
 func restore(data:Dictionary) -> bool:
  if not _valid_snapshot(data):return false
@@ -342,11 +369,12 @@ func restore(data:Dictionary) -> bool:
  harbor_decision=str(data.get("harbor_decision",""))
  meridian_decision=str(data.get("meridian_decision",""))
  cinder_decision=str(data.get("cinder_decision",""))
+ foundry_decision=str(data.get("foundry_decision",""))
  has_checkpoint=bool(data.get("has_checkpoint",false)) if data.get("has_checkpoint",false) is bool else false
  echoes.clear();var read_echoes:Variant=data.get("echoes",{})
  if read_echoes is Dictionary:
   for key in read_echoes:
-   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal","6:signal","7:signal","8:signal"] and read_echoes[key]==true:echoes[str(key)]=true
+   if str(key) in ["0:signal","1:signal","2:signal","3:signal","4:signal","5:signal","6:signal","7:signal","8:signal","9:signal"] and read_echoes[key]==true:echoes[str(key)]=true
  field_records.clear()
  var raw_records:Variant=data.get("field_records",{})
  if raw_records is Dictionary:

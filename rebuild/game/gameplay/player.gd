@@ -4,6 +4,9 @@ signal hurt_direction(source:Vector3, shielded:bool)
 signal downed
 signal perspective_changed(mode:String)
 signal footfall(sprinting:bool)
+const FoldWrist=preload("res://gameplay/foldframe_wrist.gd")
+const FoldPose=preload("res://gameplay/foldframe_pose.gd")
+const Foldframe=preload("res://gameplay/foldframe.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
 const HERO_PATH:="res://assets/characters/hero.glb"
 const GEAR_FULL:="res://assets/characters/hero_gauntlet.glb"
@@ -27,6 +30,10 @@ var look_multiplier:=1.0
 var reduced_motion:=false
 var touch_move:=Vector2.ZERO
 var touch_sprint:=false
+var foldframe:RefCounted
+var fold_pose:RefCounted
+var fold_wrist:RefCounted
+var foldframe_unlocked:=false
 var shield_left:=0.0
 var invincible_left:=0.0
 var post_hit_grace:=.30
@@ -61,6 +68,8 @@ func _ready()->void:
  var capsule:=CapsuleShape3D.new()
  capsule.radius=0.38; capsule.height=1.75
  collider.position.y=0.875; collider.shape=capsule; add_child(collider)
+ if foldframe_unlocked:
+  foldframe=Foldframe.new();foldframe.bind(self,collider)
  avatar=Node3D.new(); avatar.name="Avatar"; add_child(avatar)
  var actor_path:=Budget.actor_path("hero",str(get_meta("graphics_preset","balanced"))=="performance")
  if ResourceLoader.exists(actor_path):
@@ -102,15 +111,21 @@ func _ready()->void:
   # Isolated QA fallback; not an accepted production asset.
   gear_base=Vector3(0.43,-0.33,-0.72);first_person_gear.position=gear_base;_make_gear()
  set_perspective(camera_mode)
+ if foldframe!=null and is_instance_valid(hero_actor) and is_instance_valid(animation):
+  fold_pose=FoldPose.new();fold_pose.bind(hero_actor,animation,str(get_meta("graphics_preset","balanced"))=="performance")
+  fold_wrist=FoldWrist.new();fold_wrist.bind(first_person_gear,str(get_meta("graphics_preset","balanced"))=="performance")
 
 ## Switch immutable mesh resources while retaining the live articulated nodes,
 ## current animation, clip timing, camera transform and input state.
 ## Quality and Balanced always restore the original textured geometry.
 func set_avatar_render_profile(low:bool)->bool:
  if not is_instance_valid(hero_actor):return false
- return Budget.set_actor_profile(hero_actor,low)
+ var ok:=Budget.set_actor_profile(hero_actor,low)
+ if fold_pose!=null:ok=fold_pose.set_mobile(low) and ok
+ return ok
 
 func set_gear_render_profile(low:bool)->bool:
+ if fold_wrist!=null and not fold_wrist.set_mobile(low):return false
  if not gear_authored or not is_instance_valid(gear_model):return false
  if gear_mobile==low:return true
  var path:=GEAR_MOBILE if low else GEAR_FULL
@@ -187,7 +202,8 @@ func set_perspective(mode:String)->void:
 func _camera_geometry()->void:
  if camera==null:return
  spring.spring_length=3.65*camera_blend
- camera_pivot.position=Vector3(0,1.62,0).lerp(Vector3(0.38,1.72,0),camera_blend)
+ var stance:float=float(foldframe.visual_mix) if foldframe!=null else 0.0
+ camera_pivot.position=Vector3(0,lerpf(1.62,.87,stance),0).lerp(Vector3(lerpf(.38,.18,stance),lerpf(1.72,.94,stance),0),camera_blend)
  camera.fov=lerpf(78.0,68.0,camera_blend)
  # The physical spring arm may compress against scenery. Avoid rendering the
  # hero from inside its mesh even if the requested perspective is third person.
@@ -231,6 +247,7 @@ func take_damage(amount:float,source:Vector3)->void:
  if shield_left>0: actual*=0.2
  if actual<=0:return
  health=maxf(health-actual,0.0);invincible_left=post_hit_grace
+ if foldframe!=null:foldframe.cancel()
  hurt.emit(actual)
  if source.is_finite() and Vector2(source.x-global_position.x,source.z-global_position.z).length_squared()>.01:
   hurt_direction.emit(source,shield_left>0.0)
@@ -262,7 +279,9 @@ func _play_clip(names:Array)->bool:
 
 func _physics_process(dt:float)->void:
  if not active:
+  if foldframe!=null:foldframe.tick(dt,false,is_on_floor())
   velocity=Vector3.ZERO;_step_travel=0.0;return
+ if foldframe!=null:foldframe.tick(dt,not input_lock and health>0,is_on_floor())
  _update_camera(dt)
  energy=minf(max_energy,energy+energy_recovery*dt)
  shield_left=maxf(0.0,shield_left-dt); invincible_left=maxf(0.0,invincible_left-dt)
@@ -271,7 +290,9 @@ func _physics_process(dt:float)->void:
   input=Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))+touch_move
  input=input.limit_length(1.0)
  var sprint:bool=Input.is_physical_key_pressed(KEY_SHIFT) or touch_sprint
- var target:=global_transform.basis*Vector3(input.x,0,input.y)*(RUN if sprint else WALK)
+ if foldframe!=null and (foldframe.compact() or foldframe.transitioning()):sprint=false
+ var stance_speed:float=float(foldframe.speed_factor()) if foldframe!=null else 1.0
+ var target:=global_transform.basis*Vector3(input.x,0,input.y)*(RUN if sprint else WALK)*stance_speed
  var rate:float=20.0 if input.length()>0.02 else 28.0
  velocity.x=move_toward(velocity.x,target.x,dt*rate);velocity.z=move_toward(velocity.z,target.z,dt*rate)
  velocity.y=0.0 if is_on_floor() else maxf(-25.0,velocity.y-22.0*dt)
@@ -290,11 +311,14 @@ func _physics_process(dt:float)->void:
    _step_travel=fmod(_step_travel,spacing)
    footfall.emit(sprint)
  elif not moving or not is_on_floor():_step_travel=0.0
+ var folding_visual:=false
+ if fold_pose!=null:folding_visual=fold_pose.apply(foldframe.visual_mix,dt,moving and travel>.001)
+ if fold_wrist!=null:fold_wrist.apply(foldframe.visual_mix)
  if attack_motion>0:
   attack_motion=maxf(0.0,attack_motion-dt)
- elif moving:
+ elif moving and not folding_visual:
   _play_clip(["Run" if sprint else "Walk","Walk","Idle"])
- else:
+ elif not folding_visual:
   _play_clip(["Idle"])
  if first_person_gear.visible:
   footsteps+=dt*8.0*input.length()

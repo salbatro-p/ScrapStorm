@@ -82,6 +82,12 @@ const UPGRADES := {
 const SAVE_VERSION := 1
 const SAVE := "user://scrapstorm-rebuild-v1.json"
 const SETTINGS := "user://scrapstorm-rebuild-settings-v1.json"
+const SETTING_CHANGED:="changed"
+const SETTING_UNCHANGED:="unchanged"
+const SETTING_INVALID:="invalid"
+const SETTING_STORAGE_ERROR:="storage_error"
+const SETTING_NAMES:=["language","difficulty","camera","graphics","sensitivity","volume","sfx_volume","ambience_volume","cue_volume","haptics","reduced_motion","anchor_assist","reticle","touch_layout"]
+var settings_dirty:=false
 var chapter := 0
 var progress := 0
 var scrap := 0
@@ -533,18 +539,57 @@ func _valid_settings(data:Variant)->bool:
  return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION
 
 func save_settings(path:String=SETTINGS)->bool:
- return _save_verified(path,_settings_snapshot(),_valid_settings)
+ var saved:=_save_verified(path,_settings_snapshot(),_valid_settings)
+ if saved and path==SETTINGS:settings_dirty=false
+ return saved
 
-## Persist this preference before applying it to the input/HUD. An invalid
-## selector never changes settings. A failed write retains the prior value.
+## Pure canonicalization: null is the invalid sentinel (false and zero valid).
+static func normalized_setting(name:String,value:Variant)->Variant:
+ match name:
+  "language":return value if value is String and value in ["en","ar"] else null
+  "difficulty":
+   if value is String:
+    var index:=["easy","normal","hard"].find(value)
+    return index if index>=0 else null
+   if value is int or value is float:
+    if is_finite(float(value)):return int(clampf(float(value),0,2))
+  "camera":return value if value is String and value in ["fpp","tpp"] else null
+  "graphics":return value if value is String and value in ["performance","balanced","quality"] else null
+  "sensitivity":return value if value is String and value in ["low","normal","high"] else null
+  "volume","sfx_volume","ambience_volume","cue_volume":
+   if (value is float or value is int) and is_finite(float(value)):return int(clampf(float(value),0,100))
+  "haptics","reduced_motion","anchor_assist":return value if value is bool else null
+  "reticle":return value if value is String and value in ["standard","focus","contrast"] else null
+  "touch_layout":return value if value is String and value in [TouchLayout.RIGHT_AIM,TouchLayout.LEFT_AIM] else null
+ return null
+
+static func setting_property(name:String)->String:
+ return "camera_mode" if name=="camera" else ("reticle_style" if name=="reticle" else name)
+
+## Synchronous staged-write transaction: apply only the changed field, and
+## restore its exact prior value on failure. No writes on unchanged selections.
+func commit_setting(name:String,value:Variant,path:String=SETTINGS)->String:
+ var normalized:Variant=normalized_setting(name,value)
+ if normalized==null:return SETTING_INVALID
+ var property:=setting_property(name)
+ var previous:Variant=get(property)
+ if previous==normalized:
+  if path==SETTINGS and settings_dirty:
+   return SETTING_UNCHANGED if save_settings(path) else SETTING_STORAGE_ERROR
+  return SETTING_UNCHANGED
+ set(property,normalized)
+ if save_settings(path):return SETTING_CHANGED
+ set(property,previous)
+ return SETTING_STORAGE_ERROR
+
+## Camera controls remain functional during active gameplay even if storage
+## fails; the next explicit preference commit can retry this dirty session value.
+func use_session_camera(mode:String)->void:
+ if mode not in ["fpp","tpp"]:return
+ camera_mode=mode;settings_dirty=true
+
 func commit_touch_layout(value:Variant,path:String=SETTINGS)->bool:
- if not value is String or value not in [TouchLayout.RIGHT_AIM,TouchLayout.LEFT_AIM]:return false
- if touch_layout==value:return true
- var previous:=touch_layout
- touch_layout=value
- if save_settings(path):return true
- touch_layout=previous
- return false
+ return commit_setting("touch_layout",value,path) in [SETTING_CHANGED,SETTING_UNCHANGED]
 
 func load_settings(path:String=SETTINGS)->bool:
  for p in [path,path+".previous"]:
@@ -554,7 +599,10 @@ func load_settings(path:String=SETTINGS)->bool:
   camera_mode="tpp" if data.get("camera","fpp")=="tpp" else "fpp"
   difficulty=_integer(data.get("difficulty",1),0,2,1)
   _restore_runtime_preferences(data)
+  if path==SETTINGS:settings_dirty=p!=path
   return true
+ if path==SETTINGS:
+  settings_dirty=FileAccess.file_exists(path) or FileAccess.file_exists(path+".previous") or DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(path))
  return false
 
 func _restore_runtime_preferences(data:Dictionary)->void:
@@ -574,3 +622,9 @@ func _restore_runtime_preferences(data:Dictionary)->void:
 
 func runtime_preferences()->Dictionary:
  return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"touch_layout":touch_layout}
+
+## A complete committed display model; never emits a UI action.
+func ui_preferences()->Dictionary:
+ var result:=runtime_preferences()
+ result["language"]=language;result["difficulty"]=["easy","normal","hard"][difficulty];result["camera"]=camera_mode
+ return result

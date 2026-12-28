@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 9510,
-    "sha256": "6250ba6350d6565b8d6567d64d02132e42567ffc282a2af96d55a4afe8b661f0"
+    "bytes": 9869,
+    "sha256": "560db8f7b16e4caa0eccb9cc17b5dfe54e1c50cc996feee029e63c0f12923a85"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -206,6 +206,14 @@
   "docs/V52-TOUCH-EXPEDITION.md": {
     "bytes": 3359,
     "sha256": "03e321cbdd79aa9f5a77db9530cc5395dcb4422d3daa7b5a8452c61931054a0c"
+  },
+  "docs/V53-EXACT-LOCAL-QA.md": {
+    "bytes": 2011,
+    "sha256": "ba0c40bfbe4a19d26cb4de62913858a5370c838017cf93c9c19288c7e32e6d80"
+  },
+  "docs/V53-SETTINGS-TRANSACTIONS.md": {
+    "bytes": 3184,
+    "sha256": "6d23230f9423e1e63fb86cd43958ccafdc23e0bd6212385af15398b5c019ae99"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3085,7 +3093,7 @@
   },
   "game/export_presets.cfg": {
     "bytes": 1820,
-    "sha256": "fdc6b7c1a1f655e517b600fcdb45ea74ba61cf70ff65ea984aec6e5758d99d10"
+    "sha256": "a66f9a26bee294b20253ebcdfd99055d3aa4232a1b2a4dba99114338ce683814"
   },
   "game/fixtures/hud_before_dial_trial.gd": {
     "bytes": 121563,
@@ -3188,8 +3196,8 @@
     "sha256": "f1659d0859e2ec52bf4e88d2f90d92412f81d84c9e9d17f5518d5f2697eb244e"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 53727,
-    "sha256": "7570ebff75dfbdc737e961d9a7ea3dee05c1b85a4acf5ed929f50730b5249481"
+    "bytes": 56703,
+    "sha256": "b4b1121ca085a59c843caa941870b626dfaa26bb9779ebf006aacf7ff0f90a79"
   },
   "game/gameplay/campaign.gd.uid": {
     "bytes": 19,
@@ -3372,8 +3380,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 160914,
-    "sha256": "32638c37e85da0d0a34407ffe98d3c198347323472d715e087df365a0134d3a5"
+    "bytes": 160824,
+    "sha256": "7ce06cd336ba857c0fca606bece7b59713f3520c529d1591a898d74197111b7a"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3385,7 +3393,7 @@
   },
   "game/project.godot": {
     "bytes": 1011,
-    "sha256": "b40998764127bb11244f7d6eb4dc45e6f19739dbc6dba29f736d25b54dadc3d2"
+    "sha256": "c094f56c663f6db9043056f39bffe7321d072ceb8c2665326d15e1ab09d711e2"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3501,7 +3509,7 @@
   },
   "game/tests/build_identity_gate.gd": {
     "bytes": 1271,
-    "sha256": "2fbebee96513f2c57f053ca132b529b54a74049750efdbf280a5678eb88b6644"
+    "sha256": "303787480db7726f983974a5ec052595c36799a73425c9f3275cb94ba6da410e"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4443,6 +4451,30 @@
     "bytes": 20,
     "sha256": "30b7dbe9b634392ab35cf120890ea04a81a66d9d2b9ee87252499b7b9321d469"
   },
+  "game/tests/settings_baseline_witness.gd": {
+    "bytes": 3082,
+    "sha256": "df2d79751255ad6d81d9b65e975ffb4b2c1b53d9a9bcaf96070309b48106cf77"
+  },
+  "game/tests/settings_baseline_witness.gd.uid": {
+    "bytes": 20,
+    "sha256": "f9a02f6fcc2f3d946a97610aadedcd0c4f8afb1cebf104e96955aef61e534ceb"
+  },
+  "game/tests/settings_repair_gate.gd": {
+    "bytes": 2551,
+    "sha256": "4e4955e67dc5f2474eb80b3c2fcf6d2cc418603ec10dfa9fd376f6b21b1ed315"
+  },
+  "game/tests/settings_repair_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "5a9b6b8b71f214fe0205d8550e8c20517bfc44d42f3981dc9ac4ac32a5a10fce"
+  },
+  "game/tests/settings_transaction_runtime_gate.gd": {
+    "bytes": 7023,
+    "sha256": "0d0c96802f784360e5406a5ff9ce5182036c43823d5ea28090853b0d044e397c"
+  },
+  "game/tests/settings_transaction_runtime_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "501b9593538c09bde1737d61e9e121ee7e351fee51f0ee4234c03644409d5962"
+  },
   "game/tests/signal_vfx_gate.gd": {
     "bytes": 3849,
     "sha256": "5c1434e468b8de66bd99d42effa441a24ca0059e9832a8ab04d72e531312224c"
@@ -4628,8 +4660,8 @@
     "sha256": "16268dc70b2b679afa61e9f7bb1a783ed9172e4484f9236c52c34fda617f845c"
   },
   "game/ui/hud.gd": {
-    "bytes": 125542,
-    "sha256": "daf9723fd3922a29ba5ccc400bfcc5042956c14620a2754c326cb8659f58da75"
+    "bytes": 124507,
+    "sha256": "ad7d7ada1d25da9eb72d09c5db0386d3e951e0a8de724e2cb9b1100f3ee79cdf"
   },
   "game/ui/hud.gd.uid": {
     "bytes": 20,
@@ -4648,16 +4680,16 @@
     "sha256": "dd451eaecf7ee6826f1133933159d7ae509330fd2e060d3218000ba93920974c"
   },
   "game/ui/tests/anchor_assist_ui_gate.gd": {
-    "bytes": 2875,
-    "sha256": "8fa57c4e38c34f828a703062dae232a214a87e501631a68ac638ce16ef9a9661"
+    "bytes": 2907,
+    "sha256": "60111fc845447ad49403b2a9af2ecb5b039adf56937816c6659d06db98b80bb2"
   },
   "game/ui/tests/anchor_assist_ui_gate.gd.uid": {
     "bytes": 20,
     "sha256": "83128a3482c93f0520f9d709a353ad29233a043ff056d6988b160f81843fe060"
   },
   "game/ui/tests/audio_mix_ui_gate.gd": {
-    "bytes": 1796,
-    "sha256": "f78221e969cd4722cefaf18e8973896449429559984ca06961509a043658adb3"
+    "bytes": 1828,
+    "sha256": "eae1c86b13a94a97e36c4d5fdd0b44c3ca02458a282859a187c30983bc082a24"
   },
   "game/ui/tests/audio_mix_ui_gate.gd.uid": {
     "bytes": 19,
@@ -4791,6 +4823,14 @@
     "bytes": 20,
     "sha256": "4bcf6fde869b8c361e4ec38d974df43088d8dfacb0cad9f0f880738023b92e1e"
   },
+  "game/ui/tests/settings_transaction_notice_gate.gd": {
+    "bytes": 2165,
+    "sha256": "a75bd34af3bd38c5fc0ae82c992eb98b7990da5cb8812e0ec739a4efee66e1d7"
+  },
+  "game/ui/tests/settings_transaction_notice_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "7e9aa104a1dba8a7aba73413a6508dfc0fe2edde78c1c8575c9c7bbfed3f922c"
+  },
   "game/ui/tests/touch_layout_ui_gate.gd": {
     "bytes": 4619,
     "sha256": "a1501f89b03d65c7d437a7859b1e07d06c24a71cccffcebf799a8b112f76f480"
@@ -4800,8 +4840,8 @@
     "sha256": "701df0ad27c94af50f8af0e98e86285fe57885b5f53ec796f2e3d5749e021b0e"
   },
   "game/ui/tests/ui_gate.gd": {
-    "bytes": 26038,
-    "sha256": "3106efb19edc5cf6e33e40efb66eb4acc98a20f9ab284d6984f4aedb9c36fb93"
+    "bytes": 26659,
+    "sha256": "6c54326476d4db974bd67fdf117486287b8425d37423511272c316ec36a0bb49"
   },
   "game/ui/tests/ui_gate.gd.uid": {
     "bytes": 19,

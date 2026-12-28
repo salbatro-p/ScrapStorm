@@ -2,6 +2,7 @@ extends SceneTree
 ## Native Godot UI structure, responsive hit-target, and routed input regression gate.
 ## Run: godot --headless --path game --script res://ui/tests/ui_gate.gd
 const Hud = preload("res://ui/hud.gd")
+const CampaignCatalog=preload("res://gameplay/campaign.gd")
 var checks := 0
 var failures: Array[String] = []
 var diagnostics: Array[Dictionary] = []
@@ -17,6 +18,15 @@ class InputWitness extends Node:
 			touches.append({"index": event.index, "pressed": event.pressed})
 		elif event is InputEventScreenDrag:
 			touches.append({"index": event.index, "drag": true})
+
+## A view-only fixture simulates an accepted controller response; it never
+## claims a disk commit. The native Main settings gate covers that contract.
+func _fixture_accept_preference(name:String,value:Variant)->void:
+	if name=="touch_layout":return # this existing test explicitly checks pending then commit
+	var accepted:Variant=CampaignCatalog.normalized_setting(name,value)
+	if accepted==null:return
+	if name=="difficulty":accepted=["easy","normal","hard"][int(accepted)]
+	ui.set_runtime_preferences({name:accepted})
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -501,7 +511,7 @@ func _run() -> void:
 	vp.add_child(witness)
 	ui = Hud.new()
 	vp.add_child(ui)
-	ui.action.connect(func(name: String, value: Variant): action_log.append([name, value]))
+	ui.action.connect(func(name: String, value: Variant): action_log.append([name, value]);_fixture_accept_preference(name,value))
 	await process_frame
 	for size: Vector2i in [Vector2i(720, 405), Vector2i(1280, 720), Vector2i(1600, 720), Vector2i(2340, 1080)]:
 		for lang: String in ["en", "ar"]:

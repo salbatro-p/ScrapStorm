@@ -531,48 +531,12 @@ func _trigger_button(b: Button) -> void:
 	_dispatch(event_name, event_value)
 
 func _dispatch(event_name: String, event_value: Variant) -> void:
-	# These are UI-only selectors. The game still receives preferences and gameplay actions.
+	# Preferences are requests, not optimistic visual mutations. The Main
+	# controller commits them and returns the accepted display model.
+	if event_name in CampaignCatalog.SETTING_NAMES:
+		action.emit(event_name,event_value)
+		return
 	match event_name:
-		"language":
-			set_language(str(event_value))
-		"difficulty":
-			difficulty = str(event_value)
-			if screen == "settings":
-				_rebuild()
-		"camera":
-			if event_value != null and str(event_value) in ["fpp", "tpp"]:
-				camera_mode = str(event_value)
-				_data["camera"] = camera_mode
-				if screen == "settings":
-					_rebuild()
-		"graphics":
-			graphics_mode = str(event_value)
-			if screen == "settings":
-				_rebuild()
-		"sensitivity":
-			sensitivity_mode = str(event_value)
-			if screen == "settings":
-				_rebuild()
-		"volume":
-			master_volume = clampi(int(event_value), 0, 100)
-			if screen == "settings":
-				_rebuild()
-		"sfx_volume","ambience_volume","cue_volume":
-			set(event_name,clampi(int(event_value),0,100))
-			if screen=="settings":_rebuild()
-		"haptics":
-			haptics_enabled = bool(event_value)
-			if screen == "settings":
-				_rebuild()
-		"reduced_motion":
-			reduced_motion=bool(event_value)
-			if screen=="settings":_rebuild()
-		"anchor_assist":
-			anchor_assist=bool(event_value)
-			if screen=="settings":_rebuild()
-		"reticle":
-			if str(event_value) in ["standard","focus","contrast"]:reticle_style=str(event_value)
-			if screen=="settings":_rebuild()
 		"settings_audio":
 			_settings_page="audio"
 			_rebuild()

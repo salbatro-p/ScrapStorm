@@ -2,7 +2,7 @@ extends "res://ui/tests/ui_gate.gd"
 func _run()->void:
  vp=SubViewport.new();vp.size=Vector2i(1280,720);vp.gui_disable_input=false;vp.handle_input_locally=true;root.add_child(vp)
  witness=InputWitness.new();vp.add_child(witness);ui=Hud.new();vp.add_child(ui)
- ui.action.connect(func(n:String,v:Variant):action_log.append([n,v]));await process_frame
+ ui.action.connect(func(n:String,v:Variant):action_log.append([n,v]);_fixture_accept_preference(n,v));await process_frame
  for size:Vector2i in [Vector2i(720,405),Vector2i(960,540),Vector2i(1280,720),Vector2i(1600,720),Vector2i(2340,1080)]:
   for lang:String in ["en","ar"]:
    vp.size=size;await process_frame;ui.set_language(lang);ui.set_touch_controls(true);ui.show_settings();await process_frame

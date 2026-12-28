@@ -7,9 +7,9 @@ func check(ok:bool,label:String)->void:
  if not ok:fails.append(label)
 func run()->void:
  var version:=str(ProjectSettings.get_setting("application/config/version",""))
- check(version=="22.12-controls-qa","actual project version")
+ check(version=="22.13-settings-qa","actual project version")
  var preset:=ConfigFile.new()
- check(preset.load("res://export_presets.cfg")==OK and preset.get_value("preset.0.options","version/code")==52 and preset.get_value("preset.0.options","version/name")==version,"matching Android package version")
+ check(preset.load("res://export_presets.cfg")==OK and preset.get_value("preset.0.options","version/code")==53 and preset.get_value("preset.0.options","version/name")==version,"matching Android package version")
  var vp:=SubViewport.new();vp.size=Vector2i(720,405);root.add_child(vp);var ui:=HUD.new();vp.add_child(ui);await process_frame
  for lang in ["en","ar"]:
   ui.set_language(lang)
@@ -17,7 +17,7 @@ func run()->void:
    ui.show_menu(save);await process_frame
    var found:=false
    for l:Label in ui.find_children("*","Label",true,false):
-    if l.is_visible_in_tree() and l.text.contains("22.12"):found=true
+    if l.is_visible_in_tree() and l.text.contains("22.13"):found=true
    check(found,"actual visible version "+lang+" "+str(save))
  print("BUILD_IDENTITY_GATE ",n-fails.size(),"/",n," failures=",JSON.stringify(fails))
  vp.queue_free();await process_frame;quit(1 if fails else 0)

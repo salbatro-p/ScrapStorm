@@ -822,6 +822,47 @@ func _show_story_choice()->bool:
   return true
  return false
 
+func _show_settings_write_error()->void:
+ if hud:settings_error_view={"origin":hud._settings_origin,"page":hud._settings_page}
+ _set_state("settings_error")
+ if hud:hud.show_notice(local("SETTING NOT SAVED","لم يُحفظ الإعداد"),local("This setting has not changed. Check available storage, then try again.","لم يتغير هذا الإعداد. تحقق من المساحة المتاحة ثم حاول مجدداً."),local("RETURN","عودة"),"settings_error_back")
+
+func _change_preference(name:String,value:Variant)->void:
+ if name=="touch_layout" and state!="settings":return
+ var requested:Variant=value
+ if name=="camera" and value==null:requested="fpp" if campaign.camera_mode=="tpp" else "tpp"
+ var result:String=campaign.commit_setting(name,requested)
+ if result==Campaign.SETTING_INVALID:return
+ if result==Campaign.SETTING_STORAGE_ERROR:
+  if name=="camera" and state=="play":
+   campaign.use_session_camera(str(requested))
+   _apply_camera_preference()
+   _notice("Camera changed for this session · setting not saved","تغير المنظور لهذه الجلسة · لم يُحفظ الإعداد",4.0)
+  elif state=="settings":_show_settings_write_error()
+  else:_notice("Setting not saved · try again","لم يُحفظ الإعداد · حاول مجدداً",4.0)
+  return
+ if result==Campaign.SETTING_UNCHANGED:
+  if name=="camera" and is_instance_valid(player) and player.camera_mode!=campaign.camera_mode:_apply_camera_preference()
+  if hud:hud.set_runtime_preferences(campaign.ui_preferences())
+  return
+ match name:
+  "language":_refresh_live_language()
+  "camera":_apply_camera_preference()
+  "graphics":_apply_runtime_preferences()
+  "sensitivity":_apply_sensitivity_preference()
+  "volume","sfx_volume","ambience_volume","cue_volume":_apply_audio_preferences()
+  "reduced_motion","reticle":_apply_comfort_preferences()
+  "anchor_assist":_cancel_inertia(false);_apply_comfort_preferences()
+ if hud:hud.set_runtime_preferences(campaign.ui_preferences())
+
+func _apply_camera_preference()->void:
+ if is_instance_valid(player):player.set_perspective(campaign.camera_mode)
+ if hud:hud.set_camera(campaign.camera_mode)
+
+func _apply_sensitivity_preference()->void:
+ if is_instance_valid(player):
+  player.look_multiplier={"low":0.70,"normal":1.0,"high":1.4}.get(campaign.sensitivity,1.0)
+
 func _settings_error_back()->void:
  if state!="settings_error":return
  _set_state("settings")
@@ -1021,51 +1062,9 @@ func _action(name:String,value:Variant=null)->void:
     if hud:hud.show_pause()
    else:
     _menu()
-  "language":
-   campaign.language="ar" if str(value)=="ar" else "en"
-   _refresh_live_language()
-   if hud:hud.set_language(campaign.language);hud.show_settings()
-   campaign.save_settings()
-  "difficulty":
-   if value is int or value is float:campaign.difficulty=clampi(int(value),0,2)
-   else:campaign.difficulty=clampi(["easy","normal","hard"].find(str(value)),0,2)
-   campaign.save_settings()
-  "camera":
-   var mode:="fpp" if campaign.camera_mode=="tpp" else "tpp"
-   if str(value) in ["fpp","tpp"]:mode=str(value)
-   if is_instance_valid(player):player.set_perspective(mode)
-   campaign.camera_mode=mode
-   if hud and hud.has_method("set_camera"):hud.set_camera(mode)
-   campaign.save_settings()
-  "graphics":
-   if str(value) in ["performance","balanced","quality"]:campaign.graphics=str(value);_apply_runtime_preferences();campaign.save_settings()
-  "sensitivity":
-   if str(value) in ["low","normal","high"]:campaign.sensitivity=str(value);_apply_runtime_preferences();campaign.save_settings()
-  "touch_layout":
-   if state!="settings" or not value is String or value not in [TouchLayout.RIGHT_AIM,TouchLayout.LEFT_AIM]:return
-   if campaign.commit_touch_layout(value):
-    if hud:hud.set_runtime_preferences(campaign.runtime_preferences())
-   else:
-    if hud:settings_error_view={"origin":hud._settings_origin,"page":hud._settings_page}
-    _set_state("settings_error")
-    if hud:hud.show_notice(local("SETTING NOT SAVED","لم يُحفظ الإعداد"),local("The touch layout has not changed. Check available storage, then try again.","لم يتغير توزيع أزرار اللمس. تحقق من المساحة المتاحة ثم حاول مجدداً."),local("RETURN","عودة"),"settings_error_back")
+  "language","difficulty","camera","graphics","sensitivity","volume","sfx_volume","ambience_volume","cue_volume","haptics","reduced_motion","anchor_assist","reticle","touch_layout":
+   _change_preference(name,value)
   "settings_error_back":_settings_error_back()
-  "volume":
-   if value is float or value is int:campaign.volume=clampi(int(value),0,100);_apply_audio_preferences();campaign.save_settings()
-  "sfx_volume","ambience_volume","cue_volume":
-   if value is float or value is int:
-    campaign.set(name,clampi(int(value),0,100));_apply_audio_preferences();campaign.save_settings()
-  "haptics":
-   if value is bool:campaign.haptics=value;campaign.save_settings()
-  "reduced_motion":
-   if value is bool:
-    campaign.reduced_motion=value;_apply_comfort_preferences();campaign.save_settings()
-  "anchor_assist":
-   if value is bool:
-    campaign.anchor_assist=value;_cancel_inertia(false);_apply_comfort_preferences();campaign.save_settings()
-  "reticle":
-   if str(value) in ["standard","focus","contrast"]:
-    campaign.reticle_style=str(value);_apply_comfort_preferences();campaign.save_settings()
   "expeditions_menu":
    if state in ["menu","ending_done"] and not campaign.expedition_sectors().is_empty():
     expedition_return=str(hud.screen) if hud else "challenge"
@@ -1281,8 +1280,8 @@ func _apply_audio_preferences()->void:
 
 func _apply_runtime_preferences()->void:
  _apply_audio_preferences()
+ _apply_sensitivity_preference()
  if player:
-  player.look_multiplier={"low":0.70,"normal":1.0,"high":1.4}.get(campaign.sensitivity,1.0)
   player.reduced_motion=campaign.reduced_motion
   player.set_meta("graphics_preset",campaign.graphics)
  var viewport:=get_viewport()

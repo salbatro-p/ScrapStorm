@@ -63,6 +63,10 @@ var _obstacle_clock: float = 0.0
 var _visibility_clock: float = 0.0
 var _cached_visibility: bool = true
 var _steer_bias: Vector3 = Vector3.ZERO
+var _orison_stall:=0.0
+var _orison_recovery_left:=0.0
+var _orison_recovery_dir:=Vector3.ZERO
+var orison_recoveries:=0
 var _knockback: Vector3 = Vector3.ZERO
 var _death_signaled: bool = false
 var _animation: AnimationPlayer
@@ -202,6 +206,7 @@ func _setup() -> void:
 	_visibility_clock = 0.0
 	_cached_visibility = true
 	_steer_bias = Vector3.ZERO
+	_reset_orison_recovery();orison_recoveries=0
 	_attack.clear()
 	attack_style = ""
 	_impact_time = 0.0
@@ -998,8 +1003,11 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 			_steer_bias = _wall_avoidance(intended.normalized())
 		if _steer_bias.length_squared() > 0.01:
 			intended = (intended.normalized()+_steer_bias*0.95).normalized()
+		if kind=="orisonwarden":
+			intended=_orison_recover_seek(intended,direction,visible,delta)
 		_play_animation("Walk",clampf(speed/3.2,0.65,1.6))
 	else:
+		if kind=="orisonwarden":_reset_orison_recovery()
 		_play_animation("Idle")
 	return intended*speed
 
@@ -1272,6 +1280,7 @@ func _deal_damage() -> void:
 		player.call("take_damage", amount, global_position)
 
 func _enter_seek() -> void:
+	_reset_orison_recovery()
 	_release_attack_slot()
 	_parry_remaining = 0.0
 	state = State.SEEK
@@ -1377,6 +1386,44 @@ func _apply_movement(desired: Vector3, delta: float) -> void:
 		velocity.y -= GRAVITY*delta
 	velocity.y = maxf(velocity.y,-22.0)
 	move_and_slide()
+
+## The Listener has a much wider capsule than a regular foe. At a cover
+## corner a center ray can pick a direction which never moves its actual body.
+## Only after observed no-progress while occluded, find a short clear escape
+## using the engine's real swept body collision. Never reposition the actor,
+## alter damage, or bypass the original line-of-sight attack gate.
+func _reset_orison_recovery()->void:
+	_orison_stall=0.0;_orison_recovery_left=0.0;_orison_recovery_dir=Vector3.ZERO
+
+func _orison_recover_seek(intended:Vector3,toward:Vector3,visible:bool,dt:float)->Vector3:
+	if visible or not orison_exposed or not is_on_floor():
+		_reset_orison_recovery();return intended
+	if _orison_recovery_left>0.0:
+		_orison_recovery_left=maxf(0.0,_orison_recovery_left-dt)
+		return _orison_recovery_dir
+	var actual:=get_position_delta();actual.y=0.0
+	if actual.length_squared()>pow(maxf(.001,dt*.15),2.0):
+		_orison_stall=0.0;return intended
+	_orison_stall+=dt
+	if _orison_stall<.35:return intended
+	_orison_stall=0.0
+	var heading:=Vector3.ZERO
+	# Try a comfortable escape distance first. Shorter recovery is reserved
+	# for tight corners, and commits only for a correspondingly short time.
+	for span:float in [1.18,.43]:
+		var best:=-INF
+		for angle:float in [0.0,.785398,-.785398,1.570796,-1.570796,2.356194,-2.356194,PI]:
+			var candidate:=toward.rotated(Vector3.UP,angle).normalized()
+			if test_move(global_transform,candidate*span):continue
+			var eye:=global_position+candidate*span+Vector3.UP*1.65
+			var clear:bool=not _environment_ray(eye,player.global_position+Vector3.UP*.78)
+			var score:=candidate.dot(toward)+(0.8 if clear else 0.0)
+			if score>best:best=score;heading=candidate
+		if heading.length_squared()>.5:
+			_orison_recovery_dir=heading;_orison_recovery_left=.43 if span>1.0 else .15
+			_steer_bias=Vector3.ZERO;_obstacle_clock=0.0;orison_recoveries+=1
+			return heading
+	return intended
 
 func _wall_avoidance(direction: Vector3) -> Vector3:
 	if not is_inside_tree() or not get_world_3d():

@@ -47,6 +47,11 @@ func _run()->void:
     check(ui._abilities.counterpart.caption.text==labels[stage][1 if lang=="ar" else 0],tag+" contextual caption "+stage)
     action_log.clear();await _tap("counterpart");check(action_log==[["counterpart",null]],tag+" one touch action "+stage)
     if stage in ["recording","playing"]:check(ui._abilities.counterpart.status.text=="55%",tag+" live actual progress display "+stage)
+   var cues:=[["Enter the receiver court","ادخل ساحة المستقبل"],["RECORD · walk to cyan pad","سجّل · امشِ إلى الفيروزي"],["Reach cyan pad · wait for recording to finish","بلغ الفيروزي · انتظر انتهاء التسجيل"],["REPLAY (18 charge) · reach ivory pad","أعد الأثر (١٨ شحنة) · بلغ العاجي"],["Stand on ivory until the seal opens","قف على العاجي حتى ينفتح الختم"],["Wait for the seal to lift","انتظر ارتفاع الختم"],["Walk through the open seal","اعبر الختم المفتوح سيراً"],["Step back to record a path","تراجع قليلاً لتسجل مساراً"]]
+   for cue in cues:
+    var localized:String=cue[1] if lang=="ar" else cue[0]
+    ui.update_hud({"objective":localized});await process_frame;_check_layout(tag+"/guidance/"+localized)
+    check(ui._hud.objective.text==localized,tag+" exact visible guidance")
    ui.update_hud({"unlocks":{"thread":true,"counterpart":false,"slow":true,"meteor":true}});await process_frame;_check_layout(tag+"/ward-complete")
    check(_find_button("counterpart")==null,tag+" completed ward removes unused slot")
  print("ORISON_UI_GATE ",checks-failures.size(),"/",checks," failures=",JSON.stringify(failures))

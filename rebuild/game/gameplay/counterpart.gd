@@ -41,6 +41,9 @@ func _valid_point(p:Vector3)->bool:
  if support.is_empty() or support.normal.y<.65 or absf(p.y-float(support.position.y))>.24:return false
  return space.intersect_shape(_query(p),1).is_empty()
 func _swept(from:Vector3,to:Vector3)->bool:
+ # Exact stationary points share the same support and clearance query.
+ # A nonzero motion (even sub-millimetre) retains both endpoint checks.
+ if from==to:return _valid_point(to)
  if not _valid_point(from) or not _valid_point(to):return false
  var d:=to-from
  if d.length_squared()<.000001:return true

@@ -64,7 +64,7 @@ const FIELD_TIPS := [
  ["Wait for the shield actuator to align, anchor it, then strike during the opened ward.","انتظر محاذاة مشغّل الدرع وثبّته ثم اضرب حين ينفتح الحاجز."],
  ["Fold to enter the low service duct. Stand only after reaching the other side.","اطوِ الهيكل لدخول قناة الخدمة المنخفضة. قف بعد الوصول إلى الجهة الأخرى."],
  ["Read the direction of the committed sweep. Use cover and strike in recovery.","راقب اتجاه المسح المثبت. احتمِ بالغطاء واضرب خلال التعافي."],
- ["Tap Counterpart, walk to the cyan pad and wait. Tap to finish and replay. Stand on the ivory pad.","اضغط النظير، امشِ إلى الحلقة الفيروزية وانتظر. اضغط لإنهاء التسجيل وإعادته. قف على الحلقة العاجية."],
+ ["Tap RECORD, walk to the cyan pad, then wait for the six-second recording to end. Tap REPLAY, walk to ivory and hold until the seal opens.","اضغط سجّل، امشِ إلى الحلقة الفيروزية وانتظر انتهاء الثواني الست. اضغط أعد، ثم امشِ إلى العاجية وابق عليها حتى ينفتح الختم."],
  ["Synchronize both receivers to open the ward. Read its tells and take cover.","زامن المستقبلين لفتح الحاجز. راقب إشاراته واحتمِ بالغطاء."]
 ]
 const UPGRADES := {

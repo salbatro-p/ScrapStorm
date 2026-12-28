@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.10 / code50 QA candidate
+
+Runtime polish with 22 chapters and 11 sectors. [Engineering](docs/V50-RUNTIME-ENGINEERING.md) | [Exact local QA](docs/V50-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.9 / code49 QA candidate
 
 Arc VII: Orison Array; 22 chapters, 11 sectors. [Engineering](docs/V49-ORISON-ENGINEERING.md) | [Exact local QA](docs/V49-EXACT-LOCAL-QA.md). Experimental signed QA; physical Samsung acceptance is not established. Original saves and main branch preserved.

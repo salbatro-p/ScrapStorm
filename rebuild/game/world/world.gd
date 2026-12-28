@@ -10,6 +10,8 @@ extends Node3D
 
 const FLOOR_SHADER = preload("res://assets/environment/sector_floor.gdshader")
 const FLOOR_MOBILE = preload("res://assets/environment/sector_floor_mobile.gdshader")
+const FROST_FLOOR_QUALITY=preload("res://assets/environment/frost_floor_quality.gdshader")
+const FROST_DETAIL_PATH="res://assets/environment/frost_detail_mask.png"
 const BATCH_MOBILE = preload("res://assets/environment/batch_mobile.gdshader")
 const ORBIT_SKY = preload("res://assets/environment/orbit_sky.gdshader")
 const ORBIT_PLANET = preload("res://assets/environment/orbit_planet.gdshader")
@@ -79,6 +81,7 @@ var build_report: Dictionary = {}
 var graphics_profile: String = "balanced"
 var experimental_spatial_batches:bool="--qa-spatial-batches" in OS.get_cmdline_user_args()
 var _floor_material: ShaderMaterial
+var _frost_detail:Texture2D
 var _render_batch_nodes: Array[MultiMeshInstance3D] = []
 var _profile_applied := ""
 const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship","echolight","folded_harbor","meridian_vault","cinder_gyre","iteration_foundry"]
@@ -101,6 +104,7 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	orison_system=null
 	_sector_environment=null
 	_meridian_floor_material=null
+	_frost_detail=null
 	_deep_seal_material=null
 	_cinder_floor_material=null
 	_foundry_floor_material=null
@@ -750,8 +754,13 @@ func set_graphics_profile(profile:String)->void:
 		var params:Dictionary={}
 		for k in ["sector_style","base_color","accent_color","seam_color","tile_scale","roughness_value","metalness"]:
 			params[k]=_floor_material.get_shader_parameter(k)
-		_floor_material.shader=FLOOR_MOBILE if low else FLOOR_SHADER
+		_floor_material.shader=_floor_shader_for(_sector,low)
 		for k in params:_floor_material.set_shader_parameter(k,params[k])
+		if _sector==2:
+			if low:_frost_detail=null
+			else:
+				if _frost_detail==null:_frost_detail=load(FROST_DETAIL_PATH)
+				_floor_material.set_shader_parameter("frost_detail",_frost_detail)
 	if _sector_environment:
 		_sector_environment.ambient_light_energy=([.40,.32,.38,.38,.43,.41,.43,.41,.32,.42][_sector]+.18) if low else [.40,.32,.38,.38,.43,.41,.43,.41,.32,.42][_sector]
 		_sector_environment.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED if low else Environment.REFLECTION_SOURCE_BG
@@ -773,6 +782,10 @@ func set_foundry_cradle_recovered(recovered:bool)->void:
 	_foundry_cradle_recovered=recovered
 	if is_instance_valid(_foundry_cradle_signal):_foundry_cradle_signal.visible=recovered
 
+func _floor_shader_for(index:int,low:bool)->Shader:
+	if index==2 and not low:return FROST_FLOOR_QUALITY
+	return FLOOR_MOBILE if low else FLOOR_SHADER
+
 func _floor(index: int) -> void:
 	var colors = [
 		["182b38","354c5a","10202b"],
@@ -782,7 +795,10 @@ func _floor(index: int) -> void:
 		["415560","8f9b9a","2a3945"]
 	]
 	var material = ShaderMaterial.new()
-	material.shader = FLOOR_MOBILE if graphics_profile=="performance" else FLOOR_SHADER
+	material.shader = _floor_shader_for(index,graphics_profile=="performance")
+	if index==2 and graphics_profile!="performance":
+		_frost_detail=load(FROST_DETAIL_PATH)
+		material.set_shader_parameter("frost_detail",_frost_detail)
 	_floor_material=material
 	material.set_shader_parameter("sector_style",index)
 	material.set_shader_parameter("base_color", Color.html(colors[index][0]))

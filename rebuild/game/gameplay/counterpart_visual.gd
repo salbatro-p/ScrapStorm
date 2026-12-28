@@ -37,8 +37,10 @@ func set_motion(speed:float)->void:
  if found.is_empty():return
  requested_rate=clampf(speed/4.8,.55,1.35) if clip=="Walk" else 1.0
  if current_clip!=found:current_clip=found;animation.play(found,.11)
- animation.speed_scale=0.0 if paused else requested_rate
+ var desired:=0.0 if paused else requested_rate
+ if not is_equal_approx(animation.speed_scale,desired):animation.speed_scale=desired
 func set_playback_paused(value:bool)->void:
+ if paused==value:return
  paused=value
  if is_instance_valid(animation):animation.speed_scale=0.0 if value else requested_rate
 func set_reduced_motion(value:bool)->void:

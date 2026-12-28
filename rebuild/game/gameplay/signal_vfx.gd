@@ -3,6 +3,7 @@ extends Node3D
 ## One pooled mesh submission per arc or wave; all filament layers share a surface.
 const RIBBON=preload("res://assets/effects/spark_ribbon.gdshader")
 const WAVE=preload("res://assets/effects/signal_wave.gdshader")
+const WAVE_MOBILE=preload("res://assets/effects/signal_wave_mobile.gdshader")
 const CAPACITY:=12
 const FORMS:={"pulse":0,"magnet":1,"shield":2,"slow":3,"meteor":4}
 var profile:="balanced"
@@ -10,6 +11,8 @@ var slots:Array[Dictionary]=[]
 var sequence:=0
 var rng:=RandomNumberGenerator.new()
 var plane:PlaneMesh
+var wave_disk:ArrayMesh
+const WAVE_DISK_SIDES:=32
 ## Performance-only bounded cache of original procedural arc variants.
 ## Exact impact point is retained by a longitudinal transform, no gameplay ray changes.
 const ARC_CACHE_LIMIT:=36
@@ -24,6 +27,7 @@ func _ready()->void:
  rng.seed=0x73F12
  plane=PlaneMesh.new()
  plane.size=Vector2(2,2)
+ wave_disk=_make_wave_disk()
  for i in range(CAPACITY):
   var mesh:=MeshInstance3D.new()
   mesh.name="SignalBurst_%02d"%i
@@ -32,6 +36,20 @@ func _ready()->void:
   var arc_mat:=ShaderMaterial.new();arc_mat.shader=RIBBON
   var wave_mat:=ShaderMaterial.new();wave_mat.shader=WAVE
   slots.append({"node":mesh,"arc":arc_mat,"wave":wave_mat,"duration":0.0,"elapsed":0.0,"kind":"","priority":0,"sequence":0})
+
+func _make_wave_disk()->ArrayMesh:
+ # Circumscribe the shader's unit alpha support. Every pixel with nonzero
+ # alpha in ANY form remains inside the polygon; transparent square corners
+ # no longer invoke the fragment shader. UV basis exactly matches PlaneMesh.
+ var r:=1.0/cos(PI/float(WAVE_DISK_SIDES))
+ var vertices:=PackedVector3Array([Vector3.ZERO]);var uv:=PackedVector2Array([Vector2(.5,.5)])
+ var normals:=PackedVector3Array([Vector3.UP]);var indices:=PackedInt32Array()
+ for i in WAVE_DISK_SIDES:
+  var a:=TAU*float(i)/float(WAVE_DISK_SIDES)
+  var p:=Vector3(r*cos(a),0,r*sin(a));vertices.append(p);uv.append(Vector2(p.x*.5+.5,p.z*.5+.5));normals.append(Vector3.UP)
+  indices.append(0);indices.append(i+1);indices.append((i+1)%WAVE_DISK_SIDES+1)
+ var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_TEX_UV]=uv;arrays[Mesh.ARRAY_NORMAL]=normals;arrays[Mesh.ARRAY_INDEX]=indices
+ var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);return mesh
 
 func _take(priority:int)->Dictionary:
  var best:=INF
@@ -156,9 +174,33 @@ func wave(at:Vector3,radius:float,color:Color,form:String,duration:float)->void:
  if slot.is_empty():return
  var node:MeshInstance3D=slot.node
  node.global_transform=Transform3D(Basis.IDENTITY.scaled(Vector3(radius,1,radius)),at+Vector3.UP*0.14)
- node.mesh=plane;node.material_override=slot.wave
+ var optimized:=profile=="performance"
+ slot.wave_optimized=optimized;slot.wave_radius=radius;slot.wave_origin=at+Vector3.UP*.14
+ var shader:=WAVE_MOBILE if optimized else WAVE
+ if slot.wave.shader!=shader:slot.wave.shader=shader
+ node.mesh=wave_disk if optimized else plane;node.material_override=slot.wave
  slot.wave.set_shader_parameter("tint",color);slot.wave.set_shader_parameter("phase",0.0);slot.wave.set_shader_parameter("form",FORMS[form])
- slot.kind=form;slot.duration=duration;node.show()
+ slot.kind=form;slot.duration=duration
+ if optimized:_update_wave_support(slot,0.0)
+ node.show()
+
+## All original alpha terms are zero past front + .092. Meteor's largest
+## jagged core bound is .025+.018+.048=.091. The shield hex has d>=raw d.
+## Keep .094 as conservative margin; circumscribed disk encloses the radius.
+static func wave_support(form:String,t:float)->float:
+ t=clampf(t,0.0,1.0)
+ var front:=.13+.81*(1.0-pow(1.0-t,2.3))
+ match form:
+  "magnet":front=.95-.71*t
+  "shield":front=.45+.40*smoothstep(0.0,.32,t)
+  "slow":front=.82
+ return minf(1.0,front+.094)
+func _update_wave_support(slot:Dictionary,t:float)->void:
+ var support:=wave_support(str(slot.kind),t)
+ var r:=float(slot.wave_radius)*support
+ var at:Vector3=slot.wave_origin
+ slot.node.global_transform=Transform3D(Basis.IDENTITY.scaled(Vector3(r,1,r)),at)
+ slot.wave.set_shader_parameter("support_scale",support)
 
 func active_count()->int:
  var count:=0
@@ -175,4 +217,6 @@ func _process(dt:float)->void:
    slot.duration=0.0;slot.kind="";slot.node.hide();slot.node.mesh=null;slot.node.material_override=null
    continue
   if slot.kind=="arc":slot.arc.set_shader_parameter("intensity",pow(1.0-t,1.6))
-  else:slot.wave.set_shader_parameter("phase",t)
+  else:
+   if bool(slot.get("wave_optimized",false)):_update_wave_support(slot,t)
+   slot.wave.set_shader_parameter("phase",t)

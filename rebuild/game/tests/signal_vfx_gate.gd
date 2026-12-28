@@ -38,7 +38,8 @@ func run()->void:
   pool.wave(Vector3(1,0,3),4.0,Color.WHITE,format,.7)
   var entry:Dictionary=pool.slots[pool.active_count()-1]
   check(entry.kind==format and int(entry.wave.get_shader_parameter("form"))==int(SignalVFX.FORMS[format]),"unique shader form "+format)
-  check(entry.node.scale.is_equal_approx(Vector3(4,1,4)) and entry.node.global_position.is_equal_approx(Vector3(1,.14,3)),"world radius "+format)
+  var support:=float(entry.wave.get_shader_parameter("support_scale"))
+  check(support>0.0 and entry.node.scale.is_equal_approx(Vector3(4*support,1,4*support)) and is_equal_approx(entry.node.scale.x/support,4.0) and entry.node.global_position.is_equal_approx(Vector3(1,.14,3)),"world radius and analytically bounded geometry "+format)
  check(pool.active_count()==5,"independent active materials")
  pool._process(.35)
  for i in range(5):check(is_equal_approx(float(pool.slots[i].wave.get_shader_parameter("phase")),.5),"phase "+str(i))

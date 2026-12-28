@@ -9,14 +9,18 @@ const Effects=preload("res://gameplay/effects.gd")
 const Waypoint=preload("res://gameplay/waypoint.gd")
 const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
+const VfxWarmup=preload("res://gameplay/vfx_warmup.gd")
+var vfx_warmup:=VfxWarmup.new()
 const AdaptiveResolution=preload("res://gameplay/adaptive_resolution.gd")
 var adaptive_resolution:=AdaptiveResolution.new()
 const Counterpart=preload("res://gameplay/counterpart.gd")
 const CounterpartVisual=preload("res://gameplay/counterpart_visual.gd")
+const OrisonGuidance=preload("res://gameplay/orison_guidance.gd")
 const Orison=preload("res://world/orison_receivers.gd")
 const OrisonFinal=preload("res://world/orison_final.gd")
 var counterpart:RefCounted
 var counterpart_visual:Node3D
+var orison_nav_guide:Node3D
 var counterpart_resume_frames:=0
 const FoundryPath=preload("res://world/foundry_traversal.gd")
 const FoundryDesign=preload("res://world/iteration_foundry_design.gd")
@@ -84,6 +88,8 @@ var qa_telemetry:=false
 var qa_clock:=0.0
 var qa_last_frame_usec:=0
 var qa_intervals:Array[float]=[]
+var qa_measurement_key:=""
+var qa_measurement_epoch:=0
 
 
 var ambience:AudioStreamPlayer
@@ -159,6 +165,7 @@ func _ready()->void:
  process_mode=Node.PROCESS_MODE_ALWAYS
  get_tree().quit_on_go_back=false
  random.seed=0x5C4A_1900
+ vfx_warmup.diagnostic_enabled=OS.is_debug_build() and "--qa-vfx-prewarm" in OS.get_cmdline_user_args()
  qa_telemetry=OS.is_debug_build() and (OS.has_feature("android") or "--qa-telemetry" in OS.get_cmdline_user_args())
  touch_enabled=OS.has_feature("mobile") or "--touch-ui" in OS.get_cmdline_user_args()
  var loaded_checkpoint:=campaign.load_at()
@@ -168,7 +175,7 @@ func _ready()->void:
  if hud==null: get_tree().quit(1);return
  _menu()
  _apply_runtime_preferences()
- print("SCRAPSTORM_REBUILD_BOOT version=0.1 engine=",Engine.get_version_info().string)
+ print("SCRAPSTORM_REBUILD_BOOT version=",ProjectSettings.get_setting("application/config/version","0.1")," engine=",Engine.get_version_info().string)
 
 func _load_ui()->void:
  var ui_path:="res://ui/hud.gd"
@@ -193,7 +200,7 @@ func local(en:String,ar:String)->String:
 func _set_state(s:String)->void:
  var was_active:=state=="play"
  if s!=state:
-  qa_intervals.clear();qa_last_frame_usec=0
+  qa_intervals.clear();qa_last_frame_usec=0;qa_measurement_key=""
  state=s
  var is_active:=s=="play"
  if not is_active:_cancel_inertia(false)
@@ -247,7 +254,7 @@ func _menu()->void:
 
 func _release_sector()->void:
  if counterpart!=null:counterpart.reset()
- counterpart=null;counterpart_visual=null;counterpart_resume_frames=0
+ counterpart=null;counterpart_visual=null;counterpart_resume_frames=0;orison_nav_guide=null
  _cancel_thread(false);thread_visual=null;forge_markers.clear();forge_spending.clear()
  if is_instance_valid(live):
   if is_instance_valid(ambience):ambience.stop();ambience.stream=null
@@ -301,6 +308,7 @@ func _load_sector(index:int,preview:bool=false)->void:
   player.foldframe.transition_rejected.connect(_foldframe_rejected)
  if is_instance_valid(world.inertia_system):world.inertia_system.set_observer(player)
  if index==10 and is_instance_valid(world.orison_system):
+  orison_nav_guide=Node3D.new();orison_nav_guide.name="ReceiverNavigation";live.add_child(orison_nav_guide)
   counterpart_visual=CounterpartVisual.new();live.add_child(counterpart_visual)
   counterpart=Counterpart.new();counterpart.bind(player,counterpart_visual,world.orison_system.active_region())
   counterpart_visual.set_reduced_motion(campaign.reduced_motion)
@@ -800,11 +808,19 @@ func _start_chapter(with_intro:bool=false)->void:
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  _qa_event("sector_first_render_return",{"duration_ms":Time.get_ticks_msec()-load_begin})
+ await _warm_runtime_vfx()
  if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST,Campaign.MERIDIAN_FIRST,Campaign.CINDER_FIRST,Campaign.FOUNDRY_FIRST,Campaign.ORISON_FIRST] and hud and hud.has_method("show_cinematic"):
   _start_cinematic("orison_arrival" if campaign.chapter==Campaign.ORISON_FIRST else ("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else ("harbor_arrival" if campaign.chapter==Campaign.HARBOR_FIRST else ("meridian_arrival" if campaign.chapter==Campaign.MERIDIAN_FIRST else ("cinder_arrival" if campaign.chapter==Campaign.CINDER_FIRST else "foundry_arrival"))))))
   return
  _show_briefing()
 
+func _warm_runtime_vfx()->void:
+ if not vfx_warmup.should_prepare(campaign.graphics):return
+ if hud:hud.mark_loading_warming()
+ _qa_event("vfx_warm_begin",{"profile":campaign.graphics})
+ await get_tree().process_frame
+ var report:Dictionary=await vfx_warmup.prepare(self,campaign.graphics,player.camera)
+ _qa_event("vfx_warm_end",report)
 func _show_briefing()->void:
  _set_state("chapter")
  if hud:
@@ -832,6 +848,7 @@ func _start_challenge(mode_:String,selected_sector:=-1)->void:
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
+ await _warm_runtime_vfx()
  if mode_=="expedition":
   # A disabled SpringArm has not yet positioned its camera child. Start
   # the handoff at its authored arm distance, not at the player's head.
@@ -1081,8 +1098,8 @@ func _orison_ward_opened()->void:
  _notice("Listening ward open · face the Listener","انفتح حاجز الاستماع · واجه المستمع",3.0)
  _qa_event("orison_ward_open",{"guarded":active_boss.guarded})
 func _counterpart_changed(value:String)->void:
- if value=="recording":_notice("Recording route · walk to cyan receiver","تسجيل المسار · امشِ إلى المستقبل الفيروزي",2.2)
- elif value=="ready":_notice("Trace ready · replay, then occupy ivory receiver","الأثر جاهز · أعده ثم قف عند المستقبل العاجي",2.5)
+ if value=="recording":_notice("Recording · reach cyan and wait","التسجيل جارٍ · بلغ الفيروزي وانتظر",2.2)
+ elif value=="ready":_notice("Trace ready · REPLAY (18 charge)","الأثر جاهز · أعده (١٨ شحنة)",2.5)
  elif value=="playing":_notice("Trace playing · reach ivory receiver","الأثر يعمل · بلغ المستقبل العاجي",2.0)
  _qa_event("counterpart_state",{"state":value})
 func _counterpart_rejected(reason:String)->void:
@@ -1834,17 +1851,43 @@ func _refresh_hud()->void:
    target_name=local("Roof lock","قفل السقف") if bool(aimed.get_meta("story_support",false)) else local("Salvage","خردة")
    target_hp=float(aimed.get_meta("hp",1));target_max=float(aimed.get_meta("max_hp",1))
  var display_cd:Dictionary=cooldowns.duplicate();display_cd["attack"]=cooldowns.get("arc",0.0);display_cd["sprint"]=sprint_left
- var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
+ var guidance:=_orison_guidance()
+ if not mission_complete and not guidance.is_empty():objective=guidance.objective
+ var waypoint:=_navigation_target(guidance);var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"counterpart_state":counterpart.state if counterpart!=null else "idle","counterpart_inside":counterpart._inside(player.global_position) if counterpart!=null else false,"counterpart_progress":(counterpart.elapsed/6.0 if counterpart.state=="recording" else counterpart.play_time/maxf(.05,float(counterpart.points.size()-1)*.05)) if counterpart!=null else 0.0,"unlocks":{"counterpart":_counterpart_available(),"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else str(waypoint.get_meta("navigation_label",local("OBJECTIVE","الهدف")))),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"counterpart_state":counterpart.state if counterpart!=null else "idle","counterpart_inside":counterpart._inside(player.global_position) if counterpart!=null else false,"counterpart_progress":(counterpart.elapsed/6.0 if counterpart.state=="recording" else counterpart.play_time/maxf(.05,float(counterpart.points.size()-1)*.05)) if counterpart!=null else 0.0,"unlocks":{"counterpart":_counterpart_available(),"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
  return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد","cartographer":"رسام الخرائط","gyrekeeper":"حارس الدوامة","palimpsest":"حارس الطروس","orisonwarden":"المستمع"}.get(str(enemy.kind),enemy.display_name))
 
-func _navigation_target()->Node3D:
+func _orison_guidance()->Dictionary:
+ if campaign.mode!="story" or not is_instance_valid(orison_nav_guide) or counterpart==null or not is_instance_valid(world) or not is_instance_valid(world.orison_system) or not is_instance_valid(player):return {}
+ var system=world.orison_system
+ var final:bool=system.has_signal("ward_opened")
+ var room:Dictionary;var lifting:=false;var opened:=false
+ if final:
+  if system.ward_passed:return {}
+  room={"start":OrisonFinal.START,"a":OrisonFinal.CYAN,"b":OrisonFinal.IVORY,"crossing":Vector3(0,.015,-2.2)}
+  lifting=system.ward_released and not system.door_shapes[0].disabled;opened=system.ward_released
+ else:
+  var index:int=system.crossed_count
+  if index>=Orison.ROOMS.size():return {}
+  # The constant authored geometry is not modified.
+  room=Orison.ROOMS[index].duplicate()
+  room["crossing"]=Vector3(0,.015,float(room.z)-6.8)
+  opened=system.opened[index];lifting=opened and not system.door_shapes[index].disabled
+ var pos:Vector3=player.global_position
+ return OrisonGuidance.resolve(pos,counterpart._inside(pos),counterpart.state,room,opened,lifting,campaign.language=="ar")
+
+func _navigation_target(cached_guidance:Variant=null)->Node3D:
  if is_instance_valid(exit_marker):return exit_marker
+ var guidance:Dictionary=cached_guidance if cached_guidance is Dictionary else _orison_guidance()
+ if not guidance.is_empty():
+  if orison_nav_guide.global_position!=guidance.at:orison_nav_guide.global_position=guidance.at
+  if orison_nav_guide.get_meta("navigation_label","")!=guidance.label:orison_nav_guide.set_meta("navigation_label",guidance.label)
+  return orison_nav_guide
  if is_instance_valid(active_boss):
   if active_boss.kind=="orisonwarden" and active_boss.guarded:
    for m in mission_markers:
@@ -2149,11 +2192,17 @@ func _qa_event(name:String,data:Dictionary)->void:
 
 func _qa_tick(dt:float)->void:
  var now:=Time.get_ticks_usec()
- if qa_last_frame_usec>0 and state=="play":
+ # A camera/profile/resolution transition is not a steady-state frame.
+ var stable:bool=state=="play" and is_instance_valid(player) and player.camera_transition>=1.0
+ var key:=""
+ if stable:key="%d|%s|%s|%.3f"%[campaign.chapter,player.camera_mode,campaign.graphics,get_viewport().scaling_3d_scale]
+ if key!=qa_measurement_key:
+  qa_intervals.clear();qa_last_frame_usec=0;qa_measurement_key=key;qa_measurement_epoch+=1
+ if qa_last_frame_usec>0 and stable:
   var interval:=float(now-qa_last_frame_usec)*0.001
   if interval>0:qa_intervals.append(interval)
   if qa_intervals.size()>120:qa_intervals.pop_front()
- qa_last_frame_usec=now if state=="play" else 0
+ qa_last_frame_usec=now if stable else 0
  qa_clock-=dt
  if qa_clock>0 or hud==null:return
  qa_clock=1.0
@@ -2166,6 +2215,16 @@ func _qa_tick(dt:float)->void:
  var metrics:Dictionary={}
  if not sorted.is_empty():
   metrics={"samples":sorted.size(),"p50_ms":snappedf(sorted[int(sorted.size()/2.0)],.01),"over_100_ms":sorted.filter(func(v):return v>100.0).size(),"p95_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.95))-1)],0.01),"p99_ms":snappedf(sorted[mini(sorted.size()-1,int(ceil(sorted.size()*.99))-1)],0.01),"max_ms":snappedf(sorted.back(),0.01),"fps":Engine.get_frames_per_second(),"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"primitives":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))}
+ # Engine monitor values are separate from wall-clock intervals; neither is
+ # a GPU-exclusive timer on OpenGL. Keep raw measurements, not inferred GPU FPS.
+ if not sorted.is_empty():
+  metrics["measurement_epoch"]=qa_measurement_epoch
+  metrics["measurement_key"]=qa_measurement_key
+  metrics["engine_frame_ms"]=snappedf(1000.0*Performance.get_monitor(Performance.TIME_PROCESS),.01)
+  metrics["physics_step_ms"]=snappedf(1000.0*Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),.01)
+  metrics["render_scale"]=get_viewport().scaling_3d_scale
+  metrics["nodes"]=int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+  metrics["active_physics_objects"]=int(Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS))
  var safe:Rect2=hud.get("_safe_rect")
  var buttons:Array=[]
  var nodes:Variant=hud.get("_buttons")

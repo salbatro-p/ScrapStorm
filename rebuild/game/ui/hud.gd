@@ -67,6 +67,7 @@ var _radio_page_key:=""
 var _radio_pages:=PackedStringArray()
 var _loading_sector:=-1
 var _loading_built:=false
+var _loading_warming:=false
 var _cinematic_caption := ""
 var _cinematic_title := ""
 var _cinematic_progress := 0.0
@@ -208,8 +209,9 @@ class CooldownDial extends Control:
 	var amount := 0.0
 	var ready_color := Color("#eab477")
 	func set_amount(value: float) -> void:
-		if not is_equal_approx(value, amount):
-			amount = clampf(value, 0.0, 1.0)
+		var normalized:=clampf(value,0.0,1.0)
+		if not is_equal_approx(normalized, amount):
+			amount = normalized
 			queue_redraw()
 	func _draw() -> void:
 		var r := minf(size.x, size.y) * 0.5 - 7.5
@@ -813,7 +815,7 @@ func _rebuild() -> void:
 
 func show_loading(sector:int=-1) -> void:
 	_loading_sector=sector if sector>=0 and sector<CampaignCatalog.SECTORS.size() else -1
-	_loading_built=false
+	_loading_built=false;_loading_warming=false
 	screen="loading"
 	_rebuild()
 
@@ -822,6 +824,11 @@ func show_loading(sector:int=-1) -> void:
 func mark_loading_built()->void:
 	if screen!="loading" or _loading_built:return
 	_loading_built=true
+	_refresh_loading()
+
+func mark_loading_warming()->void:
+	if screen!="loading" or not _loading_built or _loading_warming:return
+	_loading_warming=true
 	_refresh_loading()
 
 func show_menu(save_available: bool) -> void:
@@ -1109,7 +1116,10 @@ func _build_menu() -> void:
 	_color_rect(_r(signal_x + 3, quote_rect.position.y + 4, 3, quote_rect.size.y - 8), AMBER)
 	_label(_r(signal_x + 24, quote_rect.position.y + 14, signal_w - 48, 26), tr_ui("BLACK BOX  •  TRANSMISSION 12", "الصندوق الأسود  •  الإرسال ١٢"), 17, AMBER, true)
 	_label(_r(signal_x + 24, quote_rect.position.y + 39, signal_w - 48, quote_rect.size.y - 50), tr_ui("ATTEMPT 11 TERMINATED. MEMORY PURGED.\nINITIATE ATTEMPT 12.", "انتهت المحاولة ١١. مُحيت الذاكرة.\nابدأ المحاولة ١٢."), 20 if _menu_has_art else 24, BRIGHT, false, -1, null, true)
-	_label(_r(signal_x, h - 44, signal_w, 24), tr_ui("THE LAST SPARK  /  OFFLINE CAMPAIGN", "آخر شرارة  /  قصة بدون اتصال"), 14, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER)
+	var build_version:=str(ProjectSettings.get_setting("application/config/version","")).get_slice("-",0)
+	var footer:=tr_ui("OFFLINE CAMPAIGN","قصة بدون اتصال")
+	if not build_version.is_empty():footer+=tr_ui("  ·  v","  ·  الإصدار ")+build_version
+	_label(_r(signal_x, h - 44, signal_w, 24), footer, 14, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _overlay_header(title: String, subtitle: String, brand := "02") -> void:
 	_overlay_field()
@@ -1322,14 +1332,14 @@ func _build_loading() -> void:
 func _refresh_loading()->void:
 	if not _hud.has("load_status_0"):return
 	var status0:=tr_ui("COMPLETE","مكتمل") if _loading_built else tr_ui("PREPARING","قيد التهيئة")
-	var status1:=tr_ui("DRAWING","قيد الرسم") if _loading_built else tr_ui("WAITING","في الانتظار")
+	var status1:=tr_ui("COMPLETE","مكتمل") if _loading_warming else (tr_ui("DRAWING","قيد الرسم") if _loading_built else tr_ui("WAITING","في الانتظار"))
 	_set_label("load_status_0",status0);_set_label("load_status_1",status1)
 	for i in 2:
-		var tone:=TEAL if i==0 and _loading_built else (AMBER if (i==0 and not _loading_built) or (i==1 and _loading_built) else MUTED)
+		var tone:=TEAL if (i==0 and _loading_built) or (i==1 and _loading_warming) else (AMBER if (i==0 and not _loading_built) or (i==1 and _loading_built) else MUTED)
 		var status:Label=_hud["load_status_%d"%i];status.add_theme_color_override("font_color",tone)
 		var number:Label=_hud["load_number_%d"%i];number.add_theme_color_override("font_color",tone)
 		var track:ColorRect=_hud["load_track_%d"%i];track.color=tone
-	_set_label("load_footer",tr_ui("Initializing the scene renderer.","تهيئة عارض المشهد.") if _loading_built else tr_ui("Assembling the world and its assets.","تجميع العالم وأصوله."))
+	_set_label("load_footer",tr_ui("Preparing visual effects before play.","تهيئة المؤثرات البصرية قبل اللعب.") if _loading_warming else (tr_ui("Initializing the scene renderer.","تهيئة عارض المشهد.") if _loading_built else tr_ui("Assembling the world and its assets.","تجميع العالم وأصوله.")))
 
 func _build_notice() -> void:
 	_overlay_field()
@@ -2088,8 +2098,9 @@ func _refresh_hud() -> void:
 	var camera_hint := "…" if moving else (tr_ui("SWITCH", "بدّل") if touch_enabled else "V · SWITCH")
 	_set_label("camera_hint", camera_hint)
 	var cam_button: Button = _hud["camera_button"]
-	cam_button.accessibility_name = tr_ui("Switch camera · ", "بدّل الكاميرا · ") + camera_mode.to_upper()
-	cam_button.tooltip_text = cam_button.accessibility_name
+	var camera_accessible:=tr_ui("Switch camera · ", "بدّل الكاميرا · ") + camera_mode.to_upper()
+	if cam_button.accessibility_name!=camera_accessible:cam_button.accessibility_name=camera_accessible
+	if cam_button.tooltip_text!=camera_accessible:cam_button.tooltip_text=camera_accessible
 	var title := str(_data.get("chapter_title", ""))
 	var chapter := int(_data.get("chapter", 1))
 	var caption := tr_ui("CH. ", "الفصل ") + ("%02d" % chapter)
@@ -2117,8 +2128,8 @@ func _refresh_hud() -> void:
 	var prompt := str(_data.get("prompt", ""))
 	var prompt_button: Button = _hud["prompt_button"]
 	prompt_button.visible = not prompt.is_empty()
-	prompt_button.tooltip_text = prompt
-	prompt_button.accessibility_name = prompt
+	if prompt_button.tooltip_text!=prompt:prompt_button.tooltip_text=prompt
+	if prompt_button.accessibility_name!=prompt:prompt_button.accessibility_name=prompt
 	_set_label("prompt_label", prompt if touch_enabled else ("E  •  " + prompt if not prompt.is_empty() else ""))
 	var status := str(_data.get("status", ""))
 	_hud["status_panel"].visible = not status.is_empty()
@@ -2164,7 +2175,9 @@ func _refresh_hud() -> void:
 		if button.disabled != disabled:
 			button.disabled = disabled
 		var dial: CooldownDial = detail["dial"]
-		dial.set_amount(1.0 if not allowed else remaining / maximum)
+		# Resolve the final presentation amount once. An active progress power
+		# overrides the cooldown; writing both values invalidated its draw cache.
+		var dial_amount:=1.0 if not allowed else remaining / maximum
 		var state: Label = detail["status"]
 		var primary := bool(detail.get("primary", false))
 		var accent: Color = detail.get("accent", TEAL)
@@ -2205,17 +2218,17 @@ func _refresh_hud() -> void:
 		var caption_state := ""
 		if id=="counterpart" and str(_data.get("counterpart_state","idle")) in ["recording","playing"]:
 			var progress:=clampf(float(_data.get("counterpart_progress",0.0)),0.0,1.0)
-			dial.set_amount(1.0-progress)
+			dial_amount=1.0-progress
 			caption_state="%d%%"%int(progress*100)
 		elif id=="thread" and float(_data.get("thread_progress",0.0))>0.0:
 			var progress:=clampf(float(_data.thread_progress),0.0,1.0)
-			dial.set_amount(1.0-progress)
+			dial_amount=1.0-progress
 			caption_state="%d%%"%int(progress*100.0)
 		elif id=="inertia" and float(_data.get("inertia_pending",0.0))>0.0:
-			dial.set_amount(clampf(float(_data.inertia_pending)/7.2,0.0,1.0))
+			dial_amount=clampf(float(_data.inertia_pending)/7.2,0.0,1.0)
 			caption_state=tr_ui("CANCEL","إلغاء")
 		elif id=="foldframe" and folding:
-			dial.set_amount(clampf(float(_data.get("foldframe_remaining",0.0))/.28,0.0,1.0))
+			dial_amount=clampf(float(_data.get("foldframe_remaining",0.0))/.28,0.0,1.0)
 			caption_state=tr_ui("FORMING","تحوّل")
 		elif id=="counterpart" and allowed and not bool(_data.get("counterpart_inside",true)):
 			caption_state=tr_ui("ENTER COURT","ادخل الساحة")
@@ -2232,6 +2245,7 @@ func _refresh_hud() -> void:
 			caption_state = lamp_status if touch_enabled else "L · " + lamp_status
 		else:
 			caption_state = str(hints.get(id, tr_ui("READY", "جاهز") if touch_enabled else DESKTOP_KEYS.get(id, "—")))
+		dial.set_amount(dial_amount)
 		if state.text != caption_state:
 			_fit_label(state, caption_state)
 			button.accessibility_description = caption_state

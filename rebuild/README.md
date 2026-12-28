@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.9 / code49 QA candidate
+
+Arc VII: Orison Array; 22 chapters, 11 sectors. [Engineering](docs/V49-ORISON-ENGINEERING.md) | [Exact local QA](docs/V49-EXACT-LOCAL-QA.md). Experimental signed QA; physical Samsung acceptance is not established. Original saves and main branch preserved.
+
+---
+
 # ScrapStorm: The Last Spark — v22.6 / code46 QA candidate
 
 [Sound mix, controller tracing and localization](docs/V46-SOUND-MIX-QA.md). [Production engineering research](docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md). Earlier diagnostic preserved; physical acceptance pending.

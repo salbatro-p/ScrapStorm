@@ -128,6 +128,17 @@ const ACTORS: Dictionary = {
 			{"style":"pulse","reach":17.5,"radius":1.42,"windup":1.45,"recover":1.75,"damage":22.0,"speed":0.0},
 			{"style":"shock","reach":4.9,"radius":4.2,"windup":1.46,"recover":1.82,"damage":24.0,"speed":0.0}
 		]
+	},
+	"orisonwarden":{
+		"name":"The Listener","health":775.0,"scrap":195,"speed":2.4,
+		"radius":1.20,"height":3.55,"range":43.0,"preferred":9.0,
+		"turn":4.3,"cooldown":1.84,"boss":true,
+		"tone":Color("#92d8d3"),"telegraph":Color("#e0b87a"),
+		"attacks":[
+			{"style":"ringwave","reach":18.0,"radius":.46,"windup":1.60,"recover":1.85,"damage":22.0,"speed":0.0,"active":2.0},
+			{"style":"pulse","reach":16.5,"radius":1.8,"windup":1.52,"recover":1.74,"damage":23.0,"speed":0.0},
+			{"style":"shock","reach":4.6,"radius":4.4,"windup":1.52,"recover":1.85,"damage":24.0,"speed":0.0}
+		]
 	}
 }
 

@@ -23,15 +23,17 @@ const PRISM_SYSTEM=preload("res://world/prism_link_system.gd")
 const FOUNDRY=preload("res://world/iteration_foundry_design.gd")
 const CINDER=preload("res://world/cinder_gyre_design.gd")
 const INERTIA=preload("res://world/inertia_anchor_system.gd")
+const ORISON=preload("res://world/orison_receivers.gd")
+const ORISON_FINAL=preload("res://world/orison_final.gd")
 const SECTOR_NAMES = [
-	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin", "Folded Harbor", "Meridian Vault", "Cinder Gyre","Iteration Foundry"
+	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin", "Folded Harbor", "Meridian Vault", "Cinder Gyre","Iteration Foundry","Orison Array"
 ]
 const LANDMARKS = [
 	"Lock 01 — Foundry Gate", "Lock 02 — Cinder Exchange",
 	"Lock 03 — Seed Archive", "Lock 04 — Pressure Sanctum",
-	"Lock 05 — Helm Observatory", "Witness Sanctuary", "Tide Ledger", "Meridian Archive", "Conservation Engine","Template Archive"
+	"Lock 05 — Helm Observatory", "Witness Sanctuary", "Tide Ledger", "Meridian Archive", "Conservation Engine","Template Archive","Listening Station"
 ]
-const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05", "EL–06","FH–07","MV–08","CG–09","IF–10"]
+const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05", "EL–06","FH–07","MV–08","CG–09","IF–10","OA–11"]
 const BOUNDS = Rect2(-40.0, -40.0, 80.0, 80.0)
 const ACCESS_LAYER = 1
 
@@ -58,6 +60,7 @@ var _cinder_machine_material:StandardMaterial3D
 var _meridian_floor_material:StandardMaterial3D
 var prism_system:Node3D
 var inertia_system:Node3D
+var orison_system:Node3D
 var _sector := -1
 var forge_system:Node3D
 var _roof_shutters: Array[Node3D] = []
@@ -84,7 +87,7 @@ const FINISH_PATH := "res://assets/environment/finishes/"
 var _surface_maps:Dictionary = {}
 
 
-func build_sector(index: int, roof_breached := false,harbor_restored:=false,meridian_restored:=false,cinder_restored:=false) -> Dictionary:
+func build_sector(index: int, roof_breached := false,harbor_restored:=false,meridian_restored:=false,cinder_restored:=false,orison_final:=false) -> Dictionary:
 	if index < 0 or index >= SECTOR_NAMES.size():
 		push_warning("ScrapStorm: invalid sector index %s; world left unchanged." % index)
 		return {}
@@ -95,6 +98,8 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	forge_system=null
 	prism_system=null
 	inertia_system=null
+	orison_system=null
+	_sector_environment=null
 	_meridian_floor_material=null
 	_deep_seal_material=null
 	_cinder_floor_material=null
@@ -131,6 +136,7 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	_props = Node3D.new()
 	_props.name = "InteractiveSalvage"
 	_generated.add_child(_props)
+	if index==10:return _build_orison(orison_final)
 	_make_palette(index)
 	var expansion:Dictionary={}
 	_floor_material=null
@@ -208,6 +214,25 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		"sector_code": WORLD_CODES[index],
 		"build_report": build_report.duplicate()
 	}
+
+func _build_orison(final_stage:bool)->Dictionary:
+	orison_system=ORISON_FINAL.new() if final_stage else ORISON.new();orison_system.name="CounterpartReceivers";_generated.add_child(orison_system)
+	var env:=WorldEnvironment.new();var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=Color("#101323");e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;e.ambient_light_color=Color("#c1cadc");e.ambient_light_energy=.48;env.environment=e;_generated.add_child(env);_sector_environment=e
+	var sun:=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-52,-38,0);sun.light_energy=.75;sun.light_color=Color("#c4d5f2");_generated.add_child(sun)
+	for z in ([11.0,0.0,-11.0] if final_stage else [29.0,11.0,0.0,-11.0]):
+		var lamp:=OmniLight3D.new();lamp.position=Vector3(0,4,z);lamp.omni_range=12;lamp.light_energy=.65;lamp.light_color=Color("#f7c994");_generated.add_child(lamp)
+	_counts["instances"]=orison_system.batched_count
+	_counts["colliders"]=orison_system.find_children("*","CollisionShape3D",true,false).size()
+	_counts["batches"]=orison_system.static_batches.size()
+	_counts["render_batches"]=orison_system.static_batches.size()
+	_counts["sector"]=SECTOR_NAMES[10];_counts["landmark"]=LANDMARKS[10]
+	build_report=_counts.duplicate();set_graphics_profile(graphics_profile)
+	if final_stage:
+		return {"spawn":ORISON_FINAL.START,"objective_positions":[ORISON_FINAL.CYAN,ORISON_FINAL.IVORY,ORISON_FINAL.BOSS,Vector3(8,.015,11),ORISON_FINAL.EXTRACTION],"enemy_positions":[Vector3(-6,.015,-8),Vector3(6,.015,-8),ORISON_FINAL.BOSS],"echo_position":Vector3(8,.015,11),"landmark":LANDMARKS[10],"bounds":Rect2(-12,-20,24,36),"sector_name":SECTOR_NAMES[10],"sector_code":WORLD_CODES[10],"build_report":build_report.duplicate()}
+	var positions:Array[Vector3]=[]
+	for room in ORISON.ROOMS:positions.append(room.a)
+	positions.append(Vector3(5.3,.015,15.6));positions.append(Vector3(0,.015,-17.5))
+	return {"spawn":ORISON.LOBBY_START,"objective_positions":positions,"enemy_positions":[Vector3(-5,.015,13),Vector3(5,.015,13),Vector3(0,.015,-17.8)],"echo_position":Vector3(5.3,.015,15.6),"landmark":LANDMARKS[10],"bounds":Rect2(-14,-19,28,58),"sector_name":SECTOR_NAMES[10],"sector_code":WORLD_CODES[10],"build_report":build_report.duplicate()}
 
 func _make_mat(key: String, rgb: String, roughness_value: float, metallic_value := 0.0, emission_value := 0.0) -> void:
 	var mat = StandardMaterial3D.new()
@@ -692,6 +717,14 @@ func set_graphics_profile(profile:String)->void:
 	graphics_profile=next
 	if not is_instance_valid(_generated) or _profile_applied==next:return
 	var low:=next=="performance"
+	if _sector==10:
+		if is_instance_valid(orison_system):orison_system.set_render_profile(next)
+		if is_instance_valid(_generated):
+			for light in _generated.find_children("*","OmniLight3D",true,false):light.visible=not low
+			for light in _generated.find_children("*","DirectionalLight3D",true,false):light.shadow_enabled=false
+			if _sector_environment:_sector_environment.ambient_light_energy=.62 if low else .48
+		_profile_applied=next
+		return
 	_apply_surface_finish(next)
 	_apply_deep_panel_profile(next)
 	if _sector==6:

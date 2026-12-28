@@ -11,13 +11,20 @@ const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
 const AdaptiveResolution=preload("res://gameplay/adaptive_resolution.gd")
 var adaptive_resolution:=AdaptiveResolution.new()
+const Counterpart=preload("res://gameplay/counterpart.gd")
+const CounterpartVisual=preload("res://gameplay/counterpart_visual.gd")
+const Orison=preload("res://world/orison_receivers.gd")
+const OrisonFinal=preload("res://world/orison_final.gd")
+var counterpart:RefCounted
+var counterpart_visual:Node3D
+var counterpart_resume_frames:=0
 const FoundryPath=preload("res://world/foundry_traversal.gd")
 const FoundryDesign=preload("res://world/iteration_foundry_design.gd")
 var foundry_path:RefCounted
 var foundry_consoles:Dictionary={}
-const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1"),"prism":Color("#e2c7f7"),"inertia":Color("#f2b966"),"foldframe":Color("#7fd8b5")}
-const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5,"prism":.65,"inertia":.90,"foldframe":.35}
-const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0,"prism":9.0,"inertia":14.0,"foldframe":12.0}
+const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1"),"prism":Color("#e2c7f7"),"inertia":Color("#f2b966"),"foldframe":Color("#7fd8b5"),"counterpart":Color("#66e5db")}
+const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5,"prism":.65,"inertia":.90,"foldframe":.35,"counterpart":0.0}
+const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0,"prism":9.0,"inertia":14.0,"foldframe":12.0,"counterpart":18.0}
 var campaign=Campaign.new()
 var live:Node3D
 var world
@@ -124,7 +131,9 @@ const RADIO:=[
  ["ZEZ","The engine counts output, not waiting people. Hold each deck only when its rails align.","زيز","يحسب المحرك الإنتاج لا المنتظرين. ثبّت كل سطح حين تتحاذى قضبانه.","The crossing is verified by your passage, not by the command.","يثبت العبور بمرورك لا بالأمر."],
  ["GYRE KEEPER","Your shift is absent from the schedule.","حارس الدوامة","ورديتك غائبة عن الجدول.","The ward actuator is aligned. Anchor it and strike.","تحاذى مشغّل الحاجز. ثبّته واضرب."],
  ["ZEZ","A free service chassis. It was designed to change, not conform.","زيز","هيكل خدمة حر. صُمّم ليتغير لا ليتطابق.","That duct verified your real shape, not a serial number.","تحققت القناة من شكلك الحقيقي لا من رقمك."],
- ["PALIMPSEST","Deviation detected. Return to your original template.","حارس الطروس","رُصد اختلاف. عد إلى قالبك الأصلي.","The template is a tool, not a person.","القالب أداة لا شخص."]
+ ["PALIMPSEST","Deviation detected. Return to your original template.","حارس الطروس","رُصد اختلاف. عد إلى قالبك الأصلي.","The template is a tool, not a person.","القالب أداة لا شخص."],
+ ["ZEZ","Two operators were required. One was removed from the register. Try your own trace on the cyan receiver.","زيز","كان يلزم مشغّلان، وحُذف أحدهما من السجل. جرّب أثر حركتك على المستقبل الفيروزي.","The receiver does not need another body. It needs another valid trace.","لا يحتاج المستقبل جسداً آخر، بل أثراً صالحاً آخر."],
+ ["LISTENER","The archive admits one voice. The reply was meant for many.","المستمع","يقبل الأرشيف صوتاً واحداً. الرد موجّه إلى الكثيرين.","Keep the channel open long enough to confront the ward.","أبقِ القناة مفتوحة حتى تواجه الحاجز."]
  ]
 const RESONANCE := [
  {"power":"pulse","en":"OBSERVATORY · PULSE","ar":"المرصد · نبضة","hint":"Send Pulse near the observatory","hint_ar":"أرسل نبضة قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
@@ -141,7 +150,8 @@ const ECHOES:=[
  ["A maintenance crew debited its own evacuation fuel to keep the tide gate powered.","خصم طاقم الصيانة وقود إجلائه لإبقاء بوابة المد قيد التشغيل."],
  ["The original Meridian forms label all alternate futures as unreviewed drafts.","تصنّف استمارات الزوال الأصلية جميع المستقبلات البديلة مسودات لم تُراجع."],
  ["The engine's oldest timecard is blank. Someone waited for a safe crossing before the quotas were invented.","بطاقة المحرك الزمنية الأقدم فارغة. انتظر أحدهم عبوراً آمناً قبل اختراع الحصص."],
- ["The maintenance template has eighteen revisions. The missing drawings are the shapes the crew chose for themselves.","لقالب الصيانة ثماني عشرة مراجعة. الرسوم المفقودة هي الأشكال التي اختارها الطاقم لنفسه."]
+ ["The maintenance template has eighteen revisions. The missing drawings are the shapes the crew chose for themselves.","لقالب الصيانة ثماني عشرة مراجعة. الرسوم المفقودة هي الأشكال التي اختارها الطاقم لنفسه."],
+ ["The missing listener left a second signature on an unsent reply.","ترك المستمع الغائب توقيعاً ثانياً على رد لم يرسل."]
  ]
 
 
@@ -181,11 +191,20 @@ func local(en:String,ar:String)->String:
  return ar if campaign.language=="ar" else en
 
 func _set_state(s:String)->void:
+ var was_active:=state=="play"
  if s!=state:
   qa_intervals.clear();qa_last_frame_usec=0
  state=s
  var is_active:=s=="play"
  if not is_active:_cancel_inertia(false)
+ if counterpart!=null:
+  if not is_active:
+   counterpart_resume_frames=0;counterpart.tick(0.0,false)
+  elif not was_active:
+   # Disabled scene bodies are synchronized back into PhysicsServer at a
+   # boundary. Keep a real trace frozen across two physics boundaries before
+   # direct-space queries, rather than misclassifying absent shapes as walls.
+   counterpart_resume_frames=2
  if not is_active and is_instance_valid(player) and player.foldframe!=null:player.foldframe.cancel()
  if is_instance_valid(world) and is_instance_valid(world.forge_system):world.forge_system.set_physics_process(is_active)
  if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_physics_process(is_active)
@@ -227,6 +246,8 @@ func _menu()->void:
  _release_sector()
 
 func _release_sector()->void:
+ if counterpart!=null:counterpart.reset()
+ counterpart=null;counterpart_visual=null;counterpart_resume_frames=0
  _cancel_thread(false);thread_visual=null;forge_markers.clear();forge_spending.clear()
  if is_instance_valid(live):
   if is_instance_valid(ambience):ambience.stop();ambience.stream=null
@@ -249,7 +270,8 @@ func _load_sector(index:int,preview:bool=false)->void:
   push_error("Missing production world.");return
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode in ["story","expedition"] and campaign.chapter>=1 and not preview
- sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST,index==8 and campaign.mode=="story" and campaign.chapter>=Campaign.CINDER_LAST)
+ sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST,index==8 and campaign.mode=="story" and campaign.chapter>=Campaign.CINDER_LAST,index==10 and campaign.mode=="story" and campaign.chapter==Campaign.ORISON_LAST)
+ if index==10 and campaign.mode=="expedition" and campaign.chapter>=Campaign.ORISON_LAST:world.orison_system.restore_completed()
  if index==9:world.set_foundry_cradle_recovered(campaign.field_records.has("foundry_invalid_form"))
  var after_world:=Time.get_ticks_usec()
  if index==8 and is_instance_valid(world.inertia_system):
@@ -278,6 +300,13 @@ func _load_sector(index:int,preview:bool=false)->void:
   player.foldframe.transition_committed.connect(_foldframe_committed)
   player.foldframe.transition_rejected.connect(_foldframe_rejected)
  if is_instance_valid(world.inertia_system):world.inertia_system.set_observer(player)
+ if index==10 and is_instance_valid(world.orison_system):
+  counterpart_visual=CounterpartVisual.new();live.add_child(counterpart_visual)
+  counterpart=Counterpart.new();counterpart.bind(player,counterpart_visual,world.orison_system.active_region())
+  counterpart_visual.set_reduced_motion(campaign.reduced_motion)
+  counterpart.changed.connect(_counterpart_changed);counterpart.rejected.connect(_counterpart_rejected)
+  world.orison_system.crossed.connect(_orison_crossed)
+  if world.orison_system.has_signal("ward_opened"):world.orison_system.ward_opened.connect(_orison_ward_opened)
  _apply_player_stats(true)
  player.set_perspective(campaign.camera_mode)
  _apply_runtime_preferences()
@@ -346,6 +375,7 @@ func _populate_mission(index:int)->void:
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy("erased" if campaign.mode=="terror" else ("patrol" if i%2==0 else "beast"),enemy_positions[i])
   return
  if campaign.mode in ["free","afterlight_free","harbor_free","meridian_free","expedition"]:
+  if index==10 and campaign.mode=="expedition":return
   if index==6:_prepare_forge_markers(false)
   for i in range(mini(enemy_positions.size(),5)):_spawn_enemy(["patrol","beast","erased"][i%3],enemy_positions[i])
   return
@@ -369,6 +399,10 @@ func _populate_mission(index:int)->void:
  elif m.task=="forge":
   _prepare_forge_markers(true)
   for i in range(3):_spawn_enemy(["patrol","erased","beast"][i],enemy_positions[i])
+ elif m.task=="counterpart":
+  for i in Orison.ROOMS.size():
+   var marker:=_waypoint(Orison.ROOMS[i].a,"RECEIVER %02d · RECORD"%(i+1),"المستقبل %02d · سجّل"%(i+1),COLORS.counterpart)
+   marker.set_meta("counterpart_room",i);marker.beam.hide();mission_markers.append(marker)
  elif m.task=="foldframe":
   foundry_path=FoundryPath.new()
   for i in FoundryDesign.DOCKS.size():
@@ -400,6 +434,11 @@ func _populate_mission(index:int)->void:
    if m.boss=="tidewarden":_set_marker_caption(marker,"TIDE WARDEN","حارس المد")
    if m.boss=="cartographer":_set_marker_caption(marker,"CARTOGRAPHER","رسام الخرائط")
    if m.boss=="gyrekeeper":_set_marker_caption(marker,"GYRE KEEPER","حارس الدوامة")
+   if m.boss=="orisonwarden":
+    _set_marker_caption(marker,"THE LISTENER","المستمع")
+    active_boss.set_physics_process(false)
+    var receiver:=_waypoint(OrisonFinal.CYAN,"RECEIVER · RECORD","المستقبل · سجّل",COLORS.counterpart)
+    receiver.set_meta("orison_ward",true);receiver.beam.hide();mission_markers.append(receiver)
    if m.boss=="palimpsest":
     _set_marker_caption(marker,"PALIMPSEST","حارس الطروس")
     for i in FoundryDesign.CONSOLES.size():
@@ -709,6 +748,10 @@ func _on_mission_complete()->void:
 
 func _advance()->void:
  if not campaign.ready_to_advance() or state!="play":return
+ if campaign.chapter==Campaign.ORISON_LAST:
+  end_pending=true;_set_state("orison_ending")
+  if hud:hud.show_orison_choice(local("The reply can be heard by the crew now or held in a protected interval. Choose who hears it first.","يمكن للطاقم سماع الرد الآن أو حفظه لفترة محمية. اختر من يسمعه أولاً."))
+  return
  if campaign.chapter==Campaign.FOUNDRY_LAST:
   end_pending=true;_set_state("foundry_ending")
   if hud:hud.show_foundry_choice(local("The foundry can repair a person without erasing their form. Share the blueprints, or preserve the original templates for careful recovery.","يمكن للمسبك إصلاح شخص دون محو شكله. شارك المخططات أو احفظ القوالب الأصلية لاستعادة متأنية."))
@@ -757,8 +800,8 @@ func _start_chapter(with_intro:bool=false)->void:
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  _qa_event("sector_first_render_return",{"duration_ms":Time.get_ticks_msec()-load_begin})
- if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST,Campaign.MERIDIAN_FIRST,Campaign.CINDER_FIRST,Campaign.FOUNDRY_FIRST] and hud and hud.has_method("show_cinematic"):
-  _start_cinematic("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else ("harbor_arrival" if campaign.chapter==Campaign.HARBOR_FIRST else ("meridian_arrival" if campaign.chapter==Campaign.MERIDIAN_FIRST else ("cinder_arrival" if campaign.chapter==Campaign.CINDER_FIRST else "foundry_arrival")))))
+ if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST,Campaign.MERIDIAN_FIRST,Campaign.CINDER_FIRST,Campaign.FOUNDRY_FIRST,Campaign.ORISON_FIRST] and hud and hud.has_method("show_cinematic"):
+  _start_cinematic("orison_arrival" if campaign.chapter==Campaign.ORISON_FIRST else ("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else ("harbor_arrival" if campaign.chapter==Campaign.HARBOR_FIRST else ("meridian_arrival" if campaign.chapter==Campaign.MERIDIAN_FIRST else ("cinder_arrival" if campaign.chapter==Campaign.CINDER_FIRST else "foundry_arrival"))))))
   return
  _show_briefing()
 
@@ -817,7 +860,10 @@ func _action(name:String,value:Variant=null)->void:
   "continue":
    if campaign.has_checkpoint:
     campaign.load_at();campaign.load_settings()
-    if campaign.chapter>=Campaign.FOUNDRY_FIRST:
+    if campaign.chapter>=Campaign.ORISON_FIRST:
+     if campaign.orison_decision.is_empty():_start_chapter()
+     else:_show_orison_outcome()
+    elif campaign.chapter>=Campaign.FOUNDRY_FIRST:
      if campaign.foundry_decision.is_empty():_start_chapter()
      else:_show_foundry_outcome()
     elif campaign.chapter>=Campaign.CINDER_FIRST:
@@ -905,7 +951,8 @@ func _action(name:String,value:Variant=null)->void:
     if hud:hud.show_expeditions(campaign.expedition_sectors(),campaign.expedition_stats())
   "expeditions_back":
    if state=="expeditions":
-    if expedition_return=="foundry_review":_show_foundry_outcome()
+    if expedition_return=="orison_review":_show_orison_outcome()
+    elif expedition_return=="foundry_review":_show_foundry_outcome()
     elif expedition_return=="cinder_review":_show_cinder_outcome()
     elif expedition_return=="meridian_review":_show_meridian_outcome()
     elif expedition_return=="harbor_review":_show_harbor_outcome()
@@ -938,6 +985,11 @@ func _action(name:String,value:Variant=null)->void:
    if state=="ending_done" and not campaign.harbor_decision.is_empty():_start_challenge("harbor_free")
   "meridian_begin":
    if state=="ending_done" and campaign.begin_meridian():campaign.save_at();_start_chapter(true)
+  "orison_decision":
+   if state=="orison_ending" and end_pending and campaign.choose_orison(str(value)):
+    campaign.save_at();end_pending=false;_show_orison_outcome()
+  "orison_begin":
+   if state=="ending_done" and campaign.begin_orison():campaign.save_at();_start_chapter(true)
   "foundry_begin":
    if state=="ending_done" and campaign.begin_foundry():campaign.save_at();_start_chapter(true)
   "foundry_decision":
@@ -970,7 +1022,7 @@ func _action(name:String,value:Variant=null)->void:
    if state=="play":
     attack_hold=bool(value) and not _foldframe_busy()
     if attack_hold:_ability("arc")
-  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","foldframe":
+  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","foldframe","counterpart":
    if state=="play":_ability("arc" if name=="attack" else name)
   "interact":
    if state=="play":_interact()
@@ -1008,12 +1060,48 @@ func _show_meridian_outcome()->void:
   var body:=local("The drafts are no longer commands. Horizon Lens: Prism Link costs 5 charge.","لم تعد المسودات أوامر. عدسة الأفق: تكلفة رابط المنشور ٥ شحنات.") if campaign.meridian_decision=="broadcast" else local("One corridor remains outside the registry. Quiet Corridor: 0.50s of post-hit grace.","يبقى ممر خارج السجل. الممر الهادئ: حماية نصف ثانية بعد الإصابة.")
   hud.show_meridian_review(body+local(" The maps reveal the hidden Cinder Gyre."," تكشف الخرائط دوامة الجمر المخفية."))
 
+func _show_orison_outcome()->void:
+ _set_state("ending_done")
+ if hud:hud.show_orison_review(local("The crew receives the reply together.","يتلقى الطاقم الرد معاً.") if campaign.orison_decision=="all_voices" else local("The reply is preserved during a quiet listening interval.","حُفظ الرد خلال فترة استماع هادئة."))
 func _show_foundry_outcome()->void:
  _set_state("ending_done")
  if hud:
   var text_:=local("The crew shares repair blueprints. +35 salvage has been awarded.","شارك الطاقم مخططات الإصلاح. مُنحت ٣٥ خردة.") if campaign.foundry_decision=="share_forms" else local("The recovered templates are preserved. Foldframe now costs 2 fewer charge.","حُفظت القوالب المستعادة. يكلف طي الهيكل شحنتين أقل.")
   hud.show_foundry_review(text_)
 
+func _counterpart_available()->bool:
+ if counterpart==null or not is_instance_valid(world) or not is_instance_valid(world.orison_system):return false
+ if world.orison_system.has_signal("ward_opened"):return not bool(world.orison_system.ward_released)
+ return world.orison_system.crossed_count<Orison.ROOMS.size()
+func _orison_ward_opened()->void:
+ if not is_instance_valid(active_boss) or active_boss.kind!="orisonwarden":return
+ active_boss.set_orison_exposed(true);active_boss.set_physics_process(true)
+ for marker in mission_markers:
+  if is_instance_valid(marker) and marker.has_meta("orison_ward"):marker.mark_done()
+ _notice("Listening ward open · face the Listener","انفتح حاجز الاستماع · واجه المستمع",3.0)
+ _qa_event("orison_ward_open",{"guarded":active_boss.guarded})
+func _counterpart_changed(value:String)->void:
+ if value=="recording":_notice("Recording route · walk to cyan receiver","تسجيل المسار · امشِ إلى المستقبل الفيروزي",2.2)
+ elif value=="ready":_notice("Trace ready · replay, then occupy ivory receiver","الأثر جاهز · أعده ثم قف عند المستقبل العاجي",2.5)
+ elif value=="playing":_notice("Trace playing · reach ivory receiver","الأثر يعمل · بلغ المستقبل العاجي",2.0)
+ _qa_event("counterpart_state",{"state":value})
+func _counterpart_rejected(reason:String)->void:
+ var messages:Dictionary={"record_region":["Enter the marked receiver court","ادخل ساحة المستقبل المحددة"],"record_ground":["Stand on a supported floor","قف على أرض ثابتة"],"short_recording":["Record a longer route","سجل مساراً أطول"],"record_discontinuity":["Route interrupted","انقطع المسار"],"charge_required":["Recharge before replay","استعد الشحنة قبل الإعادة"],"replay_blocked":["Trace blocked · record again","الأثر محجوب · سجّل مجدداً"]}
+ var pair:Array=messages.get(reason,["Trace interrupted","انقطع الأثر"])
+ _notice(pair[0],pair[1],1.5)
+ _qa_event("counterpart_rejected",{"reason":reason})
+func _tick_counterpart(dt:float)->void:
+ if counterpart==null or not is_instance_valid(world) or not is_instance_valid(world.orison_system):return
+ if counterpart_resume_frames>0:
+  counterpart_resume_frames-=1;return
+ counterpart.tick(dt,true);world.orison_system.tick(dt,true,player,counterpart)
+func _orison_crossed(index:int)->void:
+ if counterpart==null:return
+ counterpart.reset();counterpart.region=world.orison_system.active_region()
+ if campaign.mode=="story" and campaign.mission().task=="counterpart" and campaign.record("counterpart"):
+  if index<mission_markers.size():mission_markers[index].mark_done()
+  _notice("Physical seal crossed","تم عبور الختم فعلياً")
+  _qa_event("orison_crossed",{"receiver":index,"progress":campaign.progress})
 func _foldframe_busy()->bool:
  return is_instance_valid(player) and player.foldframe!=null and (player.foldframe.compact() or player.foldframe.transitioning())
 
@@ -1095,6 +1183,7 @@ func _apply_runtime_preferences()->void:
  if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
 
 func _apply_comfort_preferences()->void:
+ if is_instance_valid(counterpart_visual):counterpart_visual.set_reduced_motion(campaign.reduced_motion)
  if is_instance_valid(player):
   player.reduced_motion=campaign.reduced_motion
   if campaign.reduced_motion and is_instance_valid(player.camera):
@@ -1161,6 +1250,9 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
 
 func _ability(kind:String)->void:
  if not is_instance_valid(player) or not BASE_CD.has(kind) or float(cooldowns.get(kind,0))>0.01:return
+ if kind=="counterpart":
+  if not _counterpart_available():return
+  counterpart.request();return
  if kind=="foldframe":
   if player.foldframe==null:return
   if is_instance_valid(held_debris):_notice("Release carried scrap first","أطلق الخردة المحمولة أولاً");return
@@ -1627,6 +1719,7 @@ func _physics_process(dt:float)->void:
   companion.global_position=companion.global_position.lerp(desired,minf(1,dt*3.5));companion.rotation.y=lerp_angle(companion.rotation.y,player.rotation.y,dt*5)
  if attack_hold:_ability("arc")
  _update_held(dt);_update_lamp(dt);_update_thread(dt);_tick_inertia(dt)
+ _tick_counterpart(dt)
  var got:int=fx.move_loot(player,dt,magnet_time>0,18.0+3.0*int(campaign.upgrades.get("collector",0)))
  if got>0:
   campaign.add_scrap(got);fx.sound("collect",player.global_position);_notice("+%d scrap"%got,"+%d خردة"%got,1.2)
@@ -1723,6 +1816,7 @@ func _refresh_hud()->void:
   match guard:
    "meridian_ward":boss_name += local(" · PRISM WARD"," · حاجز المنشور")
    "inertia_ward":boss_name += local(" · INERTIA WARD"," · حاجز القصور")
+   "orison_ward":boss_name+=local(" · LISTENING WARD"," · حاجز الاستماع")
    "template_ward":boss_name+=local(" · TEMPLATE WARD"," · حاجز القالب")
    "resonant_shell":boss_name += local(" · VERIFICATION SHELL"," · قشرة التحقق")
    "memory_barrier":boss_name += local(" · BARRIER"," · حاجز")
@@ -1743,15 +1837,18 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"unlocks":{"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"counterpart_state":counterpart.state if counterpart!=null else "idle","counterpart_inside":counterpart._inside(player.global_position) if counterpart!=null else false,"counterpart_progress":(counterpart.elapsed/6.0 if counterpart.state=="recording" else counterpart.play_time/maxf(.05,float(counterpart.points.size()-1)*.05)) if counterpart!=null else 0.0,"unlocks":{"counterpart":_counterpart_available(),"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
- return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد","cartographer":"رسام الخرائط","gyrekeeper":"حارس الدوامة","palimpsest":"حارس الطروس"}.get(str(enemy.kind),enemy.display_name))
+ return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد","cartographer":"رسام الخرائط","gyrekeeper":"حارس الدوامة","palimpsest":"حارس الطروس","orisonwarden":"المستمع"}.get(str(enemy.kind),enemy.display_name))
 
 func _navigation_target()->Node3D:
  if is_instance_valid(exit_marker):return exit_marker
  if is_instance_valid(active_boss):
+  if active_boss.kind=="orisonwarden" and active_boss.guarded:
+   for m in mission_markers:
+    if is_instance_valid(m) and m.has_meta("orison_ward") and not m.completed:return m
   if active_boss.kind=="palimpsest" and active_boss.guarded:
    var target:Node3D
    var nearest:=INF
@@ -1810,7 +1907,7 @@ func _unhandled_input(event:InputEvent)->void:
     KEY_G:_ability("meteor")
     KEY_H:_ability("thread")
     KEY_J:_ability("forge")
-    KEY_K:_ability("foldframe" if player.foldframe!=null else ("inertia" if _inertia_unlocked() else "prism"))
+    KEY_K:_ability("counterpart" if counterpart!=null else ("foldframe" if player.foldframe!=null else ("inertia" if _inertia_unlocked() else "prism")))
     KEY_V:_action("camera")
     KEY_L:_action("lamp")
     KEY_TAB:_action("shop")
@@ -1865,7 +1962,7 @@ func _process(dt:float)->void:
 func _start_cinematic(kind:String)->void:
  cinematic_kind=kind
  cinematic_elapsed=0.0;cinematic_last_caption=-1
- cinematic_duration=(ExpeditionArrival.REDUCED_DURATION if campaign.reduced_motion else ExpeditionArrival.DURATION) if kind=="expedition_arrival" else (12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival","foundry_arrival"] else 10.0))
+ cinematic_duration=(ExpeditionArrival.REDUCED_DURATION if campaign.reduced_motion else ExpeditionArrival.DURATION) if kind in ["expedition_arrival","orison_arrival"] else (12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival","foundry_arrival"] else 10.0))
  cinematic_anchor=player.global_position
  if kind=="finale" and is_instance_valid(exit_marker):cinematic_anchor=exit_marker.global_position
  cinematic_camera=Camera3D.new();cinematic_camera.name="CinematicCamera";cinematic_camera.fov=56;cinematic_camera.near=0.08;cinematic_camera.far=180;live.add_child(cinematic_camera)
@@ -1898,6 +1995,14 @@ func _tick_cinematic(dt:float)->void:
  var look:Vector3
  var caption:=""
  var index:=mini(3,int(t*4))
+ if cinematic_kind=="orison_arrival":
+  var opening:=ExpeditionArrival.pose(10,at,player.camera.global_transform,t,campaign.reduced_motion)
+  cinematic_camera.global_transform=opening.transform;cinematic_camera.fov=lerpf(58.0,player.camera.fov,float(opening.blend))
+  var title:=local("ORISON ARRAY // ARC VII","مصفوفة أوريسون // القوس السابع")
+  var words:=local("A REPLY WITHOUT A LISTENER","رد بلا مستمع") if t<.5 else local("TWO SIGNATURES · ONE WITNESS","توقيعان · شاهد واحد")
+  if hud:hud.show_cinematic(words,t,true,title)
+  if cinematic_elapsed>=cinematic_duration:_finish_cinematic()
+  return
  if cinematic_kind=="expedition_arrival":
   var shot:=ExpeditionArrival.pose(expedition_sector,at,player.camera.global_transform,t,campaign.reduced_motion)
   cinematic_camera.global_transform=shot.transform
@@ -1992,7 +2097,7 @@ func _finish_cinematic()->void:
   _set_state("play")
   if hud:hud.show_game()
   _notice("Free exploration · Recover missed records","استكشاف حر · استعد السجلات الفائتة",4.0)
- elif cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival","foundry_arrival"]:_show_briefing()
+ elif cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival","foundry_arrival","orison_arrival"]:_show_briefing()
  else:_show_afterlight_offer()
  cinematic_kind=""
 

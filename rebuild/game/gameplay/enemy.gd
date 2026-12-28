@@ -108,6 +108,9 @@ var _ringwave_player_distance:=0.0
 var prism_exposed:=false
 var inertia_exposed:=false
 var palimpsest_exposed:=false
+var orison_exposed:=false
+const ORISON_WARN_AUDIO="res://assets/audio/orison_warn.wav"
+const ORISON_RING_AUDIO="res://assets/audio/orison_wave.wav"
 var _palimpsest_lateral_bias:=0.0
 var _palimpsest_pattern_time:=0.0
 var _cone: MeshInstance3D
@@ -488,7 +491,7 @@ func _make_telegraphs() -> void:
 	if kind in ["tidewarden","palimpsest"]:
 		_sweep_core_mat=_material(Color("#e1fff5"),true)
 		_sweep_core=_make_marker("TideSweepCore",_shared_guide_mesh,_sweep_core_mat)
-	if kind in ["tidewarden","cartographer","gyrekeeper","palimpsest"]:
+	if kind in ["tidewarden","cartographer","gyrekeeper","palimpsest","orisonwarden"]:
 		# One cancellable spatial voice follows attack state, not generic effects.
 		_sweep_voice=AudioStreamPlayer3D.new()
 		_sweep_voice.bus=&"Cues"
@@ -499,9 +502,9 @@ func _make_telegraphs() -> void:
 		_sweep_voice.volume_db=-3.0
 		_sweep_voice.position.y=float(_profile["height"])*.63
 		add_child(_sweep_voice)
-	if kind=="cartographer":
+	if kind in ["cartographer","orisonwarden"]:
 		_ringwave_mesh=ImmediateMesh.new()
-		_ringwave_mat=_material(Color("#e7b7fa"),true)
+		_ringwave_mat=_material(Color("#ffe0a0") if kind=="orisonwarden" else Color("#e7b7fa"),true)
 		_ringwave_mat.albedo_color=Color(1,1,1,.86)
 		_ringwave_mat.vertex_color_use_as_albedo=true
 		_ringwave_mat.emission_enabled=false
@@ -604,14 +607,14 @@ func _lane_mesh() -> ArrayMesh:
 	return _ground_mesh(vertices,colors)
 
 func _make_guard() -> void:
-	if kind not in ["silence","rust","zero","witness","cartographer","gyrekeeper","palimpsest"]:
+	if kind not in ["silence","rust","zero","witness","cartographer","gyrekeeper","palimpsest","orisonwarden"]:
 		return
 	_guard_shell = Node3D.new()
-	_guard_shell.name = "TemplateWard" if kind=="palimpsest" else "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else ("MeridianWard" if kind=="cartographer" else ("InertiaWard" if kind=="gyrekeeper" else "CounterGuard")))
+	_guard_shell.name = "ListenerWard" if kind=="orisonwarden" else "TemplateWard" if kind=="palimpsest" else "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else ("MeridianWard" if kind=="cartographer" else ("InertiaWard" if kind=="gyrekeeper" else "CounterGuard")))
 	add_child(_guard_shell)
 	var radius := float(_profile["radius"])
 	var height := float(_profile["height"])
-	_guard_tone = Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind in ["rust","gyrekeeper"] else (Color("#a2ebda") if kind=="palimpsest" else Color("#d5b4ff")))
+	_guard_tone = Color("#66e5db") if kind=="orisonwarden" else Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind in ["rust","gyrekeeper"] else (Color("#a2ebda") if kind=="palimpsest" else Color("#d5b4ff")))
 	_guard_fill = _material(_guard_tone,true)
 	_guard_fill.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,0.09)
 	_guard_fill.emission_energy_multiplier = 0.15
@@ -650,6 +653,11 @@ func _make_guard() -> void:
 		# spherical shield or the Cartographer's optical triangles.
 		for level in [.28,.53,.78]:
 			_guard_band(hoop,Vector3(0,height*level,0),Vector3(radius*1.40,.24,radius*1.40),Vector3(0,PI*.25,0))
+	elif kind=="orisonwarden":
+		# Intersecting aperture rims identify a paired listening ward.
+		for angle in [0.0,PI*.5]:
+			_guard_band(hoop,Vector3(0,height*.55,0),Vector3(radius*1.45,.18,height*.50),Vector3(PI*.5,angle,0))
+		_guard_band(hoop,Vector3(0,height*.27,0),Vector3(radius*1.40,.17,radius*1.40),Vector3.ZERO)
 	elif kind=="palimpsest":
 		# Offset indexing rails distinguish the template ward from prior bosses.
 		for level in [.27,.58,.80]:
@@ -708,6 +716,9 @@ func _update_guard(delta: float) -> void:
 	elif kind=="gyrekeeper":
 		guarded = state!=State.DEAD and not inertia_exposed
 		guard_status = "inertia_ward" if guarded else "exposed"
+	elif kind=="orisonwarden":
+		guarded=state!=State.DEAD and not orison_exposed
+		guard_status="orison_ward" if guarded else "exposed"
 	elif kind=="palimpsest":
 		guarded=state!=State.DEAD and not palimpsest_exposed
 		guard_status="template_ward" if guarded else "exposed"
@@ -739,7 +750,7 @@ func _guard_scale(impulse: Vector3) -> float:
 	if kind=="witness":return 0.30
 	if kind=="cartographer":return 0.16
 	if kind=="gyrekeeper":return 0.18
-	if kind=="palimpsest":return 0.0
+	if kind in ["palimpsest","orisonwarden"]:return 0.0
 	if kind=="silence":
 		return 0.40
 	# Rust and Zero use directional guard. The existing take_damage impulse
@@ -766,6 +777,9 @@ func set_inertia_exposed(exposed:bool)->void:
 	inertia_exposed=exposed
 	_update_guard(0.0)
 
+func set_orison_exposed(exposed:bool)->void:
+	if kind!="orisonwarden" or state==State.DEAD:return
+	orison_exposed=exposed;_update_guard(0.0)
 func set_palimpsest_exposed(exposed:bool)->void:
 	if kind!="palimpsest" or state==State.DEAD:return
 	palimpsest_exposed=exposed;_update_guard(0.0)
@@ -1065,7 +1079,7 @@ func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
 	_face(_attack_direction,1.0)
 	_update_telegraph()
 	if attack_style=="sweep":_play_tide_voice(PALIMPSEST_WARN_AUDIO if kind=="palimpsest" else TIDE_CHARGE_AUDIO,_remaining)
-	if attack_style=="ringwave":_play_tide_voice(MERIDIAN_WARNING_AUDIO,_remaining)
+	if attack_style=="ringwave":_play_tide_voice(ORISON_WARN_AUDIO if kind=="orisonwarden" else MERIDIAN_WARNING_AUDIO,_remaining)
 	if attack_style=="piston":_play_tide_voice(GYRE_WARNING_AUDIO,_remaining)
 
 func _play_tide_voice(path:String,duration:float)->void:
@@ -1107,7 +1121,7 @@ func _commit_attack() -> void:
 		state=State.ACTIVE;_remaining=float(_attack.get("active",1.05));_play_tide_voice(PALIMPSEST_SWEEP_AUDIO if kind=="palimpsest" else TIDE_SWEEP_AUDIO,_remaining);_update_sweep();return
 	if attack_style=="ringwave":
 		state=State.ACTIVE;_remaining=float(_attack.get("active",1.75))
-		_play_tide_voice(MERIDIAN_RING_AUDIO,_remaining)
+		_play_tide_voice(ORISON_RING_AUDIO if kind=="orisonwarden" else MERIDIAN_RING_AUDIO,_remaining)
 		_begin_ringwave()
 		return
 	if attack_style == "charge":

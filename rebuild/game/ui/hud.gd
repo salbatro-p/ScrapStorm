@@ -95,7 +95,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K","foldframe":"K"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K","foldframe":"K","counterpart":"K"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -789,6 +789,10 @@ func _rebuild() -> void:
 			_build_foundry_choice()
 		"foundry_review":
 			_build_foundry_review()
+		"orison_choice":
+			_build_orison_choice()
+		"orison_review":
+			_build_orison_review()
 		"challenge":
 			_build_challenge()
 		"expeditions":
@@ -921,6 +925,10 @@ func show_cinder_review(body:String)->void:
 
 func show_foundry_choice(body:String)->void:
 	_ending_body=body;screen="foundry_choice";_rebuild()
+func show_orison_choice(body:String)->void:
+	_ending_body=body;screen="orison_choice";_rebuild()
+func show_orison_review(body:String)->void:
+	_ending_body=body;screen="orison_review";_rebuild()
 func show_foundry_review(body:String)->void:
 	_ending_body=body;screen="foundry_review";_rebuild()
 
@@ -1197,10 +1205,10 @@ func _build_challenge() -> void:
 
 func _build_expeditions()->void:
 	_overlay_header(tr_ui("RETURN TO THE WORLDS","العودة إلى العوالم"),tr_ui("Recover missed records. Story checkpoints and choices stay intact.","استعد السجلات الفائتة. تبقى نقاط الحفظ والقرارات سليمة."),"EXPEDITION")
-	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6","e2b276","7fd8b5"]
-	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism","inertia","foldframe"]
+	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6","e2b276","7fd8b5","66e5db"]
+	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism","inertia","foldframe","counterpart"]
 	var width:=_virtual.x-116.0
-	var cols:=5 if CampaignCatalog.SECTORS.size()>8 else 4
+	var cols:=6 if CampaignCatalog.SECTORS.size()>10 else (5 if CampaignCatalog.SECTORS.size()>8 else 4)
 	var each:=(width-14.0*(cols-1))/cols
 	for index in range(CampaignCatalog.SECTORS.size()):
 		var unlocked:=_expedition_unlocked.has(index)
@@ -1223,7 +1231,7 @@ func _build_expeditions()->void:
 		var text_tone:=tone.lightened(.22) if unlocked else MUTED
 		_label(_r(12,5,each-24,38),n,18,text_tone,true,HORIZONTAL_ALIGNMENT_LEFT,b,false,true)
 		_texture(_r(each-49,9,33,33),_icon(icons[index] if unlocked else "shield"),text_tone,b)
-		_label(_r(12,44,each-24,54),title,20 if cols==5 else 23,BRIGHT if unlocked else MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,b)
+		_label(_r(12,44,each-24,54),title,20 if cols>=5 else 23,BRIGHT if unlocked else MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,b)
 		var footer:=tr_ui("EXPLORE","استكشف") if unlocked else tr_ui("STORY LOCKED","مغلق بالقصة")
 		if unlocked and total>0:footer=tr_ui("%d/%d  RECOVERED"%[owned,total],"استُعيد  %d/%d"%[owned,total])
 		_label(_r(12,103,each-24,33),footer,15,text_tone,true,HORIZONTAL_ALIGNMENT_CENTER,b)
@@ -1641,6 +1649,29 @@ func _build_foundry_review()->void:
 	var width:=_virtual.x-116.0
 	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var each:=(width-28)/3.0
+	_button(_r(58,_virtual.y-168,each,94),tr_ui("NEXT · ORISON","التالي · أوريسون"),"orison_begin",null,"counterpart",AMBER,true,true,true,21)
+	_button(_r(58+each+14,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",TEAL,false,true,true,21)
+	_button(_r(58+2*(each+14),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,23)
+
+func _build_orison_choice()->void:
+	_overlay_header(tr_ui("THE UNHEARD REPLY","الرد غير المسموع"),tr_ui("Who should hear the first reply?","من يسمع الرد الأول؟"),"22")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,171),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,135),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*.5
+	for i in range(2):
+		var x:=58.0+(i if language=="en" else 1-i)*(half+30.0);var tone:=AMBER if i==0 else TEAL
+		_panel(_r(x,444,half,230),Color(.07,.13,.16,.94),tone)
+		_label(_r(x+20,452,half-40,62),tr_ui("ALL VOICES","كل الأصوات") if i==0 else tr_ui("QUIET INTERVAL","فترة هادئة"),27,tone,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(x+20,520,half-40,44),tr_ui("Open the listening channel to the crew.","افتح قناة الاستماع للطاقم.") if i==0 else tr_ui("Allow a protected interval for reflection.","امنح فترة محمية للتأمل."),19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+		_button(_r(x+24,576,half-48,86),tr_ui("CHOOSE","اختر"),"orison_decision","all_voices" if i==0 else "quiet_interval","choice",tone,i==0,true,true,24)
+
+func _build_orison_review()->void:
+	_overlay_header(tr_ui("ORISON ARRAY · COMPLETE","مصفوفة أوريسون · مكتملة"),tr_ui("A reply belongs to its listeners.","الرد ملك لمستمعيه."),"22")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
 	var each:=(width-18)/2.0
 	_button(_r(58,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,23)
 	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,23)
@@ -1763,7 +1794,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor", "thread", "forge", "prism","inertia","foldframe"]:
+	if name in ["slow", "meteor", "thread", "forge", "prism","inertia","foldframe","counterpart"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -1895,6 +1926,9 @@ func _build_game() -> void:
 		elif _is_unlocked("inertia"):
 			uy-=120.0
 			_ability(_r(215,uy,110,110),"inertia",tr_ui("ANCHOR","مرساة"),"inertia",Color("#f2b966"),false,true)
+		elif _is_unlocked("counterpart"):
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"counterpart",tr_ui("RECORD","سجّل"),"counterpart",Color("#66e5db"),false,true)
 		elif _is_unlocked("foldframe"):
 			uy-=120.0
 			_ability(_r(215,uy,110,110),"foldframe",tr_ui("FOLD","اطوِ"),"foldframe",Color("#7fd8b5"),false,true)
@@ -1923,7 +1957,9 @@ func _build_game() -> void:
 			desktop_names.append("prism")
 		if _is_unlocked("inertia"):
 			desktop_names.append("inertia")
-		if _is_unlocked("foldframe"):
+		if _is_unlocked("counterpart"):
+			desktop_names.append("counterpart")
+		elif _is_unlocked("foldframe"):
 			desktop_names.append("foldframe")
 		var start_x := w - 24.0 - desktop_names.size() * 84.0
 		for i: int in range(desktop_names.size()):
@@ -1937,6 +1973,7 @@ func _ability_name(id: String) -> String:
 		"prism": return tr_ui("PRISM","منشور")
 		"inertia": return tr_ui("ANCHOR","مرساة")
 		"foldframe":return tr_ui("FOLD","اطوِ")
+		"counterpart":return tr_ui("RECORD","سجّل")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
 		"magnet": return tr_ui("MAGNET", "مغناطيس")
@@ -2141,6 +2178,11 @@ func _refresh_hud() -> void:
 				button.tooltip_text = desired
 				button.accessibility_name = desired
 				icon.texture = _icon("throw" if holding else "attack")
+		if id=="counterpart":
+			var stage:=str(_data.get("counterpart_state","idle"))
+			var text_:String=tr_ui("STOP","أوقف") if stage=="recording" else (tr_ui("REPLAY","أعد") if stage=="ready" else (tr_ui("CANCEL","ألغِ") if stage=="playing" else tr_ui("RECORD","سجّل")))
+			if ability_caption.text!=text_:
+				_fit_label(ability_caption,text_);button.accessibility_name=text_;button.tooltip_text=text_
 		if id=="foldframe":
 			var text_:=tr_ui("STAND","قف") if compact else tr_ui("FOLD","اطوِ")
 			if ability_caption.text!=text_:
@@ -2161,7 +2203,11 @@ func _refresh_hud() -> void:
 			dial.ready_color = accent_fg
 			dial.queue_redraw()
 		var caption_state := ""
-		if id=="thread" and float(_data.get("thread_progress",0.0))>0.0:
+		if id=="counterpart" and str(_data.get("counterpart_state","idle")) in ["recording","playing"]:
+			var progress:=clampf(float(_data.get("counterpart_progress",0.0)),0.0,1.0)
+			dial.set_amount(1.0-progress)
+			caption_state="%d%%"%int(progress*100)
+		elif id=="thread" and float(_data.get("thread_progress",0.0))>0.0:
 			var progress:=clampf(float(_data.thread_progress),0.0,1.0)
 			dial.set_amount(1.0-progress)
 			caption_state="%d%%"%int(progress*100.0)
@@ -2171,6 +2217,8 @@ func _refresh_hud() -> void:
 		elif id=="foldframe" and folding:
 			dial.set_amount(clampf(float(_data.get("foldframe_remaining",0.0))/.28,0.0,1.0))
 			caption_state=tr_ui("FORMING","تحوّل")
+		elif id=="counterpart" and allowed and not bool(_data.get("counterpart_inside",true)):
+			caption_state=tr_ui("ENTER COURT","ادخل الساحة")
 		elif not allowed:
 			caption_state = tr_ui("LOCKED", "مغلق")
 		elif id=="foldframe" and compact:

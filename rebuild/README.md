@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.28 / code68 QA candidate
+
+Frame-synchronous direction feedback with cached compass track and rotated arrow. [Engineering](docs/V68-FRAME-SYNCHRONOUS-DIRECTION.md) | [Exact local QA](docs/V68-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.27 / code67 QA candidate
 
 Reusable transient effect geometry and protected combat audio priority. [Engineering](docs/V67-EFFECT-RESOURCE-REUSE.md) | [Exact local QA](docs/V67-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

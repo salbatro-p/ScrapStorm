@@ -134,8 +134,9 @@ class Reticle extends Control:
 		set_process(true);queue_redraw()
 	func set_facing(yaw:float)->void:
 		if not is_finite(yaw):return
+		var changed:=absf(wrapf(yaw-facing_yaw,-PI,PI))>.0001
 		facing_yaw=yaw
-		if not threats.is_empty():queue_redraw()
+		if changed and not threats.is_empty():queue_redraw()
 	func relative_threat_angle(world_bearing:float)->float:
 		return wrapf(facing_yaw-world_bearing,-PI,PI)
 	func _ready() -> void:
@@ -240,23 +241,38 @@ class CooldownDial extends Control:
 		if not ready:draw_arc(c, r, -PI * 0.65, PI * 1.18, points, muted, 2.0, true)
 		draw_arc(c, r, -PI * 0.65, -PI * 0.65 + TAU * (1.0 - amount) * 0.92, points, active, 2.0, true)
 
+## Separate immutable arrow geometry from the static compass track.
+## Rotating the arrow changes a CanvasItem transform, not its draw cache.
+class NavigationArrow extends Polygon2D:
+	func _ready()->void:
+		polygon=PackedVector2Array([Vector2(0,-11),Vector2(5.5,6.5),Vector2(0,2.5),Vector2(-5.5,6.5)])
+		color=Color("#86dbcb")
+	func set_tint(value:Color)->void:
+		if color!=value:color=value
+
 class NavigationCue extends Control:
 	var bearing := 0.0
 	var aligned := true
+	var arrow:NavigationArrow
+	func _ready()->void:
+		arrow=NavigationArrow.new();add_child(arrow)
+		resized.connect(_resize_arrow);_resize_arrow()
+		arrow.set_tint(Color("#86dbcb") if aligned else Color("#eab477"))
+	func _resize_arrow()->void:
+		if is_instance_valid(arrow):
+			arrow.position=size*.5;arrow.rotation=bearing
 	func update_bearing(angle: float) -> void:
+		if not is_finite(angle):return
 		var next := wrapf(angle, -PI, PI)
-		if absf(next - bearing) > 0.005:
+		if absf(wrapf(next-bearing,-PI,PI)) > 0.005:
 			bearing = next
 			aligned = absf(next) < 0.35
-			queue_redraw()
+			if is_instance_valid(arrow):
+				arrow.rotation=bearing
+				arrow.set_tint(Color("#86dbcb") if aligned else Color("#eab477"))
 	func _draw() -> void:
 		var c := size * 0.5
-		var direction := Vector2(sin(bearing), -cos(bearing))
-		var side := Vector2(-direction.y, direction.x)
-		var accent := Color("#86dbcb") if aligned else Color("#eab477")
 		draw_arc(c, minf(size.x, size.y) / 2.0 - 2.0, 0, TAU, 32, Color(0.45, 0.68, 0.64, 0.60), 1.3, true)
-		var tip := c + direction * 11.0
-		draw_colored_polygon(PackedVector2Array([tip, c - direction * 6.5 + side * 5.5, c - direction * 2.5, c - direction * 6.5 - side * 5.5]), accent)
 
 class MoveGuide extends Control:
 	const BASE_TEXTURE=preload("res://assets/ui/performance/move_base.svg")
@@ -822,6 +838,20 @@ func confirm_incoming(world_bearing:float, yaw:float, shielded:bool) -> void:
 	if screen != "game":return
 	var cross:Variant = _hud.get("crosshair")
 	if is_instance_valid(cross):cross.register_incoming(world_bearing,yaw,shielded)
+
+## Only direction-dependent presentation follows the render frame. The
+## expensive HUD refresh (labels, raycasts, progress and controls) stays at
+## its existing cadence. No threat information is created by this method.
+func update_directional_feedback(yaw:float,waypoint_bearing:float=NAN)->void:
+	if screen!="game":return
+	if is_finite(yaw):
+		_data["camera_yaw"]=yaw
+		var cross:Variant=_hud.get("crosshair")
+		if is_instance_valid(cross):cross.set_facing(yaw)
+	if is_finite(waypoint_bearing):
+		_data["waypoint_bearing"]=waypoint_bearing
+		var nav:Variant=_hud.get("nav")
+		if is_instance_valid(nav) and nav.visible:nav.update_bearing(waypoint_bearing)
 
 func show_game() -> void:
 	if screen == "game" and is_instance_valid(_frame) and not _hud.is_empty():

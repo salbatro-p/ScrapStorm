@@ -60,6 +60,7 @@ var wave_timer:=0.0
 var challenge_time:=0.0
 var challenge_score:=0
 var end_pending:=false
+var _direction_waypoint:Node3D
 var hud_timer:=0.0
 var random:=RandomNumberGenerator.new()
 var enemy_spawn_serial:=0
@@ -266,6 +267,7 @@ func _menu()->void:
  _release_sector()
 
 func _release_sector()->void:
+ _direction_waypoint=null
  _stop_reply_audio(false)
  if counterpart!=null:counterpart.reset()
  counterpart=null;counterpart_visual=null;counterpart_resume_frames=0;orison_nav_guide=null
@@ -1981,7 +1983,7 @@ func _refresh_hud()->void:
  var display_cd:Dictionary=cooldowns.duplicate();display_cd["attack"]=cooldowns.get("arc",0.0);display_cd["sprint"]=sprint_left
  var guidance:=_orison_guidance()
  if not mission_complete and not guidance.is_empty():objective=guidance.objective
- var waypoint:=_navigation_target(guidance);var bearing:=0.0;var waypoint_distance:=-1.0
+ var waypoint:=_navigation_target(guidance);_direction_waypoint=waypoint;var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
  hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else str(waypoint.get_meta("navigation_label",local("OBJECTIVE","الهدف")))),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"counterpart_state":counterpart.state if counterpart!=null else "idle","counterpart_inside":counterpart._inside(player.global_position) if counterpart!=null else false,"counterpart_progress":(counterpart.elapsed/6.0 if counterpart.state=="recording" else counterpart.play_time/maxf(.05,float(counterpart.points.size()-1)*.05)) if counterpart!=null else 0.0,"unlocks":{"counterpart":_counterpart_available(),"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
@@ -2117,6 +2119,12 @@ func _unhandled_input(event:InputEvent)->void:
    if hud and hud.has_method("set_touch_move"):hud.set_touch_move(player.touch_move)
 
 func _process(dt:float)->void:
+ if state=="play" and is_instance_valid(player) and is_instance_valid(hud):
+  var current_bearing:=NAN
+  if is_instance_valid(_direction_waypoint) and not _direction_waypoint.is_queued_for_deletion():
+   var offset:Vector3=player.global_basis.inverse()*(_direction_waypoint.global_position-player.global_position)
+   if Vector2(offset.x,offset.z).length_squared()>.000001:current_bearing=atan2(offset.x,-offset.z)
+  hud.update_directional_feedback(player.yaw,current_bearing)
  # An adaptive pixel budget is opt-in through Performance on Android. Do not
  # measure loading, menus, pauses or a camera transition. No resizing UI.
  if OS.has_feature("android") and campaign.graphics=="performance":

@@ -18,7 +18,9 @@ const PALETTES:=[
  ["28283d","8b7ebc","e3c7ff"], # Echolight: mineral witness.
  ["2d504d","c9b98e","9ffbe1"], # Harbor: recovered slate.
  ["393449","bd9b65","cfa3ed"], # Meridian: optical draft seal.
- ["3e302c","b68c56","f5d38b"] # Cinder: laminated shift token.
+ ["3e302c","b68c56","f5d38b"], # Cinder: laminated shift token.
+ ["1b3038","b69968","7df1d0"], # Foundry: a hinged form pattern.
+ ["29364e","c1d4e8","e7d5ff"] # Orison: a listener's resonance seal.
 ]
 func _box(size:Vector3)->BoxMesh:
  var m:=BoxMesh.new();m.size=size;return m
@@ -26,6 +28,26 @@ func _cylinder(radius:float,height:float,segments:int)->CylinderMesh:
  var m:=CylinderMesh.new();m.top_radius=radius;m.bottom_radius=radius;m.height=height;m.radial_segments=segments;m.rings=0;return m
 func _prism(size:Vector3)->PrismMesh:
  var m:=PrismMesh.new();m.size=size;return m
+func _ring(inner:float,outer:float,segments:int)->TorusMesh:
+ var m:=TorusMesh.new();m.inner_radius=inner;m.outer_radius=outer;m.rings=segments;m.ring_segments=6;return m
+## Authored open-book fold pattern: two angled metal facets share a hinge.
+## Three meshes total per record, one surface each, no extra light/collision.
+func _folded_pattern()->ArrayMesh:
+ var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var left:=[Vector3(-.27,.04,-.20),Vector3(0,.17,-.20),Vector3(0,.17,.20),Vector3(-.27,.04,.20)]
+ var right:=[Vector3(0,.17,-.20),Vector3(.27,-.03,-.20),Vector3(.27,-.03,.20),Vector3(0,.17,.20)]
+ for vertices in [left,right]:
+  # Both sides are explicitly modeled as a thin folded plate.
+  var bottom:Array[Vector3]=[]
+  for v:Vector3 in vertices:bottom.append(v-Vector3.UP*.045)
+  for tri in [[0,2,1],[0,3,2]]:
+   for i in tri:st.add_vertex(vertices[i])
+  for tri in [[0,1,2],[0,2,3]]:
+   for i in tri:st.add_vertex(bottom[i])
+  for i in range(4):
+   var j:=(i+1)%4
+   for v:Vector3 in [vertices[i],vertices[j],bottom[j],vertices[i],bottom[j],bottom[i]]:st.add_vertex(v)
+ st.generate_normals();return st.commit()
 func _tone(hex:String,shaded:bool=true)->StandardMaterial3D:
  var m:=StandardMaterial3D.new();m.albedo_color=Color(hex);m.roughness=.42;m.metallic=.20
  if not shaded:m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;m.emission_enabled=true;m.emission=m.albedo_color;m.emission_energy_multiplier=.18
@@ -66,10 +88,19 @@ func _make_family(sector:int)->Dictionary:
    shape=[_box(Vector3(.64,.17,.48)),_cylinder(.24,.28,9),_box(Vector3(.42,.065,.10))]
    centers=[Vector3(0,.09,0),Vector3(0,.32,0),Vector3(0,.50,0)]
    rotations=[Vector3.ZERO,Vector3(0,PI*.20,.1),Vector3(0,.37,0)]
+  9:
+   shape=[_box(Vector3(.62,.20,.48)),_folded_pattern(),_box(Vector3(.045,.045,.38))]
+   centers=[Vector3(0,.105,0),Vector3(0,.30,0),Vector3(0,.492,0)]
+   rotations=[Vector3.ZERO,Vector3(0,.28,0),Vector3(0,.28,0)]
+  10:
+   shape=[_cylinder(.29,.20,6),_ring(.22,.29,12),_cylinder(.075,.18,8)]
+   centers=[Vector3(0,.105,0),Vector3(0,.49,0),Vector3(0,.49,0)]
+   rotations=[Vector3.ZERO,Vector3(PI*.5,0,0),Vector3(0,0,PI*.5)]
  var palette:Array=PALETTES[sector]
  return {"mesh":shape,"pos":centers,"rot":rotations,"materials":[_tone(palette[0]),_tone(palette[1]),_tone(palette[2],false)]}
 func _ready()->void:
- var sector:=clampi(int(get_meta("field_sector",0)),0,8)
+ var requested:=int(get_meta("field_sector",0))
+ var sector:=requested if requested>=0 and requested<PALETTES.size() else 0
  if not _families.has(sector):_families[sector]=_make_family(sector)
  var family:Dictionary=_families[sector]
  base=make_part(family.mesh[0],family.materials[0],family.pos[0]);base.rotation=family.rot[0]

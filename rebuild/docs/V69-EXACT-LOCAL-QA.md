@@ -1,0 +1,2 @@
+# ScrapStorm v22.29/code69 — exact local QA
+Frozen v22.28 base, signed QA app and same API24 minimum. Two original artifact families correct the Foundry/Orison Cinder fallback. No changes to economy, interaction, story, language content or save schema. 162/162 native test invocations including 202 field artifact identity assertions. Three complete 22-chapter automated journeys FPP/TPP/Hard retain prior chapter records. Eight matched WebGL frame pairs same draw count; artifact-specific geometry difference documented. No Samsung acceptance for code69.

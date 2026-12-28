@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.29 / code69 QA candidate
+
+Distinct Foundry and Orison field artifact identity. [Engineering](docs/V69-FIELD-ARTIFACT-IDENTITY.md) | [Exact local QA](docs/V69-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.28 / code68 QA candidate
 
 Frame-synchronous direction feedback with cached compass track and rotated arrow. [Engineering](docs/V68-FRAME-SYNCHRONOUS-DIRECTION.md) | [Exact local QA](docs/V68-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

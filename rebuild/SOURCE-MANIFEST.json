@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 15029,
-    "sha256": "02799fcfb6ef4a8cbb3d04bc8f3e09ba9cde5e715961341bb5dd1dccb8080f2b"
+    "bytes": 15339,
+    "sha256": "c2a38c132205c549c299c5271f8c08450ff7fb35aceec2f86ea335f7bf2686eb"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -334,6 +334,14 @@
   "docs/V68-FRAME-SYNCHRONOUS-DIRECTION.md": {
     "bytes": 1980,
     "sha256": "4e32f66ceee35c87e4836d46e3336ad10eabc1f3d05af0fb36dd4f9f8160c085"
+  },
+  "docs/V69-EXACT-LOCAL-QA.md": {
+    "bytes": 558,
+    "sha256": "0964251dfdd00b93fd6da326ca9277e601385d4d4b0b27e09e6d5d1da458f2c4"
+  },
+  "docs/V69-FIELD-ARTIFACT-IDENTITY.md": {
+    "bytes": 1773,
+    "sha256": "e4c55c3c96903f7147e5330ea5c58f2fec103f391a108a42d530d63ed5f1f044"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3392,8 +3400,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1821,
-    "sha256": "93d8ae8e1d519550b0d2fe0a08325fbd5b4e71354bdb9668d9b70b8810d22be5"
+    "bytes": 1820,
+    "sha256": "6d2cdbaa0f8402ebb024e48f74f82759696f700c2e836ced6e9cdba8a473b931"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3652,8 +3660,8 @@
     "sha256": "e2ea83300ea2903059536e8d9860fa3e38b4c674f0caada5d6814b8e7a18016d"
   },
   "game/gameplay/field_record.gd": {
-    "bytes": 5552,
-    "sha256": "802da323850f6f54d1bac8d544da4cfe597fcf7634473cd5436ed20e05074d6a"
+    "bytes": 7316,
+    "sha256": "c40d59cffd0e5266ede13196da55556223e9e2d8a2f9f6c9a393f47c27b4dcdf"
   },
   "game/gameplay/field_record.gd.uid": {
     "bytes": 20,
@@ -3776,8 +3784,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1012,
-    "sha256": "ce93ec38fdb848c86537470bdef07eb62b1f3008f748d77f8bd4146a28f1805c"
+    "bytes": 1011,
+    "sha256": "2e0dcddce986184b9a139ab92273404bc08bffcea49f5fa2f4d1cbfba5a9fb36"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3892,8 +3900,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1272,
-    "sha256": "62f608cbbe394f32bbb6c1ef17617d24cc28cd7c704060cbdda55e8921552508"
+    "bytes": 1271,
+    "sha256": "7489565da0a1fe7d85eb9ecabb11c6c4db50ef3fbb625a5e3b2936f908257eb9"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4478,6 +4486,14 @@
   "game/tests/expedition_orison_choice_guard.gd.uid": {
     "bytes": 20,
     "sha256": "8d55bafb610bc58e0ca4e78a90e33c5b5a72aa92800d969970139bd918b3bbca"
+  },
+  "game/tests/field_artifact_identity_gate.gd": {
+    "bytes": 3050,
+    "sha256": "aedbbcb94d6988ba8dc9e98ed2d37fa22fc33f6a1851e4d28d6e1fd6351d9aaa"
+  },
+  "game/tests/field_artifact_identity_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "b15d03e5bccecf44dbef051b90798f06b3c9aa42f42e8f45158277ec999b5987"
   },
   "game/tests/field_record_anchor_probe.gd": {
     "bytes": 2801,

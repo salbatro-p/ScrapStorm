@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 10973,
-    "sha256": "20e44abb10e765f28db5d5f51a204f9e5fac8963425b3f562cc9e21285ac8ce1"
+    "bytes": 11327,
+    "sha256": "473f947c60792c5f156d0eab8345459a449e0c4269c598a4efa4cd61bee9ae66"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -238,6 +238,14 @@
   "docs/V56-EXACT-LOCAL-QA.md": {
     "bytes": 1715,
     "sha256": "0f416cf44a9e363cc49c92dbea8b6c41e6c71705eea08433568a10688cd56692"
+  },
+  "docs/V57-EXACT-LOCAL-QA.md": {
+    "bytes": 1549,
+    "sha256": "cfd45f8ba438c9f1c475529aa054dc49af2f1ca51f923b4198f08f8083a8460e"
+  },
+  "docs/V57-LOCOMOTION-PRESENTATION.md": {
+    "bytes": 3057,
+    "sha256": "fbad3dc6dbfc71832ae51ee7ba8148a3469c35ef276b1c943c67b1588f1f2bfa"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3172,8 +3180,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1814,
-    "sha256": "4bb65cd009605d316187b426e26dd6abaf949b484db0cbd6f4eabbbc7e3c270f"
+    "bytes": 1818,
+    "sha256": "17f762ddf84fab201d7848b64c0d09b8d3df6d49bc590f04cf4a32502f2d116a"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3186,6 +3194,18 @@
   "game/fixtures/enemy_corner_visual.tscn": {
     "bytes": 179,
     "sha256": "c06c874dc62c9f24fd15d41110be33abe3b7e9213e02c59fbd38377ab5815bcf"
+  },
+  "game/fixtures/enemy_locomotion_visual.gd": {
+    "bytes": 3454,
+    "sha256": "01994d4eaac48642654f20fbc59252a5aa1d60a9b724cd077cd6277a538107a6"
+  },
+  "game/fixtures/enemy_locomotion_visual.gd.uid": {
+    "bytes": 20,
+    "sha256": "668774526efb8a650c26288d06a909f715dd7c20f6864cd4f9caeb27b570dfdd"
+  },
+  "game/fixtures/enemy_locomotion_visual.tscn": {
+    "bytes": 187,
+    "sha256": "86750c9671e7fa2aa5be395b8eb74bcbbb9c77edb49a08a8d8f3a550bd7bbd4a"
   },
   "game/fixtures/hud_before_dial_trial.gd": {
     "bytes": 121563,
@@ -3384,8 +3404,8 @@
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 80150,
-    "sha256": "197f6e6e84f27b8b5822d021d70869dfbe57b73316b650d5d9b0dfeba27bc43a"
+    "bytes": 81446,
+    "sha256": "72422fe2194319d1355bf72694a2f4e0d4c32c5f1209c377a1168e24946fa46c"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3532,8 +3552,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1005,
-    "sha256": "776b1a2fc7ac21b39096001a455abf0853332e61c1aac5151164a0e6f438cc71"
+    "bytes": 1009,
+    "sha256": "a62c9ecdff85135687b5739473f172a57c245d7990f9e5ea4c38442f3a245f45"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3648,8 +3668,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1265,
-    "sha256": "d67afcd9c605b26ff1b3a1732426a18ddb683da8e91a0091fdd252855d238976"
+    "bytes": 1269,
+    "sha256": "fa1b5a2ad9b7e25b197fc1c222d2454d4a209451a63dd011303a90988c00bcbb"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4054,6 +4074,30 @@
   "game/tests/enemy_corner_support_gate.gd.uid": {
     "bytes": 20,
     "sha256": "6305179f558a665fcedfed329d0aff73d8faefd7aee96c51d2434a063e3ef27a"
+  },
+  "game/tests/enemy_locomotion_probe.gd": {
+    "bytes": 2586,
+    "sha256": "3c1fef1cc02d16ac043fc1c9b913e21b662793e248d08bf3f8f3165d1865658a"
+  },
+  "game/tests/enemy_locomotion_probe.gd.uid": {
+    "bytes": 20,
+    "sha256": "7908722577611537fed9b6c200162aa0068915326d14c978712034519518bcde"
+  },
+  "game/tests/enemy_locomotion_runtime_gate.gd": {
+    "bytes": 2927,
+    "sha256": "0c2c780263736822e5d63b56ef369c7ab015b2cdc874ff9821dc6e2d4b020163"
+  },
+  "game/tests/enemy_locomotion_runtime_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "e1da4501f22afc66c557bb2a898d8a2de5791e82f0b65425c601a04a35af6a04"
+  },
+  "game/tests/enemy_locomotion_trace.gd": {
+    "bytes": 850,
+    "sha256": "b7b5c6123eeee971f07f8e4be38ec4725628c70f38a5b43e704442ba293de810"
+  },
+  "game/tests/enemy_locomotion_trace.gd.uid": {
+    "bytes": 20,
+    "sha256": "4641137dab53f622b8685bbe672d9dec800ce2330476e00a47488a9f8a057a28"
   },
   "game/tests/enemy_pause_gate.gd": {
     "bytes": 3307,

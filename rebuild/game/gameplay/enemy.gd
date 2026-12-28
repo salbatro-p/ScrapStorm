@@ -97,6 +97,9 @@ var _clip_cache: Dictionary = {}
 var _animation_clip: StringName
 var _animation_rate: float = 1.0
 var _animation_locked: bool = false
+var _loc_motion:=Vector3.ZERO
+var _loc_idle_time:=0.0
+var _loc_walking:=false
 var _model: Node3D
 var _asset_instance: Node3D
 var _detail_pack: PackedScene
@@ -222,6 +225,7 @@ func _setup() -> void:
 	_animation_clip = &""
 	_animation_rate = 1.0
 	_animation_locked = false
+	_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false
 	slow_remaining = 0.0
 	slow_factor = 1.0
 	velocity = Vector3.ZERO
@@ -965,6 +969,7 @@ func _physics_process(delta: float) -> void:
 		_:
 			_play_animation("Idle")
 	_apply_movement(desired*local_rate,delta)
+	_update_locomotion_presentation(delta,local_rate)
 	if state == State.ACTIVE and attack_style == "charge":
 		_try_charge_hit()
 		# Charging into architecture ends the dash, not through it.
@@ -989,7 +994,6 @@ func _physics_process(delta: float) -> void:
 func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 	if distance > float(_profile["range"]):
 		_clear_corner()
-		_play_animation("Idle")
 		return Vector3.ZERO
 	_face(direction,delta)
 	# Cache visibility only for steering. Attack lock and damage checks always
@@ -1034,11 +1038,8 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 			intended=_orison_recover_seek(intended,direction,visible,delta)
 		else:
 			intended=_corner_recover(intended,visible,delta)
-		if intended.length_squared()>.01:_play_animation("Walk",clampf(speed/3.2,0.65,1.6))
-		else:_play_animation("Idle")
 	else:
 		if kind=="orisonwarden":_reset_orison_recovery()
-		_play_animation("Idle")
 	return intended*speed
 
 # Concurrency gates count only active locks targeting the same player.
@@ -1753,12 +1754,40 @@ func _update_chrono() -> void:
 	_chrono.scale = Vector3(radius,0.12,radius)
 	_chrono_mat.albedo_color = Color(0.47,0.84,1.0,0.54+0.12*sin(_elapsed*5.0))
 
+# Presentation follows actual movement, not requested motion that may be
+# blocked by collision. The body/guard yaw and attack direction stay unchanged.
+func _update_locomotion_presentation(dt:float,local_rate:float)->void:
+	if state!=State.SEEK:
+		_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false
+		if is_instance_valid(_model):_model.rotation.y=0.0
+		return
+	var measured:=_horizontal(get_real_velocity())
+	_loc_motion=_loc_motion.lerp(measured,1.0-exp(-dt*12.0))
+	var ground_speed:=_loc_motion.length()
+	if ground_speed>.28:
+		_loc_walking=true;_loc_idle_time=0.0
+	elif ground_speed<.15:
+		_loc_idle_time+=dt
+		if _loc_idle_time>=.12:_loc_walking=false
+	else:_loc_idle_time=0.0
+	if _loc_walking:
+		# Existing clip plays at local-time rate, so remove local slow factor
+		# here; _play_animation multiplies by it once.
+		_play_animation("Walk",clampf(ground_speed/maxf(local_rate,.05)/3.2,.18,1.6))
+	else:_play_animation("Idle")
+	if is_instance_valid(_model):
+		var yaw_offset:=0.0
+		if not _cached_visibility and not _corner_path.is_empty() and ground_speed>.28:
+			var move_yaw:=atan2(-_loc_motion.x,-_loc_motion.z)
+			yaw_offset=wrapf(move_yaw-rotation.y,-PI,PI)
+		_model.rotation.y=lerp_angle(_model.rotation.y,yaw_offset,1.0-exp(-dt*10.0))
+
 func _update_visual(delta: float) -> void:
 	if not is_instance_valid(_model):
 		return
 	# Actors use imported animation if available; motion here gives readability even
 	# on rigid modular models, while leaving the physics body upright.
-	var run := clampf(_horizontal(velocity).length()/4.0,0.0,1.0)
+	var run := clampf(_horizontal(get_real_velocity()).length()/4.0,0.0,1.0)
 	var wave := 0.035*sin(_elapsed*8.0)*run
 	if kind == "patrol":
 		wave += 0.095*sin(_elapsed*3.6)+0.08

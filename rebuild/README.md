@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.17 / code57 QA candidate
+
+Actual-motion-driven enemy animation, visual detour orientation and preserved physical behavior. [Engineering](docs/V57-LOCOMOTION-PRESENTATION.md) | [Exact local QA](docs/V57-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.16 / code56 QA candidate
 
 Bounded collision-aware enemy recovery, real floor support, global search budget and Gyrekeeper contact fix. [Engineering](docs/V56-ENEMY-NAVIGATION.md) | [Exact local QA](docs/V56-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

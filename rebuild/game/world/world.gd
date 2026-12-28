@@ -20,15 +20,17 @@ const AFTERLIGHT = preload("res://world/afterlight_design.gd")
 const SpatialPartition=preload("res://world/spatial_batch_partition.gd")
 const MERIDIAN=preload("res://world/meridian_design.gd")
 const PRISM_SYSTEM=preload("res://world/prism_link_system.gd")
+const CINDER=preload("res://world/cinder_gyre_design.gd")
+const INERTIA=preload("res://world/inertia_anchor_system.gd")
 const SECTOR_NAMES = [
-	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin", "Folded Harbor", "Meridian Vault"
+	"Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin", "Folded Harbor", "Meridian Vault", "Cinder Gyre"
 ]
 const LANDMARKS = [
 	"Lock 01 — Foundry Gate", "Lock 02 — Cinder Exchange",
 	"Lock 03 — Seed Archive", "Lock 04 — Pressure Sanctum",
-	"Lock 05 — Helm Observatory", "Witness Sanctuary", "Tide Ledger", "Meridian Archive"
+	"Lock 05 — Helm Observatory", "Witness Sanctuary", "Tide Ledger", "Meridian Archive", "Conservation Engine"
 ]
-const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05", "EL–06","FH–07","MV–08"]
+const WORLD_CODES = ["IC–01", "RD–02", "FG–03", "DP–04", "ES–05", "EL–06","FH–07","MV–08","CG–09"]
 const BOUNDS = Rect2(-40.0, -40.0, 80.0, 80.0)
 const ACCESS_LAYER = 1
 
@@ -42,8 +44,11 @@ var _batches: Dictionary = {}
 var _performance_meshes:Dictionary={}
 var _harbor_deck_material:StandardMaterial3D
 var _deep_seal_material:StandardMaterial3D
+var _cinder_floor_material:StandardMaterial3D
+var _cinder_machine_material:StandardMaterial3D
 var _meridian_floor_material:StandardMaterial3D
 var prism_system:Node3D
+var inertia_system:Node3D
 var _sector := -1
 var forge_system:Node3D
 var _roof_shutters: Array[Node3D] = []
@@ -64,13 +69,13 @@ var experimental_spatial_batches:bool="--qa-spatial-batches" in OS.get_cmdline_u
 var _floor_material: ShaderMaterial
 var _render_batch_nodes: Array[MultiMeshInstance3D] = []
 var _profile_applied := ""
-const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship","echolight","folded_harbor","meridian_vault"]
-const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar","basalt","shale","obsidian","harbor_deck","harbor_trim","harbor_body","harbor_edge","meridian_porcelain","meridian_stone"]
+const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship","echolight","folded_harbor","meridian_vault","cinder_gyre"]
+const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar","basalt","shale","obsidian","harbor_deck","harbor_trim","harbor_body","harbor_edge","meridian_porcelain","meridian_stone","cinder_steel","cinder_char","cinder_brass"]
 const FINISH_PATH := "res://assets/environment/finishes/"
 var _surface_maps:Dictionary = {}
 
 
-func build_sector(index: int, roof_breached := false,harbor_restored:=false,meridian_restored:=false) -> Dictionary:
+func build_sector(index: int, roof_breached := false,harbor_restored:=false,meridian_restored:=false,cinder_restored:=false) -> Dictionary:
 	if index < 0 or index >= SECTOR_NAMES.size():
 		push_warning("ScrapStorm: invalid sector index %s; world left unchanged." % index)
 		return {}
@@ -80,8 +85,11 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	_sector = index
 	forge_system=null
 	prism_system=null
+	inertia_system=null
 	_meridian_floor_material=null
 	_deep_seal_material=null
+	_cinder_floor_material=null
+	_cinder_machine_material=null
 	_floor_material=null
 	_roof_shutters.clear()
 	_rotating_fixtures.clear()
@@ -120,6 +128,8 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		expansion=HARBOR.populate(self)
 	elif index==7:
 		expansion=MERIDIAN.populate(self)
+	elif index==8:
+		expansion=CINDER.populate(self)
 	else:
 		_lighting(index)
 		_floor(index)
@@ -142,6 +152,10 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		forge_system.setup(expansion.forge_sockets,harbor_restored,graphics_profile)
 	elif index==7:
 		prism_system=PRISM_SYSTEM.new();prism_system.name="PrismLink";_generated.add_child(prism_system);prism_system.setup(meridian_restored,meridian_restored)
+	elif index==8:
+		inertia_system=INERTIA.new();inertia_system.name="InertiaAnchor";_generated.add_child(inertia_system);inertia_system.setup(cinder_restored)
+		_counts["dynamic_bridge_bodies"]=2;_counts["anchor_stations"]=5 if cinder_restored else 4
+		if cinder_restored:expansion["spawn"]=Vector3(0,.15,-34.0)
 	set_graphics_profile(graphics_profile)
 	build_report = _counts.duplicate()
 	build_report["batches"] = _batches.size()
@@ -204,24 +218,25 @@ func _make_palette(index: int) -> void:
 		["253642","657780","b6c0bc","344c5a","f1cc8d","74cbe5","b4ced1","58656f","d47557","829aa1"],
 		["241f2e","525263","887685","322b3f","e5af65","54cbd1","b4c2d2","54405d","d38068","6b596d"],
 		["152c30","35575a","80978e","1d3739","c7a96a","79bdaf","bdc8ba","415c4e","c27453","536e6b"],
-		["232431","5c5f70","aaa49a","39384c","d4ad72","8ebfbd","c3c5ce","4e4358","d17e76","77778e"]
+		["232431","5c5f70","aaa49a","39384c","d4ad72","8ebfbd","c3c5ce","4e4358","d17e76","77778e"],
+		["302323","514039","907b66","3e302d","dbaf6d","8dbdb1","b6a994","55453c","ca764c","695c50"]
 	]
 	var p: Array = palettes[index]
 	_make_mat("dark", p[0], 0.84, 0.15)
 	_make_mat("body", p[1], 0.76, 0.18)
 	_make_mat("trim", p[2], 0.64, 0.32)
 	_make_mat("inset", p[3], 0.78, 0.25)
-	_make_mat("warm", p[4], 0.47, 0.18, [0.42,0.34,0.38,0.49,0.49,.40,.31,.26][index])
-	_make_mat("cool", p[5], 0.41, 0.15, [0.47,0.41,0.39,0.49,0.49,.50,.42,.24][index])
+	_make_mat("warm", p[4], 0.47, 0.18, [0.42,0.34,0.38,0.49,0.49,.40,.31,.26,.32][index])
+	_make_mat("cool", p[5], 0.41, 0.15, [0.47,0.41,0.39,0.49,0.49,.50,.42,.24,.28][index])
 	_make_mat("light", p[6], 0.74, 0.12)
 	_make_mat("organic", p[7], 0.92, 0.01)
 	_make_mat("danger", p[8], 0.61, 0.12, 0.18)
 	_make_mat("secondary", p[9], 0.83, 0.10)
 	_make_mat("windowdark", "111f25", 0.42, 0.36)
 	_make_mat("symbol", "e1c59c", 0.73, 0.03, 0.2)
-	_make_mat("roof", ["102635","463b32","385865","172c2b","253642","342a42","1e373a","302b45"][index], .88, .12)
-	_make_mat("oxide", ["775043","95633f","547483","755343","676e74","5e434c","735746","715763"][index], .86, .11)
-	_make_mat("burnished", ["c18c59","ba8c57","78afb6","8e8a83","a8a69c","95785c","8e8e6c","a89987"][index], .62, .36)
+	_make_mat("roof", ["102635","463b32","385865","172c2b","253642","342a42","1e373a","302b45","35282b"][index], .88, .12)
+	_make_mat("oxide", ["775043","95633f","547483","755343","676e74","5e434c","735746","715763","805744"][index], .86, .11)
+	_make_mat("burnished", ["c18c59","ba8c57","78afb6","8e8a83","a8a69c","95785c","8e8e6c","a89987","b99773"][index], .62, .36)
 	_cache_body_material=StandardMaterial3D.new()
 	_cache_body_material.resource_name="PackedSalvageBody"
 	_cache_body_material.vertex_color_use_as_albedo=true
@@ -268,6 +283,12 @@ func _make_palette(index: int) -> void:
 		_make_mat("meridian_inlay","6c9098",.67,.12,.06)
 		_make_mat("meridian_violet","9a83b7",.55,.05,.24)
 		_make_mat("morning","dcc69f",.61,.12,.14)
+	elif index==8:
+		_make_mat("cinder_steel","404c48",.80,.16)
+		_make_mat("cinder_char","272c30",.86,.13)
+		_make_mat("cinder_brass","987a58",.70,.20)
+		_make_mat("cinder_gold","c19a62",.54,.12,.19)
+		_make_mat("cinder_coolant","303c48",.36,.22,.025)
 
 func _init_meshes() -> void:
 	if not _meshes.is_empty():
@@ -537,7 +558,7 @@ func _apply_surface_finish(profile:String)->void:
 		m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
 		m.normal_enabled=use_quality and _surface_maps.has("normal")
 		m.normal_texture=_surface_maps.get("normal") if use_quality else null
-		m.normal_scale=[.27,.48,.24,.35,.27,.34,.31,.30][_sector]*(.62 if key in ["trim","burnished","light","solar"] else 1.0)
+		m.normal_scale=[.27,.48,.24,.35,.27,.34,.31,.30,.32][_sector]*(.62 if key in ["trim","burnished","light","solar"] else 1.0)
 		m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	if _sector==5 and _materials.has("terrain"):
 		var ground:StandardMaterial3D=_materials["terrain"]
@@ -611,6 +632,8 @@ func set_graphics_profile(profile:String)->void:
 		HARBOR.apply_deck_profile(self,next)
 	elif _sector==7:
 		MERIDIAN.apply_floor_profile(self,next)
+	elif _sector==8:
+		CINDER.apply_floor_profile(self,next)
 	_set_support_render_profile(low)
 	_set_static_sign_range(low)
 	if rebatch:_flush_batches()
@@ -628,7 +651,7 @@ func set_graphics_profile(profile:String)->void:
 		_floor_material.shader=FLOOR_MOBILE if low else FLOOR_SHADER
 		for k in params:_floor_material.set_shader_parameter(k,params[k])
 	if _sector_environment:
-		_sector_environment.ambient_light_energy=([.40,.32,.38,.38,.43,.41,.43,.41][_sector]+.18) if low else [.40,.32,.38,.38,.43,.41,.43,.41][_sector]
+		_sector_environment.ambient_light_energy=([.40,.32,.38,.38,.43,.41,.43,.41,.32][_sector]+.18) if low else [.40,.32,.38,.38,.43,.41,.43,.41,.32][_sector]
 		_sector_environment.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED if low else Environment.REFLECTION_SOURCE_BG
 	for light in _generated.find_children("*","DirectionalLight3D",true,false):
 		light.shadow_enabled=not low
@@ -640,6 +663,7 @@ func set_graphics_profile(profile:String)->void:
 	for shaft in _generated.find_children("AtmosphereShaft","MeshInstance3D",true,false):
 		shaft.visible=not low
 	if is_instance_valid(forge_system):forge_system.set_profile(next)
+	if is_instance_valid(inertia_system):inertia_system.set_profile(next)
 	_profile_applied=next
 
 func _floor(index: int) -> void:

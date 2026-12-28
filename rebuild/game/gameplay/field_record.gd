@@ -17,7 +17,8 @@ const PALETTES:=[
  ["384653","d5c295","fff1b7"], # Edge: observatory plate.
  ["28283d","8b7ebc","e3c7ff"], # Echolight: mineral witness.
  ["2d504d","c9b98e","9ffbe1"], # Harbor: recovered slate.
- ["393449","bd9b65","cfa3ed"] # Meridian: optical draft seal.
+ ["393449","bd9b65","cfa3ed"], # Meridian: optical draft seal.
+ ["3e302c","b68c56","f5d38b"] # Cinder: laminated shift token.
 ]
 func _box(size:Vector3)->BoxMesh:
  var m:=BoxMesh.new();m.size=size;return m
@@ -61,10 +62,14 @@ func _make_family(sector:int)->Dictionary:
    shape=[_cylinder(.36,.25,3),_prism(Vector3(.36,.30,.40)),_box(Vector3(.11,.035,.34))]
    centers=[Vector3(0,.13,0),Vector3(0,.39,0),Vector3(0,.59,.035)]
    rotations=[Vector3(0,PI*.5,0),Vector3(0,PI*.5,.06),Vector3(0,PI*.25,0)]
+  8:
+   shape=[_box(Vector3(.64,.17,.48)),_cylinder(.24,.28,9),_box(Vector3(.42,.065,.10))]
+   centers=[Vector3(0,.09,0),Vector3(0,.32,0),Vector3(0,.50,0)]
+   rotations=[Vector3.ZERO,Vector3(0,PI*.20,.1),Vector3(0,.37,0)]
  var palette:Array=PALETTES[sector]
  return {"mesh":shape,"pos":centers,"rot":rotations,"materials":[_tone(palette[0]),_tone(palette[1]),_tone(palette[2],false)]}
 func _ready()->void:
- var sector:=clampi(int(get_meta("field_sector",0)),0,7)
+ var sector:=clampi(int(get_meta("field_sector",0)),0,8)
  if not _families.has(sector):_families[sector]=_make_family(sector)
  var family:Dictionary=_families[sector]
  base=make_part(family.mesh[0],family.materials[0],family.pos[0]);base.rotation=family.rot[0]

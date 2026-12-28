@@ -11,9 +11,9 @@ const EchoThread=preload("res://gameplay/echo_thread.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
 const AdaptiveResolution=preload("res://gameplay/adaptive_resolution.gd")
 var adaptive_resolution:=AdaptiveResolution.new()
-const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1"),"prism":Color("#e2c7f7")}
-const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5,"prism":.65}
-const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0,"prism":9.0}
+const COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"magnet":Color("#4edacb"),"shield":Color("#5cbbff"),"meteor":Color("#ff713b"),"slow":Color("#b9a9ff"),"thread":Color("#c5abff"),"forge":Color("#9ce0b1"),"prism":Color("#e2c7f7"),"inertia":Color("#f2b966")}
+const BASE_CD={"arc":0.42,"pulse":4.0,"magnet":5.0,"shield":7.5,"slow":12.0,"meteor":14.0,"thread":4.5,"forge":5.5,"prism":.65,"inertia":.90}
+const COST={"arc":7.0,"pulse":25.0,"magnet":14.0,"shield":24.0,"slow":30.0,"meteor":45.0,"thread":18.0,"forge":22.0,"prism":9.0,"inertia":14.0}
 var campaign=Campaign.new()
 var live:Node3D
 var world
@@ -112,7 +112,9 @@ const RADIO:=[
  ["ZEZ","The harbor accepts your signature as a repair permit. We can rebuild, not destroy.","زيز","يقبل المرفأ بصمتك كتصريح للإصلاح. يمكننا البناء لا التدمير.","The ledger was migrated here from an earlier expedition.","نُقل السجل إلى هنا من بعثة سابقة."],
  ["TIDE AUTHORITY","Your credential is valid. Your claim to personhood is not in the ledger.","سلطة المد","تصريحك صالح. طلب الاعتراف بشخصك غير مسجل.","The gate is open. Read who was left behind.","البوابة مفتوحة. اقرأ أسماء من تُركوا."],
  ["ZEZ","The illuminated route is a question, not an order. Turn its prisms until the receiver answers.","زيز","المسار المضيء سؤال لا أمر. دوّر مناشيره حتى يجيب المستقبل.","A connected route. The timestamp is a proposal, not a memory.","مسار متصل. الطابع الزمني اقتراح لا ذكرى."],
- ["CARTOGRAPHER","A future not entered in the archive is not a future.","رسام الخرائط","المستقبل غير المسجّل في الأرشيف ليس مستقبلاً.","A route can remain open without being authorised.","يمكن لمسار أن يبقى مفتوحاً بلا تصريح."]
+ ["CARTOGRAPHER","A future not entered in the archive is not a future.","رسام الخرائط","المستقبل غير المسجّل في الأرشيف ليس مستقبلاً.","A route can remain open without being authorised.","يمكن لمسار أن يبقى مفتوحاً بلا تصريح."],
+ ["ZEZ","The engine counts output, not waiting people. Hold each deck only when its rails align.","زيز","يحسب المحرك الإنتاج لا المنتظرين. ثبّت كل سطح حين تتحاذى قضبانه.","The crossing is verified by your passage, not by the command.","يثبت العبور بمرورك لا بالأمر."],
+ ["GYRE KEEPER","Your shift is absent from the schedule.","حارس الدوامة","ورديتك غائبة عن الجدول.","The ward actuator is aligned. Anchor it and strike.","تحاذى مشغّل الحاجز. ثبّته واضرب."]
  ]
 const RESONANCE := [
  {"power":"pulse","en":"OBSERVATORY · PULSE","ar":"المرصد · نبضة","hint":"Send Pulse near the observatory","hint_ar":"أرسل نبضة قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
@@ -127,7 +129,8 @@ const ECHOES:=[
  ["The final navigation log identifies a blue planet.","يحدد سجل الملاحة الأخير كوكباً أزرق."],
  ["A fractured lens contains a twelve-part signature, dated before the ark's construction.","تحوي عدسة مكسورة بصمة من اثني عشر جزءاً مؤرخة قبل بناء السفينة."],
  ["A maintenance crew debited its own evacuation fuel to keep the tide gate powered.","خصم طاقم الصيانة وقود إجلائه لإبقاء بوابة المد قيد التشغيل."],
- ["The original Meridian forms label all alternate futures as unreviewed drafts.","تصنّف استمارات الزوال الأصلية جميع المستقبلات البديلة مسودات لم تُراجع."]
+ ["The original Meridian forms label all alternate futures as unreviewed drafts.","تصنّف استمارات الزوال الأصلية جميع المستقبلات البديلة مسودات لم تُراجع."],
+ ["The engine's oldest timecard is blank. Someone waited for a safe crossing before the quotas were invented.","بطاقة المحرك الزمنية الأقدم فارغة. انتظر أحدهم عبوراً آمناً قبل اختراع الحصص."]
  ]
 
 
@@ -173,6 +176,7 @@ func _set_state(s:String)->void:
  var is_active:=s=="play"
  if is_instance_valid(world) and is_instance_valid(world.forge_system):world.forge_system.set_physics_process(is_active)
  if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_physics_process(is_active)
+ if is_instance_valid(world) and is_instance_valid(world.inertia_system):world.inertia_system.set_physics_process(is_active)
  if is_instance_valid(live):
   # A hostile hit can down the player from inside its own physics callback.
   # Godot removes collision bodies when process_mode becomes disabled; doing
@@ -231,8 +235,14 @@ func _load_sector(index:int,preview:bool=false)->void:
   push_error("Missing production world.");return
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode in ["story","expedition"] and campaign.chapter>=1 and not preview
- sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST)
+ sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST,index==8 and campaign.mode=="story" and campaign.chapter>=Campaign.CINDER_LAST)
  var after_world:=Time.get_ticks_usec()
+ if index==8 and is_instance_valid(world.inertia_system):
+  world.inertia_system.set_language(campaign.language)
+  world.inertia_system.hold_seconds=11.0 if campaign.cinder_decision=="reserve_motion" else 8.0
+  world.inertia_system.crossing_verified.connect(_inertia_crossed)
+  world.inertia_system.anchor_released.connect(_inertia_released)
+  world.inertia_system.ward_changed.connect(_inertia_ward_changed)
  if index==6 and is_instance_valid(world.forge_system):
   world.forge_system.built.connect(_forge_built);world.forge_system.rejected.connect(_forge_rejected)
  if index==7 and is_instance_valid(world.prism_system):
@@ -245,6 +255,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  player=Player.new();player.set_meta("graphics_preset",campaign.graphics);live.add_child(player)
  var after_player:=Time.get_ticks_usec()
  player.global_position=Vector3(sector_data.get("spawn",Vector3(0,0.15,32)))
+ if is_instance_valid(world.inertia_system):world.inertia_system.set_observer(player)
  _apply_player_stats(true)
  player.set_perspective(campaign.camera_mode)
  _apply_runtime_preferences()
@@ -336,6 +347,12 @@ func _populate_mission(index:int)->void:
  elif m.task=="forge":
   _prepare_forge_markers(true)
   for i in range(3):_spawn_enemy(["patrol","erased","beast"][i],enemy_positions[i])
+ elif m.task=="anchor":
+  for id:String in ["intake","return"]:
+   var pos:Vector3=world.inertia_system.stations[id].global_position
+   var marker:=_waypoint(pos+Vector3(0,0,-2.0),"INTAKE · ALIGN" if id=="intake" else "RETURN · ALIGN","السحب · محاذاة" if id=="intake" else "العودة · محاذاة",COLORS.inertia)
+   marker.set_meta("inertia_station",id);marker.beam.hide();mission_markers.append(marker)
+  for i in range(3):_spawn_enemy(["patrol","erased","beast"][i],enemy_positions[i])
  elif m.task=="prism":
   var receiver:=_waypoint(positions[3],"RECEIVER · LINK REQUIRED","المستقبل · يتطلب رابطاً",Color("#e2c7f7"))
   receiver.set_meta("prism_receiver",true);receiver.beam.hide();mission_markers.append(receiver)
@@ -353,6 +370,7 @@ func _populate_mission(index:int)->void:
    var marker:=_waypoint(boss_pos,"THE FIRST WITNESS" if m.boss=="witness" else "LOCK GUARDIAN","الشاهد الأول" if m.boss=="witness" else "حارس القفل",Color("#ffab50"))
    if m.boss=="tidewarden":_set_marker_caption(marker,"TIDE WARDEN","حارس المد")
    if m.boss=="cartographer":_set_marker_caption(marker,"CARTOGRAPHER","رسام الخرائط")
+   if m.boss=="gyrekeeper":_set_marker_caption(marker,"GYRE KEEPER","حارس الدوامة")
    marker.set_meta("boss_marker",true);mission_markers.append(marker)
 
 ## Keep semantic caption pairs on the live marker rather than rebuilding the
@@ -369,6 +387,7 @@ func _waypoint(pos:Vector3,en:String,ar:String,color:Color)->Node3D:
 
 func _refresh_live_language()->void:
  if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_language(campaign.language)
+ if is_instance_valid(world) and is_instance_valid(world.inertia_system):world.inertia_system.set_language(campaign.language)
  var markers:Array=mission_markers.duplicate()
  markers.append_array(bonus_markers)
  for utility in forge_markers.values():
@@ -512,7 +531,7 @@ func _discover_record(kind:String,id:String,reward:int)->bool:
  if campaign.mode!="expedition" or story_snapshot.is_empty():return false
  var checkpoint=Campaign.new()
  if not checkpoint.load_at() or not checkpoint.expedition_sectors().has(expedition_sector):return false
- for field in ["chapter","ending","afterlight_decision","harbor_decision","meridian_decision"]:
+ for field in ["chapter","ending","afterlight_decision","harbor_decision","meridian_decision","cinder_decision"]:
   if checkpoint.snapshot().get(field)!=story_snapshot.get(field):
    _notice("Checkpoint changed · return to title","تغير الحفظ · عد للقائمة");return false
  var accepted:bool=false
@@ -564,6 +583,8 @@ func _interact()->void:
    _notice("Signal verified · +12 scrap","تم التحقق من الإشارة · +١٢ خردة")
    _qa_event("prism_verified",{"progress":campaign.progress})
   return
+ if marker.has_meta("inertia_station"):
+  _notice("Aim at the station and use Inertia Anchor when aligned","صوّب نحو المحطة واستعمل مرساة القصور عند المحاذاة");return
  if marker.has_meta("field_record_id"):
   var spec:=FieldRecords.find(str(marker.get_meta("field_record_id")))
   if not spec.is_empty() and _discover_record("field",spec.id,int(spec.reward)):
@@ -612,6 +633,10 @@ func _on_mission_complete()->void:
 
 func _advance()->void:
  if not campaign.ready_to_advance() or state!="play":return
+ if campaign.chapter==Campaign.CINDER_LAST:
+  end_pending=true;_set_state("cinder_ending")
+  if hud:hud.show_cinder_choice(local("The engine's schedule can finally include those who wait. Share the short holds across every crew, or retain a reserve so a crossing can remain safe for longer.","يمكن لجدول المحرك أخيراً أن يشمل المنتظرين. وزّع التثبيت القصير بين جميع الأطقم، أو احتفظ باحتياطي يطيل زمن العبور الآمن."))
+  return
  if campaign.chapter==Campaign.MERIDIAN_LAST:
   end_pending=true;_set_state("meridian_ending")
   if hud:hud.show_meridian_choice(local("The archive contains drafts, not commands. Publish the maps so future crews can choose their own routes, or leave a quiet corridor outside the old registry.","يحتوي الأرشيف على مسودات لا أوامر. انشر الخرائط ليختار القادمون مساراتهم، أو اترك ممراً هادئاً خارج السجل القديم."))
@@ -650,8 +675,8 @@ func _start_chapter(with_intro:bool=false)->void:
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  _qa_event("sector_first_render_return",{"duration_ms":Time.get_ticks_msec()-load_begin})
- if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST,Campaign.MERIDIAN_FIRST] and hud and hud.has_method("show_cinematic"):
-  _start_cinematic("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else ("harbor_arrival" if campaign.chapter==Campaign.HARBOR_FIRST else "meridian_arrival")))
+ if with_intro and campaign.chapter in [0,Campaign.AFTERLIGHT_FIRST,Campaign.HARBOR_FIRST,Campaign.MERIDIAN_FIRST,Campaign.CINDER_FIRST] and hud and hud.has_method("show_cinematic"):
+  _start_cinematic("opening" if campaign.chapter==0 else ("afterlight_arrival" if campaign.chapter==Campaign.AFTERLIGHT_FIRST else ("harbor_arrival" if campaign.chapter==Campaign.HARBOR_FIRST else ("meridian_arrival" if campaign.chapter==Campaign.MERIDIAN_FIRST else "cinder_arrival"))))
   return
  _show_briefing()
 
@@ -708,7 +733,10 @@ func _action(name:String,value:Variant=null)->void:
   "continue":
    if campaign.has_checkpoint:
     campaign.load_at();campaign.load_settings()
-    if campaign.chapter>=Campaign.MERIDIAN_FIRST:
+    if campaign.chapter>=Campaign.CINDER_FIRST:
+     if campaign.cinder_decision.is_empty():_start_chapter()
+     else:_show_cinder_outcome()
+    elif campaign.chapter>=Campaign.MERIDIAN_FIRST:
      if campaign.meridian_decision.is_empty():_start_chapter()
      else:_show_meridian_outcome()
     elif campaign.ending.is_empty() or (campaign.chapter>=Campaign.AFTERLIGHT_FIRST and campaign.afterlight_decision.is_empty()) or (campaign.chapter>=Campaign.HARBOR_FIRST and campaign.harbor_decision.is_empty()):_start_chapter()
@@ -784,7 +812,8 @@ func _action(name:String,value:Variant=null)->void:
     if hud:hud.show_expeditions(campaign.expedition_sectors(),campaign.expedition_stats())
   "expeditions_back":
    if state=="expeditions":
-    if expedition_return=="meridian_review":_show_meridian_outcome()
+    if expedition_return=="cinder_review":_show_cinder_outcome()
+    elif expedition_return=="meridian_review":_show_meridian_outcome()
     elif expedition_return=="harbor_review":_show_harbor_outcome()
     elif expedition_return=="archive_review":_show_archive_outcome()
     else:
@@ -815,6 +844,11 @@ func _action(name:String,value:Variant=null)->void:
    if state=="ending_done" and not campaign.harbor_decision.is_empty():_start_challenge("harbor_free")
   "meridian_begin":
    if state=="ending_done" and campaign.begin_meridian():campaign.save_at();_start_chapter(true)
+  "cinder_begin":
+   if state=="ending_done" and campaign.begin_cinder():campaign.save_at();_start_chapter(true)
+  "cinder_decision":
+   if state=="cinder_ending" and end_pending and campaign.choose_cinder(str(value)):
+    campaign.save_at();end_pending=false;_show_cinder_outcome()
   "meridian_explore":
    if state=="ending_done" and not campaign.meridian_decision.is_empty():_start_challenge("meridian_free")
   "meridian_decision":
@@ -837,7 +871,7 @@ func _action(name:String,value:Variant=null)->void:
    if state=="play":
     attack_hold=bool(value)
     if attack_hold:_ability("arc")
-  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge","prism":
+  "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia":
    if state=="play":_ability("arc" if name=="attack" else name)
   "interact":
    if state=="play":_interact()
@@ -873,7 +907,13 @@ func _show_meridian_outcome()->void:
  _set_state("ending_done")
  if hud:
   var body:=local("The drafts are no longer commands. Horizon Lens: Prism Link costs 5 charge.","لم تعد المسودات أوامر. عدسة الأفق: تكلفة رابط المنشور ٥ شحنات.") if campaign.meridian_decision=="broadcast" else local("One corridor remains outside the registry. Quiet Corridor: 0.50s of post-hit grace.","يبقى ممر خارج السجل. الممر الهادئ: حماية نصف ثانية بعد الإصابة.")
-  hud.show_meridian_review(body)
+  hud.show_meridian_review(body+local(" The maps reveal the hidden Cinder Gyre."," تكشف الخرائط دوامة الجمر المخفية."))
+
+func _show_cinder_outcome()->void:
+ _set_state("ending_done")
+ if hud:
+  var body:=local("The engine's time belongs to its people. Distributed Cadence: Inertia Anchor costs 3 fewer charge.","أصبح توقيت المحرك ملكاً لسكانه. الإيقاع الموزع: تكلفة مرساة القصور أقل بثلاث شحنات.") if campaign.cinder_decision=="cadence" else local("No crossing should end before people are safe. Motion Reserve: Anchor holds 3 seconds longer.","لا ينبغي أن ينتهي المعبر قبل أن يصبح الناس آمنين. احتياطي الحركة: تثبيت أطول بثلاث ثوانٍ.")
+  hud.show_cinder_review(body)
 
 func _apply_player_stats(fill:bool)->void:
  if not is_instance_valid(player):return
@@ -985,6 +1025,7 @@ func _ability(kind:String)->void:
  if kind=="thread":_start_thread();return
  if kind=="forge":_start_forge();return
  if kind=="prism":_start_prism();return
+ if kind=="inertia":_start_inertia();return
  if kind=="arc" and is_instance_valid(held_debris):
   _launch_scrap();return
  if kind=="slow" and int(campaign.upgrades.get("chronometer",0))==0:
@@ -1058,6 +1099,60 @@ func _try_resonance(kind:String,center:Vector3)->void:
   _notice("Instrument tuned · Aim Echo Thread","تم ضبط الجهاز · صوّب خيط الصدى")
   _qa_event("instrument_tuned",{"power":kind,"index":int(marker.get_meta("relay_index"))})
   return
+
+func _inertia_unlocked()->bool:
+ return campaign.chapter>=Campaign.CINDER_FIRST and campaign.meridian_decision in ["broadcast","shelter"] and is_instance_valid(world) and is_instance_valid(world.inertia_system)
+
+func _start_inertia()->void:
+ if not _inertia_unlocked():_notice("Inertia Anchor requires a Cinder station","تتطلب مرساة القصور محطة في الدوامة");return
+ var sys=world.inertia_system
+ var origin:Vector3=player.camera.global_position;var direction:Vector3=-player.camera.global_basis.z
+ var chosen:="";var score:=-1.0
+ for id:String in sys.stations:
+  var station:Node3D=sys.stations[id];var at:Vector3=sys.target_position(id);var delta:=at-origin
+  var dot:=delta.normalized().dot(direction)
+  if delta.length()>12.0 or dot<.94 or dot<score:continue
+  if not _target_visible(station,origin,at) or not _target_visible(station,player.global_position+Vector3.UP*1.28,at):continue
+  chosen=id;score=dot
+ if chosen.is_empty():_notice("Aim at an Anchor station","صوّب نحو محطة المرساة");return
+ var reason:String=sys.can_anchor(chosen)
+ if not reason.is_empty():
+  if reason=="align":_notice("Wait for alignment","انتظر المحاذاة")
+  elif reason=="occupied":_notice("Clear the occupied deck first","أخلِ السطح المشغول أولاً")
+  else:_notice("Mechanism already anchored","الآلية مثبتة بالفعل")
+  return
+ var price:float=COST.inertia-(3.0 if campaign.cinder_decision=="cadence" else 0.0)
+ if player.energy+.001<price:_notice("Recharge your spark","أعد شحن شرارتك");return
+ if not sys.try_anchor(chosen):return
+ player.pay_energy(price);cooldowns.inertia=BASE_CD.inertia;player.animate_attack("inertia")
+ var position:Vector3=sys.target_position(chosen)
+ fx.beam(player.global_position+Vector3.UP*1.28,position,.11,COLORS.inertia,.42)
+ fx.ring(position,1.9,COLORS.inertia,.65);fx.sound("anchor",position)
+ _notice("Mechanism anchored · Cross safely","ثُبّتت الآلية · اعبر بأمان",2.5)
+ _qa_event("ability",{"kind":"inertia","station":chosen,"energy":player.energy,"hold":sys.hold_left})
+ for marker:Node3D in mission_markers:
+  if is_instance_valid(marker) and not marker.completed and str(marker.get_meta("inertia_station",""))==chosen and sys.bridges.has(chosen):
+   marker.global_position=Vector3(0,.15,float(sys.bridges[chosen].far)-1.5)
+   _set_marker_caption(marker,"CROSS NOW","اعبر الآن")
+func _inertia_crossed(id:String)->void:
+ if campaign.mode=="story" and campaign.mission().task=="anchor" and campaign.record("anchor"):
+  campaign.add_scrap(10)
+  for marker:Node3D in mission_markers:
+   if is_instance_valid(marker) and str(marker.get_meta("inertia_station",""))==id:marker.mark_done()
+  _notice("Crossing verified · +10 scrap","تم التحقق من العبور · +١٠ خردة")
+ _qa_event("inertia_crossing",{"id":id,"progress":campaign.progress})
+func _inertia_released(id:String)->void:
+ if not is_instance_valid(world) or not is_instance_valid(world.inertia_system) or not world.inertia_system.bridges.has(id) or world.inertia_system.crossed(id):return
+ for marker:Node3D in mission_markers:
+  if is_instance_valid(marker) and not marker.completed and str(marker.get_meta("inertia_station",""))==id:
+   marker.global_position=world.inertia_system.stations[id].global_position+Vector3(0,0,-2.0)
+   _set_marker_caption(marker,"INTAKE · ALIGN" if id=="intake" else "RETURN · ALIGN","السحب · محاذاة" if id=="intake" else "العودة · محاذاة")
+
+func _inertia_ward_changed(open:bool)->void:
+ if is_instance_valid(active_boss) and active_boss.has_method("set_inertia_exposed"):
+  active_boss.set_inertia_exposed(open)
+  _notice("Ward anchored · Strike now","ثُبّت الحاجز · اضرب الآن",2.0) if open else _notice("Ward restored","استعاد الحاجز",1.0)
+ _qa_event("inertia_ward",{"open":open})
 
 func _prism_unlocked()->bool:
  return campaign.chapter>=Campaign.MERIDIAN_FIRST and campaign.harbor_decision in ["blueprints","reserve"] and is_instance_valid(world) and is_instance_valid(world.prism_system)
@@ -1365,7 +1460,7 @@ func _physics_process(dt:float)->void:
     if hud.has_method("show_notice"):hud.show_notice(title,body,local("RETURN TO TITLE","العودة للقائمة"),"chapter_begin")
     else:hud.show_chapter(0,title,body)
  # A fall is impossible on normal ground, but recover cleanly on geometry regressions.
- if is_instance_valid(world) and world._sector==6 and player.global_position.y<-1.25 and player.invincible_left<=0:
+ if is_instance_valid(world) and world._sector in [6,8] and player.global_position.y<-1.25 and player.invincible_left<=0:
   player.take_damage(20.0,player.global_position);_notice("Tidal hazard · Stay on the deck","خطر المد · ابق على السطح")
  if player.global_position.y < -8.0:player.take_damage(player.health+1,player.global_position)
  hud_timer-=dt
@@ -1394,6 +1489,7 @@ func _refresh_hud()->void:
   elif interaction==nora:prompt=local("Talk with Nora","تحدث مع نورا")
   elif interaction.has_meta("forge_id"):prompt=local("Verify crossing","تحقق من المعبر") if bool(interaction.get_meta("forge_survey",false)) else local("Aim and use Lattice Forge","صوّب واستعمل نسج الشبكة")
   elif interaction.has_meta("prism_receiver"):prompt=local("Verify receiver","تحقق من المستقبل") if world.prism_system.solved else local("Link the prisms first","اربط المناشير أولاً")
+  elif interaction.has_meta("inertia_station"):prompt=local("Aim · Anchor when aligned","صوّب · ثبّت عند المحاذاة")
   elif interaction.has_meta("field_record_id"):prompt=local("Read field record","اقرأ السجل الميداني")
   elif interaction.has_meta("echo_id"):prompt=local("Recover memory","استعد الذاكرة")
   elif bool(interaction.get_meta("relay_locked",false)):
@@ -1423,9 +1519,12 @@ func _refresh_hud()->void:
    boss_name+=local(" · TIDAL SWEEP"," · مسح المد")
   if str(active_boss.get("attack_style"))=="ringwave" and active_boss.state in [2,3]:
    boss_name+=local(" · RINGWAVE"," · موجة حلقية")
+  if str(active_boss.get("attack_style"))=="piston" and active_boss.state in [2,3]:
+   boss_name+=local(" · PISTON LANE"," · مسار المكبس")
   var guard:=str(active_boss.get("guard_status"))
   match guard:
    "meridian_ward":boss_name += local(" · PRISM WARD"," · حاجز المنشور")
+   "inertia_ward":boss_name += local(" · INERTIA WARD"," · حاجز القصور")
    "resonant_shell":boss_name += local(" · VERIFICATION SHELL"," · قشرة التحقق")
    "memory_barrier":boss_name += local(" · BARRIER"," · حاجز")
    "frontal_bulwark":boss_name += local(" · FRONT ARMOR"," · درع أمامي")
@@ -1445,15 +1544,17 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
- return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد","cartographer":"رسام الخرائط"}.get(str(enemy.kind),enemy.display_name))
+ return str({"patrol":"حارس الهيكل","beast":"وحش القضبان","erased":"الممسوح","rust":"قفل الصدأ","silence":"قفل الصمت","zero":"النسخة صفر","captain":"القبطان","witness":"الشاهد","tidewarden":"حارس المد","cartographer":"رسام الخرائط","gyrekeeper":"حارس الدوامة"}.get(str(enemy.kind),enemy.display_name))
 
 func _navigation_target()->Node3D:
  if is_instance_valid(exit_marker):return exit_marker
  if is_instance_valid(active_boss):
+  if active_boss.kind=="gyrekeeper" and active_boss.guarded and is_instance_valid(world.inertia_system):
+   return world.inertia_system.stations.get("ward")
   if active_boss.kind=="cartographer" and active_boss.guarded and is_instance_valid(world.prism_system) and world.prism_system.can_turn("ward"):
    return world.prism_system.station("ward")
   return active_boss
@@ -1502,7 +1603,7 @@ func _unhandled_input(event:InputEvent)->void:
     KEY_G:_ability("meteor")
     KEY_H:_ability("thread")
     KEY_J:_ability("forge")
-    KEY_K:_ability("prism")
+    KEY_K:_ability("inertia" if _inertia_unlocked() else "prism")
     KEY_V:_action("camera")
     KEY_L:_action("lamp")
     KEY_TAB:_action("shop")
@@ -1548,7 +1649,7 @@ func _process(dt:float)->void:
 func _start_cinematic(kind:String)->void:
  cinematic_kind=kind
  cinematic_elapsed=0.0;cinematic_last_caption=-1
- cinematic_duration=(ExpeditionArrival.REDUCED_DURATION if campaign.reduced_motion else ExpeditionArrival.DURATION) if kind=="expedition_arrival" else (12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival"] else 10.0))
+ cinematic_duration=(ExpeditionArrival.REDUCED_DURATION if campaign.reduced_motion else ExpeditionArrival.DURATION) if kind=="expedition_arrival" else (12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival"] else 10.0))
  cinematic_anchor=player.global_position
  if kind=="finale" and is_instance_valid(exit_marker):cinematic_anchor=exit_marker.global_position
  cinematic_camera=Camera3D.new();cinematic_camera.name="CinematicCamera";cinematic_camera.fov=56;cinematic_camera.near=0.08;cinematic_camera.far=180;live.add_child(cinematic_camera)
@@ -1606,6 +1707,13 @@ func _tick_cinematic(dt:float)->void:
   var text_en:=["ASTERION // DORMANT SIGNAL","ATTEMPT 11 TERMINATED","MEMORY PURGE COMPLETE","UNAUTHORIZED OVERRIDE · INITIATE 12"]
   var text_ar:=["أستيريون // إشارة خامدة","أُنهيت المحاولة ١١","اكتمل محو الذاكرة","تجاوز غير مصرح به · ابدأ ١٢"]
   caption=text_ar[index] if campaign.language=="ar" else text_en[index]
+ elif cinematic_kind=="cinder_arrival":
+  var a:=smoothstep(0.0,1.0,t)
+  eye=at+Vector3(6.5,10.5,-1.2).lerp(Vector3(-2.5,3.3,-4.0),a)
+  look=Vector3(0,4,-40).lerp(Vector3(-4.25,1.6,18.2),a)
+  var en:=["ASTERION // CONSERVATION ENGINE","OUTPUT IS NOT PERSONHOOD","CINDER GYRE · ARC V","WAIT FOR THE SAFE CROSSING"]
+  var ar:=["أستيريون // محرك الحفظ","الإنتاج ليس الهوية","دوامة الجمر · القوس الخامس","انتظر العبور الآمن"]
+  caption=ar[index] if campaign.language=="ar" else en[index]
  elif cinematic_kind=="meridian_arrival":
   var a:=smoothstep(0.0,1.0,t)
   eye=at+Vector3(5.8,13.0,3.4).lerp(Vector3(-2.4,3.8,-3.2),a)
@@ -1660,7 +1768,7 @@ func _finish_cinematic()->void:
   _set_state("play")
   if hud:hud.show_game()
   _notice("Free exploration · Recover missed records","استكشاف حر · استعد السجلات الفائتة",4.0)
- elif cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival"]:_show_briefing()
+ elif cinematic_kind in ["opening","afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival"]:_show_briefing()
  else:_show_afterlight_offer()
  cinematic_kind=""
 

@@ -89,6 +89,8 @@ const TIDE_CHARGE_AUDIO="res://assets/audio/tide_charge.wav"
 const TIDE_SWEEP_AUDIO="res://assets/audio/tide_sweep.wav"
 const MERIDIAN_WARNING_AUDIO="res://assets/audio/meridian_warning.wav"
 const MERIDIAN_RING_AUDIO="res://assets/audio/meridian_ringwave.wav"
+const GYRE_WARNING_AUDIO="res://assets/audio/gyre_warning.wav"
+const GYRE_PISTON_AUDIO="res://assets/audio/gyre_piston.wav"
 var _sweep_prev_angle:=0.0
 var _sweep_sign:=1.0
 const SWEEP_HALF:=0.9272952180016122
@@ -101,6 +103,7 @@ var _ringwave_occlusion:=PackedFloat32Array()
 var _ringwave_radius:=0.0
 var _ringwave_player_distance:=0.0
 var prism_exposed:=false
+var inertia_exposed:=false
 var _cone: MeshInstance3D
 var _lane: MeshInstance3D
 var _area_mat: StandardMaterial3D
@@ -198,7 +201,7 @@ func _setup() -> void:
 	_echo_mark=null
 	_sweep_core=null
 	_sweep_voice=null
-	_ringwave=null;_ringwave_mesh=null;_ringwave_occlusion.clear();_ringwave_radius=0;prism_exposed=false
+	_ringwave=null;_ringwave_mesh=null;_ringwave_occlusion.clear();_ringwave_radius=0;prism_exposed=false;inertia_exposed=false
 	echo_exposed_left=0.0
 	_guard_flash_time = 0.0
 	_parry_remaining = 0.0
@@ -472,17 +475,17 @@ func _make_telegraphs() -> void:
 				if not is_instance_valid(_shared_cone_mesh):
 					_shared_cone_mesh = _cone_mesh()
 				_cone = _make_marker("IncomingCone",_shared_cone_mesh,_area_mat)
-		if attack["style"]=="charge" and not is_instance_valid(_lane):
+		if attack["style"] in ["charge","piston"] and not is_instance_valid(_lane):
 			if not is_instance_valid(_shared_lane_mesh):
 				_shared_lane_mesh = _lane_mesh()
 			_lane = _make_marker("ChargeLane",_shared_lane_mesh,_area_mat)
 	if kind=="tidewarden":
 		_sweep_core_mat=_material(Color("#e1fff5"),true)
 		_sweep_core=_make_marker("TideSweepCore",_shared_guide_mesh,_sweep_core_mat)
-	if kind in ["tidewarden","cartographer"]:
+	if kind in ["tidewarden","cartographer","gyrekeeper"]:
 		# One cancellable spatial voice follows attack state, not generic effects.
 		_sweep_voice=AudioStreamPlayer3D.new()
-		_sweep_voice.name="TideSignatureVoice" if kind=="tidewarden" else "MeridianSignatureVoice"
+		_sweep_voice.name="TideSignatureVoice" if kind=="tidewarden" else ("GyreSignatureVoice" if kind=="gyrekeeper" else "MeridianSignatureVoice")
 		_sweep_voice.unit_size=7.0
 		_sweep_voice.max_distance=26.0
 		_sweep_voice.max_db=-6.0
@@ -594,14 +597,14 @@ func _lane_mesh() -> ArrayMesh:
 	return _ground_mesh(vertices,colors)
 
 func _make_guard() -> void:
-	if kind not in ["silence","rust","zero","witness","cartographer"]:
+	if kind not in ["silence","rust","zero","witness","cartographer","gyrekeeper"]:
 		return
 	_guard_shell = Node3D.new()
-	_guard_shell.name = "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else ("MeridianWard" if kind=="cartographer" else "CounterGuard"))
+	_guard_shell.name = "MemoryBarrier" if kind=="silence" else ("FrontalBulwark" if kind=="rust" else ("MeridianWard" if kind=="cartographer" else ("InertiaWard" if kind=="gyrekeeper" else "CounterGuard")))
 	add_child(_guard_shell)
 	var radius := float(_profile["radius"])
 	var height := float(_profile["height"])
-	_guard_tone = Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind=="rust" else Color("#d5b4ff"))
+	_guard_tone = Color("#82dfff") if kind == "silence" else (Color("#ffbc73") if kind in ["rust","gyrekeeper"] else Color("#d5b4ff"))
 	_guard_fill = _material(_guard_tone,true)
 	_guard_fill.albedo_color = Color(_guard_tone.r,_guard_tone.g,_guard_tone.b,0.09)
 	_guard_fill.emission_energy_multiplier = 0.15
@@ -611,7 +614,7 @@ func _make_guard() -> void:
 	var hoop := TorusMesh.new()
 	hoop.inner_radius = 0.947
 	hoop.outer_radius = 1.0
-	hoop.rings = 24 if kind in ["silence","witness"] else (3 if kind=="cartographer" else 6)
+	hoop.rings = 24 if kind in ["silence","witness"] else (3 if kind=="cartographer" else (4 if kind=="gyrekeeper" else 6))
 	hoop.ring_segments = 8
 	if kind in ["silence","witness"]:
 		# Soft cyan bubble plus three readable outline bands: the only omnidirectional barrier.
@@ -635,6 +638,11 @@ func _make_guard() -> void:
 		# Disappearance is linked only to the real optical ward circuit.
 		for angle in [0.0,TAU/3.0,TAU*2.0/3.0]:
 			_guard_band(hoop,Vector3(0,height*.54,0),Vector3(radius*1.28,.16,height*.45),Vector3(PI*.5,angle,0))
+	elif kind=="gyrekeeper":
+		# Three angular bands read as a locked industrial actuator, not a
+		# spherical shield or the Cartographer's optical triangles.
+		for level in [.28,.53,.78]:
+			_guard_band(hoop,Vector3(0,height*level,0),Vector3(radius*1.40,.24,radius*1.40),Vector3(0,PI*.25,0))
 	elif kind=="rust":
 		# The planar copper hex is visibly frontal; no deceptive full-body shield.
 		var shield := MeshInstance3D.new()
@@ -686,6 +694,9 @@ func _update_guard(delta: float) -> void:
 	elif kind=="cartographer":
 		guarded = state!=State.DEAD and not prism_exposed
 		guard_status = "meridian_ward" if guarded else "exposed"
+	elif kind=="gyrekeeper":
+		guarded = state!=State.DEAD and not inertia_exposed
+		guard_status = "inertia_ward" if guarded else "exposed"
 	elif kind=="rust":
 		guarded = state in [State.SPAWNING,State.SEEK,State.WINDUP]
 		guard_status = "frontal_bulwark" if guarded else "exposed"
@@ -713,6 +724,7 @@ func _guard_scale(impulse: Vector3) -> float:
 		return 1.0
 	if kind=="witness":return 0.30
 	if kind=="cartographer":return 0.16
+	if kind=="gyrekeeper":return 0.18
 	if kind=="silence":
 		return 0.40
 	# Rust and Zero use directional guard. The existing take_damage impulse
@@ -732,6 +744,11 @@ func _guard_scale(impulse: Vector3) -> float:
 func set_prism_exposed(exposed:bool)->void:
 	if kind!="cartographer" or state==State.DEAD:return
 	prism_exposed=exposed
+	_update_guard(0.0)
+
+func set_inertia_exposed(exposed:bool)->void:
+	if kind!="gyrekeeper" or state==State.DEAD:return
+	inertia_exposed=exposed
 	_update_guard(0.0)
 
 func _observe_zero_hit(impulse: Vector3) -> void:
@@ -917,9 +934,9 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 		intended = direction
 		if kind == "erased" and distance > 3.1:
 			intended = (direction + side*(0.2 + 0.14*sin(_elapsed*3.4))).normalized()
-	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness","tidewarden","cartographer"]:
+	elif distance < preferred-0.6 and kind in ["patrol","silence","captain","witness","tidewarden","cartographer","gyrekeeper"]:
 		intended = (-direction + side*0.45).normalized()
-	elif kind in ["patrol","silence","captain","zero","witness","tidewarden","cartographer"] or not candidate.is_empty():
+	elif kind in ["patrol","silence","captain","zero","witness","tidewarden","cartographer","gyrekeeper"] or not candidate.is_empty():
 		intended = (side + direction*0.12).normalized() * 0.55
 	elif distance > preferred+0.05:
 		intended = direction*0.65
@@ -975,9 +992,9 @@ func _select_attack(distance: float) -> Dictionary:
 		for offset in available.size():
 			order.append((index+offset)%available.size())
 	else:
-		order = [0,1] if kind in ["tidewarden","cartographer"] else [0]
+		order = [0,1] if kind in ["tidewarden","cartographer","gyrekeeper"] else [0]
 	if kind=="tidewarden" and phase>=2 and distance<3.8:order=[2,0,1,3]
-	elif kind=="cartographer" and phase>=2 and distance<3.8:order=[2,0,1]
+	elif kind in ["cartographer","gyrekeeper"] and phase>=2 and distance<3.8:order=[2,0,1]
 	elif phase >= 2 and kind in ["silence","captain","witness","tidewarden"] and distance < 3.8:
 		order = [1,0,2] if kind in ["captain","witness","tidewarden"] else [1,0]
 	# Bosses in phase one deliberately keep their signature move.
@@ -1010,6 +1027,7 @@ func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
 	_update_telegraph()
 	if attack_style=="sweep":_play_tide_voice(TIDE_CHARGE_AUDIO,_remaining)
 	if attack_style=="ringwave":_play_tide_voice(MERIDIAN_WARNING_AUDIO,_remaining)
+	if attack_style=="piston":_play_tide_voice(GYRE_WARNING_AUDIO,_remaining)
 
 func _play_tide_voice(path:String,duration:float)->void:
 	if not is_instance_valid(_sweep_voice):return
@@ -1021,9 +1039,31 @@ func _play_tide_voice(path:String,duration:float)->void:
 	_sweep_voice.pitch_scale=_sweep_voice_rate*slow_factor
 	_sweep_voice.play()
 
+func _piston_length()->float:
+	var maximum:=float(_attack.get("reach",16.2))
+	var start:=_attack_origin+Vector3.UP*.48
+	var finish:=start+_attack_direction*maximum
+	var q:=PhysicsRayQueryParameters3D.create(start,finish,1,[get_rid()])
+	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+	return minf(maximum,start.distance_to(hit.position)) if not hit.is_empty() else maximum
+
+func _commit_piston()->void:
+	state=State.ACTIVE;_remaining=.22
+	var length:=_piston_length();var half_width:=float(_attack["radius"])
+	var end:=_attack_origin+_attack_direction*length;end.y=_ground_y(end)
+	_show_ground_area(_lane,half_width,length,Color("#ffc56e"),.90)
+	_show_line(_attack_origin+Vector3.UP*.45,end+Vector3.UP*.45)
+	_play_tide_voice(GYRE_PISTON_AUDIO,.22)
+	if not is_instance_valid(player):return
+	var offset:=_horizontal(player.global_position-_attack_origin)
+	var along:=offset.dot(_attack_direction)
+	var lateral:float=(offset-_attack_direction*along).length()
+	if along>=0.0 and along<=length and lateral<=half_width and _same_floor(player.global_position) and _line_of_sight(player.global_position):_deal_damage()
+
 func _commit_attack() -> void:
 	_clear_telegraph()
 	_set_attack_pose(0.5)
+	if attack_style=="piston":_commit_piston();return
 	if attack_style=="sweep":
 		state=State.ACTIVE;_remaining=float(_attack.get("active",1.05));_play_tide_voice(TIDE_SWEEP_AUDIO,_remaining);_update_sweep();return
 	if attack_style=="ringwave":
@@ -1317,6 +1357,11 @@ func _update_telegraph() -> void:
 		# Show the committed outer reach before the moving band appears.
 		_set_ring(center,float(_attack["reach"]),tone,alpha*.72)
 		_guide.hide()
+	elif attack_style=="piston":
+		var length:=_piston_length();var end:=_attack_origin+_attack_direction*length;end.y=_ground_y(end)
+		_show_ground_area(_lane,radius,length,tone,alpha)
+		_set_ring(end,radius,tone,alpha)
+		_show_line(_attack_origin+Vector3.UP*.45,end+Vector3.UP*.45)
 	elif attack_style == "charge":
 		var dash_length := float(_attack.get("speed",9.0))*float(_attack.get("active",0.55))
 		var dash_end := _attack_origin + _attack_direction*dash_length

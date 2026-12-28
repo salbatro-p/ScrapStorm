@@ -87,7 +87,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -748,6 +748,10 @@ func _rebuild() -> void:
 			_build_meridian_choice()
 		"meridian_review":
 			_build_meridian_review()
+		"cinder_choice":
+			_build_cinder_choice()
+		"cinder_review":
+			_build_cinder_review()
 		"challenge":
 			_build_challenge()
 		"expeditions":
@@ -863,6 +867,11 @@ func show_expeditions(unlocked:Array[int],stats:Dictionary={})->void:
 
 func show_meridian_review(body:String)->void:
 	_ending_body=body;screen="meridian_review";_rebuild()
+
+func show_cinder_choice(body:String)->void:
+	_ending_body=body;screen="cinder_choice";_rebuild()
+func show_cinder_review(body:String)->void:
+	_ending_body=body;screen="cinder_review";_rebuild()
 
 func show_archive_choice(body:String) -> void:
 	_ending_body=body
@@ -1122,15 +1131,16 @@ func _build_challenge() -> void:
 
 func _build_expeditions()->void:
 	_overlay_header(tr_ui("RETURN TO THE WORLDS","العودة إلى العوالم"),tr_ui("Recover missed records. Story checkpoints and choices stay intact.","استعد السجلات الفائتة. تبقى نقاط الحفظ والقرارات سليمة."),"EXPEDITION")
-	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6"]
-	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism"]
+	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6","e2b276"]
+	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism","inertia"]
 	var width:=_virtual.x-116.0
-	var each:=(width-42.0)/4.0
+	var cols:=5 if CampaignCatalog.SECTORS.size()>8 else 4
+	var each:=(width-14.0*(cols-1))/cols
 	for index in range(CampaignCatalog.SECTORS.size()):
 		var unlocked:=_expedition_unlocked.has(index)
-		var col:=index%4 if language=="en" else 3-index%4
+		var col:=index%cols if language=="en" else cols-1-index%cols
 		var x:=58.0+col*(each+14.0)
-		var y:=260.0+floori(index/4.0)*151.0
+		var y:=260.0+floori(float(index)/cols)*151.0
 		var tone:=Color(colors[index]) if unlocked else MUTED.darkened(.30)
 		var title:=str(CampaignCatalog.SECTORS_AR[index] if language=="ar" else CampaignCatalog.SECTORS[index]) if unlocked else tr_ui("SIGNAL SEALED","إشارة مختومة")
 		var b:=_button(_r(x,y,each,140),"","expedition_begin",index,"",tone,false,unlocked,true,22,9)
@@ -1140,13 +1150,14 @@ func _build_expeditions()->void:
 		b.accessibility_name=title+" "+(tr_ui("Available","متاح") if unlocked else tr_ui("Locked","مغلق"))
 		if unlocked and total>0:b.accessibility_name+=tr_ui(" · Explore · %d of %d recovered"%[owned,total]," · استكشف · استُعيد %d من %d"%[owned,total])
 		if unlocked:
-			var preview:=load("res://assets/ui/expeditions/sector_%02d.jpg"%(index+1)) as Texture2D
+			var path:="res://assets/ui/expeditions/sector_%02d.jpg"%(index+1)
+			var preview:=load(path) as Texture2D if ResourceLoader.exists(path) else null
 			if preview:_texture(_r(3,3,each-6,134),preview,Color.WHITE,b,TextureRect.STRETCH_SCALE)
 		var n:="%02d"%(index+1)
 		var text_tone:=tone.lightened(.22) if unlocked else MUTED
 		_label(_r(12,5,each-24,38),n,18,text_tone,true,HORIZONTAL_ALIGNMENT_LEFT,b,false,true)
 		_texture(_r(each-49,9,33,33),_icon(icons[index] if unlocked else "shield"),text_tone,b)
-		_label(_r(12,44,each-24,54),title,23,BRIGHT if unlocked else MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,b)
+		_label(_r(12,44,each-24,54),title,20 if cols==5 else 23,BRIGHT if unlocked else MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,b)
 		var footer:=tr_ui("EXPLORE","استكشف") if unlocked else tr_ui("STORY LOCKED","مغلق بالقصة")
 		if unlocked and total>0:footer=tr_ui("%d/%d  RECOVERED"%[owned,total],"استُعيد  %d/%d"%[owned,total])
 		_label(_r(12,103,each-24,33),footer,15,text_tone,true,HORIZONTAL_ALIGNMENT_CENTER,b)
@@ -1448,10 +1459,35 @@ func _build_meridian_review()->void:
 	var width:=_virtual.x-116.0
 	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
-	var each:=(width-36)/3.0
-	_button(_r(58,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,21)
-	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO MERIDIAN","العودة للزوال"),"meridian_explore",null,"prism",TEAL,false,true,true,21)
-	_button(_r(58+2*(each+18),_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,21)
+	var each:=(width-42)/4.0
+	var y:=_virtual.y-168
+	_button(_r(58,y,each,94),tr_ui("FOLLOW SIGNAL","اتبع الإشارة"),"cinder_begin",null,"arrow",AMBER,true,true,true,21)
+	_button(_r(58+each+14,y,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",TEAL,false,true,true,19)
+	_button(_r(58+2*(each+14),y,each,94),tr_ui("RETURN TO MERIDIAN","العودة للزوال"),"meridian_explore",null,"prism",TEAL,false,true,true,19)
+	_button(_r(58+3*(each+14),y,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,19)
+
+func _build_cinder_choice()->void:
+	_overlay_header(tr_ui("A SHARE OF THE FIRE","نصيب من النار"),tr_ui("The engine belongs to its people.","المحرك ملك لسكانه."),"18")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,171),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,135),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var half:=(width-30)*.5
+	for i in range(2):
+		var x:=58.0+i*(half+30.0);var tone:=AMBER if i==0 else TEAL
+		_panel(_r(x,444,half,230),Color(.07,.13,.16,.94),tone)
+		_label(_r(x+20,452,half-40,62),tr_ui("DISTRIBUTED CADENCE","إيقاع موزّع") if i==0 else tr_ui("MOTION RESERVE","احتياطي الحركة"),27,tone,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(x+20,520,half-40,44),tr_ui("Anchor costs 3 fewer charge.","تكلفة المرساة أقل بثلاث شحنات.") if i==0 else tr_ui("+3 seconds of anchor hold.","ثلاث ثوانٍ إضافية للتثبيت."),19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+		_button(_r(x+24,576,half-48,86),tr_ui("CHOOSE","اختر"),"cinder_decision","cadence" if i==0 else "reserve_motion","choice",tone,i==0,true,true,24)
+
+func _build_cinder_review()->void:
+	_overlay_header(tr_ui("CINDER GYRE · COMPLETE","دوامة الجمر · مكتملة"),tr_ui("No shift is uncounted now.","لا وردية خارج الحساب الآن."),"18")
+	var width:=_virtual.x-116.0
+	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
+	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	var each:=(width-18)/2.0
+	_button(_r(58,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,23)
+	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,23)
+
 
 func _build_archive_choice() -> void:
 	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")
@@ -1570,7 +1606,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor", "thread", "forge", "prism"]:
+	if name in ["slow", "meteor", "thread", "forge", "prism","inertia"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -1696,6 +1732,9 @@ func _build_game() -> void:
 		elif _is_unlocked("prism"):
 			uy-=120.0
 			_ability(_r(215,uy,110,110),"prism",tr_ui("PRISM","منشور"),"prism",Color("#e2c7f7"),false,true)
+		elif _is_unlocked("inertia"):
+			uy-=120.0
+			_ability(_r(215,uy,110,110),"inertia",tr_ui("ANCHOR","مرساة"),"inertia",Color("#f2b966"),false,true)
 		_ability(_r(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
 		_ability(_r(w-262,h-134,110,110),"magnet",tr_ui("MAGNET","مغناطيس"),"magnet",TEAL)
 		_ability(_r(w-135,h-274,110,110),"pulse",tr_ui("PULSE","نبضة"),"pulse",TEAL)
@@ -1719,6 +1758,8 @@ func _build_game() -> void:
 			desktop_names.append("forge")
 		if _is_unlocked("prism"):
 			desktop_names.append("prism")
+		if _is_unlocked("inertia"):
+			desktop_names.append("inertia")
 		var start_x := w - 24.0 - desktop_names.size() * 84.0
 		for i: int in range(desktop_names.size()):
 			var id: String = desktop_names[i]
@@ -1729,6 +1770,7 @@ func _ability_name(id: String) -> String:
 	match id:
 		"forge": return tr_ui("FORGE","نسج")
 		"prism": return tr_ui("PRISM","منشور")
+		"inertia": return tr_ui("ANCHOR","مرساة")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
 		"magnet": return tr_ui("MAGNET", "مغناطيس")

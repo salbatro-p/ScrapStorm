@@ -106,6 +106,17 @@ const ACTORS: Dictionary = {
 			{"style":"pulse","reach":18.0,"radius":1.65,"windup":1.40,"recover":1.68,"damage":21.0,"speed":0.0},
 			{"style":"shock","reach":4.4,"radius":4.0,"windup":1.45,"recover":1.70,"damage":23.0,"speed":0.0}
 		]
+	},
+	"gyrekeeper":{
+		"name":"The Gyre Keeper","health":710.0,"scrap":175,"speed":2.60,
+		"radius":1.35,"height":3.38,"range":43.0,"preferred":7.7,
+		"turn":4.7,"cooldown":1.80,"boss":true,
+		"tone":Color("#ad7949"),"telegraph":Color("#ffbe65"),
+		"attacks":[
+			{"style":"piston","reach":16.2,"radius":1.16,"windup":1.52,"recover":1.65,"damage":26.0,"speed":0.0},
+			{"style":"charge","reach":10.5,"radius":1.92,"windup":1.40,"recover":1.78,"damage":25.0,"speed":8.6,"active":.69},
+			{"style":"shock","reach":4.8,"radius":4.1,"windup":1.42,"recover":1.70,"damage":23.0,"speed":0.0}
+		]
 	}
 }
 

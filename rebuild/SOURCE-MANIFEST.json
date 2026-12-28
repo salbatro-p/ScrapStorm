@@ -15,6 +15,14 @@
     "bytes": 1778,
     "sha256": "8954c51838061e02507e72e07b792a316639878962cab79f4f54ba8877c4ca60"
   },
+  "docs/CINDER-GYRE-ARC-DESIGN.md": {
+    "bytes": 3562,
+    "sha256": "74d1e2e8f64bd3abf9f90a42cca7a35b8136a2dff39d1d6d7e3af777eec01cd6"
+  },
+  "docs/CINDER-VERIFICATION-V42.md": {
+    "bytes": 6645,
+    "sha256": "e7918b58e8cb9adddc6cd226d2e6a4f2c80a1a14beb25cea8125a02949c559b4"
+  },
   "docs/DEEP-ART-DIRECTION-V40.md": {
     "bytes": 4129,
     "sha256": "8ac8b02dd9b3393a0e0b4a8688fc06ddaec461089beaac289d36fee51418de6f"
@@ -467,6 +475,14 @@
     "bytes": 288044,
     "sha256": "a9081aff2e9b67da6141f05514a88d775e0960773489acf512c5d50d2a710186"
   },
+  "game/assets/audio/ambient_8.wav": {
+    "bytes": 288044,
+    "sha256": "7206c28df940812fafd3cce944a00ec2c1a461e08b6e7988787bbd0f3e143d9a"
+  },
+  "game/assets/audio/anchor.wav": {
+    "bytes": 32684,
+    "sha256": "1509266bf344c07db0d757008915c84ec57af7d926d8c66fd35582f5dd8cc498"
+  },
   "game/assets/audio/arc.wav": {
     "bytes": 21804,
     "sha256": "e4f742f48f151da128251c498a699ef0ee57885c2139dc6f601f7c76073e9cb4"
@@ -490,6 +506,14 @@
   "game/assets/audio/guard.wav": {
     "bytes": 20524,
     "sha256": "06246c703031206fbe3e1f4d800845123227ac3eefe6fb7cab215bf7c11c4ffd"
+  },
+  "game/assets/audio/gyre_piston.wav": {
+    "bytes": 32684,
+    "sha256": "e8152856321a045b69a4b5a592ab096aae3dc0d44efcdd4544e707b61ed688fd"
+  },
+  "game/assets/audio/gyre_warning.wav": {
+    "bytes": 72044,
+    "sha256": "0ba91a765c22e7852b38e7e0ddca20a865b299de9e1c2f194d3ccecce4718ab5"
   },
   "game/assets/audio/impact.wav": {
     "bytes": 18604,
@@ -647,6 +671,18 @@
     "bytes": 16044,
     "sha256": "5eccd777c9f79da1926640ae634967a5c6cb66a5d02ae33a8e65bffe39b9aef9"
   },
+  "game/assets/audio/step_8_0.wav": {
+    "bytes": 12044,
+    "sha256": "7c67ff42cb6d602a0d616037089b29f2729531ad4baee75cbd3851487a386b19"
+  },
+  "game/assets/audio/step_8_1.wav": {
+    "bytes": 12044,
+    "sha256": "d1deb2df57d76834b518b11d35787b25dd8e1040c561195a3ee99af4d3c0b2a4"
+  },
+  "game/assets/audio/step_8_2.wav": {
+    "bytes": 12044,
+    "sha256": "c0f946cd553e68ea2e94efa7fe3171fdb3589da3b14f278dace55400d8bed41f"
+  },
   "game/assets/audio/thread.wav": {
     "bytes": 69164,
     "sha256": "fd84a43aee2b5abba4e4540ad0a72732ef15abb62ecf39086a09a60dada77b8d"
@@ -690,6 +726,14 @@
   "game/assets/characters/erased.glb": {
     "bytes": 1495864,
     "sha256": "9f4736e26a9e9d22818dbeb7aa3344baefae4a092d5dc96c1489787c556c7c9a"
+  },
+  "game/assets/characters/gyrekeeper.glb": {
+    "bytes": 511136,
+    "sha256": "735a5d7a53d085c34937fb2cd3a7cc36ecb3790bba252a8029ffb2bd07641dd0"
+  },
+  "game/assets/characters/gyrekeeper_mobile_manifest.json": {
+    "bytes": 451,
+    "sha256": "40e064689bd1eee1a02b0829c43de7bb615eef197214a025efc616694fb960c4"
   },
   "game/assets/characters/hero.glb": {
     "bytes": 1577420,
@@ -746,6 +790,10 @@
   "game/assets/characters/mobile/erased.glb": {
     "bytes": 1435120,
     "sha256": "d6d7575f6f9abdf480b1f890193d04b749487c598f6c441bb5b40e33c1e8c972"
+  },
+  "game/assets/characters/mobile/gyrekeeper.glb": {
+    "bytes": 456064,
+    "sha256": "70a77ef3b8d4cf67b2d111097e84211bf86cb4a7665456d6e8e54b758ac9e369"
   },
   "game/assets/characters/mobile/hero.glb": {
     "bytes": 1514412,
@@ -838,6 +886,62 @@
   "game/assets/environment/batch_mobile.gdshader": {
     "bytes": 303,
     "sha256": "bb118355e4306221b0287a60ad6332de16caeb247adc4b4b3c3e1a3f8114d95b"
+  },
+  "game/assets/environment/finishes/cinder_gyre_albedo.png": {
+    "bytes": 284809,
+    "sha256": "ba1c4c464102cc2ce15cfc13baa12eccd22243199a6c0b26095ec7fa331085e9"
+  },
+  "game/assets/environment/finishes/cinder_gyre_albedo.png.import": {
+    "bytes": 1090,
+    "sha256": "8c84a73638e2a7432b85cdb3bb3664e2e089d3844f37e93888c0c405e1b353e3"
+  },
+  "game/assets/environment/finishes/cinder_gyre_mobile.png": {
+    "bytes": 27277,
+    "sha256": "adc0bdadae35e402dc227fed6b69664ede7f2ced87807a749cbc0a5b9314358f"
+  },
+  "game/assets/environment/finishes/cinder_gyre_mobile.png.import": {
+    "bytes": 1089,
+    "sha256": "86d19434e15e8a342854fefb8af149757a327ff6f604b761bfb46d0e92a32f0e"
+  },
+  "game/assets/environment/finishes/cinder_gyre_normal.png": {
+    "bytes": 5973,
+    "sha256": "caf43e0a1b376e506a2d8c5ed46900175ecb093aaeb444d31120df43fcaad9f4"
+  },
+  "game/assets/environment/finishes/cinder_gyre_normal.png.import": {
+    "bytes": 1090,
+    "sha256": "723f7f9c230ed376e5fa3cfa071f67a52a1882ba7e5cc4b976c2e12d613a1d41"
+  },
+  "game/assets/environment/finishes/cinder_gyre_rough.png": {
+    "bytes": 124601,
+    "sha256": "7bb9351e923b392d26b27dfec922854d406cefd5d713c8c9e7b71edb0c6d61a0"
+  },
+  "game/assets/environment/finishes/cinder_gyre_rough.png.import": {
+    "bytes": 1087,
+    "sha256": "806b09de57a5a9189519244e474bab23d8aa436cf8f05125d8dfd6bded14d3ab"
+  },
+  "game/assets/environment/finishes/cinder_machine_albedo.png": {
+    "bytes": 59627,
+    "sha256": "fe3f749db76764e1c90cfcac21906ee853e6def61599a979350d4712727be218"
+  },
+  "game/assets/environment/finishes/cinder_machine_albedo.png.import": {
+    "bytes": 1099,
+    "sha256": "d80a166ff00a911b20c74ac8aa83304e807d7099c6a7ad0e3c7031594f135d56"
+  },
+  "game/assets/environment/finishes/cinder_machine_mobile.png": {
+    "bytes": 103871,
+    "sha256": "2a01ecc019fd540092da48113d95095d47f410203604d795d4ad7f7f22ec342a"
+  },
+  "game/assets/environment/finishes/cinder_machine_mobile.png.import": {
+    "bytes": 1099,
+    "sha256": "a87bcc636915949b8cb8e470dbb9a976c605f962e71a00997ed490d5492236d1"
+  },
+  "game/assets/environment/finishes/cinder_machine_normal.png": {
+    "bytes": 54073,
+    "sha256": "e947b8c3d460c889bad04d3ce9f53fcd48c1077fb97afb7748d0c71f6c6e2cb9"
+  },
+  "game/assets/environment/finishes/cinder_machine_normal.png.import": {
+    "bytes": 1099,
+    "sha256": "cec2f781c275ab27d93f33c5bbbb10985ebf6d5b351f0c54769e5781cbcc5c43"
   },
   "game/assets/environment/finishes/deep_seal_albedo.png": {
     "bytes": 314718,
@@ -1100,36 +1204,40 @@
     "sha256": "3966fd412924e8f1e30e727c7de504647b77ba93409eb50cdfa7a84f51f707da"
   },
   "game/assets/ui/expeditions/sector_01.jpg": {
-    "bytes": 15953,
-    "sha256": "1d330cc6c729a4d351fc47eb38742b45d498a5b80d491f49237ba905c3718b9c"
+    "bytes": 13541,
+    "sha256": "bf3f73b130652e15870f7c56de8b64983843961d44123177cc31e025ad32568b"
   },
   "game/assets/ui/expeditions/sector_02.jpg": {
-    "bytes": 12428,
-    "sha256": "cd36abed189bb35246ef2d436a871d53488fd3e44c2db8aad813cbe2beeabe33"
+    "bytes": 10102,
+    "sha256": "8596d529fe6f16ac731e597733e5662bc4d62b3e552bc1ab557489301aeb958c"
   },
   "game/assets/ui/expeditions/sector_03.jpg": {
-    "bytes": 15021,
-    "sha256": "1d1520960c3c7b3764e85d7ce06b7c9e4b46b109fcd06d6ac8eaa8ed84855c5e"
+    "bytes": 11902,
+    "sha256": "c7c304c4b2de99c48e9281542740459376d7262a9728ae546a32e202e4fdbe62"
   },
   "game/assets/ui/expeditions/sector_04.jpg": {
-    "bytes": 12817,
-    "sha256": "c1f91b6f81c3a1e34d0cea9b4371cbb46562d9acb5fd62548c66f722cf80d978"
+    "bytes": 10612,
+    "sha256": "4158968d3a8915af951781da5f76191fb80362f923aaa03c510fe13552d37231"
   },
   "game/assets/ui/expeditions/sector_05.jpg": {
-    "bytes": 14323,
-    "sha256": "c89508957487f8943c37ecd69be32e1ad7dd4fd3ed17adf3f61400f2fb41980f"
+    "bytes": 11687,
+    "sha256": "00dc57ecf38579cc6cfd0ceb8a35b020170443c4394b2d4810733788e93b4431"
   },
   "game/assets/ui/expeditions/sector_06.jpg": {
-    "bytes": 9394,
-    "sha256": "035b9f9f5d784c9ca80cbcf72d55537b741499a3fddf260172c43a4555315b49"
+    "bytes": 7924,
+    "sha256": "81972ff1673e52652be969229f1bbe465d2c10a44b5f7544d0c2491612a546fb"
   },
   "game/assets/ui/expeditions/sector_07.jpg": {
-    "bytes": 9386,
-    "sha256": "40dc86d62218a4aa3bf5303abae7c0cc4860f95d7d723cc6d15e51204b99628b"
+    "bytes": 7240,
+    "sha256": "9e533e7906f342972d6d95d98d1409ba336f93d036aa5f7ccd451326131e8bae"
   },
   "game/assets/ui/expeditions/sector_08.jpg": {
-    "bytes": 12137,
-    "sha256": "197ad6db082f517261fda614348c467c97a784f60f2ba8445b7bb3f24eb3d827"
+    "bytes": 9523,
+    "sha256": "5db722cd2744ed28c638fc4bb28ab1df89b2fc70b33f5e5af075ac03d4aaa421"
+  },
+  "game/assets/ui/expeditions/sector_09.jpg": {
+    "bytes": 8064,
+    "sha256": "fac5284976b0a835d03e8680c47d803ef5d9f4df00adfc09c4a9e45ad2077a20"
   },
   "game/assets/ui/fonts/Jost-Bold.ttf": {
     "bytes": 61612,
@@ -1218,6 +1326,10 @@
   "game/assets/ui/icons/health.svg": {
     "bytes": 247,
     "sha256": "56d1ec3ffd452e926f3d3b3a0e41963a78875311bae7efe0da4326deeb280e8c"
+  },
+  "game/assets/ui/icons/inertia.svg": {
+    "bytes": 334,
+    "sha256": "9a280785bfefcb83fb1366ea240d0adc5e61cac12d20b22c2366af85822ebd18"
   },
   "game/assets/ui/icons/interact.svg": {
     "bytes": 274,
@@ -1344,16 +1456,16 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1796,
-    "sha256": "4f5780d077d3c3014847100394d5cc8fee27fb01928770e088cdcead05f0ee92"
+    "bytes": 1795,
+    "sha256": "e570e95fada5f7c96516a7b64d38f54988c0f61b9ea6d87190aa111f8d1964a8"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
     "sha256": "7bd3bec6e995ab272b82e4a15bd480e42501a29530d37370984755e885ae1713"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 35741,
-    "sha256": "39832e69242b4cd4a7f84a1482ec070767044da07347969d58206dd705aeee47"
+    "bytes": 39413,
+    "sha256": "61c69e23b44accd4ceaa89fafce30ca00781ae684ea53ddb8c4afcb96c436476"
   },
   "game/gameplay/echo_thread.gd": {
     "bytes": 3052,
@@ -1364,28 +1476,28 @@
     "sha256": "98f5ff08ffbe3cfaab7e003b48115b297fbc1cb8a05ac16953885cb0948cd2ac"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 63114,
-    "sha256": "df60eff3ed6d521cdac7b9b754d6ddcdebd3875c3ada2ae9af4acc0878f22d6a"
+    "bytes": 65660,
+    "sha256": "15d8e1ed5b83d0de71b843fe5e64f931a5e79da2e8930043b1920456d4598b22"
   },
   "game/gameplay/enemy_catalog.gd": {
-    "bytes": 5827,
-    "sha256": "09de955da786e5ff1660ef62ffd3e00a3100cfa0f8df79caf4a9591a918f0141"
+    "bytes": 6415,
+    "sha256": "ee4b5a4f042906bf737fc1783fc7acd7d55ef3d7c31d4f86d943e8f5003b6754"
   },
   "game/gameplay/expedition_arrival.gd": {
-    "bytes": 2586,
-    "sha256": "a0dbe6df21b7d092c28122149199bb9dd4b763d2186fa4d0500f8d6ac34f704c"
+    "bytes": 2756,
+    "sha256": "3edc00859050ec7378cb528fa3ad870a87c0b803013d8c606b447165b7f6caf9"
   },
   "game/gameplay/field_record.gd": {
-    "bytes": 5266,
-    "sha256": "d82b82858b94e58a69b141189a82bb3138f41a4697a04a19885f645950ed2b44"
+    "bytes": 5552,
+    "sha256": "802da323850f6f54d1bac8d544da4cfe597fcf7634473cd5436ed20e05074d6a"
   },
   "game/gameplay/field_record_catalog.gd": {
-    "bytes": 8249,
-    "sha256": "0de6e4818de9a5c563a7672741e98adc0fc030a843bc8b11818345651f7bdcb4"
+    "bytes": 9311,
+    "sha256": "a87c95daf7605d4c63e328db0d49004761672ced7be73d0e666079f9dd0fd06f"
   },
   "game/gameplay/player.gd": {
-    "bytes": 14594,
-    "sha256": "a70bcd40880935277762cb6ebedc74040fd4a5fa9bd859e6cc81b6fe1ecac683"
+    "bytes": 14613,
+    "sha256": "1bdfc07c331fe855033986f925672ea8f0a34f2f5429332dd852e374659f48a1"
   },
   "game/gameplay/render_budget.gd": {
     "bytes": 4775,
@@ -1400,8 +1512,8 @@
     "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
   },
   "game/main.gd": {
-    "bytes": 111853,
-    "sha256": "a06c767b4d3d80c39bdc7faa60eecafd3860d257a84642835aa76aebcf2c8d88"
+    "bytes": 121523,
+    "sha256": "d33f54ba10dae19b1558472d8ed70313404c1c03d8ea61b2656fffc837e0c57d"
   },
   "game/main.tscn": {
     "bytes": 155,
@@ -1456,12 +1568,16 @@
     "sha256": "f9912fb255967631d8ae3711798bde0878e158c5f2b42b7fab6dfc64aa129c4a"
   },
   "game/tests/campaign_gate.gd": {
-    "bytes": 5154,
-    "sha256": "8eb2634e08a6a33bfe054c021b0ea0f013a7c31e0b6c5b2017b0731038f43fda"
+    "bytes": 7221,
+    "sha256": "25149bfd909fe97782859c84e315c8c74462b0169b250ceb9cc5bdf7c525784b"
   },
   "game/tests/campaign_gate_v37_original.gd": {
     "bytes": 3557,
     "sha256": "f557fcb493c19fe3cd93bb138658a5c6dec88ccaee2b9ce9098925889b8604f3"
+  },
+  "game/tests/campaign_gate_v41_original.gd": {
+    "bytes": 5154,
+    "sha256": "8eb2634e08a6a33bfe054c021b0ea0f013a7c31e0b6c5b2017b0731038f43fda"
   },
   "game/tests/campaign_playthrough.gd": {
     "bytes": 10629,
@@ -1470,6 +1586,42 @@
   "game/tests/cartographer_ring_gate.gd": {
     "bytes": 6745,
     "sha256": "1fe91f0b95314653f14659e648d24078c771d5bcd0e34c6025445e8da2502d92"
+  },
+  "game/tests/cinder_arrival_gate.gd": {
+    "bytes": 4888,
+    "sha256": "7c49b816e5a374d08abceac6979228a08e5a234907ea88d7087d6c167de3992a"
+  },
+  "game/tests/cinder_campaign_gate.gd": {
+    "bytes": 7380,
+    "sha256": "700790892ecce5b5a1ee77f0da938bb7498b16a1bed8ec0ee46c5c0795437ffa"
+  },
+  "game/tests/cinder_collision_witness.gd": {
+    "bytes": 1742,
+    "sha256": "02b5be806857a083ecedf8968a375c278f66ea13ac7670bd49257ff9a7ac54fc"
+  },
+  "game/tests/cinder_expedition_gate.gd": {
+    "bytes": 6753,
+    "sha256": "fc6bc1142fb438a108c96920c33d605a74911e0f7bd8042bca5bca42f3ea3589"
+  },
+  "game/tests/cinder_safe_area_gate.gd": {
+    "bytes": 5384,
+    "sha256": "6f82b56c8241a3a8b3ef2d52af1bdeee6043ef32e1913b0dcc3e490d4b33abdd"
+  },
+  "game/tests/cinder_world_gate.gd": {
+    "bytes": 7158,
+    "sha256": "b5dcc2347357e26e4f3aff9bc38e9f40294be1dab0f40a550352c2a9ff9d5f5a"
+  },
+  "game/tests/cinder_world_gate_v42_B.gd": {
+    "bytes": 4220,
+    "sha256": "5d9b7f7a85f63d8d353dbb00bdf17b5cde06ac99c20ce6d50595bba25b8ed0c5"
+  },
+  "game/tests/cinder_world_gate_v42_C.gd": {
+    "bytes": 6031,
+    "sha256": "c8cc9ca4c64da6891dc2e7d7986fedb0356db30edbaee6a3dc92801e642a471e"
+  },
+  "game/tests/cinder_world_gate_v42_original.gd": {
+    "bytes": 4204,
+    "sha256": "72d21cc9f30de4056a3b8b8ceb6f45d31b3219ff3cfa663be32f533a533bbdf0"
   },
   "game/tests/combat_feedback_gate.gd": {
     "bytes": 3194,
@@ -1494,6 +1646,10 @@
   "game/tests/downed_physics_gate.gd": {
     "bytes": 1876,
     "sha256": "60f2b4da1993333960730d9c3a5d1def8048836e5ff21f7fdc74bb236cc3aa1d"
+  },
+  "game/tests/eighteen_chapter_playthrough.gd": {
+    "bytes": 22754,
+    "sha256": "5ab23b6a02b09fc8e0a62fc69ddba6ef619c73adfa5581f37aa23e366a389291"
   },
   "game/tests/enemy_behavior_test.gd": {
     "bytes": 20829,
@@ -1563,6 +1719,10 @@
     "bytes": 897,
     "sha256": "527c85360f1c468d67a556e46e0a3ea860e62aa509663d89e3a40d2c2f5f71d8"
   },
+  "game/tests/gyrekeeper_gate.gd": {
+    "bytes": 6630,
+    "sha256": "f0fa3e1b1899a5941db7702c36e45a4289531c7fbd16f0f9e8d30ca086152804"
+  },
   "game/tests/harbor_campaign_gate.gd": {
     "bytes": 8001,
     "sha256": "6c97f46ec82c6b873fe3e0bbfc048584e8ca03ccefa2cf1b769408e83ddee9b5"
@@ -1578,6 +1738,14 @@
   "game/tests/incoming_feedback_gate.gd": {
     "bytes": 2286,
     "sha256": "abaa4193a13f6afce121893960f2ef2204dc6c90c63aa5f3790cde10f2b9b7f1"
+  },
+  "game/tests/inertia_anchor_gate.gd": {
+    "bytes": 5567,
+    "sha256": "184b0bc8cc05463071e79ad802f61bad3d9fd8acd11c7cb337dfa2f86a3b575a"
+  },
+  "game/tests/inertia_anchor_gate_v42_original.gd": {
+    "bytes": 4727,
+    "sha256": "642c6f84d87fc3966a4f448f45ac07d9e09afdfc6d73cfaead58a7c56d820fb5"
   },
   "game/tests/integration_gate.gd": {
     "bytes": 7773,
@@ -1688,8 +1856,8 @@
     "sha256": "aae48c603bdc21bf61407be4d2c078ed1d02e8ac219fb2bc08caf67bf3a2c393"
   },
   "game/ui/hud.gd": {
-    "bytes": 99723,
-    "sha256": "565d34a5602ff7ed69b76a290444ef19dc4bf57bcde27b93672fc6a659761d64"
+    "bytes": 102511,
+    "sha256": "2be1908e186264e493e7f282f958fc15213a0761a0dc762d2a9e4a2bb54d660c"
   },
   "game/ui/safe_area.gd": {
     "bytes": 1388,
@@ -1698,6 +1866,14 @@
   "game/ui/tests/README.md": {
     "bytes": 2074,
     "sha256": "dd451eaecf7ee6826f1133933159d7ae509330fd2e060d3218000ba93920974c"
+  },
+  "game/ui/tests/cinder_ui_gate.gd": {
+    "bytes": 5316,
+    "sha256": "60df9db9db7c6bcf4e486d51d31eca946ecafa048737b8277493cff2b3280f12"
+  },
+  "game/ui/tests/cinder_ui_gate_v42_original.gd": {
+    "bytes": 4247,
+    "sha256": "34db844e79cbe1518101db23500f0e60eb59caee16e30b043dca5ee32ce22aaf"
   },
   "game/ui/tests/expedition_journal_ui_gate.gd": {
     "bytes": 1842,
@@ -1731,9 +1907,17 @@
     "bytes": 22343,
     "sha256": "1984997a55305e0507c273b90fcbab23f5cf8d44e05a7e1874095031e6abeff6"
   },
+  "game/world/cinder_gyre_design.gd": {
+    "bytes": 12944,
+    "sha256": "5801fa0539b678ae957a7f383f526e1d341698aad378096579a379385aa8412a"
+  },
   "game/world/folded_harbor_design.gd": {
     "bytes": 13817,
     "sha256": "d712257784c4a493b76a7f51a6b68de38f173c79e20b41024056718c310f79f3"
+  },
+  "game/world/inertia_anchor_system.gd": {
+    "bytes": 10483,
+    "sha256": "b57144f08e6874d86b2876bf540a07d4b25a87f99f15a3b079e5c2c35aa5e2e9"
   },
   "game/world/lattice_forge_system.gd": {
     "bytes": 9357,
@@ -1756,8 +1940,8 @@
     "sha256": "81c329429e4f2412d208ba27dfcbd6f7b382a20c97590c49123000c0a9eb0539"
   },
   "game/world/world.gd": {
-    "bytes": 92658,
-    "sha256": "797a714c86bcfb76136e7f6514d5ce3ed6a38192fcbae39c946073bca73f9565"
+    "bytes": 93990,
+    "sha256": "5c27119a469e6202032ce39b9b1c155e644065ab39609e3efeae2e20dfef0291"
   },
   "tools/android_qa/AndroidManifest.xml": {
     "bytes": 659,
@@ -1796,8 +1980,8 @@
     "sha256": "6bb8868443e36352a6d052efadb748003fa791671410a4fa9f3377e76ca91dbe"
   },
   "tools/art/build_expedition_previews.py": {
-    "bytes": 1397,
-    "sha256": "58ee27e4eef282eaf7993204b8ba9f1234aab1f952cef3e1898360a13f7e98d8"
+    "bytes": 1482,
+    "sha256": "5e5e9b5c93857dba6004ed5f1278f0818de5179f14643663d93c7337cf95d5af"
   },
   "tools/art/render_title.py": {
     "bytes": 7952,
@@ -1808,16 +1992,20 @@
     "sha256": "17f42e54f55bba7069000a60a424401bc298f1c4e7fa72a8dd99fd7f74903824"
   },
   "tools/art/verify_expedition_preview_contrast.py": {
-    "bytes": 1552,
-    "sha256": "01e93a7a71bb75be9fdbd11d06e314f5d67da638ce55416c1a4437c9123ad419"
+    "bytes": 1687,
+    "sha256": "6d466bce94885a28d5fb00559fbdda31a4161b6d4ec0ca3b176ecc4e655b80a8"
   },
   "tools/characters/build_cartographer.py": {
     "bytes": 4921,
     "sha256": "468d8348cc2162e117f8a27e2ab0e23bc430aa00164c7aa8f6ff48006fb51b43"
   },
   "tools/characters/build_characters.py": {
-    "bytes": 81177,
-    "sha256": "c4f9686895d07f6898c08a03e7f0eddd65a80e92adee9d10ee1d0ac4fe3487e3"
+    "bytes": 82283,
+    "sha256": "c85c707d5ac0627da391cd4022302eed45168975afa519e08b8a753fe7ba9529"
+  },
+  "tools/characters/build_gyrekeeper.py": {
+    "bytes": 4679,
+    "sha256": "430a269e0a21d5c8cab5d1c781b1faba2348e694280e15faa0af87e947fa8322"
   },
   "tools/characters/build_hero_gauntlet.py": {
     "bytes": 14015,
@@ -1935,6 +2123,10 @@
     "bytes": 1929,
     "sha256": "f5e21db9bab47b8c6d799d309d8ba8de5991e5a5613fb1c916becc4fa88f62cd"
   },
+  "tools/generate_cinder_sfx.py": {
+    "bytes": 1508,
+    "sha256": "1eef98cd837690f4a0f42298a7767261127fedb1ec6e241477aac0d5549a21f7"
+  },
   "tools/generate_meridian_audio.py": {
     "bytes": 2477,
     "sha256": "dece766f5f17d23854c25e4711efe10d011ca75c200afdf3f33d891bd361fb0d"
@@ -1950,6 +2142,14 @@
   "tools/generate_tide_sfx.py": {
     "bytes": 2392,
     "sha256": "54002e477487dae8261686d5589021c94874c2fcaad4e30815207636a4c3fcad"
+  },
+  "tools/materials/generate_cinder_gyre.py": {
+    "bytes": 2402,
+    "sha256": "7c69153d1dddfd9fa70aa2c3637ec7700fe140a79b131d122576586b12afbcea"
+  },
+  "tools/materials/generate_cinder_machine.py": {
+    "bytes": 5384,
+    "sha256": "024aa07fb659dd7a5dfc15a1a3f732049f6cb2c021ba487bd32ca933658ca2cb"
   },
   "tools/materials/generate_deep_seal.py": {
     "bytes": 2768,
@@ -2018,6 +2218,50 @@
   "tools/visual_qa/capture_vfx.cjs": {
     "bytes": 2870,
     "sha256": "626fb91e50c6fd5408e8fe8f94d7c612f703a03c753eb82e3b23246ea178632f"
+  },
+  "tools/visual_qa/cinder-bridge-probe-capture.cjs": {
+    "bytes": 2560,
+    "sha256": "2b3dc9d79f0de28fd810d98a47c2b19393e82066b5a573297bd9c8816ce9ece4"
+  },
+  "tools/visual_qa/cinder_art_profile_fixture.gd": {
+    "bytes": 2095,
+    "sha256": "f08317dc6cd4c641bbcb45b38378e6f2aaf7aa27a2a8dd0434336428c1531ef4"
+  },
+  "tools/visual_qa/cinder_art_profile_fixture.tscn": {
+    "bytes": 187,
+    "sha256": "a580a88301806e171c331a8dbc6782cb000615c8441b95d82df6e1f9b15e70e8"
+  },
+  "tools/visual_qa/cinder_bridge_web_full.gd": {
+    "bytes": 5215,
+    "sha256": "fca83c7f10312d50ded52e3bcfe4dabfc404ff5357e24480e447f9d6b52c8995"
+  },
+  "tools/visual_qa/cinder_bridge_web_full.tscn": {
+    "bytes": 187,
+    "sha256": "db79c41ad748a55ac9039ea9f383bd5652eda7452081c4f1139dce5825c61891"
+  },
+  "tools/visual_qa/cinder_expedition_visual_fixture.gd": {
+    "bytes": 1992,
+    "sha256": "eac3519ccd3d36123124dca3caa34ceb379871c7036d03c646163538e46fb799"
+  },
+  "tools/visual_qa/cinder_expedition_visual_fixture.tscn": {
+    "bytes": 194,
+    "sha256": "c15f41053d905e6d754ae731e4c2871902e8633858d104fe696e909fdbbbc149"
+  },
+  "tools/visual_qa/cinder_long_moving_fixture.gd": {
+    "bytes": 3303,
+    "sha256": "dc3c5d5dfaabbd2b9d7cdd32546a81e188d8ba9ff4b7e175db0a6a8a5008ee0f"
+  },
+  "tools/visual_qa/cinder_long_moving_fixture.tscn": {
+    "bytes": 187,
+    "sha256": "d040d54658e5c2a2d060749dadff205fdf60dde942c6204361ed46594ed80963"
+  },
+  "tools/visual_qa/cinder_visual_fixture.gd": {
+    "bytes": 5794,
+    "sha256": "d0903d6bb8a773c085186b615b65384c6632633cbcaaba70417b2f3d937b89d0"
+  },
+  "tools/visual_qa/cinder_visual_fixture.tscn": {
+    "bytes": 186,
+    "sha256": "887a34d1598906a727843920909b912cf3addaae966107de7690b0a4531457c7"
   },
   "tools/visual_qa/deep_arrival_fixture.gd": {
     "bytes": 2090,
@@ -2158,6 +2402,18 @@
   "tools/visual_qa/v40-moving-capture.cjs": {
     "bytes": 2631,
     "sha256": "88cb9e8d210d91f5aec826153945bd29f9bfac14b81fce4406c50a841518c8ce"
+  },
+  "tools/visual_qa/v42-cinder-capture.cjs": {
+    "bytes": 2682,
+    "sha256": "dd3058b64c2c4f44d51ebff8c06cb8e0747599e161752d5916f3c1cbfb4d274e"
+  },
+  "tools/visual_qa/v42-expedition-capture.cjs": {
+    "bytes": 2682,
+    "sha256": "a5b61d226d0a9de61264830d76a007539c2803e49f65a89a42d8165624df5189"
+  },
+  "tools/visual_qa/v42-quality-capture.cjs": {
+    "bytes": 2660,
+    "sha256": "26615bb4900cfe43161948455ad9c3aa1bace0ec49a475d316ea432fee2185f8"
   },
   "tools/visual_qa/vfx_visual_fixture.gd": {
     "bytes": 2391,

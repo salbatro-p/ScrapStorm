@@ -12,7 +12,8 @@ const SHOTS=[
  {"start":Vector3(4.1,6.8,-1.5),"mid":Vector3(-2.0,3.0,-2.5),"look":Vector3(0,7,-20),"en":"THE STARS HAVE NOT MOVED","ar":"لم تتحرك النجوم"},
  {"start":Vector3(-4.2,6.2,-1.4),"mid":Vector3(2.0,3.3,-1.5),"look":Vector3(-14,3.5,-22),"en":"THE WITNESSES ARE WAITING","ar":"ينتظر الشهود"},
  {"start":Vector3(4.2,7.0,-1.5),"mid":Vector3(-2.4,3.7,-2.0),"look":Vector3(0,2.5,-26),"en":"THE TIDE HAS LEFT A TRACE","ar":"ترك المد أثراً"},
- {"start":Vector3(-4.0,7.8,-1.6),"mid":Vector3(2.5,4.2,-2.0),"look":Vector3(0,4,-31),"en":"THE MAP IS NOT THE TERRITORY","ar":"الخريطة ليست الأرض"}
+ {"start":Vector3(-4.0,7.8,-1.6),"mid":Vector3(2.5,4.2,-2.0),"look":Vector3(0,4,-31),"en":"THE MAP IS NOT THE TERRITORY","ar":"الخريطة ليست الأرض"},
+ {"start":Vector3(4.7,8.0,-2.0),"mid":Vector3(-2.1,3.6,-2.2),"look":Vector3(0,4.5,-30),"en":"THE ENGINE KEEPS ITS OWN TIME","ar":"للمحرك توقيته الخاص"}
 ]
 static func pose(sector:int,anchor:Vector3,view:Transform3D,t:float,reduced:bool)->Dictionary:
  var row:Dictionary=SHOTS[clampi(sector,0,SHOTS.size()-1)]

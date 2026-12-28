@@ -7,10 +7,12 @@ from pathlib import Path
 from PIL import Image, ImageOps
 import sys
 source=Path(sys.argv[1]); output=Path(sys.argv[2]);output.mkdir(parents=True,exist_ok=True)
-for i in range(8):
+count=int(sys.argv[3]) if len(sys.argv)>3 else 9
+width=448 if count>8 else 560
+for i in range(count):
     image=Image.open(source/f"{i:02}.png").convert("RGB")
     assert image.size==(1280,720)
-    image=ImageOps.fit(image.crop((0,40,1280,609)),(560,280),centering=(.5,.44),method=Image.Resampling.LANCZOS)
+    image=ImageOps.fit(image.crop((0,40,1280,609)),(width,280),centering=(.5,.44),method=Image.Resampling.LANCZOS)
     pixels=image.load()
     for y in range(image.height):
         t=y/(image.height-1)

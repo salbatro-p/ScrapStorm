@@ -249,7 +249,7 @@ func _play_gear(wanted:String)->void:
 func animate_attack(kind:String="arc")->void:
  attack_motion=0.18
  if animation: _play_clip(["Attack","attack","Hit"])
- if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet"}.get(kind,"Strike"))
+ if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike"))
 
 func _play_clip(names:Array)->bool:
  if not animation:return false

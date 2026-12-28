@@ -1,0 +1,17 @@
+# Arc V — The Burden of Motion / Cinder Gyre
+Status: isolated production experiment, not a promised release. Preserve all sixteen previous chapters and four choices. The fifth arc is only playable after the real Meridian ending. One new player power: **Inertia Anchor**.
+
+## Narrative identity
+The Meridian maps were proposed futures, not instructions. Their power schedules reveal a hidden, rotating foundry which physically maintains the habitats. It has been prioritizing abstract quotas over actual lives. Saqr enters an immense sealed turbine cathedral, discovers maintenance shifts were erased from the historical record, and must restore safe movement through two reciprocal transit decks. The dilemma is not another memory plot: machinery can be made to work, but how should the residents share its finite reserve? The final choice establishes either distributed short holds or a stronger long hold, both preserving the inhabitants' right to choose.
+
+Inspiration from official film materials, adapted only as themes: [Interstellar](https://www.paramountmovies.com/movies/interstellar) (engineering decisions and future survival); [The Martian](https://www.20thcenturystudios.com/movies/the-martian) (resource-limited practical problem solving); [Sunshine](https://www.searchlightpictures.com/sunshine) (pressure and moral burden amid failing energy infrastructure). The story, characters, art, dialogue, and mechanical puzzle are original; no film audio, visuals, or plot copied.
+
+## Gameplay & acceptance
+- A distinct 3-deck industrial world, two physical trench gaps, actual moving bridge bodies, visible collision rails and arrival path. The player cannot simply traverse a non-existent collision plane.
+- Anchor unit: use existing contextual action slot. Aim at a real marked bridge station; only when the deck is within alignment tolerance does the action lock the active mechanism. Cost is paid only after an accepted action. No direct player transform, no global time freeze, no ability stacking or extra toolbar clutter.
+- Finite hold. After timer expiry, a genuinely occupied bridge remains stable until player safely clears; no crush/teleport or forced fall. Release and reuse are visible. Test normal, off-axis, wall blocked, energy, pause, expiry occupied, safe exit, and save/reload. Align two different decks; cross under normal physics.
+- Original Gyre Keeper optional development only after physical bridge gate. Same Anchor action can hold a mechanical shield actuator, exposing a real attack window; no generic damage buff just for pressing the button.
+- Native FPP/TPP, EN/AR, all prior regressions, full unseeded journey, matched render performance. Keep prior accepted checkpoint if new arc does not meet acceptance before end of requested time.
+
+### Engine implementation references
+Godot's [AnimatableBody3D](https://docs.godotengine.org/en/stable/classes/class_animatablebody3d.html) provides physics-synchronized moving platforms and estimated velocity; [CharacterBody3D](https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html) provides native floor/platform handling. The implementation uses these native contracts, not direct player teleportation. The separate test first verified actual bridge bodies, player walk, occupied expiry safety and pause. In game the only action is a targeted local anchor, with LOS and accepted-cost checks. A new guard actuator is physically animated and exposes the Gyre Keeper while latched; its committed piston lane uses the same ray-clipped geometry for warning and hit.

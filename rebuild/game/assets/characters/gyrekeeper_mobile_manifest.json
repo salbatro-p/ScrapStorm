@@ -1,0 +1,17 @@
+{
+  "source_sha256": "735a5d7a53d085c34937fb2cd3a7cc36ecb3790bba252a8029ffb2bd07641dd0",
+  "mobile_sha256": "70a77ef3b8d4cf67b2d111097e84211bf86cb4a7665456d6e8e54b758ac9e369",
+  "source_bytes": 511136,
+  "mobile_bytes": 456064,
+  "triangles": 10332,
+  "vertices": 8497,
+  "source_surfaces": 31,
+  "mobile_surfaces": 16,
+  "animation_channels": 41,
+  "validation": {
+    "checks": 229,
+    "passed": 229,
+    "failed": [],
+    "triangles": 10332
+  }
+}

@@ -921,6 +921,24 @@ def hooks(typ):
                         if key=="Torso":l[2]=-.30*q;r[0]=.16*q
                         if is_leg:r[0]=.18*q
                         if key.startswith("Arm."):r=[.15*q,side*.24*q,0]
+                elif typ=="gyrekeeper":
+                    wave=sin(2*pi*t);load=sin(pi*t)**1.3
+                    if clip=="Idle":
+                        if key=="Torso":l[2]=.025*wave;r[0]=.018*wave
+                        if key.startswith("Forearm."):r[0]=-.05*wave
+                    elif clip=="Walk":
+                        if key.startswith("Leg."):r[0]=side*.27*wave
+                        if key.startswith("Shin."):r[0]=.16*max(0,side*wave)
+                        if key.startswith("Arm."):r[0]=-side*.17*wave
+                        if key=="Torso":l[2]=.04*cos(4*pi*t);r[2]=.012*wave
+                    elif clip=="Attack":
+                        if key.startswith("Arm."):r=[-.56*load,side*.25*load,side*.18*load]
+                        if key.startswith("Forearm."):r[0]=-.39*load
+                        if key=="Torso":r[0]=.21*load;l[2]=-.06*load
+                    elif clip=="Death":
+                        if key=="Torso":l[2]=-.38*t*t;r[0]=.24*t*t
+                        if key.startswith("Arm."):r=[.23*t*t,side*.26*t*t,0]
+                        if is_leg:r[0]=.20*t*t
                 elif typ=="human":
                     if clip=="Idle":
                         if key=="Head":r[0]=.025*sin(t*2*pi);r[1]=.05*sin(t*2*pi)

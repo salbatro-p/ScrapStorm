@@ -548,6 +548,12 @@ func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
   if not is_instance_valid(fx):return
   fx.sound("enemy_step_%s_%d"%[family,variant],at,-6.0 if occluded else 0.0)
  )
+ e.attack_warning_started.connect(func(style:String,at:Vector3,source_id:int):
+  if is_instance_valid(fx) and state=="play":fx.enemy_warning(style,at,source_id)
+ )
+ e.attack_warning_ended.connect(func(source_id:int):
+  if is_instance_valid(fx):fx.cancel_enemy_warning(source_id)
+ )
  return e
 
 func _cinder_enemy_void(enemy:Node3D,resolution:String)->void:

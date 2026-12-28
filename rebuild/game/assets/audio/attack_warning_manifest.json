@@ -1,0 +1,40 @@
+{
+  "generator": "Original deterministic procedural mechanical sound effects, no samples or music",
+  "sample_rate": 32000,
+  "channels": 1,
+  "encoding": "PCM16",
+  "clips": [
+    {
+      "style": "melee",
+      "duration_s": 0.38,
+      "peak": 0.72,
+      "rms": 0.14792228540965163,
+      "bytes": 24364,
+      "sha256": "6881f73fec586a8ca768793f232913b7f57ea89f3b02a7b23f06d24efd0fbc86"
+    },
+    {
+      "style": "pulse",
+      "duration_s": 0.53,
+      "peak": 0.72,
+      "rms": 0.1291767783121346,
+      "bytes": 33964,
+      "sha256": "0fa98d8d5b646530f5e80f1748216155fe806e18cb7f70a733a6f48fc23911ac"
+    },
+    {
+      "style": "charge",
+      "duration_s": 0.56,
+      "peak": 0.72,
+      "rms": 0.17306397436528545,
+      "bytes": 35884,
+      "sha256": "d92b54310d1b3e4bfa6bc400b60415d97767a80734ac444870e361a3e90af156"
+    },
+    {
+      "style": "shock",
+      "duration_s": 0.56,
+      "peak": 0.7199999999999999,
+      "rms": 0.1502223973552392,
+      "bytes": 35884,
+      "sha256": "632950670657b408452e9482f19f596e758ff81fdbcb2a6b2f07d9c614a22c04"
+    }
+  ]
+}

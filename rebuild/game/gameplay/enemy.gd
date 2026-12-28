@@ -7,6 +7,8 @@ class_name ScrapEnemy
 signal defeated(enemy: Node3D, scrap: int)
 signal cinder_void_resolution(enemy:Node3D,kind:String)
 signal footfall(family:String,variant:int,at:Vector3,occluded:bool)
+signal attack_warning_started(style:String,at:Vector3,source_id:int)
+signal attack_warning_ended(source_id:int)
 
 const Catalog = preload("res://gameplay/enemy_catalog.gd")
 const RenderBudget = preload("res://gameplay/render_budget.gd")
@@ -124,6 +126,7 @@ var _guide: MeshInstance3D
 var _guide_mat: StandardMaterial3D
 var _sweep_core:MeshInstance3D
 var _sweep_core_mat:StandardMaterial3D
+var _generic_warning_active:=false
 var _sweep_voice:AudioStreamPlayer3D
 var _sweep_voice_rate:=1.0
 const PALIMPSEST_WARN_AUDIO="res://assets/audio/palimpsest_warn.wav"
@@ -229,6 +232,7 @@ func _setup() -> void:
 	safe_margin = 0.025
 	# Clamped models make spawn order independent. Important for hot testing and save reload.
 	if _initialized:
+		_end_generic_warning()
 		for old: Node in [_model, _collider, _ring, _guide, _cone, _lane, _impact, _light, _hurt, _chrono, _guard_shell, _echo_mark, _sweep_core, _sweep_voice, _ringwave]:
 			if is_instance_valid(old):
 				remove_child(old)
@@ -1142,6 +1146,7 @@ func _select_attack(distance: float) -> Dictionary:
 	return {}
 
 func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
+	_end_generic_warning()
 	_parry_remaining = 0.0
 	_attack = candidate.duplicate(true)
 	attack_style = String(_attack["style"])
@@ -1167,6 +1172,9 @@ func _begin_attack(candidate: Dictionary, direction: Vector3) -> void:
 	if attack_style=="sweep":_play_tide_voice(PALIMPSEST_WARN_AUDIO if kind=="palimpsest" else TIDE_CHARGE_AUDIO,_remaining)
 	if attack_style=="ringwave":_play_tide_voice(ORISON_WARN_AUDIO if kind=="orisonwarden" else MERIDIAN_WARNING_AUDIO,_remaining)
 	if attack_style=="piston":_play_tide_voice(GYRE_WARNING_AUDIO,_remaining)
+	if attack_style in ["melee","pulse","charge","shock"]:
+		_generic_warning_active=true
+		attack_warning_started.emit(attack_style,global_position+Vector3.UP*float(_profile["height"])*.63,get_instance_id())
 
 func _play_tide_voice(path:String,duration:float)->void:
 	if not is_instance_valid(_sweep_voice):return
@@ -1673,7 +1681,16 @@ func _face(direction: Vector3, delta: float) -> void:
 		var goal := atan2(-direction.x,-direction.z)
 		rotation.y = lerp_angle(rotation.y,goal,clampf(delta*float(_profile["turn"]),0.0,1.0))
 
+func _end_generic_warning()->void:
+	if not _generic_warning_active:return
+	_generic_warning_active=false
+	attack_warning_ended.emit(get_instance_id())
+
+func _exit_tree()->void:
+	_end_generic_warning()
+
 func _clear_telegraph() -> void:
+	_end_generic_warning()
 	if is_instance_valid(_sweep_voice):_sweep_voice.stop()
 	if is_instance_valid(_ring):
 		_ring.hide()

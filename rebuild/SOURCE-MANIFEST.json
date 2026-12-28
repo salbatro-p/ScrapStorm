@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 13684,
-    "sha256": "7261a35e1f263cd74819085a89848281de823904547ab8807ebef051b062c54c"
+    "bytes": 14010,
+    "sha256": "7bcf93cfae32a56920e534526e4b45a1413264930cb5f86f5c1b9317593c76cf"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -302,6 +302,14 @@
   "docs/V64-HAZARD-VISUAL-LANGUAGE.md": {
     "bytes": 2008,
     "sha256": "1b8b95af4a2dae03d003b1288dc14281771a01e0e96cb9e0b3e089eb2fedb054"
+  },
+  "docs/V65-ENEMY-ATTACK-CUES.md": {
+    "bytes": 2008,
+    "sha256": "6e1ba98571d0f24e6ffa489b360b4e274072e5156648861b340c4a34e3a00630"
+  },
+  "docs/V65-EXACT-LOCAL-QA.md": {
+    "bytes": 918,
+    "sha256": "c029fc0a9f02bc100ceb4c5bf10a957db4cd51bb60f1997a3116b8d2ade93a0b"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -750,6 +758,42 @@
   "game/assets/audio/arc.wav.import": {
     "bytes": 479,
     "sha256": "1abc868525abc4a0884269e59a2fb5ace51d07c6d2161d7b2a0adce38c49fa4e"
+  },
+  "game/assets/audio/attack_warn_charge.wav": {
+    "bytes": 35884,
+    "sha256": "d92b54310d1b3e4bfa6bc400b60415d97767a80734ac444870e361a3e90af156"
+  },
+  "game/assets/audio/attack_warn_charge.wav.import": {
+    "bytes": 525,
+    "sha256": "dcfe10fec2433876882b04a47bae8e766e1afcad17088e7cd3893e29a0c8fe77"
+  },
+  "game/assets/audio/attack_warn_melee.wav": {
+    "bytes": 24364,
+    "sha256": "6881f73fec586a8ca768793f232913b7f57ea89f3b02a7b23f06d24efd0fbc86"
+  },
+  "game/assets/audio/attack_warn_melee.wav.import": {
+    "bytes": 521,
+    "sha256": "fa9aee0455f7125f43fe4bd8b1f95dcb8e115f46a3cb929e999b6db9027c39a4"
+  },
+  "game/assets/audio/attack_warn_pulse.wav": {
+    "bytes": 33964,
+    "sha256": "0fa98d8d5b646530f5e80f1748216155fe806e18cb7f70a733a6f48fc23911ac"
+  },
+  "game/assets/audio/attack_warn_pulse.wav.import": {
+    "bytes": 521,
+    "sha256": "0d30726dd898f4319db45f5a4606414797c800f4f55409a98c743f8124fcd609"
+  },
+  "game/assets/audio/attack_warn_shock.wav": {
+    "bytes": 35884,
+    "sha256": "632950670657b408452e9482f19f596e758ff81fdbcb2a6b2f07d9c614a22c04"
+  },
+  "game/assets/audio/attack_warn_shock.wav.import": {
+    "bytes": 522,
+    "sha256": "1fd2cb2e4fd22bd8094746edf9844592a504eb79be9e526fcc6decc1f2a5995f"
+  },
+  "game/assets/audio/attack_warning_manifest.json": {
+    "bytes": 1083,
+    "sha256": "f65325cfd57aea2335c513999660e6a30fca748dc5ecd2d6a244b99d55ff2834"
   },
   "game/assets/audio/audio_manifest_pro.json": {
     "bytes": 13143,
@@ -3312,8 +3356,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1818,
-    "sha256": "f5c87074e098750df5a13d03dd3229d4d5df774f2dfc03f3877320d267a018ed"
+    "bytes": 1819,
+    "sha256": "d80862de907a073604aa3c00a6b6289d5b7f53f1d8833436f957f4763c1868ec"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3540,16 +3584,16 @@
     "sha256": "7515d24f146e226b672b07799f5724e1be75b51ff4a57e7053466e1c71f41893"
   },
   "game/gameplay/effects.gd": {
-    "bytes": 13612,
-    "sha256": "47210fa0b453adc7195388d16ff4a3580e87588ed395a9a6f44efa457246818b"
+    "bytes": 14435,
+    "sha256": "3889731b3717537298664c5f948f6651fa6ebb1ae53c98abcc5dd00bd91ca9f8"
   },
   "game/gameplay/effects.gd.uid": {
     "bytes": 20,
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 86534,
-    "sha256": "e673bd308968f7b899eb5fb1bd1253ae20162a97a98a870127ca96cbcdb03142"
+    "bytes": 87162,
+    "sha256": "1bbf7b783dbf608bb5967a2d3381b1eb3c1cc7d46fedd57a949ead341643eebb"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3684,8 +3728,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 161581,
-    "sha256": "d8962c07bdb1448a0772d996d4f96a24780fb051f6c47fb9bf6c267884d838c7"
+    "bytes": 161863,
+    "sha256": "13bce7e6c44ac638879fa7e2525a3fa5a69e4e48d04596a06d170d095d9d20ea"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3696,8 +3740,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1009,
-    "sha256": "fd69b108cc1722abfeeb31273efeb4610faa70ae8f9fb8e2242dc5c98cb549ff"
+    "bytes": 1010,
+    "sha256": "c87894b1fd9915fb1ca39e916cd82504a359fde8541070584c3fd476b25864e6"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3812,8 +3856,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1269,
-    "sha256": "3b5a4bde3c4d0386b883ab8c1375365a3c4268cbbafd820ae5432737a39f009f"
+    "bytes": 1270,
+    "sha256": "418e7ae991c09238943a1f5114116023507ceaf5d47def4f07ae95fceb72d93b"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4162,6 +4206,14 @@
   "game/tests/eighteen_chapter_support_safe_trace.gd.uid": {
     "bytes": 20,
     "sha256": "f1ba40c57c14d152bbf8eb894559f563fbf6142d879f76fbc6c462b4e853bfcf"
+  },
+  "game/tests/enemy_attack_audio_gate.gd": {
+    "bytes": 7518,
+    "sha256": "89216cfc20885bc6988537c89fb2dcfb471cd5fd46780f02e9e03f920889646e"
+  },
+  "game/tests/enemy_attack_audio_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "240e032e1578bd3971d4be7b169b3f35df8c0a2a8d13e745f2f8d085308b40fc"
   },
   "game/tests/enemy_behavior_test.gd": {
     "bytes": 20829,
@@ -5702,6 +5754,10 @@
   "tools/audio/build_enemy_steps.py": {
     "bytes": 2248,
     "sha256": "c109902add19536c2752c4fb94ec0829e066c50ff183ed5eb47c84712fb59f71"
+  },
+  "tools/audio/generate_attack_cues.py": {
+    "bytes": 2649,
+    "sha256": "219ca0690f2cc18fc44711714ea04f086e7bb3b54c4a6fa5b8caaa3907d15feb"
   },
   "tools/characters/build_actor_palette.py": {
     "bytes": 3578,

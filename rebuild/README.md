@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.25 / code65 QA candidate
+
+Original spatial enemy warning one-shots and source-owned mixer lifecycle. [Engineering](docs/V65-ENEMY-ATTACK-CUES.md) | [Exact local QA](docs/V65-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.24 / code64 QA candidate
 
 Non-color charge and piston hazard patterns. [Engineering](docs/V64-HAZARD-VISUAL-LANGUAGE.md) | [Exact local QA](docs/V64-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

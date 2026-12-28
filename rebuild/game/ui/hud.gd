@@ -4,6 +4,7 @@ extends CanvasLayer
 signal action(name: String, value: Variant)
 
 const BASE := Vector2(1280.0, 720.0)
+const TouchLayout=preload("res://gameplay/touch_layout.gd")
 const SafeArea = preload("res://ui/safe_area.gd")
 const CampaignCatalog=preload("res://gameplay/campaign.gd")
 const INK := Color("#071117")
@@ -31,6 +32,10 @@ var difficulty := "normal"
 var camera_mode := "fpp"
 var graphics_mode := "balanced"
 var sensitivity_mode := "normal"
+var _expedition_active:=false
+var _expedition_discoveries:=0
+var _expedition_saved_scrap:=0
+var touch_layout:=TouchLayout.RIGHT_AIM
 var master_volume := 100
 var sfx_volume:=100
 var ambience_volume:=100
@@ -344,6 +349,9 @@ func _place(c: Control, rect: Rect2) -> void:
 
 func _r(x: float, y: float, w: float, h: float) -> Rect2:
 	return Rect2(x, y, w, h)
+
+func _touch_rect(x:float,y:float,w:float,h:float)->Rect2:
+	return TouchLayout.control_rect(Rect2(x,y,w,h),_virtual.x,touch_layout)
 
 func _lead(x: float, y: float, w: float, h: float) -> Rect2:
 	return _r(_virtual.x - x - w if language == "ar" else x, y, w, h)
@@ -869,10 +877,25 @@ func show_settings() -> void:
 	screen = "settings"
 	_rebuild()
 
+func restore_settings_view(origin:String,page:String)->void:
+	_settings_origin=origin
+	_settings_page=page
+	screen="settings"
+	_rebuild()
+
 func show_archive(rows:Array)->void:
 	_archive_rows=rows.duplicate(true)
 	_archive_filter="story";_archive_page=0;_archive_selected=0
 	screen="archive";_rebuild()
+
+## Informational counters only: the authoritative reward is the separately
+## verified campaign checkpoint. No UI data writes campaign currency.
+func set_expedition_context(active:bool,discoveries:int=0,saved_scrap:int=0)->void:
+	var changed:=_expedition_active!=active
+	_expedition_active=active
+	_expedition_discoveries=maxi(0,discoveries) if active else 0
+	_expedition_saved_scrap=maxi(0,saved_scrap) if active else 0
+	if changed and screen=="game":_rebuild()
 
 func show_shop(items: Array, scrap: int) -> void:
 	var was_shop := screen == "shop"
@@ -984,7 +1007,7 @@ func set_language(code: String) -> void:
 
 func set_runtime_preferences(data: Dictionary) -> void:
 	## Restore persisted preferences without triggering game actions.
-	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist,sfx_volume,ambience_volume,cue_volume]
+	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist,sfx_volume,ambience_volume,cue_volume,touch_layout]
 	var code := str(data.get("language", language))
 	if code in ["en", "ar"]:
 		language = code
@@ -1010,8 +1033,9 @@ func set_runtime_preferences(data: Dictionary) -> void:
 	anchor_assist=bool(data.get("anchor_assist",anchor_assist))
 	var style:=str(data.get("reticle",reticle_style))
 	if style in ["standard","focus","contrast"]:reticle_style=style
-	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist,sfx_volume,ambience_volume,cue_volume]
-	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and (old[3]!=now[3] or old[8]!=now[8]))):
+	touch_layout=TouchLayout.normalize(data.get("touch_layout",touch_layout))
+	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist,sfx_volume,ambience_volume,cue_volume,touch_layout]
+	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and (old[3]!=now[3] or old[8]!=now[8] or old[13]!=now[13]))):
 		_rebuild()
 
 func set_touch_controls(enabled: bool) -> void:
@@ -1150,7 +1174,14 @@ func _build_pause() -> void:
 	_button(_r(left+col+22,y,col,110),tr_ui("SIGNAL ARCHIVE","أرشيف الإشارات"),"archive",null,"archive",TEAL,false,true,false,26)
 	_button(_r(left,y+128,col,110),tr_ui("SETTINGS","الإعدادات"),"settings",null,"settings",TEAL,false,true,false,26)
 	_button(_r(left+col+22,y+128,col,110),tr_ui("RETURN TO TITLE","العودة للقائمة"),"menu",null,"back",MUTED,false,true,false,26)
-	_label(_r(mid-350,_virtual.y-83,700,31),tr_ui("Progress is stored at campaign checkpoints.","يتم حفظ التقدم عند نقاط التفتيش في القصة."),18,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
+	if _expedition_active:
+		var saved:=tr_ui("%d discoveries · +%d scrap saved to story"%[_expedition_discoveries,_expedition_saved_scrap],"اكتشافات %d · حُفظت %d خردة في القصة"%[_expedition_discoveries,_expedition_saved_scrap])
+		_panel(_r(mid-520,_virtual.y-172,1040,138),Color(.04,.10,.12,.96),EDGE,8)
+		_color_rect(_r(mid-520,_virtual.y-171,3,136),TEAL)
+		_label(_r(mid-490,_virtual.y-158,980,44),saved,27,TEAL,true,HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_r(mid-490,_virtual.y-104,980,48),tr_ui("Combat salvage and workshop upgrades reset on return.","تُصفَّر خردة القتال وترقيات الورشة عند العودة."),22,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	else:
+		_label(_r(mid-350,_virtual.y-83,700,31),tr_ui("Progress is stored at campaign checkpoints.","يتم حفظ التقدم عند نقاط التفتيش في القصة."),18,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER)
 
 func _build_archive()->void:
 	_overlay_header(tr_ui("SIGNAL ARCHIVE","أرشيف الإشارات"),tr_ui("Your discoveries, decisions and abilities. No unrecovered records.","اكتشافاتك وقراراتك وقدراتك. لا سجلات غير مستعادة."),"LOG")
@@ -1214,7 +1245,7 @@ func _build_challenge() -> void:
 	_button(_r(_virtual.x - 272, _virtual.y - 102, 214, 86), tr_ui("BACK", "رجوع"), "menu_cancel", null, "back", MUTED, false, true, true, 22)
 
 func _build_expeditions()->void:
-	_overlay_header(tr_ui("RETURN TO THE WORLDS","العودة إلى العوالم"),tr_ui("Recover missed records. Story checkpoints and choices stay intact.","استعد السجلات الفائتة. تبقى نقاط الحفظ والقرارات سليمة."),"EXPEDITION")
+	_overlay_header(tr_ui("RETURN TO THE WORLDS","العودة إلى العوالم"),tr_ui("Discovery rewards save to story. Combat salvage and upgrades stay in the run.","تُحفظ مكافآت الاكتشاف في القصة. خردة القتال والترقيات للجولة فقط."),"EXPEDITION")
 	var colors:=["8eb7c8","c88c5d","a5d9e3","809fb5","d5bb82","b3a2e7","90c8b0","d4a5e6","e2b276","7fd8b5","66e5db"]
 	var icons:=["archive","forge","pulse","lamp","camera","thread","magnet","prism","inertia","foldframe","counterpart"]
 	var width:=_virtual.x-116.0
@@ -1349,20 +1380,32 @@ func _build_notice() -> void:
 	_color_rect(_r(mid - 160, 325, 320, 2), AMBER)
 	_panel(_r(mid - 510, 358, 1020, 190), Color(0.04, 0.09, 0.11, 0.93), EDGE)
 	_label(_r(mid - 476, 374, 952, 158), _notice_body, 27, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
-	_button(_r(mid - 260, _virtual.y - 125, 520, 90), _notice_caption, _notice_event, _notice_value, "arrow", AMBER, true, true, true, 25)
+	_button(_r(mid - 260, _virtual.y - 125, 520, 108 if _compact_touch_targets() else 90), _notice_caption, _notice_event, _notice_value, "arrow", AMBER, true, true, true, 25)
 
 func _selector_button(rect: Rect2, title: String, key: String, value: Variant, selected: bool, font_size := 22, show_check := true) -> void:
 	var choice := _button(rect, title, key, value, "check" if selected and show_check else "", TEAL if selected else EDGE, selected, true, true, font_size)
 	choice.accessibility_description = tr_ui("Selected", "محدد") if selected else tr_ui("Not selected", "غير محدد")
 
+func _compact_touch_targets()->bool:
+	# Android safe-area scale and canvas stretch can hide the physical size.
+	# Use the same 108-unit targets as the tested A13 in-game utility stack
+	# whenever system insets are reserved, even if the logical viewport is large.
+	return touch_enabled and (_scale*86.0<47.9 or not _safe_rect.size.is_equal_approx(_viewport_size))
+
 func _settings_tabs() -> void:
 	# Four navigation targets above the page, never in the gameplay HUD.
+	var tab_h:=108.0 if _compact_touch_targets() else 86.0
+	var tab_y:=8.0 if _compact_touch_targets() else 34.0
 	var tabs_x:=_virtual.x-636.0
 	var tabs:=[["general",tr_ui("GENERAL","عام"),"settings_general"],["display",tr_ui("DISPLAY","العرض"),"settings_display"],["comfort",tr_ui("COMFORT","الراحة"),"settings_comfort"],["audio",tr_ui("AUDIO","الصوت"),"settings_audio"]]
 	for i in range(tabs.size()):
 		var row:Array=tabs[i]
 		var slot:=i if language=="en" else tabs.size()-1-i
-		_button(_r(tabs_x+slot*145,34,135,86),row[1],row[2],null,"",TEAL,_settings_page==row[0],true,true,17)
+		_button(_r(tabs_x+slot*145,tab_y,135,tab_h),row[1],row[2],null,"",TEAL,_settings_page==row[0],true,true,17)
+
+func _settings_back_button()->void:
+	var height:=108.0 if _compact_touch_targets() else 86.0
+	_button(_r(_virtual.x-272,_virtual.y-height-16,214,height),tr_ui("BACK","رجوع"),"settings_back",null,"back",AMBER,false,true,true,22)
 
 func _build_settings() -> void:
 	match _settings_page:
@@ -1374,6 +1417,8 @@ func _build_settings() -> void:
 
 func _build_comfort_settings()->void:
 	_overlay_header(tr_ui("PLAY COMFORT","راحة اللعب"),tr_ui("Choose motion, aim and precise timing preferences.","اختر تفضيلات الحركة والتصويب والتوقيت."),"SETTINGS")
+	var compact:=_compact_touch_targets()
+	var button_h:=108.0 if compact else 86.0
 	var width:=_virtual.x-116.0
 	var rows:=[
 		{"title":tr_ui("Motion effects","مؤثرات الحركة"),"subtitle":tr_ui("Reduce camera shake and hand bob","خفّف اهتزاز الكاميرا وحركة اليد"),"icon":"camera","key":"reduced_motion","selected":reduced_motion,"options":[[tr_ui("STANDARD","عادي"),false],[tr_ui("REDUCED","مخفف"),true]]},
@@ -1382,8 +1427,8 @@ func _build_comfort_settings()->void:
 	]
 	for i in range(rows.size()):
 		var item:Dictionary=rows[i]
-		var y:=260.0+i*110.0
-		_panel(_r(58,y,width,102),Color(.06,.12,.14,.96),EDGE)
+		var y:=(250.0 if compact else 260.0)+i*110.0
+		_panel(_r(58,y,width,110 if compact else 102),Color(.06,.12,.14,.96),EDGE)
 		var label_w:=width*.35
 		var icon_x:=76.0 if language=="en" else 58+width-54
 		var label_x:=124.0 if language=="en" else 58+width-label_w
@@ -1395,7 +1440,7 @@ func _build_comfort_settings()->void:
 		var slot:=(width-label_w-20.0-10.0*(options.size()-1))/options.size()
 		for j in range(options.size()):
 			var opt:Array=options[j];var column:=j if language=="en" else options.size()-1-j
-			_selector_button(_r(xs+column*(slot+10.0),y+8,slot,86),str(opt[0]),str(item.key),opt[1],opt[1]==item.selected,18,false)
+			_selector_button(_r(xs+column*(slot+10.0),y+(1 if compact else 8),slot,button_h),str(opt[0]),str(item.key),opt[1],opt[1]==item.selected,18,false)
 	# Small real reticle preview against both bright and dark samples.
 	var mid:=_virtual.x*.5
 	_label(_r(mid-123,592,246,20),tr_ui("AIM MARKER PREVIEW","معاينة علامة التصويب"),15,MUTED,true,HORIZONTAL_ALIGNMENT_CENTER)
@@ -1403,13 +1448,15 @@ func _build_comfort_settings()->void:
 		var pos:=Vector2(mid-123+k*126,614)
 		_panel(Rect2(pos,Vector2(120,75)),Color("#c3d5c9") if k==0 else Color("#09131d"),EDGE,5)
 		var preview:=Reticle.new();preview.style=reticle_style;preview.compact_render=graphics_mode=="performance";preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;_frame.add_child(preview);_place(preview,Rect2(pos+Vector2(41,18),Vector2(38,38)))
-	_button(_r(_virtual.x-272,_virtual.y-102,214,86),tr_ui("BACK","رجوع"),"settings_back",null,"back",AMBER,false,true,true,22)
+	_settings_back_button()
 
 func _build_general_settings() -> void:
 	_overlay_header(tr_ui("SYSTEM PREFERENCES", "إعدادات النظام"), tr_ui("Your experience. Your language. Your way.", "تجربتك ولغتك وطريقتك في اللعب."), "SETTINGS")
+	var compact:=_compact_touch_targets()
+	var button_h:=108.0 if compact else 86.0
 	var x := 58.0
 	var width := _virtual.x - 116.0
-	var row_y := 268.0
+	var row_y := 250.0 if compact else 268.0
 	var row_h := 104.0
 	var label_w := width * 0.33
 	# Three clearly grouped choices; no language selector competing with gameplay controls.
@@ -1429,30 +1476,32 @@ func _build_general_settings() -> void:
 		_label(_r(label_x, yy + 52, label_w - 85, 32), row.subtitle, 17, MUTED)
 		var choices_x := x + label_w if language == "en" else x + 12.0
 		var choices_w := width - label_w - 12.0
-		var opt_y := yy + 9.0
+		var opt_y := yy + (0.0 if compact else 9.0)
 		if i == 0:
 			var each := (choices_w - 12.0) / 2.0
-			_selector_button(_r(choices_x, opt_y, each, 86), "English", "language", "en", language == "en")
-			_selector_button(_r(choices_x + each + 12, opt_y, each, 86), "العربية", "language", "ar", language == "ar")
+			_selector_button(_r(choices_x, opt_y, each, button_h), "English", "language", "en", language == "en")
+			_selector_button(_r(choices_x + each + 12, opt_y, each, button_h), "العربية", "language", "ar", language == "ar")
 		elif i == 1:
 			var each := (choices_w - 20.0) / 3.0
-			_selector_button(_r(choices_x, opt_y, each, 86), tr_ui("EASY", "سهل"), "difficulty", "easy", difficulty == "easy")
-			_selector_button(_r(choices_x + each + 10, opt_y, each, 86), tr_ui("NORMAL", "عادي"), "difficulty", "normal", difficulty == "normal")
-			_selector_button(_r(choices_x + 2 * (each + 10), opt_y, each, 86), tr_ui("HARD", "صعب"), "difficulty", "hard", difficulty == "hard")
+			_selector_button(_r(choices_x, opt_y, each, button_h), tr_ui("EASY", "سهل"), "difficulty", "easy", difficulty == "easy")
+			_selector_button(_r(choices_x + each + 10, opt_y, each, button_h), tr_ui("NORMAL", "عادي"), "difficulty", "normal", difficulty == "normal")
+			_selector_button(_r(choices_x + 2 * (each + 10), opt_y, each, button_h), tr_ui("HARD", "صعب"), "difficulty", "hard", difficulty == "hard")
 		else:
 			var each := (choices_w - 12.0) / 2.0
-			_selector_button(_r(choices_x, opt_y, each, 86), tr_ui("FIRST PERSON", "الشخص الأول"), "camera", "fpp", camera_mode == "fpp")
-			_selector_button(_r(choices_x + each + 12, opt_y, each, 86), tr_ui("THIRD PERSON", "الشخص الثالث"), "camera", "tpp", camera_mode == "tpp")
-	_button(_r(_virtual.x - 272, _virtual.y - 102, 214, 86), tr_ui("BACK", "رجوع"), "settings_back", null, "back", AMBER, false, true, true, 22)
+			_selector_button(_r(choices_x, opt_y, each, button_h), tr_ui("FIRST PERSON", "الشخص الأول"), "camera", "fpp", camera_mode == "fpp")
+			_selector_button(_r(choices_x + each + 12, opt_y, each, button_h), tr_ui("THIRD PERSON", "الشخص الثالث"), "camera", "tpp", camera_mode == "tpp")
+	_settings_back_button()
 
 func _build_runtime_settings() -> void:
 	_overlay_header(tr_ui("DISPLAY & CONTROLS", "العرض والتحكم"), tr_ui("Tune the image, aiming and feedback.", "اضبط الصورة والتصويب والاستجابة."), "SETTINGS")
+	var compact:=_compact_touch_targets()
+	var button_h:=108.0 if compact else 86.0
 	var width := _virtual.x - 116.0
 	var half := (width - 20.0) * 0.5
 	var entries := [
 		{"title": tr_ui("Graphics preset", "جودة العرض"), "subtitle": tr_ui("Choose detail or smoothness", "وازن بين التفاصيل والسلاسة"), "icon": "display", "key": "graphics", "selected": graphics_mode, "options": [[tr_ui("PERFORMANCE", "الأداء"), "performance"], [tr_ui("BALANCED", "متوازن"), "balanced"], [tr_ui("QUALITY", "الجودة"), "quality"]]},
 		{"title": tr_ui("Look sensitivity", "حساسية النظر"), "subtitle": tr_ui("Camera movement speed", "سرعة تحريك الكاميرا"), "icon": "interact", "key": "sensitivity", "selected": sensitivity_mode, "options": [[tr_ui("LOW", "منخفض"), "low"], [tr_ui("NORMAL", "عادي"), "normal"], [tr_ui("HIGH", "عالٍ"), "high"]]},
-		{"title": tr_ui("Master volume", "مستوى الصوت"), "subtitle": tr_ui("Set all game audio", "اضبط كل أصوات اللعبة"), "icon": "volume", "key": "volume", "selected": master_volume, "options": [[tr_ui("MUTED", "صامت"), 0], ["50%", 50], ["100%", 100]]},
+		{"title": tr_ui("Touch layout", "توزيع أزرار اللمس"), "subtitle": tr_ui("Choose your aiming hand", "اختر يد التصويب"), "icon": "interact", "key": "touch_layout", "selected": touch_layout, "options": [[tr_ui("AIM RIGHT", "تصويب يمين"), TouchLayout.RIGHT_AIM], [tr_ui("AIM LEFT", "تصويب يسار"), TouchLayout.LEFT_AIM]]},
 		{"title": tr_ui("Haptic feedback", "الاهتزاز"), "subtitle": tr_ui("Vibration on supported devices", "اهتزاز الأجهزة المدعومة"), "icon": "haptics", "key": "haptics", "selected": haptics_enabled, "options": [[tr_ui("OFF", "متوقف"), false], [tr_ui("ON", "مفعّل"), true]]}
 	]
 	for i: int in range(entries.size()):
@@ -1462,24 +1511,26 @@ func _build_runtime_settings() -> void:
 			col = 1 - col
 		var row := floori(i / 2.0)
 		var x := 58.0 + col * (half + 20)
-		var y := 263.0 + row * 177.0
-		_panel(_r(x, y, half, 165), Color(0.06, 0.12, 0.14, 0.96), Color(0.38, 0.56, 0.54, 0.55))
+		var y := (245.0 if compact else 263.0) + row * 177.0
+		_panel(_r(x, y, half, 176 if compact else 165), Color(0.06, 0.12, 0.14, 0.96), Color(0.38, 0.56, 0.54, 0.55))
 		var ic_x := x + 15 if language == "en" else x + half - 50
 		var copy_x := x + 63 if language == "en" else x + 18
 		_texture(_r(ic_x, y + 20, 35, 35), _icon(entry.icon), AMBER)
 		_label(_r(copy_x, y + 7, half - 86, 34), entry.title, 25, BRIGHT, true)
-		_label(_r(copy_x, y + 40, half - 86, 28), entry.subtitle, 17, MUTED)
+		_label(_r(copy_x, y + (38 if compact else 40), half - 86, 28), entry.subtitle, 17, MUTED)
 		var opts: Array = entry.options
 		var available := half - 28.0
 		var slot := (available - 8.0 * (opts.size() - 1)) / opts.size()
 		for j: int in range(opts.size()):
 			var option: Array = opts[j]
 			var visual_slot := j if language == "en" else opts.size() - 1 - j
-			_selector_button(_r(x + 14 + visual_slot * (slot + 8), y + 70, slot, 86), str(option[0]), str(entry.key), option[1], entry.selected == option[1], 17 if opts.size() == 3 else 22, false)
-	_button(_r(_virtual.x - 272, _virtual.y - 102, 214, 86), tr_ui("BACK", "رجوع"), "settings_back", null, "back", AMBER, false, true, true, 22)
+			_selector_button(_r(x + 14 + visual_slot * (slot + 8), y + (66 if compact else 70), slot, button_h), str(option[0]), str(entry.key), option[1], entry.selected == option[1], 17 if opts.size() == 3 else 22, false)
+	_settings_back_button()
 
 func _build_audio_settings() -> void:
 	_overlay_header(tr_ui("SOUND MIX", "مزيج الصوت"), tr_ui("Make the ship sound the way you want.", "تحكّم في أصوات السفينة كما ترغب."), "SETTINGS")
+	var compact:=_compact_touch_targets()
+	var button_h:=108.0 if compact else 86.0
 	var width := _virtual.x - 116.0
 	var half := (width - 20.0) * 0.5
 	var levels:=[[tr_ui("MUTED","صامت"),0],["50%",50],["100%",100]]
@@ -1496,21 +1547,21 @@ func _build_audio_settings() -> void:
 			col = 1 - col
 		var row := floori(i / 2.0)
 		var x := 58.0 + col * (half + 20)
-		var y := 263.0 + row * 177.0
-		_panel(_r(x, y, half, 165), Color(0.06, 0.12, 0.14, 0.96), Color(0.38, 0.56, 0.54, 0.55))
+		var y := (245.0 if compact else 263.0) + row * 177.0
+		_panel(_r(x, y, half, 176 if compact else 165), Color(0.06, 0.12, 0.14, 0.96), Color(0.38, 0.56, 0.54, 0.55))
 		var ic_x := x + 15 if language == "en" else x + half - 50
 		var copy_x := x + 63 if language == "en" else x + 18
 		_texture(_r(ic_x, y + 20, 35, 35), _icon(entry.icon), AMBER)
 		_label(_r(copy_x, y + 7, half - 86, 34), entry.title, 25, BRIGHT, true)
-		_label(_r(copy_x, y + 40, half - 86, 28), entry.subtitle, 17, MUTED)
+		_label(_r(copy_x, y + (38 if compact else 40), half - 86, 28), entry.subtitle, 17, MUTED)
 		var opts: Array = entry.options
 		var available := half - 28.0
 		var slot := (available - 8.0 * (opts.size() - 1)) / opts.size()
 		for j: int in range(opts.size()):
 			var option: Array = opts[j]
 			var visual_slot := j if language == "en" else opts.size() - 1 - j
-			_selector_button(_r(x + 14 + visual_slot * (slot + 8), y + 70, slot, 86), str(option[0]), str(entry.key), option[1], entry.selected == option[1], 17 if opts.size() == 3 else 22, false)
-	_button(_r(_virtual.x - 272, _virtual.y - 102, 214, 86), tr_ui("BACK", "رجوع"), "settings_back", null, "back", AMBER, false, true, true, 22)
+			_selector_button(_r(x + 14 + visual_slot * (slot + 8), y + (66 if compact else 70), slot, button_h), str(option[0]), str(entry.key), option[1], entry.selected == option[1], 17 if opts.size() == 3 else 22, false)
+	_settings_back_button()
 
 func _build_chapter() -> void:
 	_overlay_field()
@@ -1723,7 +1774,10 @@ func _shop_icon(id: String) -> String:
 	return "scrap"
 
 func _build_shop() -> void:
-	_overlay_header(tr_ui("THE WORKSHOP", "الورشة"), tr_ui("Recovered alloys. Rebuilt abilities. Make the spark stronger.", "سبائك مستعادة وقدرات مطوّرة. قوّ شرارتك."), "WORKSHOP")
+	_overlay_header(tr_ui("THE WORKSHOP", "الورشة"), (tr_ui("Expedition funds and upgrades are for this run only.", "أموال وترقيات الاستكشاف لهذه الجولة فقط.") if _expedition_active else tr_ui("Recovered alloys. Rebuilt abilities. Make the spark stronger.", "سبائك مستعادة وقدرات مطوّرة. قوّ شرارتك.")), "WORKSHOP")
+	var compact:=_compact_touch_targets()
+	var button_h:=108.0 if compact else 86.0
+	var footer_y:=_virtual.y-button_h-16
 	var coin_w := 220.0
 	_panel(_r(_virtual.x - coin_w - 54, 50, coin_w, 69), Color(0.10, 0.18, 0.19, 0.96), AMBER)
 	_texture(_r(_virtual.x - coin_w - 37, 66, 35, 35), _icon("scrap"), AMBER)
@@ -1744,7 +1798,7 @@ func _build_shop() -> void:
 		var column := i % 2
 		var row := floori(i / 2.0)
 		var x := 58.0 + column * (half + 20.0)
-		var y := 266.0 + row * 119.0
+		var y := (246.0 if compact else 266.0) + row * 119.0
 		_panel(_r(x, y, half, 109), Color(0.055, 0.117, 0.145, 0.96), Color(0.38, 0.56, 0.54, 0.52))
 		_panel(_r(x + 11, y + 19, 66, 73), Color(0.10, 0.19, 0.20, 0.94), EDGE)
 		_texture(_r(x + 27, y + 37, 34, 34), _icon(_shop_icon(id)), AMBER)
@@ -1753,16 +1807,16 @@ func _build_shop() -> void:
 		_label(_r(x + 92, y + 42, copy_w, 47), str(item.get("description", "")), 17, MUTED, false, -1, null, true)
 		_label(_r(x + 92, y + 85, copy_w, 20), tr_ui("LEVEL ", "المستوى ") + str(lv) + (" / %d" % limit if limit >= 0 else ""), 14, TEAL, true)
 		var caption := tr_ui("MAX", "مكتمل") if maxed else "%d" % cost
-		var purchase := _button(_r(x + half - 152, y + 13, 137, 86), caption, "buy", id, "scrap" if enabled else "lock", AMBER, enabled, enabled, true, 23)
+		var purchase := _button(_r(x + half - 152, y + (2 if compact else 13), 137, button_h), caption, "buy", id, "scrap" if enabled else "lock", AMBER, enabled, enabled, true, 23)
 		purchase.accessibility_name = tr_ui("Upgrade ", "طوّر ") + str(item.get("title", id.capitalize()))
 		purchase.accessibility_description = tr_ui("Maximum upgrade level", "بلغ المستوى الأقصى") if maxed else tr_ui("Cost: ", "التكلفة: ") + caption + tr_ui(" scrap", " خردة")
 	var lore_count := int(_data.get("lore_count", 0))
 	var archive := tr_ui("ARCHIVE  /  %d ECHOES", "الأرشيف  /  %d أصداء") % lore_count if lore_count > 0 else tr_ui("UPGRADES  /  spend reclaimed scrap", "الترقيات  /  استخدم الخردة المستعادة")
-	_label(_r(60, _virtual.y - 70, 470, 45), archive, 17, MUTED, false)
+	_label(_r(60, _virtual.y - 70, 440 if compact else 470, 45), archive, 17, MUTED, false)
 	if _shop_items.size() > 6:
-		_button(_r(_virtual.x / 2 - 128, _virtual.y - 102, 120, 86), tr_ui("PREV", "السابق"), "shop_prev", null, "", EDGE, false, _shop_page > 0, true, 18)
-		_button(_r(_virtual.x / 2 + 8, _virtual.y - 102, 120, 86), tr_ui("NEXT", "التالي"), "shop_next", null, "", EDGE, false, (_shop_page + 1) * 6 < _shop_items.size(), true, 18)
-	_button(_r(_virtual.x - 268, _virtual.y - 102, 210, 86), tr_ui("RETURN", "رجوع"), "resume", null, "back", AMBER, false, true, true, 22)
+		_button(_r(_virtual.x / 2 - 128, footer_y, 120, button_h), tr_ui("PREV", "السابق"), "shop_prev", null, "", EDGE, false, _shop_page > 0, true, 18)
+		_button(_r(_virtual.x / 2 + 8, footer_y, 120, button_h), tr_ui("NEXT", "التالي"), "shop_next", null, "", EDGE, false, (_shop_page + 1) * 6 < _shop_items.size(), true, 18)
+	_button(_r(_virtual.x - 268, footer_y, 210, button_h), tr_ui("RETURN", "رجوع"), "resume", null, "back", AMBER, false, true, true, 22)
 
 func _bar(rect: Rect2, col: Color, parent: Control = null) -> ProgressBar:
 	var p := ProgressBar.new()
@@ -1858,7 +1912,7 @@ func _build_game() -> void:
 	var coin_x := utility_x - 170.0
 	_panel(_r(coin_x, y, 166, 78), Color(0.035, 0.075, 0.095, 0.87), Color(0.40, 0.59, 0.56, 0.55))
 	_texture(_r(coin_x + 12, y + 20, 35, 35), _icon("scrap"), GOLD)
-	_label(_r(coin_x + 52, y + 4, 100, 28), tr_ui("SCRAP", "الخردة"), 16, MUTED, true, HORIZONTAL_ALIGNMENT_RIGHT)
+	_label(_r(coin_x + 52, y + 4, 100, 28), (tr_ui("RUN SCRAP", "خردة الجولة") if _expedition_active else tr_ui("SCRAP", "الخردة")), 16, MUTED, true, HORIZONTAL_ALIGNMENT_RIGHT)
 	_hud["scrap"] = _label(_r(coin_x + 49, y + 31, 105, 38), "0", 30, GOLD, true, HORIZONTAL_ALIGNMENT_RIGHT, null, false, true)
 	var pause := _button(_r(utility_x, y, utility_w, utility_h), "", "pause", null, "", MUTED, false, true, true, 20, 16)
 	_texture(_r((utility_w - 30.0) * 0.5, (utility_h - 35.0) * 0.5, 30, 35), _icon("pause"), TEAL, pause)
@@ -1911,45 +1965,45 @@ func _build_game() -> void:
 		move.compact_render=graphics_mode=="performance"
 		move.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_frame.add_child(move)
-		_place(move, _r(34, h - 198, 172, 172))
+		_place(move, _touch_rect(34, h - 198, 172, 172))
 		move.set_move(_touch_move)
 		_hud["move_guide"] = move
-		_label(_r(34, h - 41, 172, 29), tr_ui("MOVE", "تحرك"), 14, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER)
+		_label(_touch_rect(34, h - 41, 172, 29), tr_ui("MOVE", "تحرك"), 14, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER)
 		# The visible card is the hit target. 110 virtual units retain at least
 		# 135 physical px on the measured A13 safe-area configurations.
 		# Utilities have one stable vertical stack; sector-specific powers do
 		# not duplicate each other or steal the joystick.
 		var uy:=h-130.0
-		_ability(_r(215,uy,110,110),"sprint",tr_ui("DASH","اندفاع"),"sprint",TEAL,false,true)
+		_ability(_touch_rect(215,uy,110,110),"sprint",tr_ui("DASH","اندفاع"),"sprint",TEAL,false,true)
 		if _is_unlocked("lamp"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"lamp",tr_ui("LAMP","مصباح"),"lamp",TEAL,false,true)
+			_ability(_touch_rect(215,uy,110,110),"lamp",tr_ui("LAMP","مصباح"),"lamp",TEAL,false,true)
 		if _is_unlocked("thread"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
+			_ability(_touch_rect(215,uy,110,110),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
 		if _is_unlocked("forge"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"forge",tr_ui("FORGE","نسج"),"forge",Color("#9ce0b1"),false,true)
+			_ability(_touch_rect(215,uy,110,110),"forge",tr_ui("FORGE","نسج"),"forge",Color("#9ce0b1"),false,true)
 		elif _is_unlocked("prism"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"prism",tr_ui("PRISM","منشور"),"prism",Color("#e2c7f7"),false,true)
+			_ability(_touch_rect(215,uy,110,110),"prism",tr_ui("PRISM","منشور"),"prism",Color("#e2c7f7"),false,true)
 		elif _is_unlocked("inertia"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"inertia",tr_ui("ANCHOR","مرساة"),"inertia",Color("#f2b966"),false,true)
+			_ability(_touch_rect(215,uy,110,110),"inertia",tr_ui("ANCHOR","مرساة"),"inertia",Color("#f2b966"),false,true)
 		elif _is_unlocked("counterpart"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"counterpart",tr_ui("RECORD","سجّل"),"counterpart",Color("#66e5db"),false,true)
+			_ability(_touch_rect(215,uy,110,110),"counterpart",tr_ui("RECORD","سجّل"),"counterpart",Color("#66e5db"),false,true)
 		elif _is_unlocked("foldframe"):
 			uy-=120.0
-			_ability(_r(215,uy,110,110),"foldframe",tr_ui("FOLD","اطوِ"),"foldframe",Color("#7fd8b5"),false,true)
-		_ability(_r(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
-		_ability(_r(w-262,h-134,110,110),"magnet",tr_ui("MAGNET","مغناطيس"),"magnet",TEAL)
-		_ability(_r(w-135,h-274,110,110),"pulse",tr_ui("PULSE","نبضة"),"pulse",TEAL)
-		_ability(_r(w-262,h-274,110,110),"shield",tr_ui("SHIELD","درع"),"shield",TEAL)
+			_ability(_touch_rect(215,uy,110,110),"foldframe",tr_ui("FOLD","اطوِ"),"foldframe",Color("#7fd8b5"),false,true)
+		_ability(_touch_rect(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
+		_ability(_touch_rect(w-262,h-134,110,110),"magnet",tr_ui("MAGNET","مغناطيس"),"magnet",TEAL)
+		_ability(_touch_rect(w-135,h-274,110,110),"pulse",tr_ui("PULSE","نبضة"),"pulse",TEAL)
+		_ability(_touch_rect(w-262,h-274,110,110),"shield",tr_ui("SHIELD","درع"),"shield",TEAL)
 		if _is_unlocked("slow"):
-			_ability(_r(w-384,h-274,110,110),"slow",tr_ui("SLOW","إبطاء"),"slow",TEAL,false,true)
+			_ability(_touch_rect(w-384,h-274,110,110),"slow",tr_ui("SLOW","إبطاء"),"slow",TEAL,false,true)
 		if _is_unlocked("meteor"):
-			_ability(_r(w-384,h-134,110,110),"meteor",tr_ui("METEOR","نيزك"),"meteor",AMBER,false,true)
+			_ability(_touch_rect(w-384,h-134,110,110),"meteor",tr_ui("METEOR","نيزك"),"meteor",AMBER,false,true)
 	else:
 		# Mouse/keyboard mode does not leave oversized touch controls on the screen.
 		var desktop_names := ["attack", "magnet", "pulse", "shield"]

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Data-driven progression. Old Java saves are never read or overwritten.
+const TouchLayout=preload("res://gameplay/touch_layout.gd")
 const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
 const SECTORS := ["Iron City", "Rust Desert", "Frost Garden", "The Deep", "Edge of the Ship", "Echolight Basin","Folded Harbor","Meridian Vault","Cinder Gyre","Iteration Foundry","Orison Array"]
 const SECTORS_AR := ["المدينة الحديدية", "صحراء الصدأ", "حديقة الجليد", "الأعماق", "حافة السفينة", "حوض صدى الضوء","المرفأ المطوي","خزانة الزوال","دوامة الجمر","مسبك التكرار","مصفوفة أوريسون"]
@@ -96,6 +97,7 @@ var volume := 100
 var sfx_volume:=100
 var ambience_volume:=100
 var cue_volume:=100
+var touch_layout:=TouchLayout.RIGHT_AIM
 var haptics := true
 var reduced_motion:=false
 var anchor_assist:=false
@@ -379,7 +381,7 @@ func archive_entries(echo_catalog:Array)->Array:
  return rows
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"foundry_decision":foundry_decision,"orison_decision":orison_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"touch_layout":touch_layout,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"foundry_decision":foundry_decision,"orison_decision":orison_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -525,13 +527,24 @@ func load_at(path:String=SAVE) -> bool:
  return false
 
 func _settings_snapshot()->Dictionary:
- return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}
+ return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"touch_layout":touch_layout}
 
 func _valid_settings(data:Variant)->bool:
  return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION
 
 func save_settings(path:String=SETTINGS)->bool:
  return _save_verified(path,_settings_snapshot(),_valid_settings)
+
+## Persist this preference before applying it to the input/HUD. An invalid
+## selector never changes settings. A failed write retains the prior value.
+func commit_touch_layout(value:Variant,path:String=SETTINGS)->bool:
+ if not value is String or value not in [TouchLayout.RIGHT_AIM,TouchLayout.LEFT_AIM]:return false
+ if touch_layout==value:return true
+ var previous:=touch_layout
+ touch_layout=value
+ if save_settings(path):return true
+ touch_layout=previous
+ return false
 
 func load_settings(path:String=SETTINGS)->bool:
  for p in [path,path+".previous"]:
@@ -545,6 +558,7 @@ func load_settings(path:String=SETTINGS)->bool:
  return false
 
 func _restore_runtime_preferences(data:Dictionary)->void:
+ touch_layout=TouchLayout.normalize(data.get("touch_layout",TouchLayout.RIGHT_AIM))
  graphics=str(data.get("graphics","balanced")) if str(data.get("graphics","balanced")) in ["performance","balanced","quality"] else "balanced"
  sensitivity=str(data.get("sensitivity","normal")) if str(data.get("sensitivity","normal")) in ["low","normal","high"] else "normal"
  var pv:Variant=data.get("volume",100)
@@ -559,4 +573,4 @@ func _restore_runtime_preferences(data:Dictionary)->void:
  reticle_style=style if style in ["standard","focus","contrast"] else "standard"
 
 func runtime_preferences()->Dictionary:
- return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}
+ return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"touch_layout":touch_layout}

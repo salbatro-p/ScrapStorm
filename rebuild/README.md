@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.12 / code52 QA candidate
+
+Configurable touch handedness, corrected compact touch targets, and transparent expedition reward accounting. [Engineering](docs/V52-TOUCH-EXPEDITION.md) | [Exact local QA](docs/V52-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.11 / code51 QA candidate
 
 Fail-safe story checkpoints and original choice-specific Orison reply cinematic. [Engineering](docs/V51-STORY-INTEGRITY.md) | [Exact local QA](docs/V51-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.

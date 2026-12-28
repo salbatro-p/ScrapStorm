@@ -24,6 +24,8 @@ var counterpart:RefCounted
 var counterpart_visual:Node3D
 var orison_nav_guide:Node3D
 var checkpoint_error_origin:=""
+var settings_error_view:Dictionary={}
+const TouchLayout=preload("res://gameplay/touch_layout.gd")
 var reply_audio:AudioStreamPlayer
 var unreadable_checkpoint:=false
 var counterpart_resume_frames:=0
@@ -78,6 +80,8 @@ var mission_complete:=false
 var sprint_left:=0.0
 var story_snapshot:Dictionary={}
 var expedition_sector:=-1
+var expedition_discoveries:=0
+var expedition_saved_scrap:=0
 var expedition_return:="challenge"
 var challenge_duration:=75.0
 var menu_camera:Camera3D
@@ -234,7 +238,7 @@ func _set_state(s:String)->void:
   # A pause requested from a physics callback may defer scene process-mode
   # changes until the boundary. Enemy timers must freeze immediately, without
   # treating an ordinary menu as a player defeat.
-  player.set_meta("simulation_suspended",s in ["pause","shop","settings","archive","chapter","cinematic"])
+  player.set_meta("simulation_suspended",s in ["pause","shop","settings","archive","chapter","cinematic","settings_error","checkpoint_error","checkpoint_read_error"])
   if not is_active:_cancel_thread(false)
   if not is_active and is_instance_valid(player.camera):
    _screen_shake=0.0
@@ -245,6 +249,7 @@ func _set_state(s:String)->void:
   ambience.stream_paused=not audible
  move_touch=-1;look_touch=-1;attack_hold=false;ignore_first_mouse_delta=true
  if is_instance_valid(player):player.touch_move=Vector2.ZERO;player.touch_sprint=false
+ if hud and hud.has_method("set_touch_move"):hud.set_touch_move(Vector2.ZERO)
  if not touch_enabled:
   Input.mouse_mode=Input.MOUSE_MODE_CAPTURED if is_active else Input.MOUSE_MODE_VISIBLE
  _qa_event("state",{"state":s})
@@ -646,7 +651,7 @@ func _discover_record(kind:String,id:String,reward:int)->bool:
  if campaign.mode!="expedition" or story_snapshot.is_empty():return false
  var checkpoint=Campaign.new()
  if not checkpoint.load_at() or not checkpoint.expedition_sectors().has(expedition_sector):return false
- for field in ["chapter","ending","afterlight_decision","harbor_decision","meridian_decision","cinder_decision","foundry_decision"]:
+ for field in ["chapter","ending","afterlight_decision","harbor_decision","meridian_decision","cinder_decision","foundry_decision","orison_decision"]:
   if checkpoint.snapshot().get(field)!=story_snapshot.get(field):
    _notice("Checkpoint changed · return to title","تغير الحفظ · عد للقائمة");return false
  var accepted:bool=false
@@ -665,6 +670,8 @@ func _discover_record(kind:String,id:String,reward:int)->bool:
  campaign.field_records=verified.field_records.duplicate()
  campaign.echoes=verified.echoes.duplicate()
  campaign.add_scrap(reward)
+ expedition_discoveries+=1;expedition_saved_scrap+=reward
+ if hud:hud.set_expedition_context(true,expedition_discoveries,expedition_saved_scrap)
  _qa_event("expedition_record",{"kind":kind,"id":id,"sector":expedition_sector,"reward":reward})
  return true
 
@@ -815,6 +822,12 @@ func _show_story_choice()->bool:
   return true
  return false
 
+func _settings_error_back()->void:
+ if state!="settings_error":return
+ _set_state("settings")
+ if hud:hud.restore_settings_view(str(settings_error_view.get("origin","menu")),str(settings_error_view.get("page","display")))
+ settings_error_view.clear()
+
 func _checkpoint_back()->void:
  if state!="checkpoint_error":return
  var origin:=checkpoint_error_origin;checkpoint_error_origin=""
@@ -844,6 +857,8 @@ func _advance()->void:
 func _start_chapter(with_intro:bool=false)->void:
  if state=="loading":return
  _set_state("loading")
+ expedition_discoveries=0;expedition_saved_scrap=0
+ if hud:hud.set_expedition_context(false)
  var target_index:int=int(campaign.mission().sector)
  if hud:hud.show_loading(target_index)
  # Present a real loading panel before expensive resource and shader work.
@@ -894,6 +909,8 @@ func _start_challenge(mode_:String,selected_sector:=-1)->void:
   await RenderingServer.frame_post_draw
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
+ expedition_discoveries=0;expedition_saved_scrap=0
+ if hud:hud.set_expedition_context(mode_=="expedition")
  challenge_duration=90.0 if mode_=="terror" else 75.0
  _load_sector(target_index)
  if hud:hud.mark_loading_built()
@@ -912,18 +929,34 @@ func _start_challenge(mode_:String,selected_sector:=-1)->void:
  if hud:hud.show_game()
  _notice("%d seconds · Survive and collect scrap"%int(challenge_duration) if mode_ in ["challenge","terror"] else "Free exploration","%d ثانية · اجمع الخردة واصمد"%int(challenge_duration) if mode_ in ["challenge","terror"] else "استكشاف حر",4.0)
 
-func _restore_story()->void:
- if campaign.mode!="story":
-  if not story_snapshot.is_empty():campaign.restore(story_snapshot);story_snapshot.clear()
-  else:campaign.load_at()
-  campaign.load_settings()
-  campaign.mode="story"
-  expedition_sector=-1
+## End a temporary run by preferring the current verified checkpoint, not a
+## possibly stale in-memory copy. A fresh free run has no saved story; only
+## that case may return to the original fresh state without disk data.
+func _restore_story()->bool:
+ if campaign.mode=="story":return true
+ var expected:=bool(story_snapshot.get("has_checkpoint",false)) or campaign.checkpoint_artifacts_present()
+ var loaded:=campaign.load_at()
+ if not loaded and not story_snapshot.is_empty():campaign.restore(story_snapshot)
+ story_snapshot.clear()
+ campaign.load_settings()
+ campaign.mode="story"
+ expedition_sector=-1
+ expedition_discoveries=0;expedition_saved_scrap=0
+ if hud:hud.set_expedition_context(false)
+ if loaded:
+  unreadable_checkpoint=false
+  return true
+ if expected:
+  campaign.has_checkpoint=false
+  unreadable_checkpoint=true
+  return false
+ return true
 
 func _action(name:String,value:Variant=null)->void:
  if state=="loading":return
  if state=="checkpoint_error" and name!="checkpoint_back":return
  if state=="checkpoint_read_error" and name!="checkpoint_read_back":return
+ if state=="settings_error" and name!="settings_error_back":return
  _qa_event("action",{"action":name,"value":value})
  match name:
   "new_game":
@@ -960,7 +993,8 @@ func _action(name:String,value:Variant=null)->void:
      unreadable_checkpoint=false;campaign.load_settings();_start_chapter()
     else:_start_challenge(campaign.mode)
    elif state in ["ending_done","challenge_done"]:
-    _restore_story();_menu()
+    if _restore_story():_menu()
+    else:_show_checkpoint_read_error()
    elif state=="chapter":
     _set_state("play")
     if hud:hud.show_game()
@@ -976,8 +1010,8 @@ func _action(name:String,value:Variant=null)->void:
    if state in ["pause","shop"]:
     _set_state("play");if hud:hud.show_game()
   "menu":
-   _restore_story()
-   _menu()
+   if _restore_story():_menu()
+   else:_show_checkpoint_read_error()
   "settings":
    return_state=state
    _set_state("settings");if hud:hud.show_settings()
@@ -1007,6 +1041,15 @@ func _action(name:String,value:Variant=null)->void:
    if str(value) in ["performance","balanced","quality"]:campaign.graphics=str(value);_apply_runtime_preferences();campaign.save_settings()
   "sensitivity":
    if str(value) in ["low","normal","high"]:campaign.sensitivity=str(value);_apply_runtime_preferences();campaign.save_settings()
+  "touch_layout":
+   if state!="settings" or not value is String or value not in [TouchLayout.RIGHT_AIM,TouchLayout.LEFT_AIM]:return
+   if campaign.commit_touch_layout(value):
+    if hud:hud.set_runtime_preferences(campaign.runtime_preferences())
+   else:
+    if hud:settings_error_view={"origin":hud._settings_origin,"page":hud._settings_page}
+    _set_state("settings_error")
+    if hud:hud.show_notice(local("SETTING NOT SAVED","لم يُحفظ الإعداد"),local("The touch layout has not changed. Check available storage, then try again.","لم يتغير توزيع أزرار اللمس. تحقق من المساحة المتاحة ثم حاول مجدداً."),local("RETURN","عودة"),"settings_error_back")
+  "settings_error_back":_settings_error_back()
   "volume":
    if value is float or value is int:campaign.volume=clampi(int(value),0,100);_apply_audio_preferences();campaign.save_settings()
   "sfx_volume","ambience_volume","cue_volume":
@@ -1999,6 +2042,7 @@ func _unhandled_input(event:InputEvent)->void:
   if event.physical_keycode==KEY_ESCAPE:
    if state=="checkpoint_error":_checkpoint_back()
    elif state=="checkpoint_read_error":_menu()
+   elif state=="settings_error":_settings_error_back()
    elif state=="cinematic":_finish_cinematic()
    elif state=="play":_action("pause")
    elif state=="archive":_action("archive_back")
@@ -2029,7 +2073,7 @@ func _unhandled_input(event:InputEvent)->void:
  if event is InputEventScreenTouch:
   if event.pressed:
    if hud and hud.has_method("owns_pointer") and hud.owns_pointer(event.position):return
-   if event.position.x<get_viewport().get_visible_rect().size.x*0.45 and move_touch<0:
+   if TouchLayout.move_side(event.position.x,get_viewport().get_visible_rect().size.x,campaign.touch_layout) and move_touch<0:
     move_touch=event.index;move_origin=event.position;move_current=event.position
    elif look_touch<0:look_touch=event.index
   else:
@@ -2264,6 +2308,7 @@ func _system_back()->void:
  match state:
   "checkpoint_error":_checkpoint_back()
   "checkpoint_read_error":_menu()
+  "settings_error":_settings_error_back()
   "play":_action("pause")
   "pause","shop":_action("resume")
   "archive":_action("archive_back")

@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 9128,
-    "sha256": "aae98098d9c4482a9360f8f725f46b808c3b625f37f22c2b1e6cfb797e1a2282"
+    "bytes": 9510,
+    "sha256": "6250ba6350d6565b8d6567d64d02132e42567ffc282a2af96d55a4afe8b661f0"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -198,6 +198,14 @@
   "docs/V51-STORY-INTEGRITY.md": {
     "bytes": 4601,
     "sha256": "9dfff998f837e89e1d3170b54b123a9df12112b59a17aba46af9b7b359c0846c"
+  },
+  "docs/V52-EXACT-LOCAL-QA.md": {
+    "bytes": 2981,
+    "sha256": "ae1aa8d9729130bb22e59145cacb56a8aed27ccc0203ff67faacb797b0946f57"
+  },
+  "docs/V52-TOUCH-EXPEDITION.md": {
+    "bytes": 3359,
+    "sha256": "03e321cbdd79aa9f5a77db9530cc5395dcb4422d3daa7b5a8452c61931054a0c"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3076,8 +3084,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1817,
-    "sha256": "060bd40f8e73c4495aa7aff5782dd752f883315c9b22d2285fd91fa767c6b700"
+    "bytes": 1820,
+    "sha256": "fdc6b7c1a1f655e517b600fcdb45ea74ba61cf70ff65ea984aec6e5758d99d10"
   },
   "game/fixtures/hud_before_dial_trial.gd": {
     "bytes": 121563,
@@ -3122,6 +3130,18 @@
   "game/fixtures/orison_review.tscn": {
     "bytes": 173,
     "sha256": "293e2684fc44298374ff344f367d5dc8532065bc9a0656e5c564a52c10657366"
+  },
+  "game/fixtures/touch_expedition_visual_review.gd": {
+    "bytes": 3321,
+    "sha256": "7a0edb9d1bf66fc2ead7efed5f5020aab86fd21da8795055e5c33b87f99ec771"
+  },
+  "game/fixtures/touch_expedition_visual_review.gd.uid": {
+    "bytes": 20,
+    "sha256": "b5dba8e1713ce6c8b211fcb028f76da967ce8440e22621bbeaf97f2552ce26c6"
+  },
+  "game/fixtures/touch_expedition_visual_review.tscn": {
+    "bytes": 207,
+    "sha256": "f424df263d4e33ccc46dac5daa87c36f074da91f0d02393f110f2a10132e1306"
   },
   "game/fixtures/vfx_loading_runtime_visual.gd": {
     "bytes": 3138,
@@ -3168,8 +3188,8 @@
     "sha256": "f1659d0859e2ec52bf4e88d2f90d92412f81d84c9e9d17f5518d5f2697eb244e"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 52984,
-    "sha256": "af006c98a49c68dfbad5186d5151372581d58f729abc052820427ac9545f7cfa"
+    "bytes": 53727,
+    "sha256": "7570ebff75dfbdc737e961d9a7ea3dee05c1b85a4acf5ed929f50730b5249481"
   },
   "game/gameplay/campaign.gd.uid": {
     "bytes": 19,
@@ -3327,6 +3347,14 @@
     "bytes": 19,
     "sha256": "24290eaae4b3c568babe0956aa68d59a445bc57cf381fab47f3e1bc52826ef3e"
   },
+  "game/gameplay/touch_layout.gd": {
+    "bytes": 738,
+    "sha256": "568fcb9e0de4d23f7ee04d61a8e289037fcfcee18135eccadd5bdbfc6281e19c"
+  },
+  "game/gameplay/touch_layout.gd.uid": {
+    "bytes": 19,
+    "sha256": "6df6674364e2ca1a8a3e25364de6f591cdc8992815340207c8a760df50567e3d"
+  },
   "game/gameplay/vfx_warmup.gd": {
     "bytes": 3252,
     "sha256": "6ef740b6523fb4aaeca73733329453467b14f41fe9f1d448cc09e1b7e0abf957"
@@ -3344,8 +3372,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 158338,
-    "sha256": "e7582260a43bf4dc3a71945f2b19e991dfe60556725da9ad8156800a22fe0e77"
+    "bytes": 160914,
+    "sha256": "32638c37e85da0d0a34407ffe98d3c198347323472d715e087df365a0134d3a5"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3356,8 +3384,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1008,
-    "sha256": "357415b90e432f5e20e77ee0b2fd5660640e686fac2b2cedfcb1b403860ea0a4"
+    "bytes": 1011,
+    "sha256": "b40998764127bb11244f7d6eb4dc45e6f19739dbc6dba29f736d25b54dadc3d2"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3472,8 +3500,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1268,
-    "sha256": "86876f1dca662ba3ea24f037df2e4dea85b37e8615a599993b61d79e792f3e80"
+    "bytes": 1271,
+    "sha256": "2fbebee96513f2c57f053ca132b529b54a74049750efdbf280a5678eb88b6644"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -3875,6 +3903,14 @@
     "bytes": 20,
     "sha256": "0d7320a70946cdab54ff23b8601612de542ee5d7d59a415b09bd6ed923be2d09"
   },
+  "game/tests/expedition_economy_clarity_gate.gd": {
+    "bytes": 5690,
+    "sha256": "e41e5200cf249a28ff89015b3bbef4a6e9e624060edefb80d7123e40d97fd423"
+  },
+  "game/tests/expedition_economy_clarity_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "3f158402c738780035dda43376db4bc8d479addab396cbcd8226404ca0fe0ffe"
+  },
   "game/tests/expedition_gate.gd": {
     "bytes": 6785,
     "sha256": "d317670cda299442e1cebaecb1be2062d7a3b5a7ca0182f64db75f0673ac9224"
@@ -3898,6 +3934,14 @@
   "game/tests/expedition_journal_gate.gd.uid": {
     "bytes": 20,
     "sha256": "bd309ce60af534770cce3148a6284aad12355c2044599b85ff5bf69d4c734e57"
+  },
+  "game/tests/expedition_orison_choice_guard.gd": {
+    "bytes": 3814,
+    "sha256": "a19b603a65bdc8afcf4ec4962473fa361d72ff9776cad6baefc2d837b5153ab3"
+  },
+  "game/tests/expedition_orison_choice_guard.gd.uid": {
+    "bytes": 20,
+    "sha256": "8d55bafb610bc58e0ca4e78a90e33c5b5a72aa92800d969970139bd918b3bbca"
   },
   "game/tests/field_record_anchor_probe.gd": {
     "bytes": 2801,
@@ -4511,6 +4555,14 @@
     "bytes": 19,
     "sha256": "d626963ae3966a4f9ca179b9c07fa4e7c3adabea65716d38c3319c0289bb6662"
   },
+  "game/tests/touch_layout_runtime_gate.gd": {
+    "bytes": 6607,
+    "sha256": "fc4d9ed5287fbead030b39d17e6bccc86136b6aeb46689d6192712611fbc6edf"
+  },
+  "game/tests/touch_layout_runtime_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "efc9c0ecbc4cae3f4d564c5d16826c7a1bbd455d992ecdede84056b130a370d4"
+  },
   "game/tests/twelve_chapter_playthrough.gd": {
     "bytes": 12396,
     "sha256": "7655e900b51e41defbe6f613731cd03d31ee1e806e032cdbd2e7b0965a160d4d"
@@ -4576,8 +4628,8 @@
     "sha256": "16268dc70b2b679afa61e9f7bb1a783ed9172e4484f9236c52c34fda617f845c"
   },
   "game/ui/hud.gd": {
-    "bytes": 122134,
-    "sha256": "74686f8aa63dbd5734d3497f48100235c968ac6b6e7ee7860e2a2afd7933cfe1"
+    "bytes": 125542,
+    "sha256": "daf9723fd3922a29ba5ccc400bfcc5042956c14620a2754c326cb8659f58da75"
   },
   "game/ui/hud.gd.uid": {
     "bytes": 20,
@@ -4650,6 +4702,14 @@
   "game/ui/tests/cinder_ui_gate_v42_original.gd.uid": {
     "bytes": 20,
     "sha256": "b00d74d67a5f711b3aecee5bd71db48ce3ef18af03d4f8962155d60ddba5f661"
+  },
+  "game/ui/tests/expedition_clarity_ui_gate.gd": {
+    "bytes": 3306,
+    "sha256": "3e2f255c386490dd636f1ff4d5cd317d09ac00712d2cb1a6d066bfe824c2d811"
+  },
+  "game/ui/tests/expedition_clarity_ui_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "7ed43124252c76e7b4c63ef0d0b910562b6111fc240bf94c5950e2033b9c95e8"
   },
   "game/ui/tests/expedition_journal_ui_gate.gd": {
     "bytes": 1842,
@@ -4731,9 +4791,17 @@
     "bytes": 20,
     "sha256": "4bcf6fde869b8c361e4ec38d974df43088d8dfacb0cad9f0f880738023b92e1e"
   },
+  "game/ui/tests/touch_layout_ui_gate.gd": {
+    "bytes": 4619,
+    "sha256": "a1501f89b03d65c7d437a7859b1e07d06c24a71cccffcebf799a8b112f76f480"
+  },
+  "game/ui/tests/touch_layout_ui_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "701df0ad27c94af50f8af0e98e86285fe57885b5f53ec796f2e3d5749e021b0e"
+  },
   "game/ui/tests/ui_gate.gd": {
-    "bytes": 25501,
-    "sha256": "886f58b6987a6df87a8d0fa55756fcdd9d61270c8046f39aa252e1a9de7dbfc9"
+    "bytes": 26038,
+    "sha256": "3106efb19edc5cf6e33e40efb66eb4acc98a20f9ab284d6984f4aedb9c36fb93"
   },
   "game/ui/tests/ui_gate.gd.uid": {
     "bytes": 19,

@@ -47,6 +47,13 @@ var _harbor_deck_material:StandardMaterial3D
 var _deep_seal_material:StandardMaterial3D
 var _cinder_floor_material:StandardMaterial3D
 var _foundry_floor_material:StandardMaterial3D
+var _foundry_panel_indices:Dictionary={}
+var _foundry_panel_faces:Array[Dictionary]=[]
+var _foundry_panel_mobile:Array[MeshInstance3D]=[]
+var _foundry_cradle:Node3D
+var _foundry_cradle_low:=false
+var _foundry_cradle_signal:MeshInstance3D
+var _foundry_cradle_recovered:=false
 var _cinder_machine_material:StandardMaterial3D
 var _meridian_floor_material:StandardMaterial3D
 var prism_system:Node3D
@@ -92,6 +99,8 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	_deep_seal_material=null
 	_cinder_floor_material=null
 	_foundry_floor_material=null
+	_foundry_panel_indices.clear();_foundry_panel_faces.clear();_foundry_panel_mobile.clear()
+	_foundry_cradle=null;_foundry_cradle_signal=null;_foundry_cradle_recovered=false
 	_cinder_machine_material=null
 	_floor_material=null
 	_roof_shutters.clear()
@@ -383,6 +392,37 @@ func _box(pos: Vector3, size: Vector3, mat: String, solid := false, rot := Vecto
 	if solid:
 		_box_collision(pos, size, rot)
 
+## Same full geometry remains in the Quality/ Balanced batches. Only the
+## explicitly authored, collision-free wall trim rectangles are replaced in
+## Performance by front faces at the exact original box surface.
+func _foundry_panel_box(pos:Vector3,size:Vector3,mat:String,side:int)->void:
+	var key:="cube:"+mat
+	var index:int=0 if not _batches.has(key) else _batches[key].transforms.size()
+	if not _foundry_panel_indices.has(key):_foundry_panel_indices[key]={}
+	_foundry_panel_indices[key][index]=true
+	_foundry_panel_faces.append({"position":pos,"size":size,"mat":mat,"side":side})
+	_box(pos,size,mat)
+
+func _build_foundry_mobile_panel_surfaces()->void:
+	if not _foundry_panel_mobile.is_empty():return
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);var n:=0
+	for row in _foundry_panel_faces:
+		var mat:StandardMaterial3D=_materials[row.mat]
+		var p:Vector3=row.position;var size:Vector3=row.size;var s:float=float(row.side)
+		p.z+=size.z*.5*s
+		var a:=p+Vector3(-size.x*.5,-size.y*.5,0);var b:=p+Vector3(size.x*.5,-size.y*.5,0);var c:=p+Vector3(size.x*.5,size.y*.5,0);var d:=p+Vector3(-size.x*.5,size.y*.5,0)
+		var vertices:Array=[a,d,c,a,c,b] if s>0 else [a,b,c,a,c,d]
+		var tint:=mat.albedo_color;tint.a=1.0 if mat.emission_enabled else 0.0
+		for v:Vector3 in vertices:
+			st.set_normal(Vector3(0,0,s));st.set_color(tint);st.add_vertex(v)
+		n+=1
+	if n==0:return
+	var material:=ShaderMaterial.new();material.shader=preload("res://assets/environment/foundry_panel_mobile.gdshader")
+
+	var node:=MeshInstance3D.new();node.name="FoundryPanelFaces";node.mesh=st.commit();node.material_override=material;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_visuals.add_child(node);_foundry_panel_mobile.append(node)
+	_counts["foundry_panel_faces"]=_foundry_panel_faces.size()
+
 func _box_collision(pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> void:
 	# Collision transforms remain unscaled, with exact shape size.
 	var shape = BoxShape3D.new()
@@ -456,6 +496,9 @@ func _flush_batches() -> void:
 			_visuals.remove_child(node)
 			node.queue_free()
 	_render_batch_nodes.clear()
+	if _sector==9:
+		_build_foundry_mobile_panel_surfaces()
+		for panel in _foundry_panel_mobile:panel.visible=graphics_profile=="performance"
 	if graphics_profile=="performance":
 		var groups:Dictionary={}
 		for key in _batches:
@@ -469,10 +512,17 @@ func _flush_batches() -> void:
 			var group:=kind+":glow" if mat.emission_enabled else kind+":opaque"
 			if not groups.has(group):groups[group]={"mesh":rec["mesh"],"transforms":[],"colors":[],"glow":mat.emission_enabled}
 			var data:Dictionary=groups[group]
-			data["transforms"].append_array(rec["transforms"])
-			for t in rec["transforms"]:data["colors"].append(mat.albedo_color)
+			if _sector==9 and _foundry_panel_indices.has(key):
+				var excluded:Dictionary=_foundry_panel_indices[key]
+				for i in rec["transforms"].size():
+					if excluded.has(i):continue
+					data["transforms"].append(rec["transforms"][i]);data["colors"].append(mat.albedo_color)
+			else:
+				data["transforms"].append_array(rec["transforms"])
+				for t in rec["transforms"]:data["colors"].append(mat.albedo_color)
 		for group in groups:
 			var rec:Dictionary=groups[group]
+			if rec["transforms"].is_empty():continue
 			var mat:=ShaderMaterial.new();mat.shader=BATCH_MOBILE
 			mat.set_shader_parameter("glow",0.4 if rec["glow"] else 0.0)
 			_add_render_batch(str(group),_performance_mesh(str(group),rec["mesh"]),mat,rec["transforms"],rec["colors"])
@@ -652,6 +702,7 @@ func set_graphics_profile(profile:String)->void:
 		CINDER.apply_floor_profile(self,next)
 	elif _sector==9:
 		FOUNDRY.apply_floor_profile(self,next)
+		FOUNDRY.apply_cradle_profile(self,next)
 	_set_support_render_profile(low)
 	_set_static_sign_range(low)
 	if rebatch:_flush_batches()
@@ -683,6 +734,11 @@ func set_graphics_profile(profile:String)->void:
 	if is_instance_valid(forge_system):forge_system.set_profile(next)
 	if is_instance_valid(inertia_system):inertia_system.set_profile(next)
 	_profile_applied=next
+
+func set_foundry_cradle_recovered(recovered:bool)->void:
+	if _sector!=9:return
+	_foundry_cradle_recovered=recovered
+	if is_instance_valid(_foundry_cradle_signal):_foundry_cradle_signal.visible=recovered
 
 func _floor(index: int) -> void:
 	var colors = [

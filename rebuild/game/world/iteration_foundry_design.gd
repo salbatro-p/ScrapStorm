@@ -1,5 +1,5 @@
 extends RefCounted
-## Isolated new sector prototype. Three deliberately different maintenance
+## Iteration Foundry sector builder. Three deliberately different maintenance
 ## bulkheads are real solid geometry; Foldframe is needed for low headroom.
 ## No progress grants, teleport, player/collider workarounds, or copied art.
 const BOUNDS:=Rect2(-72,-64,144,128)
@@ -8,6 +8,7 @@ const OPENING_WIDTH:=3.4
 const CLEARANCE:=1.20
 const CONSOLES:=[Vector3(-19,.15,-51.0),Vector3(19,.15,-51.0)]
 const INNER_HALF:=68.0
+const CRADLE_POS:=Vector3(-35.0,0,34.0)
 const OBJ:Array[Vector3]=[Vector3(-15,.15,14.5),Vector3(16,.15,-19.5),Vector3(-8,.15,-42.5),Vector3(13,.15,-53),Vector3(5,.15,-57)]
 const ENEMIES:Array[Vector3]=[Vector3(-28,.15,37),Vector3(25,.15,35),Vector3(-21,.15,-1),Vector3(25,.15,-3),Vector3(-27,.15,-49),Vector3(9,.15,-51)]
 
@@ -127,22 +128,22 @@ static func _upper_hull(w:Node)->void:
 
 static func _wall_panel(w:Node,x:float,z:float,s:int,serial:int)->void:
  var front:=z+float(s)*1.72
- w._box(Vector3(x,3.8,front),Vector3(8.8,6.3,.14),"foundry_ink")
- w._box(Vector3(x,3.9,front+float(s)*.13),Vector3(8.3,5.6,.12),"foundry_slate")
- w._box(Vector3(x,6.25,front+float(s)*.22),Vector3(8.1,.34,.16),"foundry_oxide")
- w._box(Vector3(x,1.28,front+float(s)*.22),Vector3(8.1,.32,.16),"foundry_bronze")
+ w._foundry_panel_box(Vector3(x,3.8,front),Vector3(8.8,6.3,.14),"foundry_ink",s)
+ w._foundry_panel_box(Vector3(x,3.9,front+float(s)*.13),Vector3(8.3,5.6,.12),"foundry_slate",s)
+ w._foundry_panel_box(Vector3(x,6.25,front+float(s)*.22),Vector3(8.1,.34,.16),"foundry_oxide",s)
+ w._foundry_panel_box(Vector3(x,1.28,front+float(s)*.22),Vector3(8.1,.32,.16),"foundry_bronze",s)
  if serial==0:
   for i in range(3):
-   w._box(Vector3(x+(i-1)*2.0,4.0,front+float(s)*.25),Vector3(1.25,3.2,.13),"foundry_ink")
-   w._box(Vector3(x+(i-1)*2.0,4.7,front+float(s)*.34),Vector3(.72,1.25,.08),"cool")
+   w._foundry_panel_box(Vector3(x+(i-1)*2.0,4.0,front+float(s)*.25),Vector3(1.25,3.2,.13),"foundry_ink",s)
+   w._foundry_panel_box(Vector3(x+(i-1)*2.0,4.7,front+float(s)*.34),Vector3(.72,1.25,.08),"cool",s)
  elif serial==1:
   for i in range(5):
-   w._box(Vector3(x+(i-2)*1.4,3.8,front+float(s)*.24),Vector3(.44,3.6,.18),"trim")
-  w._box(Vector3(x,2.3,front+float(s)*.32),Vector3(7,.18,.10),"foundry_amber")
+   w._foundry_panel_box(Vector3(x+(i-2)*1.4,3.8,front+float(s)*.24),Vector3(.44,3.6,.18),"trim",s)
+  w._foundry_panel_box(Vector3(x,2.3,front+float(s)*.32),Vector3(7,.18,.10),"foundry_amber",s)
  else:
-  w._box(Vector3(x,3.9,front+float(s)*.23),Vector3(6.8,3.4,.14),"foundry_ink")
+  w._foundry_panel_box(Vector3(x,3.9,front+float(s)*.23),Vector3(6.8,3.4,.14),"foundry_ink",s)
   for i in range(5):
-   w._box(Vector3(x+(i-2)*1.02,3.85+sin(i*1.8)*.49,front+float(s)*.32),Vector3(.17,1.3,.10),"cool")
+   w._foundry_panel_box(Vector3(x+(i-2)*1.02,3.85+sin(i*1.8)*.49,front+float(s)*.32),Vector3(.17,1.3,.10),"cool",s)
 
 static func _bulkhead(w:Node,row:Dictionary,serial:int)->void:
  var x:float=row.x;var z:float=row.z
@@ -222,6 +223,35 @@ static func _archive(w:Node)->void:
  w._box(Vector3(0,4.4,-52.95),Vector3(1.6,2.1,.14),"cool")
  w._label("TEMPLATE ARCHIVE",Vector3(0,8.9,-58.5),.70,"symbol")
 
+## Original narrative landmark, independent from original static batch list.
+## Physical bounds are authored separately and maintained across profile swaps.
+static func apply_cradle_profile(w:Node,profile:String)->void:
+ var low:=profile=="performance"
+ if is_instance_valid(w._foundry_cradle) and w._foundry_cradle_low==low:return
+ var path:="res://assets/environment/models/iteration_cradle_mobile.glb" if low else "res://assets/environment/models/iteration_cradle.glb"
+ var pack:=load(path) as PackedScene if ResourceLoader.exists(path) else null
+ if not is_instance_valid(pack):return
+ var next:=pack.instantiate() as Node3D
+ if not is_instance_valid(next):return
+ next.name="IterationCradle";next.position=CRADLE_POS
+ if low:
+  for part in next.find_children("*","MeshInstance3D",true,false):part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ if is_instance_valid(w._foundry_cradle):w._visuals.remove_child(w._foundry_cradle);w._foundry_cradle.queue_free()
+ w._visuals.add_child(next);w._foundry_cradle=next;w._foundry_cradle_low=low
+
+static func _iteration_cradle(w:Node)->void:
+ var count:int=w._static.get_child_count()
+ w._cyl_collision(CRADLE_POS+Vector3(0,.35,0),3.24,.70)
+ w._box_collision(CRADLE_POS+Vector3(0,2.32,.05),Vector3(2.62,3.28,1.50))
+ for i in range(count,w._static.get_child_count()):w._static.get_child(i).set_meta("foundry_cradle",true)
+ apply_cradle_profile(w,w.graphics_profile)
+ w._label("CHASSIS / XVIII",CRADLE_POS+Vector3(0,4.27,.75),.36,"symbol")
+ w._label("الهيكل الثامن عشر",CRADLE_POS+Vector3(0,3.98,.76),.23,"symbol")
+ var ring:=TorusMesh.new();ring.inner_radius=.18;ring.outer_radius=.205;ring.rings=20;ring.ring_segments=4
+ var node:=MeshInstance3D.new();node.name="CradleRecoveredSignal";node.mesh=ring;node.position=CRADLE_POS+Vector3(.1,2.88,.94);node.rotation.x=PI*.5;node.material_override=w._materials["cool"];node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;node.hide()
+ w._visuals.add_child(node);w._foundry_cradle_signal=node
+ w._counts["foundry_cradle"]=1
+
 static func _service_shelter(w:Node,at:Vector3,serial:int)->void:
  # Low maintenance cell: accessible only in the transformed stance.
  var cx:=at.x
@@ -244,7 +274,7 @@ static func populate(w:Node)->Dictionary:
   for i in range(4):_memory_column(w,Vector3(float(side)*40,0,8.0-7.0*i),i+1 if side==-1 else i+5)
  for i in range(3):_gantry(w,[42.0,0.0,-27.0][i],i)
  for i in range(4):_rack(w,[Vector3(-54,0,4),Vector3(54,0,4),Vector3(-54,0,-30),Vector3(54,0,-30)][i],i+1)
- _archive(w)
+ _archive(w);_iteration_cradle(w)
  for i in CONSOLES.size():_service_shelter(w,CONSOLES[i],i+1)
  w._counts["foundry_low_ducts"]=3
  return {"spawn":Vector3(0,.15,56),"objective_positions":OBJ.duplicate(),"echo_position":Vector3(32,.15,-44.8),"enemy_positions":ENEMIES.duplicate(),"bounds":BOUNDS,"sector_name":"Iteration Foundry","sector_code":"IF–10","landmark":"Template Archive","landmarks":["Compression Press","Recalibration Wells","Persistence Duct","Template Archive"]}

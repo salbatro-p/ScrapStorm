@@ -84,3 +84,7 @@ See [Native navigation root cause and prior physical result](docs/SAFE-NAVIGATIO
 
 ## v22.7 — Arc VI QA candidate
 20 story chapters / 10 sectors, new original Iteration Foundry, Foldframe and Palimpsest, EN/AR, FPP default and smooth TPP. See `docs/ARC-VI-FOUNDRY-IMPLEMENTATION.md`. Prior v22.6 sources and saves remain intact. Physical phone acceptance remains pending.
+
+
+## v22.8 — Foundry polish QA candidate
+Original Iteration Cradle landmark, mobile wall-face optimization, bounded VFX variants, honest loading stages and bilingual readable radio pagination. Earlier v22.7 checkpoint remains preserved. Native-device acceptance still pending.

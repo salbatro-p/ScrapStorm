@@ -1,0 +1,266 @@
+[
+  {
+    "profile": "performance",
+    "shot": 0,
+    "baseline": {
+      "draw_calls": 35,
+      "median_ms": 125.6,
+      "p95_ms": 146.7,
+      "primitives": 23754,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 0
+    },
+    "candidate": {
+      "draw_calls": 36,
+      "median_ms": 99.6666666666667,
+      "p95_ms": 145.366666666667,
+      "primitives": 17754,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 0
+    }
+  },
+  {
+    "profile": "performance",
+    "shot": 1,
+    "baseline": {
+      "draw_calls": 9,
+      "median_ms": 128.366666666667,
+      "p95_ms": 137.5,
+      "primitives": 17346,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 1
+    },
+    "candidate": {
+      "draw_calls": 10,
+      "median_ms": 95.8666666666667,
+      "p95_ms": 125.966666666667,
+      "primitives": 11346,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 1
+    }
+  },
+  {
+    "profile": "performance",
+    "shot": 2,
+    "baseline": {
+      "draw_calls": 41,
+      "median_ms": 126.333333333333,
+      "p95_ms": 145.633333333333,
+      "primitives": 24704,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 2
+    },
+    "candidate": {
+      "draw_calls": 42,
+      "median_ms": 101.1,
+      "p95_ms": 136.4,
+      "primitives": 18704,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 2
+    }
+  },
+  {
+    "profile": "performance",
+    "shot": 3,
+    "baseline": {
+      "draw_calls": 35,
+      "median_ms": 125.0,
+      "p95_ms": 140.0,
+      "primitives": 24828,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 3
+    },
+    "candidate": {
+      "draw_calls": 36,
+      "median_ms": 91.6666666666667,
+      "p95_ms": 116.666666666667,
+      "primitives": 18828,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 3
+    }
+  },
+  {
+    "profile": "performance",
+    "shot": 4,
+    "baseline": {
+      "draw_calls": 26,
+      "median_ms": 102.2,
+      "p95_ms": 144.433333333333,
+      "primitives": 25812,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 4
+    },
+    "candidate": {
+      "draw_calls": 27,
+      "median_ms": 100.266666666666,
+      "p95_ms": 145.966666666667,
+      "primitives": 19812,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 4
+    }
+  },
+  {
+    "profile": "performance",
+    "shot": 5,
+    "baseline": {
+      "draw_calls": 36,
+      "median_ms": 105.6,
+      "p95_ms": 138.4,
+      "primitives": 28186,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 5
+    },
+    "candidate": {
+      "draw_calls": 37,
+      "median_ms": 83.3333333333333,
+      "p95_ms": 143.6,
+      "primitives": 22186,
+      "profile": "performance",
+      "samples": 20,
+      "shot": 5
+    }
+  },
+  {
+    "profile": "quality",
+    "shot": 0,
+    "baseline": {
+      "draw_calls": 136,
+      "median_ms": 129.166666666666,
+      "p95_ms": 144.381481481482,
+      "primitives": 92454,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 0
+    },
+    "candidate": {
+      "draw_calls": 136,
+      "median_ms": 132.3,
+      "p95_ms": 140.733333333333,
+      "primitives": 92454,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 0
+    }
+  },
+  {
+    "profile": "quality",
+    "shot": 1,
+    "baseline": {
+      "draw_calls": 77,
+      "median_ms": 131.9,
+      "p95_ms": 147.266666666666,
+      "primitives": 85450,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 1
+    },
+    "candidate": {
+      "draw_calls": 77,
+      "median_ms": 129.633333333333,
+      "p95_ms": 147.2,
+      "primitives": 85450,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 1
+    }
+  },
+  {
+    "profile": "quality",
+    "shot": 2,
+    "baseline": {
+      "draw_calls": 129,
+      "median_ms": 133.333333333333,
+      "p95_ms": 143.8,
+      "primitives": 94896,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 2
+    },
+    "candidate": {
+      "draw_calls": 129,
+      "median_ms": 130.6,
+      "p95_ms": 147.266666666667,
+      "primitives": 94896,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 2
+    }
+  },
+  {
+    "profile": "quality",
+    "shot": 3,
+    "baseline": {
+      "draw_calls": 155,
+      "median_ms": 133.333333333333,
+      "p95_ms": 148.766666666666,
+      "primitives": 102718,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 3
+    },
+    "candidate": {
+      "draw_calls": 155,
+      "median_ms": 133.333333333333,
+      "p95_ms": 145.066666666667,
+      "primitives": 102718,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 3
+    }
+  },
+  {
+    "profile": "quality",
+    "shot": 4,
+    "baseline": {
+      "draw_calls": 135,
+      "median_ms": 132.033333333333,
+      "p95_ms": 146.233333333333,
+      "primitives": 114328,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 4
+    },
+    "candidate": {
+      "draw_calls": 135,
+      "median_ms": 131.333333333332,
+      "p95_ms": 147.833333333333,
+      "primitives": 114328,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 4
+    }
+  },
+  {
+    "profile": "quality",
+    "shot": 5,
+    "baseline": {
+      "draw_calls": 162,
+      "median_ms": 134.266666666667,
+      "p95_ms": 149.633333333333,
+      "primitives": 122478,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 5
+    },
+    "candidate": {
+      "draw_calls": 162,
+      "median_ms": 133.333333333333,
+      "p95_ms": 149.566666666666,
+      "primitives": 122478,
+      "profile": "quality",
+      "samples": 20,
+      "shot": 5
+    }
+  }
+]

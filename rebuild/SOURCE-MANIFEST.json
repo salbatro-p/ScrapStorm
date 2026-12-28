@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 7852,
-    "sha256": "f10e364d1e9858e91f2c2951f5a283aa79282266c34f35d731c21180a7fed86a"
+    "bytes": 8131,
+    "sha256": "d280da583a70838eda58c646c98ede118dc11b3777a62abbf241dc5d08dab33f"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -162,6 +162,14 @@
   "docs/V47-FOUNDRY-RENDER-COMPARISON.json": {
     "bytes": 5438,
     "sha256": "bca1e5e27a4ab7d51f359e5190a6c9e916dbbc470ba058a29d8073fa87a19a8b"
+  },
+  "docs/V48-EXACT-LOCAL-QA.md": {
+    "bytes": 11839,
+    "sha256": "6e12e5d0e040c2df8f67a1df10aa173b831d3c4cf05d6d8abbe0d44a4d97b5c2"
+  },
+  "docs/V48-FOUNDRY-POLISH-ENGINEERING.md": {
+    "bytes": 4924,
+    "sha256": "52ab5396a700dda1ffdbcda6c381fa07a7293d2f6aed20cb7470d0d94f7bdb97"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -498,6 +506,14 @@
   "docs/v41-route-tpp-alternate.txt": {
     "bytes": 9700,
     "sha256": "38080636ee52f50943649b09455438ad488227a5cfa79685ccad88141ad68969"
+  },
+  "docs/v54-panel-pixel-comparison.json": {
+    "bytes": 1914,
+    "sha256": "a276881f9f7c67fcbacded585450cc82bd04efd4b68e942677ddb5ff132c28fe"
+  },
+  "docs/v54-single-visual-comparison.json": {
+    "bytes": 5601,
+    "sha256": "f6c3aa8ed8b98f9d8a10e0c6b91aca5e8f118a69da36231548d327c56ea82b6a"
   },
   "game/assets/audio/ambient_0.wav": {
     "bytes": 288044,
@@ -2163,6 +2179,14 @@
     "bytes": 1087,
     "sha256": "c5e1f385e5517a1444002fc932424d1cbbf616b85767689daa3408378b5f08ac"
   },
+  "game/assets/environment/foundry_panel_mobile.gdshader": {
+    "bytes": 287,
+    "sha256": "7b159f7a193430c7bd4d6aedb20e3b02b381c129ff6b1116d441cf0e74a61331"
+  },
+  "game/assets/environment/foundry_panel_mobile.gdshader.uid": {
+    "bytes": 20,
+    "sha256": "0d6dcc175e7e5844cb9d584c20a5a34b9d024958dbebe20f71a0abc133593c50"
+  },
   "game/assets/environment/harbor_sky.gdshader": {
     "bytes": 510,
     "sha256": "a68cf66b7959a7a1e0ce3a30c9d1ad705e842465754eedb2ee04591220296d13"
@@ -2186,6 +2210,62 @@
   "game/assets/environment/hull_light_shaft.gdshader.uid": {
     "bytes": 19,
     "sha256": "0f21990de51c3865ce54f5e1e0a736133e0d47ca858fcdbc4c7638dcbe26483b"
+  },
+  "game/assets/environment/models/iteration_cradle.glb": {
+    "bytes": 1281228,
+    "sha256": "22a4059eefb427fa9144cea30e8cdecbc43fe1fd3f9a2026681162e4771c7b29"
+  },
+  "game/assets/environment/models/iteration_cradle.glb.import": {
+    "bytes": 1241,
+    "sha256": "1dcebf6695539dd44db5fb35f589c6885547886b27002fc1b8f7f31f1fb7fdb3"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_bronze_wear.png": {
+    "bytes": 16235,
+    "sha256": "1def6b52d2a9d11a99aedf8c55481b675cb62ae022922483afc5ff0ab18136dc"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_bronze_wear.png.import": {
+    "bytes": 1206,
+    "sha256": "4cabc4c520f9f554676a6b773bbbca078ff7eb129cd92c476a24372385f62b5e"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_ceramic_wear.png": {
+    "bytes": 16376,
+    "sha256": "85724f0bbc527555cb19ad116f56b096430dd2f659cbcfd0fa0a392156dc0a3d"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_ceramic_wear.png.import": {
+    "bytes": 1208,
+    "sha256": "5ea971bf04cf99348aebe79090cf5231d0bab43df0dba2b7f2275f5e1cec3590"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_ink_wear.png": {
+    "bytes": 16029,
+    "sha256": "9bb5c483bd914e413baae3850f1baf20829098bb6244c96d75f39db76ed42326"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_ink_wear.png.import": {
+    "bytes": 1197,
+    "sha256": "bf94cba0911a6225e5d58dc281cdbe484d811fbfa4095fa37198e18cb4fd0fb5"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_oxide_wear.png": {
+    "bytes": 16117,
+    "sha256": "aed80af6c7cc425b1ed5c950ad12b2032caa42d3eaa90f058c7002ad53bcebb1"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_oxide_wear.png.import": {
+    "bytes": 1203,
+    "sha256": "0b188cc652e364cfaeae7b931b92f3f03b2cc1da7e74a1fb3460feecb180d376"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_steel_wear.png": {
+    "bytes": 16161,
+    "sha256": "a419e13bf26e93b5a48eebff628438bc154964ca2fd5fe32f4e8a6054dabb0e1"
+  },
+  "game/assets/environment/models/iteration_cradle_Cradle_steel_wear.png.import": {
+    "bytes": 1203,
+    "sha256": "e06e9ca7f1deabdd96d452ca60c6876bfd68d8263f884843ed0b1797488a2b82"
+  },
+  "game/assets/environment/models/iteration_cradle_mobile.glb": {
+    "bytes": 387104,
+    "sha256": "b81e122e3d9964d914a2bf8c934b0ec4e743b3f1ff4d8489d27ae7bf305761db"
+  },
+  "game/assets/environment/models/iteration_cradle_mobile.glb.import": {
+    "bytes": 1262,
+    "sha256": "a51a40f39e167e7f71c729be5e0d33ca1467daa6bc1cd3f0fbfc30b47ada5037"
   },
   "game/assets/environment/orbit_planet.gdshader": {
     "bytes": 1458,
@@ -2744,8 +2824,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1798,
-    "sha256": "489591fc2489a7d6da510d724934bcf60cd8dd2d1e70d530679eba7bbe25c9be"
+    "bytes": 1803,
+    "sha256": "ec8e8a5459e7e2ffbb3b8d89df8bedc925c301b3d6a720c10266f679bd6e3200"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
@@ -2812,24 +2892,24 @@
     "sha256": "048517ad8da1e5775fb2c04d652e261566ffe6c7c59819cf0645101206137aff"
   },
   "game/gameplay/field_record_catalog.gd": {
-    "bytes": 10305,
-    "sha256": "51d6e509d58fe16ddff2433373b45427be8948282eb8b34177dbfafc1f4622ee"
+    "bytes": 10347,
+    "sha256": "4502015e750824cdaddea4dfbce4794255d0c203a4bd7e7f0f5c8bddc384667a"
   },
   "game/gameplay/field_record_catalog.gd.uid": {
     "bytes": 19,
     "sha256": "ef9b29fbb00236293312ad32ce6f8b90c2c73782ca95f70e03e20f4bbc08be82"
   },
   "game/gameplay/foldframe.gd": {
-    "bytes": 4357,
-    "sha256": "52e635c73a6585290b84c35d5dc33f573fd2ec1a0ca1fc3c2b7696e5d62c0d3b"
+    "bytes": 4368,
+    "sha256": "2e2b7c60035fdb561334d879a67aa4ed744f36bfbd3a5d33862ebe7f9ec443f6"
   },
   "game/gameplay/foldframe.gd.uid": {
     "bytes": 19,
     "sha256": "a7d7a348ce712197db2842e09b63b20a70cf34f8999528bc70ca71ae553c8ad7"
   },
   "game/gameplay/foldframe_pose.gd": {
-    "bytes": 5140,
-    "sha256": "27c671dea7fcb1d2b69a152f9da63674117ac1d2b288e5e92e9dba5c70b16826"
+    "bytes": 5120,
+    "sha256": "89a9bb35fb83d962f89dbc1b41b5b8fa73f202792fc25163e2969ff403def8d5"
   },
   "game/gameplay/foldframe_pose.gd.uid": {
     "bytes": 19,
@@ -2860,8 +2940,8 @@
     "sha256": "db2edc1705d94421509dac89b4855eea5e6158fcba083e75228cc4a26012a419"
   },
   "game/gameplay/signal_vfx.gd": {
-    "bytes": 5707,
-    "sha256": "8550cceb95bd98ca0236fa98f93137d9433e025acb72c18800c6f15ba5cf036f"
+    "bytes": 7937,
+    "sha256": "5d8a07efc3b97a78eff206fb605633435ce3d9b663f7fab569834493a98c48ca"
   },
   "game/gameplay/signal_vfx.gd.uid": {
     "bytes": 19,
@@ -2876,8 +2956,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 137075,
-    "sha256": "5d3b880370329be03dd0a478173dfa97b542ba44d96d8373d93192568c6a6b5b"
+    "bytes": 138503,
+    "sha256": "5beab94fb477cd94a053b9d1e25e1ae57aa52f567136a9fc5ee2383d7fb39cdd"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -2978,6 +3058,14 @@
   "game/tests/anchor_signal_gate.gd.uid": {
     "bytes": 20,
     "sha256": "573ec2468a09b62e78ead0fcaebab5345b3a21f66a5b7a446556fa551306c2fc"
+  },
+  "game/tests/arc_cache_gate.gd": {
+    "bytes": 4083,
+    "sha256": "39892085c3ca8a99015ab4fae9af6672f3c16f6f07e937881bdde237a882d7c3"
+  },
+  "game/tests/arc_cache_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "13be0a457f1eff345e76f51120085b486d8f89e3454dead43d1b1d96a9a5d9bc"
   },
   "game/tests/arrival_cinematic_gate.gd": {
     "bytes": 2226,
@@ -3194,6 +3282,14 @@
   "game/tests/comfort_persistence_gate.gd.uid": {
     "bytes": 19,
     "sha256": "27468cff9e5c34ed58e3b52540cf486adbf5517e0e825da1a62197dc2a4e5388"
+  },
+  "game/tests/cradle_story_gate.gd": {
+    "bytes": 5527,
+    "sha256": "3947e5af7080817b7888705f22b3ed050b506a67e6ce0e8c4834b65cf8e262a2"
+  },
+  "game/tests/cradle_story_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "1bb7f22b6bcca2c2ef5c60626a494fec2790c2ad980fe42211d8e6abb8827405"
   },
   "game/tests/deep_lod_bounds_probe.gd": {
     "bytes": 933,
@@ -3435,6 +3531,30 @@
     "bytes": 20,
     "sha256": "822e1f16af70a9b5643dde242d1854f9ed7e570443ba281605b4ad4a9aa12002"
   },
+  "game/tests/foundry_panel_budget_gate.gd": {
+    "bytes": 5856,
+    "sha256": "fc5b97e4f850ad871288565a7a279459150fc532c601ed1dca540cb904fef0f9"
+  },
+  "game/tests/foundry_panel_budget_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "2af2763d1f0d5472e7f6315539d8e559b37b6fa1498bf95e31e6aab83c58b8c0"
+  },
+  "game/tests/foundry_panel_budget_gate_v56.gd": {
+    "bytes": 6240,
+    "sha256": "47317c58ea75fbd697d23bd638646735e6fbe51c6ca13b563ad488940f2d1dd8"
+  },
+  "game/tests/foundry_panel_budget_gate_v56.gd.uid": {
+    "bytes": 20,
+    "sha256": "c32044810d770f72c1fa1c25092105fb1530a849b6f137372ff72210ecc481a8"
+  },
+  "game/tests/foundry_stance_runtime_gate.gd": {
+    "bytes": 3320,
+    "sha256": "afedde179f203c472e0e6612aaf01657a6485d838ced89108f81a459f38428b0"
+  },
+  "game/tests/foundry_stance_runtime_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "6ff02ecb82b3b6dfa63689902865dc38e939527ed2f4828a2543f42e3b78e5a0"
+  },
   "game/tests/foundry_visual_fixture.gd": {
     "bytes": 1492,
     "sha256": "988013dc3b8b9a7ed6cc2bfe6ca252091a8b558e97c39944d5d0e1981b042795"
@@ -3667,6 +3787,14 @@
     "bytes": 19,
     "sha256": "0440a2c4d9343d63002a5b2f5c4f507c939a729059e8534db24c88912fd2b200"
   },
+  "game/tests/radio_runtime_gate.gd": {
+    "bytes": 3029,
+    "sha256": "01f23deae733259ef104ec88eb5db3c77a6dc8c2b6f799df73abac0bd4edcbd6"
+  },
+  "game/tests/radio_runtime_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "9dcc324658cf1adba2d3be68b6ed05b9b6f8b59ff6a14db8bf23ffc11736ce40"
+  },
   "game/tests/render_budget_gate.gd": {
     "bytes": 3006,
     "sha256": "1bd39c2aa6e1baf5a878684e1a4a1cfe3d4fba3777278abad3120fd13bbddb4b"
@@ -3796,8 +3924,8 @@
     "sha256": "16268dc70b2b679afa61e9f7bb1a783ed9172e4484f9236c52c34fda617f845c"
   },
   "game/ui/hud.gd": {
-    "bytes": 111398,
-    "sha256": "9185ef0d0e7aca666a50010a79434b0b853b1eda920cdcaaa9317e46b0c78a5f"
+    "bytes": 117537,
+    "sha256": "14cd8f5e73013de9b6d50cfe5d7787667f3dbbd0ec897176f0532cdb2a429925"
   },
   "game/ui/hud.gd.uid": {
     "bytes": 20,
@@ -3879,6 +4007,14 @@
     "bytes": 20,
     "sha256": "69e232b2ca07c37a0ca69f357325510fcb5e1c78d035246de0d9c03a660baf99"
   },
+  "game/ui/tests/foundry_stance_feedback_gate.gd": {
+    "bytes": 7146,
+    "sha256": "0d7dbe57e4ef9f2ed9cc93d20a17a099f72c2fda6e4477a98bf0c7a000cd5151"
+  },
+  "game/ui/tests/foundry_stance_feedback_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "2efb10369168601a8448da7ffd80de605433518fbb159d0c9e5e844d39c7b219"
+  },
   "game/ui/tests/foundry_ui_gate.gd": {
     "bytes": 6198,
     "sha256": "27f321d1970befeed5a1780d68fc55698fbc9d22c4db047ffec90053c9ec8495"
@@ -3887,6 +4023,14 @@
     "bytes": 19,
     "sha256": "2499836d603c0f050074a1de3d22dc9eb795704d0482157159ea6730cb0f0b90"
   },
+  "game/ui/tests/loading_stage_gate.gd": {
+    "bytes": 2655,
+    "sha256": "c4e5e69fbaab935f0f55d03e9ef1ceb2072dda0359bf3ad9aeecd17ce9422a48"
+  },
+  "game/ui/tests/loading_stage_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "9c48655fb2dcc6ba68e2993d2122330a45f6557ed19fcf02bafeae0802c88ad6"
+  },
   "game/ui/tests/meridian_ui_gate.gd": {
     "bytes": 5602,
     "sha256": "721b658fa5c1f10add62e868ac40a6cdc7b90225016ed6b02deff352dfca7ee2"
@@ -3894,6 +4038,22 @@
   "game/ui/tests/meridian_ui_gate.gd.uid": {
     "bytes": 20,
     "sha256": "93c9e74337a190b4de87c6489ccaa9f1de7ac0bea0bc7f06087d875c74ab0039"
+  },
+  "game/ui/tests/radio_pagination_gate.gd": {
+    "bytes": 2537,
+    "sha256": "c35efc7c7fb1c143a68aabaa9297e5213b4827be77869e265c5588ef4ef96e54"
+  },
+  "game/ui/tests/radio_pagination_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "d6be8a66f120a954166d838a777a854518fdd3bf3f234a96c96f940ff88a118c"
+  },
+  "game/ui/tests/radio_readability_audit.gd": {
+    "bytes": 1921,
+    "sha256": "560bf0370aef8bd8edae767f2eb69a717f8da1255ee2fe22cfb718e50de9fef8"
+  },
+  "game/ui/tests/radio_readability_audit.gd.uid": {
+    "bytes": 20,
+    "sha256": "4bcf6fde869b8c361e4ec38d974df43088d8dfacb0cad9f0f880738023b92e1e"
   },
   "game/ui/tests/ui_gate.gd": {
     "bytes": 25501,
@@ -3960,8 +4120,8 @@
     "sha256": "69e13b8b60ac435ced31dc471303c9607b7ca113545cbfb21b0cfa4983c6a1fc"
   },
   "game/world/iteration_foundry_design.gd": {
-    "bytes": 14995,
-    "sha256": "396edf53fe36856c55d26e6a1bca98c88fe5940943a975caff6bfedaa1db7fe7"
+    "bytes": 17268,
+    "sha256": "e4b06435b91dc3075762020dcf3369e25f70f0f61a7cca61681c41effe439c8c"
   },
   "game/world/iteration_foundry_design.gd.uid": {
     "bytes": 20,
@@ -4008,8 +4168,8 @@
     "sha256": "d392dea3fe6f73e840dec622395c20625db6dbbab2ad8de3da400c20e3cee3df"
   },
   "game/world/world.gd": {
-    "bytes": 94846,
-    "sha256": "b69f7643a520532a610496ee36081a94cb39894d4d66a777d4cb4d92da95752a"
+    "bytes": 97812,
+    "sha256": "ca4ea3223cbe8801117b58ed91f18933827f583c3bb36207e3172a8997255a30"
   },
   "game/world/world.gd.uid": {
     "bytes": 20,
@@ -4091,6 +4251,18 @@
     "bytes": 864,
     "sha256": "4414818599292a02ab5ac18c02399ad8593e288bf7b4b4c74914acd4c97c3253"
   },
+  "tools/arc_vi_foundry/arc_cache_visual.gd": {
+    "bytes": 2206,
+    "sha256": "ed378879fd37644efc83f75e22b7ec49c1f6f8ed2776bfe411fc99bce516dc26"
+  },
+  "tools/arc_vi_foundry/arc_cache_visual.tscn": {
+    "bytes": 177,
+    "sha256": "03648d920f6cdf74e9991aeb8d20522a4dd89283dfe6c03079f5d8f568500522"
+  },
+  "tools/arc_vi_foundry/baseline-panel-signature.json": {
+    "bytes": 234,
+    "sha256": "e9cf5a6278cff25ff2f1e430f8b0f4ed1a8626745d94f55ed53fef65e509a793"
+  },
   "tools/arc_vi_foundry/build_characters.py": {
     "bytes": 83600,
     "sha256": "839da8a8b7448c3c56005b40d64dc9c6db706bea41d9d86019260bd8e4210af8"
@@ -4103,13 +4275,49 @@
     "bytes": 3318,
     "sha256": "98a2ba4e21e7028241524861eaf1119906b7cc1316bcbb3e7faf40986d11023d"
   },
+  "tools/arc_vi_foundry/build_iteration_cradle.py": {
+    "bytes": 10785,
+    "sha256": "7bd3448a4fda8f2cfc4d238835ba95e27862f159609caa4af6b9e773b48ca676"
+  },
   "tools/arc_vi_foundry/build_palimpsest.py": {
     "bytes": 5410,
     "sha256": "748ff6184d804ab406d3c871e4cc3cb2c2c3f81c14e5e531c9559e094ae2676f"
   },
+  "tools/arc_vi_foundry/cradle_visual.gd": {
+    "bytes": 2746,
+    "sha256": "518c16d574e733798bf29551c5bb056850bd533a1f1692829de5dcb0f05e28f7"
+  },
+  "tools/arc_vi_foundry/cradle_visual.tscn": {
+    "bytes": 172,
+    "sha256": "9d24f3ea2b637c1293c5e988beab2038bab162006270e97c3c5f13bd96727fb9"
+  },
+  "tools/arc_vi_foundry/cradle_world_visual.gd": {
+    "bytes": 1197,
+    "sha256": "8592bfb65d2bd8e6d7fde25790aee181acc9ef9a7c7fb7cedda768cd95b38f92"
+  },
+  "tools/arc_vi_foundry/cradle_world_visual.tscn": {
+    "bytes": 183,
+    "sha256": "6a3ffbc13c2ee88551c44485fa2ccfd82884b1db483312c0e5f09829682a9947"
+  },
   "tools/arc_vi_foundry/generate_foundry_sfx.py": {
     "bytes": 1849,
     "sha256": "272f4a00474d66a461b929e7ef40a0686464adab497409599f69ef6b05dbfde2"
+  },
+  "tools/arc_vi_foundry/loading_visual.gd": {
+    "bytes": 647,
+    "sha256": "61c9844e6ab500cfda4c4475417c172682cc2f45168d70e2dd600eeb5121b326"
+  },
+  "tools/arc_vi_foundry/loading_visual.tscn": {
+    "bytes": 172,
+    "sha256": "2594f5f28af984fc42e388cae6e287227fc37c4510e98e161428f6566ac6b923"
+  },
+  "tools/arc_vi_foundry/radio_visual.gd": {
+    "bytes": 1760,
+    "sha256": "60c8bfef96de57866f31b14707f6378bdff56cd055563e86f6360e52cbbb8842"
+  },
+  "tools/arc_vi_foundry/radio_visual.tscn": {
+    "bytes": 170,
+    "sha256": "e765f98b1ff7ac26cf724d18b5eb14d5d1c3a9ee6105dd7ae269d90c76e6a6a1"
   },
   "tools/arc_vi_foundry/v52-foundry-bench-capture.cjs": {
     "bytes": 2897,
@@ -4122,6 +4330,30 @@
   "tools/arc_vi_foundry/v52-wrist-visual-capture.cjs": {
     "bytes": 3133,
     "sha256": "6803f11845e2625519112ff8670e09f5bbe78cb52e12932232ac57234ae10185"
+  },
+  "tools/arc_vi_foundry/v55-arc-allocation-bench.gd": {
+    "bytes": 1314,
+    "sha256": "c2dd5ad11e1baffaefcb41f4b073d65377d41917717ae1e5ff6b3c47ce5ec001"
+  },
+  "tools/arc_vi_foundry/v55-arc-visual-capture.cjs": {
+    "bytes": 2669,
+    "sha256": "7f31ad0ae569a0779834309827393737c03cc0d13858124f8c5c60d720899c2b"
+  },
+  "tools/arc_vi_foundry/v56-cradle-visual-capture.cjs": {
+    "bytes": 2684,
+    "sha256": "03ab71cb7c5fe1d153c7d6df7a5c4652b92cae8aed61370e6075b9c977695954"
+  },
+  "tools/arc_vi_foundry/v56-cradle-world-capture.cjs": {
+    "bytes": 2679,
+    "sha256": "eca08220ada7aaef10b6bea685b3e082ef98fa94676d3e04dd1b87fceb113ec9"
+  },
+  "tools/arc_vi_foundry/v57-loading-visual-capture.cjs": {
+    "bytes": 2556,
+    "sha256": "68197b4d629fdc7350b798f1884ebc6d9a3ea8e2357be7915ddfc55ab78513cf"
+  },
+  "tools/arc_vi_foundry/v57-radio-visual-capture.cjs": {
+    "bytes": 2548,
+    "sha256": "cdc58a2dc200acdc2c9638a49a145a51c25626d02eaab7acc1be3a2405d015e8"
   },
   "tools/art/build_expedition_previews.py": {
     "bytes": 1482,

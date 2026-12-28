@@ -86,6 +86,7 @@ var bonus_markers:Array[Node3D]=[]
 var radio_speaker:=""
 var radio_line:=""
 var radio_texts:=PackedStringArray()
+var radio_total:=0.0
 var radio_time:=0.0
 var last_radio_progress:=-1
 var held_debris:RigidBody3D
@@ -239,7 +240,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  _release_sector()
  var after_release:=Time.get_ticks_usec()
  live=Node3D.new();live.name="SectorRuntime";add_child(live)
- mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
+ mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_total=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
  foundry_path=null;foundry_consoles.clear()
  mission_complete=false;end_pending=false;magnet_time=0;slow_time=0;wave_timer=0;challenge_time=0;challenge_score=0
  cooldowns.clear();for a:String in BASE_CD:cooldowns[a]=0.0
@@ -249,6 +250,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  world=load("res://world/world.gd").new();world.graphics_profile=campaign.graphics;live.add_child(world)
  var roof_breached:bool=index==0 and campaign.mode in ["story","expedition"] and campaign.chapter>=1 and not preview
  sector_data=world.build_sector(index,roof_breached,index==6 and campaign.chapter>=Campaign.HARBOR_LAST,index==7 and campaign.chapter>=Campaign.MERIDIAN_LAST,index==8 and campaign.mode=="story" and campaign.chapter>=Campaign.CINDER_LAST)
+ if index==9:world.set_foundry_cradle_recovered(campaign.field_records.has("foundry_invalid_form"))
  var after_world:=Time.get_ticks_usec()
  if index==8 and is_instance_valid(world.inertia_system):
   world.inertia_system.set_language(campaign.language)
@@ -272,6 +274,7 @@ func _load_sector(index:int,preview:bool=false)->void:
   player.global_position=Vector3(-7,.15,-46)
  if player.foldframe!=null:
   if campaign.foundry_decision=="keep_templates":player.foldframe.charge_cost=10.0
+  player.foldframe.transition_started.connect(_foldframe_started)
   player.foldframe.transition_committed.connect(_foldframe_committed)
   player.foldframe.transition_rejected.connect(_foldframe_rejected)
  if is_instance_valid(world.inertia_system):world.inertia_system.set_observer(player)
@@ -523,7 +526,11 @@ func _notice(en:String,ar:String,duration:float=2.0)->void:
  hp_notice=local(en,ar)
 
 func _speak(speaker_en:String,speaker_ar:String,line_en:String,line_ar:String,duration:float=4.5)->void:
- radio_texts=PackedStringArray([speaker_en,speaker_ar,line_en,line_ar]);radio_time=duration
+ radio_texts=PackedStringArray([speaker_en,speaker_ar,line_en,line_ar])
+ # Give the longer translation a reasonable reading interval. No gameplay
+ # delay: this is display duration and the timer already pauses with play.
+ var reading:=maxf(float(maxi(line_en.length(),line_ar.length()))/17.0+1.0,float(maxi(line_en.split(" ",false).size(),line_ar.split(" ",false).size()))*.30+1.0)
+ radio_total=maxf(duration,reading);radio_time=radio_total
  radio_speaker=local(speaker_en,speaker_ar);radio_line=local(line_en,line_ar)
  if fx and player:fx.sound("radio",player.global_position)
 
@@ -657,6 +664,7 @@ func _interact()->void:
   var spec:=FieldRecords.find(str(marker.get_meta("field_record_id")))
   if not spec.is_empty() and _discover_record("field",spec.id,int(spec.reward)):
    marker.mark_done()
+   if spec.id=="foundry_invalid_form" and is_instance_valid(world):world.set_foundry_cradle_recovered(true)
    _speak(spec.title,spec.ar,spec.body,spec.body_ar,8.0)
    fx.sound("relay",marker.global_position);fx.ring(marker.global_position,.82,Color("#c7b4ff"))
    _notice("Field record recovered · +%d scrap"%int(spec.reward),"استُعيد السجل الميداني · +%d خردة"%int(spec.reward),2.8)
@@ -733,7 +741,8 @@ func _advance()->void:
 func _start_chapter(with_intro:bool=false)->void:
  if state=="loading":return
  _set_state("loading")
- if hud:hud.show_loading()
+ var target_index:int=int(campaign.mission().sector)
+ if hud:hud.show_loading(target_index)
  # Present a real loading panel before expensive resource and shader work.
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
@@ -741,7 +750,8 @@ func _start_chapter(with_intro:bool=false)->void:
   await get_tree().create_timer(0.18).timeout
   await RenderingServer.frame_post_draw
  var load_begin:=Time.get_ticks_msec()
- _load_sector(int(campaign.mission().sector))
+ _load_sector(target_index)
+ if hud:hud.mark_loading_built()
  _qa_event("sector_cpu_ready",{"duration_ms":Time.get_ticks_msec()-load_begin})
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
@@ -766,14 +776,16 @@ func _start_challenge(mode_:String,selected_sector:=-1)->void:
   expedition_sector=selected_sector
  if state=="loading" or (mode_=="afterlight_free" and campaign.afterlight_decision.is_empty()) or (mode_=="harbor_free" and campaign.harbor_decision.is_empty()) or (mode_=="meridian_free" and campaign.meridian_decision.is_empty()):return
  _set_state("loading")
- if hud:hud.show_loading()
+ var target_index:int=expedition_sector if mode_=="expedition" else (7 if mode_=="meridian_free" else (6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1)))))
+ if hud:hud.show_loading(target_index)
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
  if campaign.mode=="story":story_snapshot=campaign.snapshot()
  campaign.mode=mode_
  challenge_duration=90.0 if mode_=="terror" else 75.0
- _load_sector(expedition_sector if mode_=="expedition" else (7 if mode_=="meridian_free" else (6 if mode_=="harbor_free" else (5 if mode_=="afterlight_free" else (3 if mode_=="terror" else (0 if mode_=="challenge" else 1))))))
+ _load_sector(target_index)
+ if hud:hud.mark_loading_built()
  if DisplayServer.get_name()!="headless":
   await get_tree().process_frame
   await RenderingServer.frame_post_draw
@@ -956,7 +968,7 @@ func _action(name:String,value:Variant=null)->void:
   "quit":get_tree().quit()
   "attack_hold":
    if state=="play":
-    attack_hold=bool(value)
+    attack_hold=bool(value) and not _foldframe_busy()
     if attack_hold:_ability("arc")
   "attack","arc","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","foldframe":
    if state=="play":_ability("arc" if name=="attack" else name)
@@ -967,7 +979,7 @@ func _action(name:String,value:Variant=null)->void:
     lamp_on=not lamp_on;player.lamp.visible=lamp_on;fx.sound("relay",player.global_position)
     _notice("Signal lamp active" if lamp_on else "Signal lamp off","مصباح الإشارة يعمل" if lamp_on else "مصباح الإشارة مطفأ")
   "sprint":
-   if player and state=="play" and sprint_left<=0 and player.pay_energy(7.0):
+   if player and state=="play" and sprint_left<=0 and not _foldframe_busy() and player.pay_energy(7.0):
     sprint_left=1.4;player.touch_sprint=true;fx.ring(player.global_position,1.8,COLORS.magnet,0.30)
  
 
@@ -1002,6 +1014,13 @@ func _show_foundry_outcome()->void:
   var text_:=local("The crew shares repair blueprints. +35 salvage has been awarded.","شارك الطاقم مخططات الإصلاح. مُنحت ٣٥ خردة.") if campaign.foundry_decision=="share_forms" else local("The recovered templates are preserved. Foldframe now costs 2 fewer charge.","حُفظت القوالب المستعادة. يكلف طي الهيكل شحنتين أقل.")
   hud.show_foundry_review(text_)
 
+func _foldframe_busy()->bool:
+ return is_instance_valid(player) and player.foldframe!=null and (player.foldframe.compact() or player.foldframe.transitioning())
+
+func _foldframe_started(_target_compact:bool)->void:
+ # Prevent a held strike/sprint from surviving a physical stance transition.
+ attack_hold=false;sprint_left=0.0
+ if is_instance_valid(player):player.touch_sprint=false
 func _foldframe_committed(compact:bool)->void:
  if compact:attack_hold=false;sprint_left=0.0
  cooldowns.foldframe=.35
@@ -1146,7 +1165,7 @@ func _ability(kind:String)->void:
   if player.foldframe==null:return
   if is_instance_valid(held_debris):_notice("Release carried scrap first","أطلق الخردة المحمولة أولاً");return
   player.foldframe.request();return
- if player.foldframe!=null and (player.foldframe.compact() or player.foldframe.transitioning()):
+ if _foldframe_busy():
   _notice("Stand to use combat abilities","قف لاستعمال قدرات القتال",.7);return
  if kind=="thread":_start_thread();return
  if kind=="forge":_start_forge();return
@@ -1724,7 +1743,7 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"unlocks":{"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"unlocks":{"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
@@ -1800,7 +1819,7 @@ func _unhandled_input(event:InputEvent)->void:
   if ignore_first_mouse_delta:ignore_first_mouse_delta=false
   else:player.look(event.relative.limit_length(95.0))
  if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not touch_enabled:
-  attack_hold=event.pressed
+  attack_hold=event.pressed and not _foldframe_busy()
  if event is InputEventScreenTouch:
   if event.pressed:
    if hud and hud.has_method("owns_pointer") and hud.owns_pointer(event.position):return

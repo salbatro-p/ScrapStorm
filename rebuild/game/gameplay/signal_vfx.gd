@@ -10,6 +10,15 @@ var slots:Array[Dictionary]=[]
 var sequence:=0
 var rng:=RandomNumberGenerator.new()
 var plane:PlaneMesh
+## Performance-only bounded cache of original procedural arc variants.
+## Exact impact point is retained by a longitudinal transform, no gameplay ray changes.
+const ARC_CACHE_LIMIT:=36
+const ARC_VARIANTS:=3
+var arc_mesh_cache:Dictionary={}
+var arc_variant_cursor:Dictionary={}
+var cache_hits:=0
+var cache_misses:=0
+var cache_sequence:=0
 
 func _ready()->void:
  rng.seed=0x73F12
@@ -58,12 +67,8 @@ func _path(st:SurfaceTool,points:Array[Vector3],radius:float,col:Color,halo:bool
   var taper:=1.0-0.36*float(i)/float(points.size()-1)
   _tube(st,points[i],points[i+1],radius*taper,radius*(taper-0.04),col,col,4 if halo else 5)
 
-func arc(a:Vector3,b:Vector3,color:Color)->void:
- var delta:=b-a
+func _build_arc_mesh(delta:Vector3,color:Color)->ArrayMesh:
  var length:=delta.length()
- if length<0.10:return
- var slot:=_take(3)
- if slot.is_empty():return
  var axis:=delta/length
  var side:=axis.cross(Vector3.UP).normalized() if absf(axis.dot(Vector3.UP))<0.95 else axis.cross(Vector3.RIGHT).normalized()
  var up:=axis.cross(side).normalized()
@@ -97,9 +102,51 @@ func arc(a:Vector3,b:Vector3,color:Color)->void:
   var start:=delta+direction*0.045
   var end:=delta+direction*rng.randf_range(.18,.62)
   _tube(st,start,end,0.019,0.003,Color(1.0,0.92,.68,.88),Color(color,.32),3)
+ return st.commit()
+
+func _arc_cached(length:float,color:Color)->Dictionary:
+ # Quantize only the longitudinal reference; the actual transform reaches b
+ # exactly. Close-range arcs retain their original width and spark scale.
+ var reference:float=maxf(2.0,roundf(length*.5)*2.0)
+ var family:="%s:%d"%[str(color),int(reference)]
+ var variant:int=int(arc_variant_cursor.get(family,0))%ARC_VARIANTS
+ # Bounded family history as well as mesh storage; no long-session growth.
+ if not arc_variant_cursor.has(family) and arc_variant_cursor.size()>=ARC_CACHE_LIMIT:arc_variant_cursor.erase(arc_variant_cursor.keys()[0])
+ arc_variant_cursor[family]=variant+1
+ var key:=family+":"+str(variant)
+ cache_sequence+=1
+ if arc_mesh_cache.has(key):
+  cache_hits+=1;arc_mesh_cache[key].used=cache_sequence
+  return {"mesh":arc_mesh_cache[key].mesh,"reference":reference}
+ cache_misses+=1
+ var mesh:=_build_arc_mesh(Vector3(0,0,reference),color)
+ if arc_mesh_cache.size()>=ARC_CACHE_LIMIT:
+  var oldest:="";var age:=INF
+  for existing in arc_mesh_cache:
+   if float(arc_mesh_cache[existing].used)<age:age=float(arc_mesh_cache[existing].used);oldest=existing
+  if not oldest.is_empty():arc_mesh_cache.erase(oldest)
+ arc_mesh_cache[key]={"mesh":mesh,"used":cache_sequence}
+ return {"mesh":mesh,"reference":reference}
+
+func arc(a:Vector3,b:Vector3,color:Color)->void:
+ var delta:=b-a
+ var length:=delta.length()
+ if length<0.10:return
+ var slot:=_take(3)
+ if slot.is_empty():return
  var node:MeshInstance3D=slot.node
- node.global_transform=Transform3D(Basis.IDENTITY,a)
- node.mesh=st.commit();node.material_override=slot.arc
+ if profile=="performance" and length>=1.5 and length<=34.0:
+  var entry:=_arc_cached(length,color)
+  var axis:=delta/length
+  var side:=axis.cross(Vector3.UP).normalized() if absf(axis.dot(Vector3.UP))<.95 else axis.cross(Vector3.RIGHT).normalized()
+  var up:=axis.cross(side).normalized()
+  # Basis columns map the original +Z reference and its two radial axes.
+  node.global_transform=Transform3D(Basis(-side,-up,axis*(length/float(entry.reference))),a)
+  node.mesh=entry.mesh
+ else:
+  node.global_transform=Transform3D(Basis.IDENTITY,a)
+  node.mesh=_build_arc_mesh(delta,color)
+ node.material_override=slot.arc
  slot.arc.set_shader_parameter("intensity",1.0)
  slot.kind="arc";slot.duration=0.25;node.show()
 

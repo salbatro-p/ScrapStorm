@@ -63,6 +63,10 @@ var _notice_body := ""
 var _notice_caption := ""
 var _notice_event := "menu"
 var _notice_value: Variant = null
+var _radio_page_key:=""
+var _radio_pages:=PackedStringArray()
+var _loading_sector:=-1
+var _loading_built:=false
 var _cinematic_caption := ""
 var _cinematic_title := ""
 var _cinematic_progress := 0.0
@@ -665,7 +669,7 @@ func _input(event: InputEvent) -> void:
 		if event.pressed and not event.canceled:
 			var hit := _button_at(event.position)
 			if is_instance_valid(hit):
-				var holding_attack := screen == "game" and str(hit.get_meta("action_name")) == "attack" and not bool(_data.get("foldframe_compact",false))
+				var holding_attack := screen == "game" and str(hit.get_meta("action_name")) == "attack" and not bool(_data.get("foldframe_compact",false)) and not bool(_data.get("foldframe_transition",false))
 				_touches[event.index] = {"button": hit, "dispatched": screen == "game", "attack_hold": holding_attack}
 				_suppressed[hit.get_instance_id()] = Time.get_ticks_msec()
 				get_viewport().set_input_as_handled()
@@ -803,9 +807,18 @@ func _rebuild() -> void:
 	if is_instance_valid(_focus_first) and _focus_first.is_visible_in_tree() and not touch_enabled and screen != "game":
 		_focus_first.grab_focus()
 
-func show_loading() -> void:
-	screen = "loading"
+func show_loading(sector:int=-1) -> void:
+	_loading_sector=sector if sector>=0 and sector<CampaignCatalog.SECTORS.size() else -1
+	_loading_built=false
+	screen="loading"
 	_rebuild()
+
+## Mark only real CPU completion. The next rendered frame is still pending;
+## no fake percentage, countdown or claim that the GPU has finished.
+func mark_loading_built()->void:
+	if screen!="loading" or _loading_built:return
+	_loading_built=true
+	_refresh_loading()
 
 func show_menu(save_available: bool) -> void:
 	has_save = save_available
@@ -1008,7 +1021,7 @@ func set_camera(value: String) -> void:
 
 func update_hud(data: Dictionary) -> void:
 	# A held finger must not resume attacking after a compact stance ends.
-	if bool(data.get("foldframe_compact",false)):_cancel_attack_holds()
+	if bool(data.get("foldframe_compact",false)) or bool(data.get("foldframe_transition",false)):_cancel_attack_holds()
 	# Merge so callers can update the status or one value without resetting everything else.
 	_data.merge(data, true)
 	var unlocks: Dictionary = _data.get("unlocks", {}) if _data.get("unlocks", {}) is Dictionary else {}
@@ -1271,13 +1284,44 @@ func _refresh_cinematic() -> void:
 	skip.visible = _cinematic_skippable
 
 func _build_loading() -> void:
-	_color_rect(_bleed_rect(), Color("#0a151e"))
-	var mid := _virtual.x * 0.5
-	var center := _virtual.y * 0.5
-	_texture(_r(mid - 50, center - 176, 100, 100), MARK)
-	_label(_r(mid - 500, center - 58, 1000, 69), tr_ui("RESTORING SIGNAL", "استعادة الإشارة"), 44, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER)
-	_color_rect(_r(mid - 155, center + 30, 310, 3), AMBER)
-	_label(_r(mid - 530, center + 62, 1060, 75), tr_ui("Preparing the sector. Please wait.", "تهيئة القطاع، يرجى الانتظار."), 25, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
+	_color_rect(_bleed_rect(),Color("#08141d"))
+	var w:=_virtual.x;var h:=_virtual.y;var mid:=w*.5;var center:=h*.5
+	var card_w:=minf(820.0,w-108.0);var x:=mid-card_w*.5;var y:=center-255.0
+	_panel(_r(x,y,card_w,510),Color("#101f29"),Color("#35505a"),9)
+	_color_rect(_r(x+24,y+2,card_w-48,2),AMBER)
+	_texture(_r(mid-42,y+30,84,84),MARK)
+	_label(_r(x+30,y+125,card_w-60,35),tr_ui("RESTORING SIGNAL","استعادة الإشارة"),23,AMBER,true,HORIZONTAL_ALIGNMENT_CENTER)
+	var title:=tr_ui("PREPARING THE WORLD","تهيئة العالم")
+	if _loading_sector>=0:title=str(CampaignCatalog.SECTORS_AR[_loading_sector] if language=="ar" else CampaignCatalog.SECTORS[_loading_sector])
+	_label(_r(x+26,y+170,card_w-52,65),title,39,BRIGHT,true,HORIZONTAL_ALIGNMENT_CENTER)
+	var steps:=[tr_ui("BUILD SECTOR","بناء المنطقة"),tr_ui("FIRST FRAME","الإطار الأول")]
+	for i in 2:
+		var sy:=y+270.0+i*72.0
+		_panel(_r(x+38,sy,card_w-76,58),Color("#0b1b25"),Color("#29434e"),6)
+		var rtl:=language=="ar"
+		var number_x:=x+card_w-106 if rtl else x+52
+		var track_x:=x+card_w-113 if rtl else x+110
+		var title_x:=x+222 if rtl else x+130
+		var status_x:=x+54 if rtl else x+card_w-222
+		var number:=_label(_r(number_x,sy+3,54,52),"0%d"%(i+1),20,MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
+		_hud["load_number_%d"%i]=number
+		_hud["load_track_%d"%i]=_color_rect(_r(track_x,sy+12,3,34),MUTED)
+		_label(_r(title_x,sy+3,card_w-365,52),str(steps[i]),23,BRIGHT,true,HORIZONTAL_ALIGNMENT_RIGHT if rtl else HORIZONTAL_ALIGNMENT_LEFT)
+		_hud["load_status_%d"%i]=_label(_r(status_x,sy+3,168,52),"",18,MUTED,true,HORIZONTAL_ALIGNMENT_LEFT if rtl else HORIZONTAL_ALIGNMENT_RIGHT)
+	_hud["load_footer"]=_label(_r(x+38,y+428,card_w-76,44),"",20,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
+	_refresh_loading()
+
+func _refresh_loading()->void:
+	if not _hud.has("load_status_0"):return
+	var status0:=tr_ui("COMPLETE","مكتمل") if _loading_built else tr_ui("PREPARING","قيد التهيئة")
+	var status1:=tr_ui("DRAWING","قيد الرسم") if _loading_built else tr_ui("WAITING","في الانتظار")
+	_set_label("load_status_0",status0);_set_label("load_status_1",status1)
+	for i in 2:
+		var tone:=TEAL if i==0 and _loading_built else (AMBER if (i==0 and not _loading_built) or (i==1 and _loading_built) else MUTED)
+		var status:Label=_hud["load_status_%d"%i];status.add_theme_color_override("font_color",tone)
+		var number:Label=_hud["load_number_%d"%i];number.add_theme_color_override("font_color",tone)
+		var track:ColorRect=_hud["load_track_%d"%i];track.color=tone
+	_set_label("load_footer",tr_ui("Initializing the scene renderer.","تهيئة عارض المشهد.") if _loading_built else tr_ui("Assembling the world and its assets.","تجميع العالم وأصوله."))
 
 func _build_notice() -> void:
 	_overlay_field()
@@ -1741,8 +1785,11 @@ func _build_game() -> void:
 	var radio := _panel(_r(x, y + 116, 343, 137), Color(0.025, 0.068, 0.09, 0.91), Color(0.45, 0.70, 0.64, 0.57), 7)
 	_color_rect(_r(2, 2, 3, 133), TEAL, radio)
 	_hud["radio_panel"] = radio
-	_hud["radio_speaker"] = _label(_r(13, 5, 316, 29), "", 16, TEAL, true, -1, radio)
-	_hud["radio_line"] = _label(_r(13, 32, 316, 96), "", 19, BRIGHT, false, -1, radio, true)
+	var rtl:=language=="ar"
+	_hud["radio_speaker"] = _label(_r(77 if rtl else 13, 5, 252, 29), "", 16, TEAL, true, -1, radio)
+	_hud["radio_page"] = _label(_r(13 if rtl else 263,5,66,29),"",15,MUTED,true,HORIZONTAL_ALIGNMENT_CENTER,radio,false,true)
+	_hud["radio_line"] = _label(_r(13, 32, 316, 96), "", 20, BRIGHT, false, -1, radio, true)
+	_radio_page_key=""
 	radio.hide()
 	var mid := w * 0.5
 	var ow := minf(484.0, w - 710.0)
@@ -1919,6 +1966,60 @@ func _set_bar(key: String, value: float, maximum: float) -> void:
 		if not is_equal_approx(p.value, new_value):
 			p.value = new_value
 
+## Paginate long bilingual captions instead of shrinking them below the
+## authored 20-unit body font. Full raw dialogue remains in Main and archive.
+func _radio_page_fits(text:String,font:Font,rect:Rect2,size:int)->bool:
+	var measured:=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,rect.size.x,size)
+	return measured.x<=rect.size.x+.5 and measured.y<=rect.size.y-5.0
+
+func _radio_words(text:String,font:Font,rect:Rect2,size:int)->PackedStringArray:
+	var pages:=PackedStringArray();var current:=""
+	for word in text.replace("\n"," ").split(" ",false):
+		var proposed:=word if current.is_empty() else current+" "+word
+		if not current.is_empty() and not _radio_page_fits(proposed,font,rect,size):pages.append(current);current=word
+		else:current=proposed
+	if not current.is_empty():pages.append(current)
+	return pages
+
+func _paginate_radio(text:String)->PackedStringArray:
+	if text.strip_edges().is_empty():return PackedStringArray()
+	var l:Label=_hud["radio_line"]
+	var rect:Rect2=l.get_meta("layout_rect");var font:=_text_font(text,false);var size:int=int(l.get_meta("preferred_font_size"))
+	var greedy:=_radio_words(text,font,rect,size)
+	if greedy.size()<2:return greedy
+	# Prefer a sentence or clause boundary when it needs no extra page.
+	var clauses:=PackedStringArray();var clause:=""
+	for word in text.replace("\n"," ").split(" ",false):
+		clause=word if clause.is_empty() else clause+" "+word
+		if word.ends_with(".") or word.ends_with("?") or word.ends_with("!") or word.ends_with(";") or word.ends_with(":" ) or word.ends_with("؟") or word.ends_with("؛"):
+			clauses.append(clause);clause=""
+	if not clause.is_empty():clauses.append(clause)
+	var pages:=PackedStringArray();var current:=""
+	for phrase in clauses:
+		var proposed:=phrase if current.is_empty() else current+" "+phrase
+		if _radio_page_fits(proposed,font,rect,size):current=proposed;continue
+		if not current.is_empty():pages.append(current);current=""
+		var pieces:=_radio_words(phrase,font,rect,size)
+		for i in pieces.size():
+			if i==pieces.size()-1:current=pieces[i]
+			else:pages.append(pieces[i])
+	if not current.is_empty():pages.append(current)
+	return pages if pages.size()<=greedy.size() else greedy
+
+func _refresh_radio_pages(text:String)->void:
+	if not _hud.has("radio_page"):return
+	var key:=language+"|"+text
+	if key!=_radio_page_key:
+		_radio_page_key=key;_radio_pages=_paginate_radio(text)
+	var count:=_radio_pages.size()
+	if count==0:
+		_set_label("radio_line","");_set_label("radio_page","");return
+	var total:=maxf(.001,float(_data.get("radio_total",0.0)))
+	var remaining:float=float(_data.get("radio_remaining",total))
+	var fraction:=clampf((total-remaining)/total,0.0,.99999)
+	var index:=mini(count-1,int(float(count)*fraction))
+	_set_label("radio_line",_radio_pages[index]);_set_label("radio_page","%02d/%02d"%[index+1,count] if count>1 else "")
+
 func _refresh_hud() -> void:
 	if _hud.is_empty():
 		return
@@ -1934,7 +2035,7 @@ func _refresh_hud() -> void:
 	var speaker := str(_data.get("radio_speaker", ""))
 	_hud["radio_panel"].visible = not radio_line.strip_edges().is_empty()
 	_set_label("radio_speaker", speaker if not speaker.is_empty() else tr_ui("RADIO TRANSMISSION", "إرسال لاسلكي"))
-	_set_label("radio_line", radio_line)
+	_refresh_radio_pages(radio_line)
 	_set_label("scrap", str(int(_data.get("scrap", 0))))
 	var live_camera := str(_data.get("camera", camera_mode)).to_lower()
 	if live_camera in ["fpp", "tpp"]:
@@ -2019,9 +2120,10 @@ func _refresh_hud() -> void:
 					detail["previous_max"] = maximum
 		var allowed := _is_unlocked(id)
 		var compact:bool=bool(_data.get("foldframe_compact",false))
-		if compact and id in ["attack","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","sprint"]:allowed=false
+		var folding:bool=bool(_data.get("foldframe_transition",false))
+		if (compact or folding) and id in ["attack","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","sprint"]:allowed=false
 		var button: Button = detail["button"]
-		var disabled := not allowed or remaining > 0.04
+		var disabled := not allowed or remaining > 0.04 or (id=="foldframe" and folding)
 		if button.disabled != disabled:
 			button.disabled = disabled
 		var dial: CooldownDial = detail["dial"]
@@ -2066,6 +2168,9 @@ func _refresh_hud() -> void:
 		elif id=="inertia" and float(_data.get("inertia_pending",0.0))>0.0:
 			dial.set_amount(clampf(float(_data.inertia_pending)/7.2,0.0,1.0))
 			caption_state=tr_ui("CANCEL","إلغاء")
+		elif id=="foldframe" and folding:
+			dial.set_amount(clampf(float(_data.get("foldframe_remaining",0.0))/.28,0.0,1.0))
+			caption_state=tr_ui("FORMING","تحوّل")
 		elif not allowed:
 			caption_state = tr_ui("LOCKED", "مغلق")
 		elif id=="foldframe" and compact:

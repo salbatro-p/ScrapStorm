@@ -1,6 +1,6 @@
 extends RefCounted
-## Prototype articulation of the original rigid-node Saqr rig. No scale
-## trick, no new mesh claimed. Rest positions are captured per instance;
+## Articulation of the original rigid-node Saqr rig and authored armor modules.
+## Rest positions are captured per instance;
 ## authored original animation resumes when the fold is finished.
 var actor:Node3D
 var animation:AnimationPlayer

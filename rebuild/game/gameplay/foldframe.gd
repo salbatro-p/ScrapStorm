@@ -1,5 +1,5 @@
 extends RefCounted
-## Original Foldframe prototype; only used by a disposable isolated fixture.
+## Foldframe production stance controller. Input requests are consumed only in physics.
 ## The real body transform is never assigned. A stance changes only when
 ## grounded and a fresh physics query confirms the complete target capsule.
 signal transition_started(compact_target:bool)

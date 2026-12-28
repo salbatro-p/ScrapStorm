@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.21 / code61 QA candidate
+
+Original positional enemy Foley with real contact timing and bounded audio voices. [Engineering](docs/V61-ENEMY-SPATIAL-FOLEY.md) | [Exact local QA](docs/V61-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.20 / code60 QA candidate
 
 Four distinct original humanoid contact gait clips, measured pose/physical parity. [Engineering](docs/V60-ROLE-CONTACT-GAITS.md) | [Exact local QA](docs/V60-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

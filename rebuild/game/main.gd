@@ -544,6 +544,10 @@ func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
   e.cinder_void_resolution.connect(_cinder_enemy_void)
  live.add_child(e);e.global_position=pos
  e.defeated.connect(_enemy_defeated)
+ e.footfall.connect(func(family:String,variant:int,at:Vector3,occluded:bool):
+  if not is_instance_valid(fx):return
+  fx.sound("enemy_step_%s_%d"%[family,variant],at,-6.0 if occluded else 0.0)
+ )
  return e
 
 func _cinder_enemy_void(enemy:Node3D,resolution:String)->void:

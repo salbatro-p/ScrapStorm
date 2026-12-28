@@ -6,7 +6,7 @@ var fx_count:int=0
 var rng:=RandomNumberGenerator.new()
 var mats:Dictionary={}
 const MAX_AUDIO_VOICES:=8
-const AUDIO_PRIORITY:={"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
+const AUDIO_PRIORITY:={"enemy_step":-1,"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
 const AUDIO_GAIN:={"meteor":-8.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"thread":-10.0,"forge":-9.0,"collect":-12.0,"radio":-13.0}
 var audio_voices:Array[Dictionary]=[]
 var audio_streams:Dictionary={}
@@ -132,8 +132,8 @@ func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0)->int:
 ## Bounded spatial one-shot mixer. Voices are allocated lazily and reused.
 ## Simultaneous impacts no longer restart the same playing source; critical
 ## feedback can replace older low-priority ambience/step/collection sounds.
-func sound(key:String,at:Vector3)->bool:
- var family:="step" if key.begins_with("step_") else key
+func sound(key:String,at:Vector3,gain_offset:float=0.0)->bool:
+ var family:="enemy_step" if key.begins_with("enemy_step_") else ("step" if key.begins_with("step_") else key)
  var priority:int=int(AUDIO_PRIORITY.get(family,0))
  var clip:=key
  if key=="impact":
@@ -179,9 +179,9 @@ func sound(key:String,at:Vector3)->bool:
  # A reused pooled voice must be routed on every play, not just allocation.
  p.bus=&"Cues" if family in ["warning","radio","relay","collect","foldframe_lock"] else &"Effects"
  p.global_position=at
- p.max_distance=14.0 if family=="step" else 42.0
- p.volume_db=-12.0 if family=="step" else float(AUDIO_GAIN.get(family,-9.0))
- p.pitch_scale=audio_rng.randf_range(.96,1.04) if family!="step" else audio_rng.randf_range(.91,1.06)
+ p.max_distance=15.0 if family=="enemy_step" else (14.0 if family=="step" else 42.0)
+ p.volume_db=(-15.0 if family=="enemy_step" else (-12.0 if family=="step" else float(AUDIO_GAIN.get(family,-9.0))))+clampf(gain_offset,-24.0,0.0)
+ p.pitch_scale=1.0 if family=="enemy_step" else (audio_rng.randf_range(.96,1.04) if family!="step" else audio_rng.randf_range(.91,1.06))
  p.play()
  return true
 

@@ -1,0 +1,74 @@
+{
+  "enemy_step_heavy_0.wav": {
+    "seed": 73231,
+    "rate": 24000,
+    "duration_s": 0.33,
+    "peak": 0.67,
+    "rms": 0.11364079502611009,
+    "sha256": "0446e95ee007dafbeb17e027195db15fd27ab36c6ea232032620db417b2a601c"
+  },
+  "enemy_step_heavy_1.wav": {
+    "seed": 73232,
+    "rate": 24000,
+    "duration_s": 0.33,
+    "peak": 0.67,
+    "rms": 0.1192161848463342,
+    "sha256": "c7c2a0c1fbf01dcfe3626e7827f81d29f55b7910873cebbac862291006fd7cca"
+  },
+  "enemy_step_heavy_2.wav": {
+    "seed": 73233,
+    "rate": 24000,
+    "duration_s": 0.33,
+    "peak": 0.67,
+    "rms": 0.12384324835699125,
+    "sha256": "69b5a22a29ded7ee7d86111b653482c9954b8a68e0aa8b0d83d136f80c1be943"
+  },
+  "enemy_step_light_0.wav": {
+    "seed": 73251,
+    "rate": 24000,
+    "duration_s": 0.19,
+    "peak": 0.67,
+    "rms": 0.0882120108618064,
+    "sha256": "bd57932ee04aefb6dab5d7e10558716c64eb7de0b8b69b16d06bf95e78fb5370"
+  },
+  "enemy_step_light_1.wav": {
+    "seed": 73252,
+    "rate": 24000,
+    "duration_s": 0.19,
+    "peak": 0.67,
+    "rms": 0.09424863285743054,
+    "sha256": "30d93caa133dedd21d48b044c84e9a16630e884742309c133745cde94bb7c48a"
+  },
+  "enemy_step_light_2.wav": {
+    "seed": 73253,
+    "rate": 24000,
+    "duration_s": 0.19,
+    "peak": 0.67,
+    "rms": 0.07060131793807445,
+    "sha256": "437bfa8b61c9c3be77af923f54b107fea1048fec4220c0b72908c91c02fe1b5e"
+  },
+  "enemy_step_spectral_0.wav": {
+    "seed": 73271,
+    "rate": 24000,
+    "duration_s": 0.23,
+    "peak": 0.67,
+    "rms": 0.09064946525301448,
+    "sha256": "a0de7f1c84a52fc807b9a5997aeca6fcf5df3feb476ddddb51063ee0c5fc7b7d"
+  },
+  "enemy_step_spectral_1.wav": {
+    "seed": 73272,
+    "rate": 24000,
+    "duration_s": 0.23,
+    "peak": 0.67,
+    "rms": 0.10411351473694058,
+    "sha256": "9f0d7ae09284ddd347d2550f145eda7acb30b6e983480a018f89b159cd38bdb6"
+  },
+  "enemy_step_spectral_2.wav": {
+    "seed": 73273,
+    "rate": 24000,
+    "duration_s": 0.23,
+    "peak": 0.67,
+    "rms": 0.0765876884256671,
+    "sha256": "cd4a20124c7a17aba648d07abb3f8cdb511dbdbbc8956314f7d658f6a27cd5eb"
+  }
+}

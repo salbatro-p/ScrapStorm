@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 12363,
-    "sha256": "b0ba9e89674b4cf5a451c99acc6ecdb688961f0c45d0e2032b8552c7e9a5e276"
+    "bytes": 12699,
+    "sha256": "213dbdad566f2871a5db048ac515d4252e428254c28b46b49b769a204dcffbdf"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -270,6 +270,14 @@
   "docs/V60-ROLE-CONTACT-GAITS.md": {
     "bytes": 2917,
     "sha256": "1c90b9dfb1c01e11c6ebe295211a01aff02657786832312a1dc21193a7bd3d05"
+  },
+  "docs/V61-ENEMY-SPATIAL-FOLEY.md": {
+    "bytes": 3061,
+    "sha256": "959de52f4c786822ecce1fcdc0c079e03ae3a10f3c9e83218cf9c38c91f60735"
+  },
+  "docs/V61-EXACT-LOCAL-QA.md": {
+    "bytes": 1186,
+    "sha256": "45da3a3e627aa2f78916872ad701d3c9c4e04f309fe325138ceb6571cf2e9a2c"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -734,6 +742,82 @@
   "game/assets/audio/collect.wav.import": {
     "bytes": 492,
     "sha256": "96fcc5295553b2e4c6f81caf97606953255d85e0e85bc253d1758283c8c96de6"
+  },
+  "game/assets/audio/enemy_step_heavy_0.wav": {
+    "bytes": 15884,
+    "sha256": "0446e95ee007dafbeb17e027195db15fd27ab36c6ea232032620db417b2a601c"
+  },
+  "game/assets/audio/enemy_step_heavy_0.wav.import": {
+    "bytes": 524,
+    "sha256": "d53625e747e9e6a1f13b0cc20e1f058de0405cc078523a4d8cf6a90b2e654217"
+  },
+  "game/assets/audio/enemy_step_heavy_1.wav": {
+    "bytes": 15884,
+    "sha256": "c7c2a0c1fbf01dcfe3626e7827f81d29f55b7910873cebbac862291006fd7cca"
+  },
+  "game/assets/audio/enemy_step_heavy_1.wav.import": {
+    "bytes": 525,
+    "sha256": "96bbfc68a67829c948f6009a2761ee2c72414653bbd8e7c5f5db7c0786e7a086"
+  },
+  "game/assets/audio/enemy_step_heavy_2.wav": {
+    "bytes": 15884,
+    "sha256": "69b5a22a29ded7ee7d86111b653482c9954b8a68e0aa8b0d83d136f80c1be943"
+  },
+  "game/assets/audio/enemy_step_heavy_2.wav.import": {
+    "bytes": 524,
+    "sha256": "6734ff96519a8453b325830128778352eff886ea9a39342dc38bed7fd5951878"
+  },
+  "game/assets/audio/enemy_step_light_0.wav": {
+    "bytes": 9164,
+    "sha256": "bd57932ee04aefb6dab5d7e10558716c64eb7de0b8b69b16d06bf95e78fb5370"
+  },
+  "game/assets/audio/enemy_step_light_0.wav.import": {
+    "bytes": 525,
+    "sha256": "ce64ca66285ae57d0af6449d08200b7a93071d3014d9306031f305eff43eab4d"
+  },
+  "game/assets/audio/enemy_step_light_1.wav": {
+    "bytes": 9164,
+    "sha256": "30d93caa133dedd21d48b044c84e9a16630e884742309c133745cde94bb7c48a"
+  },
+  "game/assets/audio/enemy_step_light_1.wav.import": {
+    "bytes": 524,
+    "sha256": "b198aab50769b2ea059facfcc7c0f0faebe695a23525df2a42aaba92f7bddb3a"
+  },
+  "game/assets/audio/enemy_step_light_2.wav": {
+    "bytes": 9164,
+    "sha256": "437bfa8b61c9c3be77af923f54b107fea1048fec4220c0b72908c91c02fe1b5e"
+  },
+  "game/assets/audio/enemy_step_light_2.wav.import": {
+    "bytes": 525,
+    "sha256": "210b660abf980add29ce400517f2c6bafbc7f870d296a9bbeac9da597d5d915d"
+  },
+  "game/assets/audio/enemy_step_manifest.json": {
+    "bytes": 2060,
+    "sha256": "ec7dba3cb1a220eed1fc672e274462bd5d94f8bc246662f64f01b1605f5ab7c6"
+  },
+  "game/assets/audio/enemy_step_spectral_0.wav": {
+    "bytes": 11084,
+    "sha256": "a0de7f1c84a52fc807b9a5997aeca6fcf5df3feb476ddddb51063ee0c5fc7b7d"
+  },
+  "game/assets/audio/enemy_step_spectral_0.wav.import": {
+    "bytes": 534,
+    "sha256": "b0a7a6788ee82105331c4bf3af927f9e6aaefcee2b0a5f9e436a177f5dce80f3"
+  },
+  "game/assets/audio/enemy_step_spectral_1.wav": {
+    "bytes": 11084,
+    "sha256": "9f0d7ae09284ddd347d2550f145eda7acb30b6e983480a018f89b159cd38bdb6"
+  },
+  "game/assets/audio/enemy_step_spectral_1.wav.import": {
+    "bytes": 534,
+    "sha256": "1b25ee658427111191014cafeca06157e7e383af7b8fd0bb59a8ad1b0a4c2461"
+  },
+  "game/assets/audio/enemy_step_spectral_2.wav": {
+    "bytes": 11084,
+    "sha256": "cd4a20124c7a17aba648d07abb3f8cdb511dbdbbc8956314f7d658f6a27cd5eb"
+  },
+  "game/assets/audio/enemy_step_spectral_2.wav.import": {
+    "bytes": 533,
+    "sha256": "e917aa0311874039330aa53bb5b3fb12f146307762be744bf032948eaf87d823"
   },
   "game/assets/audio/foldframe_lock.wav": {
     "bytes": 25644,
@@ -3204,8 +3288,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1816,
-    "sha256": "3d6f526cd5982195d59b105728363f4b4e85246a4c0f5b084db125092716bcff"
+    "bytes": 1817,
+    "sha256": "a5558a502ca031be495d46d23c128b02969400695ca70f9d45a9fe47ba52f95d"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3432,16 +3516,16 @@
     "sha256": "7515d24f146e226b672b07799f5724e1be75b51ff4a57e7053466e1c71f41893"
   },
   "game/gameplay/effects.gd": {
-    "bytes": 13380,
-    "sha256": "f8e4dc97678e14fac750512893888926f25376dc7cef3fa6fdbb450c3ae60c00"
+    "bytes": 13612,
+    "sha256": "47210fa0b453adc7195388d16ff4a3580e87588ed395a9a6f44efa457246818b"
   },
   "game/gameplay/effects.gd.uid": {
     "bytes": 20,
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 83058,
-    "sha256": "00f1975318d967b57b59c09e06403e91869b0f99ece395e380216d7fb5e6ef5b"
+    "bytes": 85160,
+    "sha256": "e79a83e0d5ec89aca28a9358f72f7fbead31e6e6376fbc2e0ac81a02347a4a85"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3576,8 +3660,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 161385,
-    "sha256": "d338e3cdf1e66432f078deee18746de1395dd08acace654179ff25119283b83f"
+    "bytes": 161581,
+    "sha256": "d8962c07bdb1448a0772d996d4f96a24780fb051f6c47fb9bf6c267884d838c7"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3588,8 +3672,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1007,
-    "sha256": "b5689f5ed1ff7aa90f533731d897a0000d110924c91a6e858fd3d2663a644336"
+    "bytes": 1008,
+    "sha256": "c207e1c4d2c8d88f1b4efe315204b779968d2a81ce6733e6228ee965d8b86115"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3704,8 +3788,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1267,
-    "sha256": "14f48dc6e28fe3a7e991cbb224dac71a5fdbf9819f9cbc141ecd2b3f738be3f9"
+    "bytes": 1268,
+    "sha256": "2fb633f6189812d141a505c8822ae04c89fd2037c2a513d6a340bcc5d935c6ef"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4110,6 +4194,30 @@
   "game/tests/enemy_corner_support_gate.gd.uid": {
     "bytes": 20,
     "sha256": "6305179f558a665fcedfed329d0aff73d8faefd7aee96c51d2434a063e3ef27a"
+  },
+  "game/tests/enemy_footfall_gate.gd": {
+    "bytes": 5236,
+    "sha256": "5b08d544ce776ae7c913a459d18f19a4e3b33f6e4a7354a5bfb8e63ace9bbe56"
+  },
+  "game/tests/enemy_footfall_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "5f62893956b9d69303e69b56cac234bcc77d392c06ad552cdcbd42436808e268"
+  },
+  "game/tests/enemy_footfall_main_gate.gd": {
+    "bytes": 1477,
+    "sha256": "24506aa52717ddd44b947fabb895a2b39a3e520c0685da93a64ff2689498ccb3"
+  },
+  "game/tests/enemy_footfall_main_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "fe2cd0fbaa01f2eb73c33ba8b70bbadd21ca9b9e4cff7bad5161d7392ba778ef"
+  },
+  "game/tests/enemy_footfall_pcm_gate.gd": {
+    "bytes": 2080,
+    "sha256": "64d081added21ccb207a8f5474dc840866433f060786353d40f48987b438bcca"
+  },
+  "game/tests/enemy_footfall_pcm_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "ca7ea0397a9601cb95612144b575dde1eaab5060ff0fca3e95e55d58f6f55de8"
   },
   "game/tests/enemy_locomotion_probe.gd": {
     "bytes": 4174,
@@ -5550,6 +5658,10 @@
   "tools/art/verify_expedition_preview_contrast.py": {
     "bytes": 1687,
     "sha256": "6d466bce94885a28d5fb00559fbdda31a4161b6d4ec0ca3b176ecc4e655b80a8"
+  },
+  "tools/audio/build_enemy_steps.py": {
+    "bytes": 2248,
+    "sha256": "c109902add19536c2752c4fb94ec0829e066c50ff183ed5eb47c84712fb59f71"
   },
   "tools/characters/build_cartographer.py": {
     "bytes": 4921,

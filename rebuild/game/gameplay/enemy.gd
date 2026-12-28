@@ -6,6 +6,7 @@ class_name ScrapEnemy
 
 signal defeated(enemy: Node3D, scrap: int)
 signal cinder_void_resolution(enemy:Node3D,kind:String)
+signal footfall(family:String,variant:int,at:Vector3,occluded:bool)
 
 const Catalog = preload("res://gameplay/enemy_catalog.gd")
 const RenderBudget = preload("res://gameplay/render_budget.gd")
@@ -102,6 +103,10 @@ var _loc_motion:=Vector3.ZERO
 var _loc_idle_time:=0.0
 var _loc_walking:=false
 var _loc_contact_run:=false
+var _enemy_step_travel:=0.0
+var _enemy_step_phase:=-1.0
+var _enemy_step_cooldown:=0.0
+var _enemy_step_count:=0
 # Authored planted stroke speeds, derived from each role's own rigid leg cycle.
 const CONTACT_GAIT_SPEED={"erased":1.652173913,"rust":1.5,"captain":1.719298246,"silence":1.254237288,"zero":1.959183673}
 var _model: Node3D
@@ -240,6 +245,7 @@ func _setup() -> void:
 	_animation_rate = 1.0
 	_animation_locked = false
 	_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false;_loc_contact_run=false
+	_enemy_step_travel=0.0;_enemy_step_phase=-1.0;_enemy_step_cooldown=0.0;_enemy_step_count=0
 	slow_remaining = 0.0
 	slow_factor = 1.0
 	velocity = Vector3.ZERO
@@ -984,6 +990,7 @@ func _physics_process(delta: float) -> void:
 			_play_animation("Idle")
 	_apply_movement(desired*local_rate,delta)
 	_update_locomotion_presentation(delta,local_rate)
+	_update_enemy_footfall(delta)
 	if state == State.ACTIVE and attack_style == "charge":
 		_try_charge_hit()
 		# Charging into architecture ends the dash, not through it.
@@ -1805,6 +1812,37 @@ func _update_locomotion_presentation(dt:float,local_rate:float)->void:
 		if _loc_contact_run and _play_animation("StrideRun",clampf(local_speed/float(CONTACT_GAIT_SPEED.get(kind,3.2)),.18,2.6)):return
 		_play_animation("Walk",clampf(local_speed/3.2,.18,1.6))
 	else:_play_animation("Idle")
+
+# Grounded positional Foley only. The new authored StrideRun has explicit
+# foot-contact phases at 0/.5; legacy clips use physical distance travelled.
+# The shared scene mixer handles voice priority and budget.
+func _update_enemy_footfall(dt:float)->void:
+	_enemy_step_cooldown=maxf(0.0,_enemy_step_cooldown-dt)
+	if kind in ["patrol","witness","tidewarden"] or state!=State.SEEK or not is_on_floor() or not _loc_walking or _loc_motion.length()<.35 or global_position.distance_squared_to(player.global_position)>225.0:
+		_enemy_step_phase=-1.0;_enemy_step_travel=0.0
+		return
+	var contact_run:=_loc_contact_run and is_instance_valid(_animation) and String(_animation_clip).to_lower().contains("striderun")
+	var emit_step:=false
+	if contact_run:
+		var normalized:=fposmod(_animation.current_animation_position/maxf(_animation.current_animation_length,.01),1.0)
+		if _enemy_step_phase>=0.0:
+			var avance:=fposmod(normalized-_enemy_step_phase,1.0)
+			if avance>0.0 and avance<.35:
+				emit_step=(normalized<_enemy_step_phase or (_enemy_step_phase<.5 and normalized>=.5))
+		_enemy_step_phase=normalized
+		_enemy_step_travel=0.0
+	else:
+		_enemy_step_phase=-1.0
+		var stride:=clampf(float(_profile["height"])*.32,.42,1.10)
+		_enemy_step_travel+=minf(_horizontal(get_position_delta()).length(),.23)
+		if _enemy_step_travel>=stride:
+			_enemy_step_travel=fmod(_enemy_step_travel,stride);emit_step=true
+	if not emit_step or _enemy_step_cooldown>0.0:return
+	_enemy_step_cooldown=.13
+	var family:="heavy" if kind in ["rust","captain","beast","gyrekeeper","orisonwarden"] else ("spectral" if kind in ["silence","cartographer","palimpsest"] else "light")
+	var variant:=(decision_seed+_enemy_step_count)%3
+	_enemy_step_count+=1
+	footfall.emit(family,variant,global_position+Vector3.UP*.12,not _cached_visibility)
 
 func _update_visual(delta: float) -> void:
 	if not is_instance_valid(_model):

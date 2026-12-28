@@ -191,6 +191,12 @@ class Reticle extends Control:
 
 ## Cooldown/status dial placed behind the text caption, but above the button face.
 class CooldownDial extends Control:
+	# Static, oversampled ready stroke for the three authored HUD dial sizes.
+	# This is purely presentation: input, cooldown timing and ready state are
+	# untouched, and arbitrary future sizes fall back to the original vector.
+	const READY_44=preload("res://assets/ui/performance/cooldown_ready_44.svg")
+	const READY_65=preload("res://assets/ui/performance/cooldown_ready_65.svg")
+	const READY_85=preload("res://assets/ui/performance/cooldown_ready_85.svg")
 	var compact_render:=false
 	var amount := 0.0
 	var ready_color := Color("#eab477")
@@ -206,10 +212,19 @@ class CooldownDial extends Control:
 		# When fully ready, the active stroke covers the muted track. One
 		# composited stroke is visually equivalent without another submission.
 		var ready:=compact_render and amount<=0.0001
-		if not ready:draw_arc(c, r, -PI * 0.65, PI * 1.18, 64, muted, 2.0, true)
 		var active := ready_color
 		active.a = 0.92 if ready else 0.90
-		draw_arc(c, r, -PI * 0.65, -PI * 0.65 + TAU * (1.0 - amount) * 0.92, 64, active, 2.0, true)
+		if ready and absf(size.x-size.y)<.01:
+			var texture:Texture2D=null
+			if absf(size.x-44.0)<.01:texture=READY_44
+			elif absf(size.x-65.0)<.01:texture=READY_65
+			elif absf(size.x-85.0)<.01:texture=READY_85
+			if texture!=null:
+				draw_texture_rect(texture,Rect2(Vector2.ZERO,size),false,active)
+				return
+		var points:=32 if compact_render else 64
+		if not ready:draw_arc(c, r, -PI * 0.65, PI * 1.18, points, muted, 2.0, true)
+		draw_arc(c, r, -PI * 0.65, -PI * 0.65 + TAU * (1.0 - amount) * 0.92, points, active, 2.0, true)
 
 class NavigationCue extends Control:
 	var bearing := 0.0
@@ -1028,9 +1043,11 @@ func _build_menu() -> void:
 	_button(_lead(menu_x, menu_y + 94, 238, 86), tr_ui("CHALLENGE", "التحدي"), "challenge_menu", null, "challenge", TEAL, false, true, false, 20)
 	_button(_lead(menu_x + 254, menu_y + 94, 238, 86), tr_ui("SETTINGS", "الإعدادات"), "settings", null, "settings", MUTED, false, true, false, 20)
 	if not has_save:
-		_label(_lead(menu_x + 4, menu_y + 191, menu_w - 8, 42), tr_ui("10 CHAPTERS  /  FIVE SECTORS", "عشرة فصول  /  خمس مناطق"), 17, MUTED, true)
+		var catalog_counts:=[CampaignCatalog.CHAPTERS.size(),CampaignCatalog.SECTORS.size()]
+		var summary:=tr_ui("%d CHAPTERS  /  %d SECTORS","الفصول: %d  /  المناطق: %d")%catalog_counts
+		_label(_lead(menu_x + 4, menu_y + 191, menu_w - 8, 42), summary, 17, MUTED, true)
 	if not OS.has_feature("mobile") and not touch_enabled:
-		_button(_lead(menu_x, h - 85, 125, 57), tr_ui("EXIT", "خروج"), "quit", null, "quit", MUTED, false, true, true, 17)
+		_button(_lead(menu_x, h - 100, 125, 88), tr_ui("EXIT", "خروج"), "quit", null, "quit", MUTED, false, true, true, 17)
 	var signal_x := 688.0 if language == "en" else 52.0
 	var signal_w := w - 740.0
 	var center_x := signal_x + signal_w * 0.52
@@ -1596,6 +1613,7 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 	b.accessibility_name = label
 	var dial := CooldownDial.new()
 	dial.compact_render=graphics_mode=="performance"
+	if dial.compact_render:dial.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dial.ready_color = INK if primary else accent
 	b.add_child(dial)

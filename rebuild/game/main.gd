@@ -1670,9 +1670,18 @@ func _unhandled_input(event:InputEvent)->void:
     move_touch=event.index;move_origin=event.position;move_current=event.position
    elif look_touch<0:look_touch=event.index
   else:
-   if event.index==move_touch:move_touch=-1;player.touch_move=Vector2.ZERO
+   if event.index==move_touch:
+    move_touch=-1;player.touch_move=Vector2.ZERO
+    # Read-only debug witness: the actual input event reached gameplay.
+    # It lets a native controller wait for release rather than reusing a
+    # periodic frame sampled during the hold. No release behavior changes.
+    if qa_telemetry:
+     var p:Vector3=player.global_position;var v:Vector3=player.velocity
+     _qa_event("move_released",{"index":event.index,"canceled":event.canceled,"pos":[p.x,p.y,p.z],"velocity":[v.x,v.y,v.z],"move_touch":move_touch})
    if hud and hud.has_method("set_touch_move"):hud.set_touch_move(player.touch_move)
-   if event.index==look_touch:look_touch=-1
+   if event.index==look_touch:
+    look_touch=-1
+    if qa_telemetry:_qa_event("look_released",{"index":event.index,"canceled":event.canceled,"yaw":player.yaw,"pitch":player.pitch,"look_touch":look_touch})
  if event is InputEventScreenDrag:
   if event.index==look_touch:player.look((event.relative*1.4).limit_length(90.0))
   elif event.index==move_touch:
@@ -1919,4 +1928,4 @@ func _qa_tick(dt:float)->void:
    var at:Vector3=system.target_position(id)
    stations[id]={"phase":float(system.bridges[id].phase),"aligned":system.aligned(id),"target":[at.x,at.y,at.z],"crossed":system.crossed(id)}
   inertia_state={"held":system.held_id,"pending":inertia_pending_id,"pending_left":inertia_pending_left,"hold_left":system.hold_left,"stations":stations}
- _qa_event("frame",{"anchor_assist":campaign.anchor_assist,"inertia_state":inertia_state,"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ _qa_event("frame",{"anchor_assist":campaign.anchor_assist,"inertia_state":inertia_state,"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"move_touch":move_touch,"look_touch":look_touch,"touch_move":[player.touch_move.x,player.touch_move.y] if has_player else [],"velocity":[player.velocity.x,player.velocity.y,player.velocity.z] if has_player else [],"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

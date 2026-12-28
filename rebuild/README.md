@@ -1,3 +1,11 @@
+# ScrapStorm: The Last Spark — v22.4 (code 44) QA candidate
+
+18 story chapters, nine sectors, five arcs. [Current candidate scope and native gate](docs/V44-CINDER-RELEASE-WITNESS-QA.md). All prior QA versions are preserved; Android physical acceptance and sustained 30 FPS remain open. [Cinder design and previous v22.3 tests](docs/CINDER-ANCHOR-ASSIST-V43.md).
+
+---
+
+## Earlier QA checkpoints (historical)
+
 # ScrapStorm: The Last Spark — v21.7 (v37) QA
 
 See [V37 QA checkpoint](docs/V37-COMFORT-DISCOVERY-QA.md). Candidate only; 47 exact local gates and four full autonomous routes succeeded. Physical FPS acceptance remains open. Experimental spatial batching disabled by default.

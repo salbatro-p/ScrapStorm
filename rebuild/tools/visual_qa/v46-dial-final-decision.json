@@ -1,0 +1,47 @@
+{
+  "scope": "actual Godot WebGL full Main static UI diagnostic in local software renderer, 2 legs per candidate in A-C-C-A order, 3 displayed cooldown states and two views, 48 intervals/stage; some short native QA tasks ran while C1, so not controlled hardware FPS or a causal timing effect",
+  "results": {
+    "A": {
+      "overall": {
+        "p50_ms": 97.049,
+        "p95_ms": 152.454,
+        "p99_ms": 227.363,
+        "max_ms": 227.363,
+        "over100": 18.833,
+        "draws": 205.5,
+        "primitives": 54068.333
+      },
+      "ready": {
+        "draws": 195.5,
+        "primitives": 52765
+      },
+      "active": {
+        "draws": 210.5,
+        "primitives": 54720
+      },
+      "samples": 576
+    },
+    "C": {
+      "overall": {
+        "p50_ms": 94.579,
+        "p95_ms": 149.797,
+        "p99_ms": 211.267,
+        "max_ms": 211.267,
+        "over100": 16.5,
+        "draws": 202.167,
+        "primitives": 52138.333
+      },
+      "ready": {
+        "draws": 185.5,
+        "primitives": 50815
+      },
+      "active": {
+        "draws": 210.5,
+        "primitives": 52800
+      },
+      "samples": 576
+    }
+  },
+  "decision": "keep",
+  "rationale": "real smooth mipmapped ready arc, matched actual draw and geometry savings in both FPP and TPP; timer/controls independent. Software timing is noisy, no phone speed claim; quality profile stays vector."
+}

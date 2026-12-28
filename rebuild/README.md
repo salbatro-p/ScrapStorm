@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.14 / code54 QA candidate
+
+Meridian original archival art, suspended lens, prism mesh resource reuse and preserved physics. [Engineering](docs/V54-MERIDIAN-ART.md) | [Exact local QA](docs/V54-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.13 / code53 QA candidate
 
 Commit-first settings, recovery, and targeted application isolating render state. [Engineering](docs/V53-SETTINGS-TRANSACTIONS.md) | [Exact local QA](docs/V53-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.

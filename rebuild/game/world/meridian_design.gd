@@ -1,6 +1,7 @@
 extends RefCounted
 ## Meridian Vault — authored dry optical archive. Walkable architecture and
 ## collision witnesses correspond to actual geometry; no invisible shortcuts.
+const Lens=preload("res://world/meridian_archive_lens.gd")
 const Layout=preload("res://world/meridian_prism_layout.gd")
 const BOUNDS:=Rect2(-62.5,-57,125,114)
 const OBJ:Array[Vector3]=[Vector3(-18,.15,20),Vector3(18,.15,4),Vector3(-17,.15,-17),Vector3(0,.15,-33.6),Vector3(0,.15,-50)]
@@ -17,8 +18,8 @@ static func _atmosphere(w:Node)->void:
 static func _ground(w:Node)->void:
  var mesh:=PlaneMesh.new();mesh.size=Vector2(124,112)
  var node:=MeshInstance3D.new();node.name="ObliquePorcelainFloor";node.mesh=mesh
- var m:=StandardMaterial3D.new();m.albedo_color=Color("#4b5062");m.metallic=.06;m.roughness=.82;m.uv1_scale=Vector3(31,28,1);m.texture_repeat=true
- m.albedo_texture=load("res://assets/environment/finishes/meridian_vault_albedo.png");m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ var m:=StandardMaterial3D.new();m.albedo_color=Color("#596475");m.metallic=.06;m.roughness=.82;m.uv1_scale=Vector3(15.5,14,1);m.texture_repeat=true
+ m.albedo_texture=load("res://assets/environment/finishes/meridian_archival_albedo.png");m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
  node.material_override=m;w._meridian_floor_material=m;w._visuals.add_child(node)
  w._box_collision(Vector3(0,-.3,0),Vector3(124,.6,112));w._counts["meridian_floor"]=1
  apply_floor_profile(w,w.graphics_profile)
@@ -45,10 +46,30 @@ static func apply_floor_profile(w:Node,profile:String)->void:
  if m==null:return
  m.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if profile=="performance" else BaseMaterial3D.SHADING_MODE_PER_PIXEL
  m.specular_mode=BaseMaterial3D.SPECULAR_DISABLED if profile=="performance" else BaseMaterial3D.SPECULAR_SCHLICK_GGX
+ m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC if profile=="quality" else BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
  m.normal_enabled=profile=="quality"
- m.normal_texture=load("res://assets/environment/finishes/meridian_vault_normal.png") if m.normal_enabled else null
+ m.normal_texture=load("res://assets/environment/finishes/meridian_archival_normal.png") if m.normal_enabled else null
  m.normal_scale=.38
- m.roughness_texture=load("res://assets/environment/finishes/meridian_vault_rough.png") if m.normal_enabled else null
+ m.roughness_texture=load("res://assets/environment/finishes/meridian_archival_rough.png") if m.normal_enabled else null
+ _apply_lens_profile(w,profile)
+## A single decorative mesh well above the physical puzzle. Quality geometry
+## is created only on demand and cached; profile changes do not add nodes.
+static func _add_archive_lens(w:Node)->void:
+ var node:=Lens.new().build()
+ node.set_meta("low_mesh",node.mesh);node.set_meta("low_material",node.material_override)
+ w._visuals.add_child(node);w._counts["meridian_lens"]=1
+ _apply_lens_profile(w,w.graphics_profile)
+static func _apply_lens_profile(w:Node,profile:String)->void:
+ var node:=w._visuals.get_node_or_null("MeridianArchiveLens") as MeshInstance3D
+ if not is_instance_valid(node):return
+ if profile=="quality":
+  if not node.has_meta("high_mesh"):
+   var high:=Lens.new().build(true)
+   node.set_meta("high_mesh",high.mesh);node.set_meta("high_material",high.material_override)
+   high.free()
+  node.mesh=node.get_meta("high_mesh");node.material_override=node.get_meta("high_material")
+ else:
+  node.mesh=node.get_meta("low_mesh");node.material_override=node.get_meta("low_material")
 static func _perimeter(w:Node)->void:
  for side in [-1,1]:
   w._box(Vector3(side*61.2,1.1,0),Vector3(.75,2.2,112),"dark",true)
@@ -150,7 +171,7 @@ static func _signal_foundations(w:Node)->void:
     var d:=Layout.direction(id,i)
     w._beam(Vector3(p.x,.032,p.z)+d*.95,Vector3(p.x,.032,p.z)+d*2.7,.05,"meridian_inlay")
 static func populate(w:Node)->Dictionary:
- _atmosphere(w);_ground(w);_perimeter(w);_vault_skyline(w)
+ _atmosphere(w);_ground(w);_perimeter(w);_vault_skyline(w);_add_archive_lens(w)
  for i in range(6):
   var side:float=-1 if i%2==0 else 1
   _observatory(w,Vector3(side*48,0,35-float(i/2)*31),i+1)

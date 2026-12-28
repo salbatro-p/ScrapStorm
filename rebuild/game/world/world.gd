@@ -175,7 +175,7 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		forge_system=FORGE_SYSTEM.new();forge_system.name="LatticeForge";_generated.add_child(forge_system)
 		forge_system.setup(expansion.forge_sockets,harbor_restored,graphics_profile)
 	elif index==7:
-		prism_system=PRISM_SYSTEM.new();prism_system.name="PrismLink";_generated.add_child(prism_system);prism_system.setup(meridian_restored,meridian_restored)
+		prism_system=PRISM_SYSTEM.new();prism_system.name="PrismLink";_generated.add_child(prism_system);prism_system.setup(meridian_restored,meridian_restored,graphics_profile)
 	elif index==8:
 		inertia_system=INERTIA.new();inertia_system.name="InertiaAnchor";_generated.add_child(inertia_system);inertia_system.setup(cinder_restored)
 		_counts["dynamic_bridge_bodies"]=2;_counts["anchor_stations"]=5 if cinder_restored else 4
@@ -735,6 +735,7 @@ func set_graphics_profile(profile:String)->void:
 		HARBOR.apply_deck_profile(self,next)
 	elif _sector==7:
 		MERIDIAN.apply_floor_profile(self,next)
+		if is_instance_valid(prism_system):prism_system.set_render_profile(next)
 	elif _sector==8:
 		CINDER.apply_floor_profile(self,next)
 	elif _sector==9:

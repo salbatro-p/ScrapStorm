@@ -5,6 +5,7 @@ extends Node3D
 signal turned(id:String,orientation:int)
 signal route_changed(solved:bool,powered:int)
 signal ward_changed(exposed:bool)
+const Optic=preload("res://world/meridian_optic.gd")
 const Layout=preload("res://world/meridian_prism_layout.gd")
 const ARABIC_FONT=preload("res://assets/ui/fonts/world_arabic.tres")
 const TURN_SECONDS:=.42
@@ -36,6 +37,12 @@ var _optic:StandardMaterial3D
 var _optic_ward:StandardMaterial3D
 var _optic_outline:ArrayMesh
 var _beam_mesh:CylinderMesh
+var _station_core_mesh:ArrayMesh
+var _endpoint_core_mesh:ArrayMesh
+var _socket_mesh:PrismMesh
+var _pointer_mesh:BoxMesh
+var _ring_cache:Dictionary={}
+var render_profile:="balanced"
 func _mat(tone:Color,glow:float=0.0,transparent:=false)->StandardMaterial3D:
  var m:=StandardMaterial3D.new();m.albedo_color=tone
  m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED if glow>0 else BaseMaterial3D.SHADING_MODE_PER_VERTEX
@@ -45,10 +52,25 @@ func _mat(tone:Color,glow:float=0.0,transparent:=false)->StandardMaterial3D:
  return m
 func _mesh(parent:Node3D,mesh:Mesh,mat:Material,at:Vector3)->MeshInstance3D:
  var n:=MeshInstance3D.new();n.mesh=mesh;n.material_override=mat;n.position=at;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;parent.add_child(n);return n
+func _cached_ring(diameter:float)->TorusMesh:
+ var low:=render_profile=="performance"
+ var key:="%0.3f/%s"%[diameter,"low" if low else "full"]
+ if not _ring_cache.has(key):
+  var m:=TorusMesh.new();m.inner_radius=diameter*.43;m.outer_radius=diameter*.5;m.rings=18;m.ring_segments=5 if low else 6
+  _ring_cache[key]=m
+ return _ring_cache[key]
 func _ring(parent:Node3D,mat:Material,diameter:float,at:Vector3)->MeshInstance3D:
- var m:=TorusMesh.new();m.inner_radius=diameter*.43;m.outer_radius=diameter*.5;m.rings=18;m.ring_segments=6
- return _mesh(parent,m,mat,at)
-func setup(restored:=false,battle:=false)->void:
+ var instance:=_mesh(parent,_cached_ring(diameter),mat,at)
+ instance.set_meta("prism_ring_diameter",diameter);return instance
+func set_render_profile(profile:String)->void:
+ if profile==render_profile:return
+ var was_low:=render_profile=="performance"
+ render_profile=profile
+ if was_low==(render_profile=="performance"):return
+ for node:MeshInstance3D in find_children("*","MeshInstance3D",true,false):
+  if node.has_meta("prism_ring_diameter"):node.mesh=_cached_ring(float(node.get_meta("prism_ring_diameter")))
+func setup(restored:=false,battle:=false,profile:="balanced")->void:
+ render_profile=profile
  for child in get_children():remove_child(child);child.queue_free()
  orientations=Layout.INITIAL.duplicate()
  if restored:
@@ -63,8 +85,18 @@ func setup(restored:=false,battle:=false)->void:
  _color_ward=_mat(Color("#cf94e1"),.19)
  _optic=_mat(Color("#315461"));_optic.roughness=.24;_optic.metallic=.43
  _optic_ward=_mat(Color("#655178"));_optic_ward.roughness=.29;_optic_ward.metallic=.35
- _optic_outline=_make_optic_outline()
- _beam_mesh=CylinderMesh.new();_beam_mesh.top_radius=.5;_beam_mesh.bottom_radius=.5;_beam_mesh.height=1.0;_beam_mesh.radial_segments=6;_beam_mesh.rings=0
+ # The four optical materials use vertex-colour facets; other meshes
+ # without a colour array retain their existing uniform material colour.
+ for m in [_optic,_optic_ward,_color_dim,_color_live]:m.vertex_color_use_as_albedo=true
+ if _optic_outline==null:_optic_outline=_make_optic_outline()
+ if _beam_mesh==null:
+  _beam_mesh=CylinderMesh.new();_beam_mesh.top_radius=.5;_beam_mesh.bottom_radius=.5;_beam_mesh.height=1.0;_beam_mesh.radial_segments=6;_beam_mesh.rings=0
+ if _station_core_mesh==null:_station_core_mesh=Optic.new().build(Vector3(.69,.82,.68))
+ if _endpoint_core_mesh==null:_endpoint_core_mesh=Optic.new().build(Vector3(.44,.63,.40))
+ if _pointer_mesh==null:
+  _pointer_mesh=BoxMesh.new();_pointer_mesh.size=Vector3(.13,.16,.86)
+ if _socket_mesh==null:
+  _socket_mesh=PrismMesh.new();_socket_mesh.size=Vector3(.20,.19,.20)
  for id in Layout.ORDER:_station(id)
  if battle_mode:_station("ward")
  for id in Layout.POINTS:
@@ -92,24 +124,20 @@ func _station(id:String)->void:
  var n:=Node3D.new();n.name="Prism_"+id.to_upper();n.position=Layout.POINTS[id];n.set_meta("prism_id",id);add_child(n);stations[id]=n
  var hoop:=_ring(n,_color_case,1.45,Vector3.ZERO);hoop.rotation.x=PI*.5
  var rotor:=Node3D.new();rotor.name="Rotor";n.add_child(rotor);rotors[id]=rotor
- var core:=PrismMesh.new();core.size=Vector3(.69,.82,.68)
- var jewel:=_mesh(rotor,core,_optic if id!="ward" else _optic_ward,Vector3.ZERO)
+ var jewel:=_mesh(rotor,_station_core_mesh,_optic if id!="ward" else _optic_ward,Vector3.ZERO)
  _mesh(rotor,_optic_outline,_color_live if id!="ward" else _color_ward,Vector3.ZERO)
  var band:=_ring(rotor,_color_case,.89,Vector3.ZERO);band.rotation.z=PI*.5
- var pointer:=BoxMesh.new();pointer.size=Vector3(.13,.16,.86)
- _mesh(rotor,pointer,_color_live if id!="ward" else _color_ward,Vector3(0,0,-.47))
+ _mesh(rotor,_pointer_mesh,_color_live if id!="ward" else _color_ward,Vector3(0,0,-.47))
  rotor.rotation.y=Layout.yaw(id,int(orientations[id]))
  # Discrete authored output sockets make each local choice visible.
  for i in range(3):
   var direction:=Layout.direction(id,i)
-  var socket:=PrismMesh.new();socket.size=Vector3(.20,.19,.20)
-  var mark:=_mesh(n,socket,_color_case,direction*.92+Vector3.DOWN*.12)
+  var mark:=_mesh(n,_socket_mesh,_color_case,direction*.92+Vector3.DOWN*.12)
   mark.rotation.y=Layout.yaw(id,i)
  var label:=Label3D.new();label.font_size=34;label.pixel_size=.005;label.outline_size=7;label.position.y=1.02;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.visibility_range_end=24;label.visibility_range_end_margin=2;label.modulate=Color("#f0e8d9");n.add_child(label);labels[id]=label
 func _endpoint(id:String)->void:
  var n:=Node3D.new();n.name="Endpoint_"+id;n.position=Layout.POINTS[id];add_child(n)
- var m:=PrismMesh.new();m.size=Vector3(.44,.63,.40)
- var core:=_mesh(n,m,_color_dim,Vector3.ZERO);core.rotation.z=PI*.14
+ var core:=_mesh(n,_endpoint_core_mesh,_color_dim,Vector3.ZERO);core.rotation.z=PI*.14
  var band:=_ring(n,_color_case,.75,Vector3.ZERO);band.rotation.x=PI*.5
  endpoints[id]=core
 func station(id:String)->Node3D:

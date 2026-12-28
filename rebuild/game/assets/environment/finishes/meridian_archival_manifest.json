@@ -1,0 +1,26 @@
+{
+  "meridian_archival_albedo.png": {
+    "sha256": "984b87c157debc1ef6b8b6f58a4f1b5191f09af3e4bc0a25096146d9eae13071",
+    "pixels": [
+      512,
+      512
+    ],
+    "bytes": 130668
+  },
+  "meridian_archival_normal.png": {
+    "sha256": "4174928fda238083ac13f77d08e0d9e55f1e03012737e4a7ba98e833a6e80f84",
+    "pixels": [
+      512,
+      512
+    ],
+    "bytes": 75227
+  },
+  "meridian_archival_rough.png": {
+    "sha256": "79be4736211e16473a266a533c83cd8919e7abc38e61d21afe2fc96f3d4d9991",
+    "pixels": [
+      512,
+      512
+    ],
+    "bytes": 33390
+  }
+}

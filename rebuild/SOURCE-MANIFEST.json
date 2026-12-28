@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 12699,
-    "sha256": "213dbdad566f2871a5db048ac515d4252e428254c28b46b49b769a204dcffbdf"
+    "bytes": 13058,
+    "sha256": "13efbd32a7b6249d1802d2951121eddd8d3c939a13120e9e5f27a1a4332f00d8"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -278,6 +278,14 @@
   "docs/V61-EXACT-LOCAL-QA.md": {
     "bytes": 1186,
     "sha256": "45da3a3e627aa2f78916872ad701d3c9c4e04f309fe325138ceb6571cf2e9a2c"
+  },
+  "docs/V62-ACTOR-PALETTE-READABILITY.md": {
+    "bytes": 3665,
+    "sha256": "c9e273745faab034caaec2beb8285fc6e89667b47a9de52984089a6615504a03"
+  },
+  "docs/V62-EXACT-LOCAL-QA.md": {
+    "bytes": 715,
+    "sha256": "1ebb7ee290f5e200a24a842b17d44bcbbcba67c396f690df37cb9e152c23318d"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -1325,7 +1333,7 @@
   },
   "game/assets/characters/beast.glb": {
     "bytes": 874200,
-    "sha256": "feeb8d093ada58ede3853f4e8a74471a2607d0ebd18f291a9ff1629cfa0177ed"
+    "sha256": "4bce1af47afd89baffcb90aa0d851e439393977712ce9229feecdfa927bb9066"
   },
   "game/assets/characters/beast.glb.import": {
     "bytes": 1199,
@@ -1421,7 +1429,7 @@
   },
   "game/assets/characters/erased.glb": {
     "bytes": 1512016,
-    "sha256": "cea7bbe114b135983e3267887dafb7963b9dc580e8e58512e7c99553f6e75757"
+    "sha256": "61e2edf8d89ba2efa2f56970c4428b812ef8d6426a07080349732af9772db89e"
   },
   "game/assets/characters/erased.glb.import": {
     "bytes": 1203,
@@ -1585,7 +1593,7 @@
   },
   "game/assets/characters/lod1/beast.glb": {
     "bytes": 362460,
-    "sha256": "e279e1df7dac1cba2b342e2b5d0cf3041c73dc4e0db7d4f9b7217da610f6e8ba"
+    "sha256": "137db8e6457ac8f668585df00913e152102fef0cfef5210a246fd3d4e371fed9"
   },
   "game/assets/characters/lod1/beast.glb.import": {
     "bytes": 1205,
@@ -1617,7 +1625,7 @@
   },
   "game/assets/characters/lod1/erased.glb": {
     "bytes": 578496,
-    "sha256": "0c0d683712b5858ad13a17fdbf5df091e09bb49e9f9f47602d088d2293ebaca1"
+    "sha256": "1ec75a41f32e9af71d28f765457d4d23a1ae9648c24fff6f59a5545b8d69abf0"
   },
   "game/assets/characters/lod1/erased.glb.import": {
     "bytes": 1208,
@@ -1697,7 +1705,7 @@
   },
   "game/assets/characters/mobile/beast.glb": {
     "bytes": 841100,
-    "sha256": "683acbe3f895525a6c974568aa0670d8b22fde4720a667fe8e7c678189dc84b8"
+    "sha256": "6ea67aca140d6c6bfc1a491b6f9d44106c8e18e7a342b972f70e629d2e0fcd79"
   },
   "game/assets/characters/mobile/beast.glb.import": {
     "bytes": 1207,
@@ -1721,7 +1729,7 @@
   },
   "game/assets/characters/mobile/erased.glb": {
     "bytes": 1451244,
-    "sha256": "2467d770ea547816a491315010f1de928e607536ea8fad8524e39ea5acb467dc"
+    "sha256": "303ffee8eeeb6274aa53e595a9dcc5aeda4006c1260ce873a003779cd07b5617"
   },
   "game/assets/characters/mobile/erased.glb.import": {
     "bytes": 1210,
@@ -3288,8 +3296,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1817,
-    "sha256": "a5558a502ca031be495d46d23c128b02969400695ca70f9d45a9fe47ba52f95d"
+    "bytes": 1819,
+    "sha256": "fc45ca0c94eb6379ebd1a178a91fcead27a63524c0f9ec8806b83554f0366d9c"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3672,8 +3680,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1008,
-    "sha256": "c207e1c4d2c8d88f1b4efe315204b779968d2a81ce6733e6228ee965d8b86115"
+    "bytes": 1010,
+    "sha256": "8e3402931eba6451b78055d512346c9a7b70d2c0eec0a7d59637621169d39d5e"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3788,8 +3796,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1268,
-    "sha256": "2fb633f6189812d141a505c8822ae04c89fd2037c2a513d6a340bcc5d935c6ef"
+    "bytes": 1270,
+    "sha256": "66298d703e9d6a3c335b65ffd6491692f420931066bcafc8427b5d7e7fd151cb"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -5663,6 +5671,10 @@
     "bytes": 2248,
     "sha256": "c109902add19536c2752c4fb94ec0829e066c50ff183ed5eb47c84712fb59f71"
   },
+  "tools/characters/build_actor_palette.py": {
+    "bytes": 3578,
+    "sha256": "5a1114721c2c5dcc31f32d75208aa09e6f91e757c239be84a7cc52bd3ec56ea3"
+  },
   "tools/characters/build_cartographer.py": {
     "bytes": 4921,
     "sha256": "468d8348cc2162e117f8a27e2ab0e23bc430aa00164c7aa8f6ff48006fb51b43"
@@ -5706,6 +5718,10 @@
   "tools/characters/create_lod1_evidence.py": {
     "bytes": 3189,
     "sha256": "3a8a6c62c5cf8ab57a17d6a7de9c44ee50e8faf726b3fdbc650143d7e305acc0"
+  },
+  "tools/characters/measure_palette.py": {
+    "bytes": 2180,
+    "sha256": "cde15fc4230d914e9807d1a60b12c218e9fcc39f33b5f89bc8f4cec1d30633f9"
   },
   "tools/characters/pack_actor_mobile.py": {
     "bytes": 9784,
@@ -5754,6 +5770,10 @@
   "tools/characters/validate_runtime.gd": {
     "bytes": 2314,
     "sha256": "012b5879861ed91f0ffe73688a54eef9a54fe75e700cb7d5cd6d0dfe5d5c6f13"
+  },
+  "tools/characters/verify_actor_palette.py": {
+    "bytes": 2472,
+    "sha256": "d112f3c3d082e8817e2745173187da97bbc627b192546ee58337f4e47ec084cb"
   },
   "tools/environment/build_frost_detail.py": {
     "bytes": 1965,

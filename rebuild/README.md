@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.22 / code62 QA candidate
+
+Authored Erased and Rail Maw character palette readability with unchanged geometry and draw counts. [Engineering](docs/V62-ACTOR-PALETTE-READABILITY.md) | [Exact local QA](docs/V62-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.21 / code61 QA candidate
 
 Original positional enemy Foley with real contact timing and bounded audio voices. [Engineering](docs/V61-ENEMY-SPATIAL-FOLEY.md) | [Exact local QA](docs/V61-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

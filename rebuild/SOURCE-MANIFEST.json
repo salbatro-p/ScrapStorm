@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 12028,
-    "sha256": "f13550c753b6b40bd36118ef9aafd022e960e06b9bd80b9124cf632e9569bdce"
+    "bytes": 12363,
+    "sha256": "b0ba9e89674b4cf5a451c99acc6ecdb688961f0c45d0e2032b8552c7e9a5e276"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -262,6 +262,14 @@
   "docs/V59-STABLE-AI-SCHEDULING.md": {
     "bytes": 2804,
     "sha256": "42d3ea54063a12e8227c9103bfb82ce72acf220b94b4b09c0f8d3e16b9b1a10d"
+  },
+  "docs/V60-EXACT-LOCAL-QA.md": {
+    "bytes": 1111,
+    "sha256": "0f370a2f2bf57363961796f289ced79b5de79b333d00e87299e7ade2273b5263"
+  },
+  "docs/V60-ROLE-CONTACT-GAITS.md": {
+    "bytes": 2917,
+    "sha256": "1c90b9dfb1c01e11c6ebe295211a01aff02657786832312a1dc21193a7bd3d05"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -1264,12 +1272,12 @@
     "sha256": "99a31162763771df31047c176e254f1fdf67dd2840441ad893f87acf060a91bf"
   },
   "game/assets/characters/captain.glb": {
-    "bytes": 1491732,
-    "sha256": "a235b61bb80826e1fdb8e37e6bbb6ad984d9d0b85f07729e2a916fc7e16d7ee0"
+    "bytes": 1507888,
+    "sha256": "36808a94c81f512f62122dc7f94de02a3b262d79e27595edfd328f0f62b780d4"
   },
   "game/assets/characters/captain.glb.import": {
     "bytes": 1205,
-    "sha256": "2ce0f6b8f809e95240df8bf862390561a6dae8185044ec9d9fbee4eb97b0bc7f"
+    "sha256": "4ca4af053b6a70390684abe02114cdb2c7e51c3ddf5f07e70244a4b2fdf6eae5"
   },
   "game/assets/characters/captain_Factory metal Grain.png": {
     "bytes": 18356,
@@ -1508,12 +1516,12 @@
     "sha256": "3b302fa1543970a933e76cd31cd9d42ad4ad2f81355e161e2adc3159b652161d"
   },
   "game/assets/characters/lod1/captain.glb": {
-    "bytes": 586732,
-    "sha256": "9a83b6807e1947dfe0de25b310d51ce6e3098703fc9fa4a9e6a6c4a96e1998c4"
+    "bytes": 602848,
+    "sha256": "337e61f74a3c8ffb023be745757020668fe62ecfce7d503a40ea00a02ef7061d"
   },
   "game/assets/characters/lod1/captain.glb.import": {
     "bytes": 1211,
-    "sha256": "7e6cb5f98af331d909624d4b564406f3a32a473a4b4d030c94e1386d4582b2c9"
+    "sha256": "de756dbdad453b394d24e3435900bff3b9f0d8513dfffc595330f7ce5caf8a67"
   },
   "game/assets/characters/lod1/captain_Original distance emission palette.png": {
     "bytes": 137,
@@ -1556,12 +1564,12 @@
     "sha256": "6378953dd1bc20269ed2ad5c79dee375d37c40acddb4829992dc72ec0398b4cf"
   },
   "game/assets/characters/lod1/rust.glb": {
-    "bytes": 680592,
-    "sha256": "bf43b809e0ad6c2d374249a797efb42670777be23b43d60132fffd4d2cac5336"
+    "bytes": 696704,
+    "sha256": "b8365c9454b9f1f76e735760fdb792b88385d2768b7184b046b28c9e526e8ff4"
   },
   "game/assets/characters/lod1/rust.glb.import": {
     "bytes": 1202,
-    "sha256": "ab616a978dda5f2d7435957990d7f730d0eda9aa2781f7335579a35c5993aaa7"
+    "sha256": "7b1d1ebf5560a07d9fdfce3fbf10dd454591fb3fc34a96a764163a946cfbd9bc"
   },
   "game/assets/characters/lod1/rust_Original distance emission palette.png": {
     "bytes": 137,
@@ -1572,12 +1580,12 @@
     "sha256": "e9375eca85c23414fb4b9947c9d8f436984f6a4cce83f5ec4d317e25f4a0d509"
   },
   "game/assets/characters/lod1/silence.glb": {
-    "bytes": 488772,
-    "sha256": "1c82c35eb90ebeea9b6ab10cba8c2ec470ac33eb7a3b76e529e6a5b10388566f"
+    "bytes": 504884,
+    "sha256": "2facbeac9e2b49fc287ad98209d768ee10c3aa04fbb34122637f96fbea4e68c6"
   },
   "game/assets/characters/lod1/silence.glb.import": {
     "bytes": 1211,
-    "sha256": "8f29067128d2856a90db5b78d056aca9aa13204fc133c6fb580e6c9cc71c8be4"
+    "sha256": "329b16bb724f288c1ed2d32cc829043aa15504c3e000ec7695c8b73bd3cdcc59"
   },
   "game/assets/characters/lod1/silence_Original distance emission palette.png": {
     "bytes": 137,
@@ -1588,12 +1596,12 @@
     "sha256": "e1b19f54fbe740e5b835e904ef5f5f4eb620706cf35ca54b326945cef89f813e"
   },
   "game/assets/characters/lod1/zero.glb": {
-    "bytes": 617044,
-    "sha256": "07c8ff108d470152389c4f3ec16109cf974039eba9cf198df5f7d6c8d916b353"
+    "bytes": 633156,
+    "sha256": "e8ec525a29a76ac6c239a88581c31d635efe2d891155bdec304b0fd4ddaee475"
   },
   "game/assets/characters/lod1/zero.glb.import": {
     "bytes": 1201,
-    "sha256": "5b90f08065ca96e9e2b4dd49bd2d14454fcbadf7abbeb3788921da3807d81d0c"
+    "sha256": "5b23b5f7ec244316a96ac0c69e9b8b32eaba38b2c8cc2a41011d60508ce73895"
   },
   "game/assets/characters/lod1/zero_Original distance emission palette.png": {
     "bytes": 137,
@@ -1612,12 +1620,12 @@
     "sha256": "98698cf7f96d591b42546d6df7791186fb1c2b2a234abbd89e8b4cf02f218142"
   },
   "game/assets/characters/mobile/captain.glb": {
-    "bytes": 1435376,
-    "sha256": "808471adb9c35bb893d9abd348e0f8558189c3d452983e0659b8b9776daf49eb"
+    "bytes": 1451504,
+    "sha256": "578b23b75cb68381d7f4cecc8cd8f7e73c2e04c242a6ccf50160cbf1ab3cfa00"
   },
   "game/assets/characters/mobile/captain.glb.import": {
     "bytes": 1213,
-    "sha256": "166c19ec422402860520018e06869f5023368dfbcdcf46e4772a1bae37244471"
+    "sha256": "b60585c8b1bbb8115664956cbcd7cbc781382200da98d77c3bbae0dbd76eb4f9"
   },
   "game/assets/characters/mobile/cartographer.glb": {
     "bytes": 461428,
@@ -1672,20 +1680,20 @@
     "sha256": "099a3c4785d482b39ff03a8d24d0e1177a518445a61408f5a13b37e516c24b01"
   },
   "game/assets/characters/mobile/rust.glb": {
-    "bytes": 1698528,
-    "sha256": "68f40bd20aaad23552e4b1bd3d1e45b657015ab2ff44ff2dbd9edf818a632deb"
+    "bytes": 1714656,
+    "sha256": "8f5830cc5d207fae4004e6e2e6e0a251960c51863f0579c84eb07d157da53a21"
   },
   "game/assets/characters/mobile/rust.glb.import": {
     "bytes": 1204,
-    "sha256": "d5cd975aeeb29ef4fb009b03b04d190e176e077ff74c423153925e3653dfba34"
+    "sha256": "212e22e0514a34e2186a26a82b70467668570b5b322bb00ec75effcc9147938a"
   },
   "game/assets/characters/mobile/silence.glb": {
-    "bytes": 1152944,
-    "sha256": "425a5a6928200cae7c776a011505293c8d191a6958c2f854e48195febe566e68"
+    "bytes": 1169072,
+    "sha256": "db0888b83fd7b49ab501c35e36810f26c4fa796fb8b03f2ca4b283f5c2cd4995"
   },
   "game/assets/characters/mobile/silence.glb.import": {
     "bytes": 1212,
-    "sha256": "2b77f3f85e44a89b41f3db5a0826c8a3bf92e0bf3ad811d2257f1c9c3b2186d3"
+    "sha256": "c2885e7548cf5b31a72d6bb939af6e7a677e0d65c5e969a84abcb4a6de89d0f2"
   },
   "game/assets/characters/mobile/tidewarden.glb": {
     "bytes": 662264,
@@ -1704,12 +1712,12 @@
     "sha256": "afe07e0ffecb5b7c71dc77c96c3217192331e131f3e32e1c48a830576b30d964"
   },
   "game/assets/characters/mobile/zero.glb": {
-    "bytes": 1664100,
-    "sha256": "dcb7197a63b7899f15e706f55787701d4ce5dabbdb23d86782cad59e7798da3d"
+    "bytes": 1680228,
+    "sha256": "77decdc297b63088703a6cd3e2f1fde673cadb7b4a08ffd4193689c3f605a8a0"
   },
   "game/assets/characters/mobile/zero.glb.import": {
     "bytes": 1204,
-    "sha256": "7be93abfdc0ea1bbdacac24de4ea93a48bca37804b8b8e78c0b2723a8649fa38"
+    "sha256": "ded6f5e5434de1ba04113772a73241d999bb1887f20087e7475e89f1d159e620"
   },
   "game/assets/characters/mobile/zez.glb": {
     "bytes": 414244,
@@ -1816,12 +1824,12 @@
     "sha256": "b19935ae0e8fe55f4f7b469dfafe12b4b905e81f827d8ed31800b93c51b815a4"
   },
   "game/assets/characters/rust.glb": {
-    "bytes": 1733128,
-    "sha256": "542b2c395db1048901eaf32b2e494d9449ebed7af396cc6210fce4720f7edcca"
+    "bytes": 1749280,
+    "sha256": "5d92b9e01b84017e5f7b73afa2b8fbcddce778ac7f41e229d25bd96cb306b132"
   },
   "game/assets/characters/rust.glb.import": {
     "bytes": 1197,
-    "sha256": "3a3b929dc4887f83112fe897610600ecada03bedc57ea570e32f2b7ef559430a"
+    "sha256": "7b06464ce51ce101b0c7a8a551aac0f62e4576a08df668b92642d75720fab40a"
   },
   "game/assets/characters/rust_Factory metal Grain.png": {
     "bytes": 18356,
@@ -1840,12 +1848,12 @@
     "sha256": "e1bcce73a7de855fb825f796f62464ea8e1713b1931a04b9af57c9e7b821f65b"
   },
   "game/assets/characters/silence.glb": {
-    "bytes": 1211184,
-    "sha256": "4890ec0dbc5111171e110754fd38bea1827909f63aa52c9399cfb21367be94d8"
+    "bytes": 1227340,
+    "sha256": "4a94c3b934e5cf26aa8f8227b6fd0dbf9e8ddaea8dc3cbb8d064f9b8c9faaa28"
   },
   "game/assets/characters/silence.glb.import": {
     "bytes": 1206,
-    "sha256": "011004d7e75340f8f02a6f8a5c749a8e41e373cd20668cf59f69628445f054eb"
+    "sha256": "bb95ba85da4c5409e1f6283dbabfd9a041fac1138801c97fb021f62f8275abc5"
   },
   "game/assets/characters/silence_Factory metal Grain.png": {
     "bytes": 18356,
@@ -1920,12 +1928,12 @@
     "sha256": "90c5ef94050a9512f32ac3bb843a3b8f9aaacbcf6f8e60773599e7a17e90e287"
   },
   "game/assets/characters/zero.glb": {
-    "bytes": 1720364,
-    "sha256": "9ec40b13f703bbbb4dab579897c01ee539db77ccf2fca884af1aab590453869e"
+    "bytes": 1736516,
+    "sha256": "0882825d2a67d30bd2aa7d8dc94308e4bb4b18b40c180a4189f7d11cdb185ef8"
   },
   "game/assets/characters/zero.glb.import": {
     "bytes": 1196,
-    "sha256": "74aa0e339265479d380001ecc1bb76f2a12666808f384f035c0995e59c443ba7"
+    "sha256": "b51044eb4819190c688cd538817910d443b31ab756ca9bd918bb0f2e2143ed91"
   },
   "game/assets/characters/zero_Factory metal Grain.png": {
     "bytes": 18356,
@@ -3197,7 +3205,7 @@
   },
   "game/export_presets.cfg": {
     "bytes": 1816,
-    "sha256": "f80b11b7eb38de4e2739fbefba4f98ce3f034b434fad99a1cc822a58b6ff684e"
+    "sha256": "3d6f526cd5982195d59b105728363f4b4e85246a4c0f5b084db125092716bcff"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3432,8 +3440,8 @@
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 82717,
-    "sha256": "e3c751760f2fd40aa8c6834489604e9a4b2101af4bf5d74f429ba2f6d14b7fe4"
+    "bytes": 83058,
+    "sha256": "00f1975318d967b57b59c09e06403e91869b0f99ece395e380216d7fb5e6ef5b"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3581,7 +3589,7 @@
   },
   "game/project.godot": {
     "bytes": 1007,
-    "sha256": "832046d11787b54704280c5a735289ea9469256abd18c2628ae84e167ff7aa21"
+    "sha256": "b5689f5ed1ff7aa90f533731d897a0000d110924c91a6e858fd3d2663a644336"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3697,7 +3705,7 @@
   },
   "game/tests/build_identity_gate.gd": {
     "bytes": 1267,
-    "sha256": "33fb0ad148fd432726db11fa7cf0bc2d952c81628a1aae2e268fb7c82ffab4ed"
+    "sha256": "14f48dc6e28fe3a7e991cbb224dac71a5fdbf9819f9cbc141ecd2b3f738be3f9"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4751,6 +4759,22 @@
     "bytes": 20,
     "sha256": "e94fc9e4b0868bca545c6af359a8d03c068f6229e19fd1f891a16a71f8e78615"
   },
+  "game/tests/role_contact_gait_gate.gd": {
+    "bytes": 4024,
+    "sha256": "64c708a29837148917cb18ae41c928ff36f80625d35e06abdeceece2e0922f26"
+  },
+  "game/tests/role_contact_gait_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "6a3f4217ea9e8d23ba415adf8e9fb467587093312c4b5e0cbbd834ea57f94899"
+  },
+  "game/tests/role_contact_motion_probe.gd": {
+    "bytes": 1635,
+    "sha256": "cbcd14dc3b944b5120763c47965d35e01e067edced0da7f626b9482bdaffe2eb"
+  },
+  "game/tests/role_contact_motion_probe.gd.uid": {
+    "bytes": 19,
+    "sha256": "fb264d4e464cd5d8af32244b36b1565bcefa0d73c280fd13c8539e60a0c13c22"
+  },
   "game/tests/roof_continuity_gate.gd": {
     "bytes": 5086,
     "sha256": "102ee1a5993b42aaaf099d5cb8b0353353853521d34d8eb267300ece0c31b39e"
@@ -5550,6 +5574,10 @@
   "tools/characters/build_lod1.py": {
     "bytes": 11672,
     "sha256": "a4d61660196b1c9cd8097a70c22d69ef2006eef277a0aed16c58a9d0d00c8317"
+  },
+  "tools/characters/build_role_gait.py": {
+    "bytes": 7034,
+    "sha256": "7ba71e41c8f97d4fdd821822ad5fdb8dbfbea35520354f16585c95d7c0b98cd1"
   },
   "tools/characters/build_tidewarden.py": {
     "bytes": 4561,

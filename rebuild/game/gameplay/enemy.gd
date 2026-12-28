@@ -102,6 +102,8 @@ var _loc_motion:=Vector3.ZERO
 var _loc_idle_time:=0.0
 var _loc_walking:=false
 var _loc_contact_run:=false
+# Authored planted stroke speeds, derived from each role's own rigid leg cycle.
+const CONTACT_GAIT_SPEED={"erased":1.652173913,"rust":1.5,"captain":1.719298246,"silence":1.254237288,"zero":1.959183673}
 var _model: Node3D
 var _asset_instance: Node3D
 var _detail_pack: PackedScene
@@ -1790,15 +1792,17 @@ func _update_locomotion_presentation(dt:float,local_rate:float)->void:
 		_model.rotation.y=lerp_angle(_model.rotation.y,yaw_offset,1.0-exp(-dt*10.0))
 	# The Erased's authored fast gait has a measured 1.652m/s planted
 	# contact speed at 1x. Use it only for forward-aligned pursuit, not strafe.
-	if kind=="erased" and _loc_walking and is_instance_valid(_model):
+	if CONTACT_GAIT_SPEED.has(kind) and _loc_walking and is_instance_valid(_model):
 		var alignment:=_horizontal(-_model.global_transform.basis.z).normalized().dot(_loc_motion.normalized())
 		var local_speed:=ground_speed/maxf(local_rate,.05)
-		if _loc_contact_run:_loc_contact_run=alignment>.65 and local_speed>1.2
-		else:_loc_contact_run=alignment>.82 and local_speed>1.6
+		var enters:=1.6 if kind=="erased" else 1.15
+		var leaves:=1.2 if kind=="erased" else .85
+		if _loc_contact_run:_loc_contact_run=alignment>.65 and local_speed>leaves
+		else:_loc_contact_run=alignment>.82 and local_speed>enters
 	else:_loc_contact_run=false
 	if _loc_walking:
 		var local_speed:=ground_speed/maxf(local_rate,.05)
-		if _loc_contact_run and _play_animation("StrideRun",clampf(local_speed/1.652173913,.18,2.6)):return
+		if _loc_contact_run and _play_animation("StrideRun",clampf(local_speed/float(CONTACT_GAIT_SPEED.get(kind,3.2)),.18,2.6)):return
 		_play_animation("Walk",clampf(local_speed/3.2,.18,1.6))
 	else:_play_animation("Idle")
 

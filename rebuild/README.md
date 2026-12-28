@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.20 / code60 QA candidate
+
+Four distinct original humanoid contact gait clips, measured pose/physical parity. [Engineering](docs/V60-ROLE-CONTACT-GAITS.md) | [Exact local QA](docs/V60-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.19 / code59 QA candidate
 
 Stable content-derived AI scheduling, reproducible allocation-independent trajectories. [Engineering](docs/V59-STABLE-AI-SCHEDULING.md) | [Exact local QA](docs/V59-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

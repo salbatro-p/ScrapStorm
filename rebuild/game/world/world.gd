@@ -222,7 +222,10 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	}
 
 func _build_orison(final_stage:bool)->Dictionary:
-	orison_system=ORISON_FINAL.new() if final_stage else ORISON.new();orison_system.name="CounterpartReceivers";_generated.add_child(orison_system)
+	orison_system=ORISON_FINAL.new() if final_stage else ORISON.new();orison_system.name="CounterpartReceivers"
+	# Select render assets before _ready, not after a hidden full-detail instantiation.
+	orison_system.initial_render_profile=graphics_profile
+	_generated.add_child(orison_system)
 	var env:=WorldEnvironment.new();var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=Color("#101323");e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;e.ambient_light_color=Color("#c1cadc");e.ambient_light_energy=.48;env.environment=e;_generated.add_child(env);_sector_environment=e
 	var sun:=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-52,-38,0);sun.light_energy=.75;sun.light_color=Color("#c4d5f2");_generated.add_child(sun)
 	for z in ([11.0,0.0,-11.0] if final_stage else [29.0,11.0,0.0,-11.0]):

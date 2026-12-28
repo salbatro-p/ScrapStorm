@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 13058,
-    "sha256": "13efbd32a7b6249d1802d2951121eddd8d3c939a13120e9e5f27a1a4332f00d8"
+    "bytes": 13383,
+    "sha256": "1d1253872b4f21df0ea61ad5e8485dec136500a3cd0bb9d3a9b3b46b784b5458"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -286,6 +286,14 @@
   "docs/V62-EXACT-LOCAL-QA.md": {
     "bytes": 715,
     "sha256": "1ebb7ee290f5e200a24a842b17d44bcbbcba67c396f690df37cb9e152c23318d"
+  },
+  "docs/V63-EXACT-LOCAL-QA.md": {
+    "bytes": 669,
+    "sha256": "29b24962458e8b2cfd0d8a8bd4a18cc8b2c75eaa3ef62190866d44a6c9708852"
+  },
+  "docs/V63-ORISON-RESOURCE-REUSE.md": {
+    "bytes": 3201,
+    "sha256": "bfb2604749e6df155fd00470d2564a2db404ccc511986bfc61e2923ea8a21803"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3296,8 +3304,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1819,
-    "sha256": "fc45ca0c94eb6379ebd1a178a91fcead27a63524c0f9ec8806b83554f0366d9c"
+    "bytes": 1816,
+    "sha256": "a121de9f522cef353e98947940a843455e877a76f1ef3fab12196e2e075f0d08"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3680,8 +3688,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1010,
-    "sha256": "8e3402931eba6451b78055d512346c9a7b70d2c0eec0a7d59637621169d39d5e"
+    "bytes": 1007,
+    "sha256": "bcdd34efcd3434e1d76bb756571726c2fc7d62eae4dcf4e90bac019f84b8af99"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3796,8 +3804,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1270,
-    "sha256": "66298d703e9d6a3c335b65ffd6491692f420931066bcafc8427b5d7e7fd151cb"
+    "bytes": 1267,
+    "sha256": "37fc6baf595cccf91c082696774f757313782e26816c92df8610653544068485"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4707,6 +4715,14 @@
     "bytes": 19,
     "sha256": "114035a9fda191b6a306a15b67e8e43862c106e0276ae189d89732253847b92e"
   },
+  "game/tests/orison_cold_asset_gate.gd": {
+    "bytes": 2810,
+    "sha256": "cf6c2ec2cf8b7bc21d4110e40071e9bd48a98f93ae315c3c1e291324b2840c73"
+  },
+  "game/tests/orison_cold_asset_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "908f23a1148c18e5419e542c265ca631d80878fead480222a7efc8bfe5eadd88"
+  },
   "game/tests/orison_expedition_gate.gd": {
     "bytes": 3781,
     "sha256": "e64b7548cc11e5cf6637cf6df1c0031f1e2823ede1b57cd70f1ed70e26ef1161"
@@ -5432,8 +5448,8 @@
     "sha256": "0cd5e9524ada23294a7a373a57213b1b178b78c0330a34901b63f4efb74e3394"
   },
   "game/world/orison_receivers.gd": {
-    "bytes": 17336,
-    "sha256": "25a76143bd516abc379cba4492a89b33f7f7c41cb4d2ae7c487dbc5b3b0b69cc"
+    "bytes": 18290,
+    "sha256": "c8bb1bc95897166fcce4fc744ce6ddda266c404e49ed86a967a72666a8bc15cd"
   },
   "game/world/orison_receivers.gd.uid": {
     "bytes": 20,
@@ -5456,8 +5472,8 @@
     "sha256": "d392dea3fe6f73e840dec622395c20625db6dbbab2ad8de3da400c20e3cee3df"
   },
   "game/world/world.gd": {
-    "bytes": 102921,
-    "sha256": "094e7791cbb8979cfffddabe915f4037566e07b2a3c9beca2ced504884864820"
+    "bytes": 103062,
+    "sha256": "78a14af3846f0dada17384fc8e0b9bf9a63549d793f7a906c97251851c392fdb"
   },
   "game/world/world.gd.uid": {
     "bytes": 20,
@@ -5914,6 +5930,10 @@
   "tools/orison/orison_review_render.cjs": {
     "bytes": 2591,
     "sha256": "8fb89505015fd923e4df05ced0069bd6e69c9083788c60fdd952e94aa9f302ed"
+  },
+  "tools/performance/orison_cold_benchmark.gd": {
+    "bytes": 2464,
+    "sha256": "8a206239376a8c17ded38ca7643deb2900af899d2908a8b9b84c040895a4f886"
   },
   "tools/qa/verify_enemy_seed_invariance.py": {
     "bytes": 567,

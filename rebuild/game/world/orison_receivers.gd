@@ -35,6 +35,27 @@ var enable_static_batching:=true
 var listening_array:Node3D
 var listening_array_low:=false
 var listening_array_body:StaticBody3D
+## Set by World before entering the scene tree. Standalone fixtures retain Balanced.
+var initial_render_profile:="balanced"
+# Primitive meshes are immutable after creation. Cache only identical authored
+# dimensions/segments; materials, transforms, bodies and dynamic state remain separate.
+var _primitive_meshes:Dictionary={}
+func _box_mesh(size:Vector3)->BoxMesh:
+ var key:=Vector4(size.x,size.y,size.z,0)
+ if not _primitive_meshes.has(key):
+  var mesh:=BoxMesh.new();mesh.size=size;_primitive_meshes[key]=mesh
+ return _primitive_meshes[key]
+func _cylinder_mesh(radius:float,height:float)->CylinderMesh:
+ var key:=Vector4(radius,height,0,1)
+ if not _primitive_meshes.has(key):
+  var mesh:=CylinderMesh.new();mesh.top_radius=radius;mesh.bottom_radius=radius;mesh.height=height;mesh.radial_segments=24;_primitive_meshes[key]=mesh
+ return _primitive_meshes[key]
+func _ring_mesh(outer:float,inner:float)->TorusMesh:
+ var key:=Vector4(outer,inner,0,2)
+ if not _primitive_meshes.has(key):
+  var mesh:=TorusMesh.new();mesh.outer_radius=outer;mesh.inner_radius=inner;mesh.rings=24;mesh.ring_segments=8;_primitive_meshes[key]=mesh
+ return _primitive_meshes[key]
+
 func make_mat(key:String,tint:Color,metal:=0.0,emission:=0.0)->void:
  var m:=StandardMaterial3D.new();m.albedo_color=tint;m.metallic=metal;m.roughness=.65
  if emission>0:m.emission_enabled=true;m.emission=tint;m.emission_energy_multiplier=emission
@@ -53,14 +74,14 @@ func _ready()->void:
  _build()
  _batch_fixed_boxes()
 func box(at:Vector3,size:Vector3,key:String,parent:Node3D=self)->MeshInstance3D:
- var m:=MeshInstance3D.new();var mesh:=BoxMesh.new();mesh.size=size;m.mesh=mesh;m.material_override=materials[key];parent.add_child(m);m.position=at;return m
+ var m:=MeshInstance3D.new();m.mesh=_box_mesh(size);m.material_override=materials[key];parent.add_child(m);m.position=at;return m
 func solid(at:Vector3,size:Vector3,key:String)->StaticBody3D:
  var body:=StaticBody3D.new();body.collision_layer=1;body.collision_mask=0;add_child(body);body.position=at
  var sh:=CollisionShape3D.new();var s:=BoxShape3D.new();s.size=size;sh.shape=s;body.add_child(sh);box(Vector3.ZERO,size,key,body);return body
 func cylinder(at:Vector3,radius:float,height:float,key:String)->void:
- var m:=MeshInstance3D.new();var mesh:=CylinderMesh.new();mesh.top_radius=radius;mesh.bottom_radius=radius;mesh.height=height;mesh.radial_segments=24;m.mesh=mesh;m.material_override=materials[key];add_child(m);m.position=at
+ var m:=MeshInstance3D.new();m.mesh=_cylinder_mesh(radius,height);m.material_override=materials[key];add_child(m);m.position=at
 func ring(at:Vector3,outer:float,inner:float,key:String,rot:Vector3=Vector3.ZERO)->void:
- var m:=MeshInstance3D.new();var mesh:=TorusMesh.new();mesh.outer_radius=outer;mesh.inner_radius=inner;mesh.rings=24;mesh.ring_segments=8;m.mesh=mesh;m.material_override=materials[key];add_child(m);m.position=at;m.rotation=rot
+ var m:=MeshInstance3D.new();m.mesh=_ring_mesh(outer,inner);m.material_override=materials[key];add_child(m);m.position=at;m.rotation=rot
 func beam(a:Vector3,b:Vector3,width:float,key:String)->void:
  var d:=b-a;var m:=box((a+b)*.5,Vector3(width,width,d.length()),key)
  m.look_at(b,Vector3.UP if absf(d.normalized().dot(Vector3.UP))<.98 else Vector3.RIGHT)
@@ -197,7 +218,7 @@ func _build_lobby()->void:
  listening_array_body=StaticBody3D.new();listening_array_body.collision_layer=1;listening_array_body.collision_mask=0;add_child(listening_array_body);listening_array_body.position=ARRAY_POSITION
  var base:=CollisionShape3D.new();var cylinder_shape:=CylinderShape3D.new();cylinder_shape.radius=1.85;cylinder_shape.height=.76;base.shape=cylinder_shape;base.position.y=.38;listening_array_body.add_child(base)
  var dish:=CollisionShape3D.new();var shell_shape:=BoxShape3D.new();shell_shape.size=Vector3(4.35,4.30,1.15);dish.shape=shell_shape;dish.position=Vector3(0,3.22,-.25);listening_array_body.add_child(dish)
- set_render_profile("balanced")
+ set_render_profile(initial_render_profile)
 func set_render_profile(profile:String)->void:
  if not is_instance_valid(listening_array_body):return
  var low:=profile=="performance"

@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.23 / code63 QA candidate
+
+Orison first-load asset selection and exact primitive resource reuse. [Engineering](docs/V63-ORISON-RESOURCE-REUSE.md) | [Exact local QA](docs/V63-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.22 / code62 QA candidate
 
 Authored Erased and Rail Maw character palette readability with unchanged geometry and draw counts. [Engineering](docs/V62-ACTOR-PALETTE-READABILITY.md) | [Exact local QA](docs/V62-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

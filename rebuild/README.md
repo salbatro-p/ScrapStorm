@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.18 / code58 QA candidate
+
+Original Erased contact-aware forward run across near/mobile/LOD, with preserved physics and attack pose. [Engineering](docs/V58-ERASED-CONTACT-GAIT.md) | [Exact local QA](docs/V58-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.17 / code57 QA candidate
 
 Actual-motion-driven enemy animation, visual detour orientation and preserved physical behavior. [Engineering](docs/V57-LOCOMOTION-PRESENTATION.md) | [Exact local QA](docs/V57-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 11327,
-    "sha256": "473f947c60792c5f156d0eab8345459a449e0c4269c598a4efa4cd61bee9ae66"
+    "bytes": 11686,
+    "sha256": "9471a7b10585799e3aa0e8504c8e4875eac1dd25b4f75438b43f57ac857f9a1b"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -246,6 +246,14 @@
   "docs/V57-LOCOMOTION-PRESENTATION.md": {
     "bytes": 3057,
     "sha256": "fbad3dc6dbfc71832ae51ee7ba8148a3469c35ef276b1c943c67b1588f1f2bfa"
+  },
+  "docs/V58-ERASED-CONTACT-GAIT.md": {
+    "bytes": 4395,
+    "sha256": "08da5bf752634431179a5e739418c53a74faa83d6579d4191eade3e86b6992cd"
+  },
+  "docs/V58-EXACT-LOCAL-QA.md": {
+    "bytes": 1437,
+    "sha256": "2d7e869f68fdef169afa95a9ea59917d722d33bc77b841909ee75ea8dac79129"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -1312,8 +1320,8 @@
     "sha256": "f5cec360b2bd4d8404d9f22eddeac0b1cbcb8f6d7861a38e21d3140f4470d930"
   },
   "game/assets/characters/erased.glb": {
-    "bytes": 1495864,
-    "sha256": "9f4736e26a9e9d22818dbeb7aa3344baefae4a092d5dc96c1489787c556c7c9a"
+    "bytes": 1512016,
+    "sha256": "cea7bbe114b135983e3267887dafb7963b9dc580e8e58512e7c99553f6e75757"
   },
   "game/assets/characters/erased.glb.import": {
     "bytes": 1203,
@@ -1508,8 +1516,8 @@
     "sha256": "377992fae87aa5bb37913d2b9f6b255d91eec810b2c8ab9fb56f144684992310"
   },
   "game/assets/characters/lod1/erased.glb": {
-    "bytes": 562384,
-    "sha256": "350f3b3a6ba9a38c0c0893c7db573a37e935f82fb571b19ec1a3532d015936bc"
+    "bytes": 578496,
+    "sha256": "0c0d683712b5858ad13a17fdbf5df091e09bb49e9f9f47602d088d2293ebaca1"
   },
   "game/assets/characters/lod1/erased.glb.import": {
     "bytes": 1208,
@@ -1612,8 +1620,8 @@
     "sha256": "6a3ba80a444d7f4843c3d0721b857d51433dd633af2e98c68e9b8c0f04f76a0d"
   },
   "game/assets/characters/mobile/erased.glb": {
-    "bytes": 1435120,
-    "sha256": "d6d7575f6f9abdf480b1f890193d04b749487c598f6c441bb5b40e33c1e8c972"
+    "bytes": 1451244,
+    "sha256": "2467d770ea547816a491315010f1de928e607536ea8fad8524e39ea5acb467dc"
   },
   "game/assets/characters/mobile/erased.glb.import": {
     "bytes": 1210,
@@ -3180,8 +3188,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1818,
-    "sha256": "17f762ddf84fab201d7848b64c0d09b8d3df6d49bc590f04cf4a32502f2d116a"
+    "bytes": 1816,
+    "sha256": "76bcb486c0d7b281825d86280f1ef6a4af3a3cc2d3f40a8a81404b29b9d0166e"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3206,6 +3214,18 @@
   "game/fixtures/enemy_locomotion_visual.tscn": {
     "bytes": 187,
     "sha256": "86750c9671e7fa2aa5be395b8eb74bcbbb9c77edb49a08a8d8f3a550bd7bbd4a"
+  },
+  "game/fixtures/erased_gait_runtime_visual.gd": {
+    "bytes": 3400,
+    "sha256": "a7ff33258574956b14002dd33a5b86b1af0954f17ba7f495748c8a8f48a318b8"
+  },
+  "game/fixtures/erased_gait_runtime_visual.gd.uid": {
+    "bytes": 19,
+    "sha256": "ae4e803b7c885ded85f1e77fd86096856d55c60e1a586dfdcc5afd443708db74"
+  },
+  "game/fixtures/erased_gait_runtime_visual.tscn": {
+    "bytes": 183,
+    "sha256": "c0fad28d952e281323c0f0f85fc9d05e073765b1f311646a4527ae7739ddc25f"
   },
   "game/fixtures/hud_before_dial_trial.gd": {
     "bytes": 121563,
@@ -3404,8 +3424,8 @@
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 81446,
-    "sha256": "72422fe2194319d1355bf72694a2f4e0d4c32c5f1209c377a1168e24946fa46c"
+    "bytes": 82121,
+    "sha256": "4d627dabab5fc0d50e2ffb100d825930ffc9e5c1e9770556080213299fa1b427"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3552,8 +3572,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1009,
-    "sha256": "a62c9ecdff85135687b5739473f172a57c245d7990f9e5ea4c38442f3a245f45"
+    "bytes": 1007,
+    "sha256": "31e187823e0261ecd20bd6fac3589375d67d521c5de8c3d947f9d81fa2b166db"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3668,8 +3688,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1269,
-    "sha256": "fa1b5a2ad9b7e25b197fc1c222d2454d4a209451a63dd011303a90988c00bcbb"
+    "bytes": 1267,
+    "sha256": "37332bd8defc0e6bb0fcd9e1ffa1f9963d8d435917f9dc1d6d6e22f86ef7e41a"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4076,8 +4096,8 @@
     "sha256": "6305179f558a665fcedfed329d0aff73d8faefd7aee96c51d2434a063e3ef27a"
   },
   "game/tests/enemy_locomotion_probe.gd": {
-    "bytes": 2586,
-    "sha256": "3c1fef1cc02d16ac043fc1c9b913e21b662793e248d08bf3f8f3165d1865658a"
+    "bytes": 4174,
+    "sha256": "c9dc567c935e4fd4a89f1b1558b0bee4567ecd6e0500722422524fa92f1a3e43"
   },
   "game/tests/enemy_locomotion_probe.gd.uid": {
     "bytes": 20,
@@ -4118,6 +4138,22 @@
   "game/tests/enemy_world_integration.gd.uid": {
     "bytes": 20,
     "sha256": "86d8da09e5f680f6bf3409b19714c2e8d9340b62aa856ccc2eeddf04a578b254"
+  },
+  "game/tests/erased_contact_motion_probe.gd": {
+    "bytes": 1398,
+    "sha256": "f9df8edeba2d68df94c3f79cdb0f1c00d51193b8c9d7f7201686b449bd4fa2d5"
+  },
+  "game/tests/erased_contact_motion_probe.gd.uid": {
+    "bytes": 19,
+    "sha256": "eaff8e87ed276ccf1d7f4254cd5bf67166875c9a7a83016c4e30cc9a9205ac15"
+  },
+  "game/tests/erased_gait_runtime_gate.gd": {
+    "bytes": 3932,
+    "sha256": "8e172de74c21cad2597f120e4a8dd105e3b78f142165d3216a53bbdd8165e55f"
+  },
+  "game/tests/erased_gait_runtime_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "18d68308a24987d3d6fefbec95e37b015c98cd7661c1a7bf28495f16fdb244e5"
   },
   "game/tests/expanded_lifecycle_soak.gd": {
     "bytes": 3922,
@@ -5466,6 +5502,10 @@
   "tools/characters/build_characters.py": {
     "bytes": 82283,
     "sha256": "c85c707d5ac0627da391cd4022302eed45168975afa519e08b8a753fe7ba9529"
+  },
+  "tools/characters/build_erased_gait.py": {
+    "bytes": 5609,
+    "sha256": "512351bd350a9d97a426ca41e22839f66894dda95fef2b586161dc7704db8376"
   },
   "tools/characters/build_gyrekeeper.py": {
     "bytes": 4679,

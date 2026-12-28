@@ -100,6 +100,7 @@ var _animation_locked: bool = false
 var _loc_motion:=Vector3.ZERO
 var _loc_idle_time:=0.0
 var _loc_walking:=false
+var _loc_contact_run:=false
 var _model: Node3D
 var _asset_instance: Node3D
 var _detail_pack: PackedScene
@@ -225,7 +226,7 @@ func _setup() -> void:
 	_animation_clip = &""
 	_animation_rate = 1.0
 	_animation_locked = false
-	_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false
+	_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false;_loc_contact_run=false
 	slow_remaining = 0.0
 	slow_factor = 1.0
 	velocity = Vector3.ZERO
@@ -351,7 +352,7 @@ func _update_lod(distance:float,delta:float)->void:
 	_clip_cache.clear()
 	if not clip.is_empty():
 		var animation_data:=_animation.get_animation(clip)
-		if animation_data and (str(clip).to_lower().ends_with("idle") or str(clip).to_lower().ends_with("walk")):animation_data.loop_mode=Animation.LOOP_LINEAR
+		if animation_data and (str(clip).to_lower().ends_with("idle") or str(clip).to_lower().ends_with("walk") or str(clip).to_lower().ends_with("striderun")):animation_data.loop_mode=Animation.LOOP_LINEAR
 		_animation.play(clip,0.0,1.0)
 		_animation.seek(normalized*_animation.current_animation_length,true)
 		_animation_clip=clip
@@ -446,7 +447,7 @@ func _play_animation(wanted: String, speed: float = 1.0) -> bool:
 	if _animation_clip != found or _animation_locked:
 		var data := _animation.get_animation(found)
 		if data != null:
-			data.loop_mode = Animation.LOOP_LINEAR if goal in ["idle","walk"] else Animation.LOOP_NONE
+			data.loop_mode = Animation.LOOP_LINEAR if goal in ["idle","walk","striderun"] else Animation.LOOP_NONE
 		_animation.play(found,0.12,1.0)
 		_animation_clip = found
 	_animation_locked = false
@@ -1758,7 +1759,7 @@ func _update_chrono() -> void:
 # blocked by collision. The body/guard yaw and attack direction stay unchanged.
 func _update_locomotion_presentation(dt:float,local_rate:float)->void:
 	if state!=State.SEEK:
-		_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false
+		_loc_motion=Vector3.ZERO;_loc_idle_time=0.0;_loc_walking=false;_loc_contact_run=false
 		if is_instance_valid(_model):_model.rotation.y=0.0
 		return
 	var measured:=_horizontal(get_real_velocity())
@@ -1770,17 +1771,25 @@ func _update_locomotion_presentation(dt:float,local_rate:float)->void:
 		_loc_idle_time+=dt
 		if _loc_idle_time>=.12:_loc_walking=false
 	else:_loc_idle_time=0.0
-	if _loc_walking:
-		# Existing clip plays at local-time rate, so remove local slow factor
-		# here; _play_animation multiplies by it once.
-		_play_animation("Walk",clampf(ground_speed/maxf(local_rate,.05)/3.2,.18,1.6))
-	else:_play_animation("Idle")
 	if is_instance_valid(_model):
 		var yaw_offset:=0.0
 		if not _cached_visibility and not _corner_path.is_empty() and ground_speed>.28:
 			var move_yaw:=atan2(-_loc_motion.x,-_loc_motion.z)
 			yaw_offset=wrapf(move_yaw-rotation.y,-PI,PI)
 		_model.rotation.y=lerp_angle(_model.rotation.y,yaw_offset,1.0-exp(-dt*10.0))
+	# The Erased's authored fast gait has a measured 1.652m/s planted
+	# contact speed at 1x. Use it only for forward-aligned pursuit, not strafe.
+	if kind=="erased" and _loc_walking and is_instance_valid(_model):
+		var alignment:=_horizontal(-_model.global_transform.basis.z).normalized().dot(_loc_motion.normalized())
+		var local_speed:=ground_speed/maxf(local_rate,.05)
+		if _loc_contact_run:_loc_contact_run=alignment>.65 and local_speed>1.2
+		else:_loc_contact_run=alignment>.82 and local_speed>1.6
+	else:_loc_contact_run=false
+	if _loc_walking:
+		var local_speed:=ground_speed/maxf(local_rate,.05)
+		if _loc_contact_run and _play_animation("StrideRun",clampf(local_speed/1.652173913,.18,2.6)):return
+		_play_animation("Walk",clampf(local_speed/3.2,.18,1.6))
+	else:_play_animation("Idle")
 
 func _update_visual(delta: float) -> void:
 	if not is_instance_valid(_model):

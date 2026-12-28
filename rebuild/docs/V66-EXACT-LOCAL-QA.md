@@ -1,0 +1,5 @@
+# ScrapStorm v22.26/code66 — exact local QA
+Candidate based on frozen v22.25; original guardian reward appearance and pickup feedback. Same signed QA package and min Android API 24. Existing main and saves preserved.
+158/158 native regression invocations, including 34 reward assertions and 7 PCM assertions. Three complete natural-input automated routes (FPP, TPP alternate choices, Hard) reach chapter 22 and match previous chapter records exactly. Eight matched Godot WebGL rendered comparisons show unchanged draw counts and reduced visible primitive counts; diagnostic view only.
+The initial diagnostic export excluded its fixture; its failure is retained and a corrected diagnostic-only export passed all eight frames. The first Android export failed because temporary storage was exhausted at signing. Rebuilt after clearing only regenerable caches and using a separate temporary directory. No unsigned/partial build was delivered.
+No physical-device acceptance for code66; code62 is a different APK and tested only for the specific Orison route.

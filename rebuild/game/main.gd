@@ -566,7 +566,7 @@ func _cinder_enemy_void(enemy:Node3D,resolution:String)->void:
   _notice("Guardian recovery unavailable · Restart checkpoint","تعذرت استعادة الحارس · أعد نقطة الحفظ",4.0)
 func _enemy_defeated(enemy:Node3D,reward:int)->void:
  if not is_instance_valid(enemy):return
- fx.loot(enemy.global_position,reward)
+ fx.loot(enemy.global_position,reward,bool(enemy.is_boss))
  fx.pop(enemy.global_position+Vector3.UP,Color("#ffba79"),0.9)
  fx.sound("impact",enemy.global_position)
  challenge_score+=1
@@ -1863,7 +1863,11 @@ func _physics_process(dt:float)->void:
  _tick_counterpart(dt)
  var got:int=fx.move_loot(player,dt,magnet_time>0,18.0+3.0*int(campaign.upgrades.get("collector",0)))
  if got>0:
-  campaign.add_scrap(got);fx.sound("collect",player.global_position);_notice("+%d scrap"%got,"+%d خردة"%got,1.2)
+  campaign.add_scrap(got);fx.sound("core_collect" if fx.last_collected_core_scrap>0 else "collect",player.global_position)
+  if fx.last_collected_core_scrap>0:
+   if got==fx.last_collected_core_scrap:_notice("Guardian core · +%d scrap"%got,"استُعيد قلب الحارس · +%d خردة"%got,2.2)
+   else:_notice("Loot +%d · core %d"%[got,fx.last_collected_core_scrap],"غنائم +%d · قلب الحارس %d"%[got,fx.last_collected_core_scrap],2.2)
+  else:_notice("+%d scrap"%got,"+%d خردة"%got,1.2)
  if campaign.mode=="story":
   if foundry_path!=null and campaign.mission().task=="foldframe":
    var crossed:int=foundry_path.sample(player)

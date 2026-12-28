@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 14010,
-    "sha256": "7bcf93cfae32a56920e534526e4b45a1413264930cb5f86f5c1b9317593c76cf"
+    "bytes": 14359,
+    "sha256": "db968256b1ef495ad5b80826bbc4ffc7ce5d8af43d9f82b02d6457dea37c1526"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -310,6 +310,14 @@
   "docs/V65-EXACT-LOCAL-QA.md": {
     "bytes": 918,
     "sha256": "c029fc0a9f02bc100ceb4c5bf10a957db4cd51bb60f1997a3116b8d2ade93a0b"
+  },
+  "docs/V66-EXACT-LOCAL-QA.md": {
+    "bytes": 1056,
+    "sha256": "759c99a4c8960916c4445a590285bdcd570969a1686d79eb712463a6bc28c6dd"
+  },
+  "docs/V66-GUARDIAN-REWARD-IDENTITY.md": {
+    "bytes": 2004,
+    "sha256": "4dd90966aa06f311dfebcb7c41194c86ec6185c7957aa55e7486521afad4dc50"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -810,6 +818,18 @@
   "game/assets/audio/collect.wav.import": {
     "bytes": 492,
     "sha256": "96fcc5295553b2e4c6f81caf97606953255d85e0e85bc253d1758283c8c96de6"
+  },
+  "game/assets/audio/core_collect.wav": {
+    "bytes": 34604,
+    "sha256": "83f4fd7e995f20b4a32ac147091e44333a440f85a71062234e4648b87f0ab54e"
+  },
+  "game/assets/audio/core_collect.wav.import": {
+    "bytes": 506,
+    "sha256": "528b69775f7a531c90f43f8a607b5ab773d136bd6b80031d1566f08b02c3d2d6"
+  },
+  "game/assets/audio/core_collect_manifest.json": {
+    "bytes": 239,
+    "sha256": "d97ce921f3cdf21fb54db1e8b35bd8d7a3d6b1c3c8941c4d5822c6c6e3d8dc7a"
   },
   "game/assets/audio/enemy_step_heavy_0.wav": {
     "bytes": 15884,
@@ -3356,8 +3376,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1819,
-    "sha256": "d80862de907a073604aa3c00a6b6289d5b7f53f1d8833436f957f4763c1868ec"
+    "bytes": 1816,
+    "sha256": "349a83a1cd90306c74d29af7d4f0bf6b34e0f7f04d734e25f0aaaf85699a9ed3"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3584,8 +3604,8 @@
     "sha256": "7515d24f146e226b672b07799f5724e1be75b51ff4a57e7053466e1c71f41893"
   },
   "game/gameplay/effects.gd": {
-    "bytes": 14435,
-    "sha256": "3889731b3717537298664c5f948f6651fa6ebb1ae53c98abcc5dd00bd91ca9f8"
+    "bytes": 17674,
+    "sha256": "04d5ca896e30174a67543c2a726647580e62baac09d104b6caec0af323a53e77"
   },
   "game/gameplay/effects.gd.uid": {
     "bytes": 20,
@@ -3728,8 +3748,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 161863,
-    "sha256": "13bce7e6c44ac638879fa7e2525a3fa5a69e4e48d04596a06d170d095d9d20ea"
+    "bytes": 162280,
+    "sha256": "912a52f08e7e9ef46f94034c6b7074031f73c516f932e2de3e24c27f619feda5"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3740,8 +3760,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1010,
-    "sha256": "c87894b1fd9915fb1ca39e916cd82504a359fde8541070584c3fd476b25864e6"
+    "bytes": 1007,
+    "sha256": "e583e3afd542d08b0a1430f150bb01a3425ec0c1c3903bf29051f0506c428345"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3856,8 +3876,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1270,
-    "sha256": "418e7ae991c09238943a1f5114116023507ceaf5d47def4f07ae95fceb72d93b"
+    "bytes": 1267,
+    "sha256": "1a5951bc72ea709f789232aee7a9958dee4f8199c890ec98615c53f70dad6333"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4590,6 +4610,22 @@
   "game/tests/geometry_budget_report.gd.uid": {
     "bytes": 19,
     "sha256": "5909a11d7667a457f9d1c460235747ae3ddfaa1e918ac933ba0112c80f813fc2"
+  },
+  "game/tests/guardian_reward_audio_gate.gd": {
+    "bytes": 2461,
+    "sha256": "7f43826559a95e21f6d55367b5bee8471681fe37c0f91503fe4c391155207cf2"
+  },
+  "game/tests/guardian_reward_audio_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "7ef51fdc009032df97d12df03b4d5cf2429030e18f2308762a2711cb85e0c75a"
+  },
+  "game/tests/guardian_reward_gate.gd": {
+    "bytes": 6118,
+    "sha256": "2e31afb07239d9be89248991c8d23367574272cff04a73dabafef2abde2d2560"
+  },
+  "game/tests/guardian_reward_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "6b7be0d3fb0f39d47f42806d695cd1e729199910a5a3c29e67edf7cc707e08c5"
   },
   "game/tests/gyrekeeper_gate.gd": {
     "bytes": 6630,
@@ -5758,6 +5794,10 @@
   "tools/audio/generate_attack_cues.py": {
     "bytes": 2649,
     "sha256": "219ca0690f2cc18fc44711714ea04f086e7bb3b54c4a6fa5b8caaa3907d15feb"
+  },
+  "tools/audio/generate_core_collect.py": {
+    "bytes": 1331,
+    "sha256": "dd7643aebd865ca4ecb212395880d080816f27c798ce61e08f24c919caf18013"
   },
   "tools/characters/build_actor_palette.py": {
     "bytes": 3578,

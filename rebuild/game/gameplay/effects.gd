@@ -2,12 +2,18 @@ extends Node3D
 ## Original, budgeted visual feedback. No external assets.
 var debris:Array[RigidBody3D]=[]
 var scraps:Array[Node3D]=[]
+var last_collected_core_scrap:int=0
+var _scrap_mesh:PrismMesh
+var _scrap_band:TorusMesh
+var _core_mesh:ArrayMesh
+var _core_cage:ArrayMesh
+var _core_material:StandardMaterial3D
 var fx_count:int=0
 var rng:=RandomNumberGenerator.new()
 var mats:Dictionary={}
 const MAX_AUDIO_VOICES:=8
-const AUDIO_PRIORITY:={"enemy_step":-1,"enemy_warning":3,"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
-const AUDIO_GAIN:={"enemy_warning":-10.0,"meteor":-8.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"thread":-10.0,"forge":-9.0,"collect":-12.0,"radio":-13.0}
+const AUDIO_PRIORITY:={"enemy_step":-1,"enemy_warning":3,"core_collect":3,"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
+const AUDIO_GAIN:={"enemy_warning":-10.0,"core_collect":-9.0,"meteor":-8.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"thread":-10.0,"forge":-9.0,"collect":-12.0,"radio":-13.0}
 var audio_voices:Array[Dictionary]=[]
 var audio_streams:Dictionary={}
 var audio_sequence:=0
@@ -106,22 +112,82 @@ func shatter(at:Vector3,size:float,color:Color,count:int=9)->void:
   debris.append(r)
   schedule_cleanup(r,12.0)
 
-func loot(at:Vector3,amount:int)->void:
+## Reusable visual resources: two draws for either pickup class. The
+## guardian reward uses a distinct double-diamond outline and a faceted core,
+## not just rarity color. Neither shape participates in gameplay collisions.
+func _reward_triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
+ for v in [a,b,c]:
+  st.set_color(color);st.add_vertex(v)
+
+func _reward_quad(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3,color:Color)->void:
+ _reward_triangle(st,a,b,c,color);_reward_triangle(st,a,c,d,color)
+
+func _core_bar(st:SurfaceTool,a:Vector3,b:Vector3,width:float,color:Color)->void:
+ var axis:=a.direction_to(b)
+ var x:=axis.cross(Vector3.RIGHT if absf(axis.dot(Vector3.UP))>.9 else Vector3.UP).normalized()*width
+ var z:=axis.cross(x).normalized()*width
+ var p:=[a-x-z,a+x-z,a+x+z,a-x+z,b-x-z,b+x-z,b+x+z,b-x+z]
+ for face in [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[0,3,2,1],[4,5,6,7]]:
+  _reward_quad(st,p[face[0]],p[face[1]],p[face[2]],p[face[3]],color)
+
+func _ensure_reward_meshes(guardian:bool)->void:
+ if not guardian:
+  if _scrap_mesh==null:
+   _scrap_mesh=PrismMesh.new();_scrap_mesh.size=Vector3(.35,.41,.35)
+   _scrap_band=TorusMesh.new();_scrap_band.inner_radius=.32;_scrap_band.outer_radius=.36;_scrap_band.rings=16;_scrap_band.ring_segments=6
+  return
+ if _core_mesh!=null:return
+ _core_material=StandardMaterial3D.new()
+ _core_material.vertex_color_use_as_albedo=true
+ _core_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+ _core_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+ var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var facets:=[Color("#fce6ac"),Color("#b87a3c"),Color("#e8ba72"),Color("#79533c")]
+ # Eight-sided stepped metal/energy core. Flat per-face reflectance cues
+ # are authored into vertex color; it needs no mobile shader or new light.
+ var radii:=[.025,.16,.23,.16,.025];var heights:=[-.29,-.19,0.0,.19,.29]
+ for j in range(4):
+  for i in range(8):
+   var a:=TAU*float(i)/8.0;var b:=TAU*float(i+1)/8.0
+   var p:=Vector3(cos(a)*radii[j],heights[j],sin(a)*radii[j])
+   var q:=Vector3(cos(b)*radii[j],heights[j],sin(b)*radii[j])
+   var r:=Vector3(cos(b)*radii[j+1],heights[j+1],sin(b)*radii[j+1])
+   var t:=Vector3(cos(a)*radii[j+1],heights[j+1],sin(a)*radii[j+1])
+   _reward_quad(st,p,q,r,t,facets[(i+j*2)%4])
+ _core_mesh=st.commit()
+ st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for angle in [0.0,PI*.5]:
+  var side:=Vector3(cos(angle),0,sin(angle))*.43
+  var pts:=[Vector3.UP*.42,side,-Vector3.UP*.42,-side]
+  for i in range(4):
+   _core_bar(st,pts[i],pts[(i+1)%4],.023,Color("#91e5d6") if i%2==0 else Color("#e8ce91"))
+ _core_cage=st.commit()
+
+func loot(at:Vector3,amount:int,guardian:bool=false)->void:
  if amount<=0:return
- var n:=Node3D.new();add_child(n);n.global_position=at+Vector3.UP*0.65;n.set_meta("value",amount);n.set_meta("base_y",n.position.y);n.set_meta("seed",rng.randf_range(0,PI*2))
- var mesh:=PrismMesh.new();mesh.size=Vector3(0.35,0.41,0.35);piece(mesh,n.global_position,Color("#e1ae55"),true,n)
- var band:=TorusMesh.new();band.inner_radius=0.32;band.outer_radius=0.36;band.rings=16;band.ring_segments=6;piece(band,n.global_position,Color("#69d4d5"),true,n)
+ _ensure_reward_meshes(guardian)
+ var n:=Node3D.new();add_child(n);n.global_position=at+Vector3.UP*0.65;n.set_meta("value",amount);n.set_meta("base_y",n.position.y);n.set_meta("seed",rng.randf_range(0,PI*2));n.set_meta("guardian_core",guardian)
+ if guardian:
+  n.name="GuardianCoreDrop"
+  var core:=piece(_core_mesh,n.global_position,Color.WHITE,false,n);core.name="Core";core.material_override=_core_material
+  var cage:=piece(_core_cage,n.global_position,Color.WHITE,false,n);cage.name="Cage";cage.material_override=_core_material
+ else:
+  piece(_scrap_mesh,n.global_position,Color("#e1ae55"),true,n)
+  piece(_scrap_band,n.global_position,Color("#69d4d5"),true,n)
  scraps.append(n)
 
 func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0)->int:
  var collected:=0
+ last_collected_core_scrap=0
  for i in range(scraps.size()-1,-1,-1):
   var n:=scraps[i]
   if not is_instance_valid(n) or n.is_queued_for_deletion():scraps.remove_at(i);continue
   var target:=player.global_position+Vector3.UP*0.8
   var distance:=n.global_position.distance_to(target)
   if distance<1.4:
-   collected+=int(n.get_meta("value",1));n.queue_free();scraps.remove_at(i)
+   var value:=int(n.get_meta("value",1));collected+=value
+   if bool(n.get_meta("guardian_core",false)):last_collected_core_scrap+=value
+   n.queue_free();scraps.remove_at(i)
   elif magnetic and distance<range_:
    n.global_position=n.global_position.move_toward(target,dt*(18+distance*0.35))
   else:
@@ -177,7 +243,7 @@ func sound(key:String,at:Vector3,gain_offset:float=0.0,owner_id:int=0)->bool:
  selected.family=family;selected.priority=priority;selected.sequence=audio_sequence;selected.owner_id=owner_id
  p.stream=source
  # A reused pooled voice must be routed on every play, not just allocation.
- p.bus=&"Cues" if family in ["warning","radio","relay","collect","foldframe_lock","enemy_warning"] else &"Effects"
+ p.bus=&"Cues" if family in ["warning","radio","relay","collect","foldframe_lock","enemy_warning","core_collect"] else &"Effects"
  p.global_position=at
  p.max_distance=15.0 if family=="enemy_step" else (14.0 if family=="step" else (28.0 if family=="enemy_warning" else 42.0))
  p.volume_db=(-15.0 if family=="enemy_step" else (-12.0 if family=="step" else float(AUDIO_GAIN.get(family,-9.0))))+clampf(gain_offset,-24.0,0.0)

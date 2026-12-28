@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.34 / code74 QA candidate
+
+Complete unlocked power reference, responsive archive and original connected narrative. [Engineering](docs/V74-ARCHIVE-RELIC-COMPLETENESS.md) | [Exact local QA](docs/V74-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.33 / code73 QA candidate
 
 Optional, earned supporting traces complete two earlier evidence links without changing eleven required discoveries. [Engineering](docs/V73-SUPPORTING-TRACES.md) | [Exact local QA](docs/V73-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

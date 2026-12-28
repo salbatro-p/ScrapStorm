@@ -1,0 +1,8 @@
+# v22.34 exact local validation
+- 172/172 independent local gate names passed without observed engine/script errors. 
+- New Game: FPP 22/22, 2530.57m; alternate TPP 22/22, 2590.99m; Hard 22/22, 2691.18m. Chapter-result arrays exactly equal to v22.33 across all three routes, not just the count. Normal controller input, no teleport, direct health grant, or debug grant.
+- 229/229 afterword checks each of two earned checkpoint variants; 3583/3583 synthesis UI; 65/65 initial trace each; 9472/9472 trace UI; 856/856 supporting ownership each; 40/40 actual movement-only supporting collections each (398.842m, four records, four Anchor crossings, +36 scrap, all prior choices intact; hostile physics paused to isolate collection). No separate claim of real phone gameplay.
+- 17,793/17,793 relic progression/no-before-completion checks, 19,545/19,545 compact archive checks, 105,386/105,386 all-category layout checks across 960 views. Eight actual WebGL images of the power reference before/after unlock, both languages; no observed errors.
+- All 675 source assets identical to predecessor. 44 compiled runtime scripts in APK, only campaign.gdc changed. ZIP entries unchanged in count. Generated scene imports not declared byte-identical.
+- Signed Android QA code74, 89,974,168 bytes, SHA-256 0f872c4ae39ff3c4ba66721860f320aebfc46d7c02047c9a52d6aae2cacef212; Android API24, com.scrapstorm.rebuild.qa. QA signature matches predecessor. 
+- No phone-native acceptance for code74; earlier real A13 proof applies to code62 only. Uncoached human narrative playtest remains a requirement, not an accomplished result. 

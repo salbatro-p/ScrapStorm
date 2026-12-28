@@ -15,6 +15,14 @@
     "bytes": 1778,
     "sha256": "8954c51838061e02507e72e07b792a316639878962cab79f4f54ba8877c4ca60"
   },
+  "docs/CINDER-ANCHOR-ASSIST-V43.md": {
+    "bytes": 4811,
+    "sha256": "1ee26128232dc2516e3184d5c5ee407846319e20d9d0903ee75c051199995f0c"
+  },
+  "docs/CINDER-ANCHOR-TIMING-REVIEW.md": {
+    "bytes": 2524,
+    "sha256": "129b23f8b65328da6fd26add835adcedc3ac09efcc0948500d35bd1bb4cfed58"
+  },
   "docs/CINDER-GYRE-ARC-DESIGN.md": {
     "bytes": 3562,
     "sha256": "74d1e2e8f64bd3abf9f90a42cca7a35b8136a2dff39d1d6d7e3af777eec01cd6"
@@ -1456,16 +1464,16 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1795,
-    "sha256": "e570e95fada5f7c96516a7b64d38f54988c0f61b9ea6d87190aa111f8d1964a8"
+    "bytes": 1802,
+    "sha256": "4d4e695655e09f958e87896bdba476b2de044d15061f4956805ecec682bba9ec"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
     "sha256": "7bd3bec6e995ab272b82e4a15bd480e42501a29530d37370984755e885ae1713"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 39413,
-    "sha256": "61c69e23b44accd4ceaa89fafce30ca00781ae684ea53ddb8c4afcb96c436476"
+    "bytes": 39635,
+    "sha256": "aaaef2bab4601365f17962189605158c802535fdcba9fc53c7754030a02a58b8"
   },
   "game/gameplay/echo_thread.gd": {
     "bytes": 3052,
@@ -1512,8 +1520,8 @@
     "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
   },
   "game/main.gd": {
-    "bytes": 121523,
-    "sha256": "d33f54ba10dae19b1558472d8ed70313404c1c03d8ea61b2656fffc837e0c57d"
+    "bytes": 124701,
+    "sha256": "ac4d20d17f825f173659bbbe6d1a63a20a41372c8b2705368fb0099f857f5250"
   },
   "game/main.tscn": {
     "bytes": 155,
@@ -1554,6 +1562,18 @@
   "game/tests/afterlight_world_gate.gd": {
     "bytes": 6520,
     "sha256": "3495cd0791968abd1d3b73355db805f63db4c01cc43aabce4c28da56acc8b64a"
+  },
+  "game/tests/anchor_assist_gate.gd": {
+    "bytes": 9436,
+    "sha256": "b699c708a8ec02b4020394fd2b107fc722268d53784772f5d3aedcaecb1d3f0c"
+  },
+  "game/tests/anchor_assist_safety_gate.gd": {
+    "bytes": 7775,
+    "sha256": "576d7f03d42f2b47c895218e8ff4da115b2a4fbad8e924b2041bc4d39668c6e4"
+  },
+  "game/tests/anchor_signal_gate.gd": {
+    "bytes": 6686,
+    "sha256": "15ac96e722ff51158f5573ec10f853fc82834dea61cc8fbce69b3d79a4cfca6c"
   },
   "game/tests/arrival_cinematic_gate.gd": {
     "bytes": 2226,
@@ -1603,6 +1623,10 @@
     "bytes": 6753,
     "sha256": "fc6bc1142fb438a108c96920c33d605a74911e0f7bd8042bca5bca42f3ea3589"
   },
+  "game/tests/cinder_lab_fixture_generate.gd": {
+    "bytes": 1116,
+    "sha256": "4886aafb140ca4927f9b291cca37cb7025e1fd6d6b851a917125556cf7c18b07"
+  },
   "game/tests/cinder_safe_area_gate.gd": {
     "bytes": 5384,
     "sha256": "6f82b56c8241a3a8b3ef2d52af1bdeee6043ef32e1913b0dcc3e490d4b33abdd"
@@ -1646,6 +1670,10 @@
   "game/tests/downed_physics_gate.gd": {
     "bytes": 1876,
     "sha256": "60f2b4da1993333960730d9c3a5d1def8048836e5ff21f7fdc74bb236cc3aa1d"
+  },
+  "game/tests/eighteen_chapter_assisted_playthrough.gd": {
+    "bytes": 23478,
+    "sha256": "598e286ddb99280fec58ffaaeb2467fca7d50591cd10a2cdde9b408694ba25bc"
   },
   "game/tests/eighteen_chapter_playthrough.gd": {
     "bytes": 22754,
@@ -1856,8 +1884,8 @@
     "sha256": "aae48c603bdc21bf61407be4d2c078ed1d02e8ac219fb2bc08caf67bf3a2c393"
   },
   "game/ui/hud.gd": {
-    "bytes": 102511,
-    "sha256": "2be1908e186264e493e7f282f958fc15213a0761a0dc762d2a9e4a2bb54d660c"
+    "bytes": 103192,
+    "sha256": "14fce409ee0687435ecdd199667fd8cfb9e8df4a094886da0e4e07efc958940c"
   },
   "game/ui/safe_area.gd": {
     "bytes": 1388,
@@ -1866,6 +1894,10 @@
   "game/ui/tests/README.md": {
     "bytes": 2074,
     "sha256": "dd451eaecf7ee6826f1133933159d7ae509330fd2e060d3218000ba93920974c"
+  },
+  "game/ui/tests/anchor_assist_ui_gate.gd": {
+    "bytes": 2875,
+    "sha256": "8fa57c4e38c34f828a703062dae232a214a87e501631a68ac638ce16ef9a9661"
   },
   "game/ui/tests/cinder_ui_gate.gd": {
     "bytes": 5316,
@@ -1916,8 +1948,8 @@
     "sha256": "d712257784c4a493b76a7f51a6b68de38f173c79e20b41024056718c310f79f3"
   },
   "game/world/inertia_anchor_system.gd": {
-    "bytes": 10483,
-    "sha256": "b57144f08e6874d86b2876bf540a07d4b25a87f99f15a3b079e5c2c35aa5e2e9"
+    "bytes": 11301,
+    "sha256": "a686169231627057e91797b0b891ba68e932cbf7e44848743768eab0d2fa3fca"
   },
   "game/world/lattice_forge_system.gd": {
     "bytes": 9357,
@@ -1948,8 +1980,8 @@
     "sha256": "56bd8588d2c34b95cce35d34baf2bac12554185d7448b49e71c0aea7e34a6ac3"
   },
   "tools/android_qa/ScrapStormGate.java": {
-    "bytes": 32382,
-    "sha256": "237e28545d3f649c1767b4fa1984a736e7c5c62ced9bfd3f19066cd1ea7347b7"
+    "bytes": 40368,
+    "sha256": "0afcdd39855f1fa612dffdf047f71f594dcea95cc81433cab0e34b6928ecdea5"
   },
   "tools/android_qa/TelemetryDecoder.java": {
     "bytes": 2658,
@@ -1974,6 +2006,10 @@
   "tools/android_qa/fixtures/base-route-v31.json": {
     "bytes": 256,
     "sha256": "788a96e97c14b5ec1db2bd2d56a472e194c5f3f899a1bc2eb562074684d498fc"
+  },
+  "tools/android_qa/fixtures/cinder-upgraded.json": {
+    "bytes": 501,
+    "sha256": "a921807b2dbe93777d575482e5c779b06536131a72c55c1c5048bb221f3e36b0"
   },
   "tools/android_qa/fixtures/harbor-upgraded.json": {
     "bytes": 352,
@@ -2186,6 +2222,14 @@
   "tools/visual_qa/afterlight_geometry_fixture.tscn": {
     "bytes": 187,
     "sha256": "52beb0e8c1d24e59fbb684ad37c20f261fdfb266d80eeb7cb76a4a78148b4c9d"
+  },
+  "tools/visual_qa/anchor_assist_visual_fixture.gd": {
+    "bytes": 5432,
+    "sha256": "ab4728f5fcf0d8f81f91921e7f3761abc9b9999b21fa0663e858e93b9e499bbf"
+  },
+  "tools/visual_qa/anchor_assist_visual_fixture.tscn": {
+    "bytes": 193,
+    "sha256": "1fc467f6b7eac01c359061315b68590c6289c47a6e22e4e862d0a7ceb9314b76"
   },
   "tools/visual_qa/capture_afterlight.cjs": {
     "bytes": 2659,
@@ -2414,6 +2458,10 @@
   "tools/visual_qa/v42-quality-capture.cjs": {
     "bytes": 2660,
     "sha256": "26615bb4900cfe43161948455ad9c3aa1bace0ec49a475d316ea432fee2185f8"
+  },
+  "tools/visual_qa/v43-anchor-visual-capture.cjs": {
+    "bytes": 2682,
+    "sha256": "d51bd2c45a30842670fecb73af21c13b0cce548fd57a89990039fe0b602e199f"
   },
   "tools/visual_qa/vfx_visual_fixture.gd": {
     "bytes": 2391,

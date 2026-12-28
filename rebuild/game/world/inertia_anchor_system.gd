@@ -32,6 +32,7 @@ var _body_material:StandardMaterial3D
 var _rail_material:StandardMaterial3D
 var _deco_material:StandardMaterial3D
 var _lamp_materials:Dictionary={}
+var _deck_status_materials:Dictionary={}
 var _labels:Dictionary={}
 var ward_enabled:=false
 var ward_phase:=1.4
@@ -66,11 +67,15 @@ func setup(add_ward:=false)->void:
   # occurs. Native body/server readback is required in both render targets.
   body.position=Vector3(sin(float(row.phase))*AMPLITUDE,-.18,(near+far)*.5);add_child(body)
   _box(body,Vector3.ZERO,Vector3(WIDTH,.36,length),_body_material,true)
+  # Already-authored six trim pieces become a physical state witness.
+  # Each bridge has its own opaque status material; no added mesh or light.
+  var status_material:=_mat("#bf9a62",.20)
+  _deck_status_materials[id]=status_material
   for side in [-1,1]:
    _box(body,Vector3(side*(WIDTH*.5-.12),.72,0),Vector3(.22,1.08,length-.16),_rail_material,true)
-   _box(body,Vector3(side*(WIDTH*.5-.12),1.28,0),Vector3(.27,.12,length-.16),_deco_material)
+   _box(body,Vector3(side*(WIDTH*.5-.12),1.28,0),Vector3(.27,.12,length-.16),status_material)
   for i in range(1,5):
-   _box(body,Vector3(0,.19,-length*.5+i*length/5.0),Vector3(WIDTH-.62,.025,.08),_deco_material)
+   _box(body,Vector3(0,.19,-length*.5+i*length/5.0),Vector3(WIDTH-.62,.025,.08),status_material)
   bridges[id]={"body":body,"phase":float(row.phase),"near":near,"far":far,"entered":false,"crossed":false,"x":body.position.x,"occupied":false}
   _add_station(id,row.station,id)
   # A real controller on the opposite bank allows safe return in Expedition.
@@ -179,6 +184,15 @@ func _physics_process(dt:float)->void:
  if _label_tick<=0:_label_tick=.10;_update_labels()
 
 func _update_labels()->void:
+ # Continuous clear color (never a flashing effect, including reduced
+ # motion). Only the actual held deck changes its visible rail/seam state.
+ for id:String in _deck_status_materials:
+  var material:StandardMaterial3D=_deck_status_materials[id]
+  var locked:=held_id==id
+  var tone:=Color("#72dabf") if locked else Color("#bf9a62")
+  if material.albedo_color!=tone:
+   material.albedo_color=tone;material.emission=tone
+   material.emission_energy_multiplier=.55 if locked else .20
  for id:String in _labels:
   var mechanism:=mechanism_for(id)
   var label:Label3D=_labels[id]
@@ -202,6 +216,7 @@ func set_profile(profile:String)->void:
  var low:=profile=="performance"
  var materials:Array=[_body_material,_rail_material,_deco_material]
  materials.append_array(_lamp_materials.values())
+ materials.append_array(_deck_status_materials.values())
  for m:StandardMaterial3D in materials:
   if m==null:continue
   m.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if low else BaseMaterial3D.SHADING_MODE_PER_PIXEL

@@ -92,6 +92,9 @@ var held_time:=0.0
 var forge_markers:Dictionary={}
 var forge_spending:Dictionary={}
 var thread_visual:Node3D
+const ANCHOR_ARM_SECONDS:=7.2
+var inertia_pending_id:=""
+var inertia_pending_left:=0.0
 var thread_target:Node3D
 var thread_elapsed:=0.0
 const THREAD_DURATION:=.95
@@ -174,6 +177,7 @@ func _set_state(s:String)->void:
   qa_intervals.clear();qa_last_frame_usec=0
  state=s
  var is_active:=s=="play"
+ if not is_active:_cancel_inertia(false)
  if is_instance_valid(world) and is_instance_valid(world.forge_system):world.forge_system.set_physics_process(is_active)
  if is_instance_valid(world) and is_instance_valid(world.prism_system):world.prism_system.set_physics_process(is_active)
  if is_instance_valid(world) and is_instance_valid(world.inertia_system):world.inertia_system.set_physics_process(is_active)
@@ -802,6 +806,9 @@ func _action(name:String,value:Variant=null)->void:
   "reduced_motion":
    if value is bool:
     campaign.reduced_motion=value;_apply_comfort_preferences();campaign.save_settings()
+  "anchor_assist":
+   if value is bool:
+    campaign.anchor_assist=value;_cancel_inertia(false);_apply_comfort_preferences();campaign.save_settings()
   "reticle":
    if str(value) in ["standard","focus","contrast"]:
     campaign.reticle_style=str(value);_apply_comfort_preferences();campaign.save_settings()
@@ -1103,8 +1110,8 @@ func _try_resonance(kind:String,center:Vector3)->void:
 func _inertia_unlocked()->bool:
  return campaign.chapter>=Campaign.CINDER_FIRST and campaign.meridian_decision in ["broadcast","shelter"] and is_instance_valid(world) and is_instance_valid(world.inertia_system)
 
-func _start_inertia()->void:
- if not _inertia_unlocked():_notice("Inertia Anchor requires a Cinder station","تتطلب مرساة القصور محطة في الدوامة");return
+func _inertia_target()->String:
+ if not _inertia_unlocked() or not is_instance_valid(player):return ""
  var sys=world.inertia_system
  var origin:Vector3=player.camera.global_position;var direction:Vector3=-player.camera.global_basis.z
  var chosen:="";var score:=-1.0
@@ -1114,14 +1121,57 @@ func _start_inertia()->void:
   if delta.length()>12.0 or dot<.94 or dot<score:continue
   if not _target_visible(station,origin,at) or not _target_visible(station,player.global_position+Vector3.UP*1.28,at):continue
   chosen=id;score=dot
+ return chosen
+
+func _inertia_price()->float:
+ return COST.inertia-(3.0 if campaign.cinder_decision=="cadence" else 0.0)
+
+func _cancel_inertia(announce:bool)->void:
+ if inertia_pending_id.is_empty():return
+ inertia_pending_id="";inertia_pending_left=0.0
+ if announce:_notice("Anchor disarmed","أُلغي تجهيز المرساة",1.2)
+ _qa_event("inertia_disarm",{"reason":"cancelled"})
+
+func _start_inertia()->void:
+ if not inertia_pending_id.is_empty():
+  _cancel_inertia(true);return
+ if not _inertia_unlocked():_notice("Inertia Anchor requires a Cinder station","تتطلب مرساة القصور محطة في الدوامة");return
+ var sys=world.inertia_system
+ var chosen:=_inertia_target()
  if chosen.is_empty():_notice("Aim at an Anchor station","صوّب نحو محطة المرساة");return
  var reason:String=sys.can_anchor(chosen)
  if not reason.is_empty():
-  if reason=="align":_notice("Wait for alignment","انتظر المحاذاة")
+  if reason=="align":
+   if campaign.anchor_assist:
+    if player.energy+.001<_inertia_price():_notice("Recharge your spark","أعد شحن شرارتك");return
+    inertia_pending_id=chosen;inertia_pending_left=ANCHOR_ARM_SECONDS
+    _notice("Anchor armed · Tap again to cancel" if touch_enabled else "Anchor armed · Press K to cancel","المرساة جاهزة · اضغط ثانية للإلغاء" if touch_enabled else "المرساة جاهزة · اضغط K للإلغاء",ANCHOR_ARM_SECONDS)
+    _qa_event("inertia_arm",{"station":chosen,"seconds":inertia_pending_left})
+   else:_notice("Wait for alignment","انتظر المحاذاة")
   elif reason=="occupied":_notice("Clear the occupied deck first","أخلِ السطح المشغول أولاً")
   else:_notice("Mechanism already anchored","الآلية مثبتة بالفعل")
   return
- var price:float=COST.inertia-(3.0 if campaign.cinder_decision=="cadence" else 0.0)
+ _commit_inertia(chosen)
+
+func _tick_inertia(dt:float)->void:
+ if inertia_pending_id.is_empty():return
+ inertia_pending_left=maxf(0.0,inertia_pending_left-dt)
+ if not campaign.anchor_assist or inertia_pending_left<=0 or not _inertia_unlocked() or not is_instance_valid(player) or not player.active:
+  _cancel_inertia(true);return
+ var chosen:=_inertia_target()
+ if chosen!=inertia_pending_id or player.energy+.001<_inertia_price() or float(cooldowns.get("inertia",0))>.01:
+  _cancel_inertia(true);return
+ var reason:String=world.inertia_system.can_anchor(chosen)
+ if reason=="align":return
+ if not reason.is_empty():_cancel_inertia(true);return
+ # The pending consent only applies to this aimed station. Only an actual
+ # physical alignment can call the same normal commit path and pay once.
+ inertia_pending_id="";inertia_pending_left=0.0
+ _commit_inertia(chosen)
+
+func _commit_inertia(chosen:String)->void:
+ var sys=world.inertia_system
+ var price:float=_inertia_price()
  if player.energy+.001<price:_notice("Recharge your spark","أعد شحن شرارتك");return
  if not sys.try_anchor(chosen):return
  player.pay_energy(price);cooldowns.inertia=BASE_CD.inertia;player.animate_attack("inertia")
@@ -1434,7 +1484,7 @@ func _physics_process(dt:float)->void:
   var desired:Vector3=player.global_position+player.global_transform.basis*Vector3(2.2,1.6,-0.9)+Vector3.UP*sin(Time.get_ticks_msec()*0.002)*0.12
   companion.global_position=companion.global_position.lerp(desired,minf(1,dt*3.5));companion.rotation.y=lerp_angle(companion.rotation.y,player.rotation.y,dt*5)
  if attack_hold:_ability("arc")
- _update_held(dt);_update_lamp(dt);_update_thread(dt)
+ _update_held(dt);_update_lamp(dt);_update_thread(dt);_tick_inertia(dt)
  var got:int=fx.move_loot(player,dt,magnet_time>0,18.0+3.0*int(campaign.upgrades.get("collector",0)))
  if got>0:
   campaign.add_scrap(got);fx.sound("collect",player.global_position);_notice("+%d scrap"%got,"+%d خردة"%got,1.2)
@@ -1544,7 +1594,7 @@ func _refresh_hud()->void:
  var waypoint:=_navigation_target();var bearing:=0.0;var waypoint_distance:=-1.0
  if waypoint!=null:
   var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"unlocks":{"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else local("OBJECTIVE","الهدف")),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"unlocks":{"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
@@ -1795,6 +1845,7 @@ func _system_back()->void:
   _:pass
 
 func _notification(what:int)->void:
+ if what==NOTIFICATION_APPLICATION_FOCUS_OUT:_cancel_inertia(false)
  if what==NOTIFICATION_WM_GO_BACK_REQUEST:
   _system_back()
  elif what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT] and OS.has_feature("mobile") and state=="play":
@@ -1859,4 +1910,13 @@ func _qa_tick(dt:float)->void:
  if target!=null and (target.has_meta("thread_attuned") or target.has_meta("forge_id")):
   var center:Vector3=_thread_center(target) if target.has_meta("thread_attuned") else target.global_position+Vector3.UP*1.26
   goal_center=[center.x,center.y,center.z]
- _qa_event("frame",{"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ # Read-only native QA witness; _qa_tick is never called in release builds.
+ var inertia_state:Dictionary={}
+ if is_instance_valid(world) and is_instance_valid(world.inertia_system):
+  var system=world.inertia_system
+  var stations:Dictionary={}
+  for id:String in system.bridges:
+   var at:Vector3=system.target_position(id)
+   stations[id]={"phase":float(system.bridges[id].phase),"aligned":system.aligned(id),"target":[at.x,at.y,at.z],"crossed":system.crossed(id)}
+  inertia_state={"held":system.held_id,"pending":inertia_pending_id,"pending_left":inertia_pending_left,"hold_left":system.hold_left,"stations":stations}
+ _qa_event("frame",{"anchor_assist":campaign.anchor_assist,"inertia_state":inertia_state,"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

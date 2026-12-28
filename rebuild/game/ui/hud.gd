@@ -34,6 +34,7 @@ var sensitivity_mode := "normal"
 var master_volume := 100
 var haptics_enabled := true
 var reduced_motion:=false
+var anchor_assist:=false
 var reticle_style:="standard"
 var has_save := false
 var touch_enabled := false
@@ -531,6 +532,9 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 		"reduced_motion":
 			reduced_motion=bool(event_value)
 			if screen=="settings":_rebuild()
+		"anchor_assist":
+			anchor_assist=bool(event_value)
+			if screen=="settings":_rebuild()
 		"reticle":
 			if str(event_value) in ["standard","focus","contrast"]:reticle_style=str(event_value)
 			if screen=="settings":_rebuild()
@@ -918,7 +922,7 @@ func set_language(code: String) -> void:
 
 func set_runtime_preferences(data: Dictionary) -> void:
 	## Restore persisted preferences without triggering game actions.
-	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style]
+	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist]
 	var code := str(data.get("language", language))
 	if code in ["en", "ar"]:
 		language = code
@@ -938,9 +942,10 @@ func set_runtime_preferences(data: Dictionary) -> void:
 	master_volume = 0 if incoming_volume < 25 else 50 if incoming_volume < 75 else 100
 	haptics_enabled = bool(data.get("haptics", haptics_enabled))
 	reduced_motion=bool(data.get("reduced_motion",reduced_motion))
+	anchor_assist=bool(data.get("anchor_assist",anchor_assist))
 	var style:=str(data.get("reticle",reticle_style))
 	if style in ["standard","focus","contrast"]:reticle_style=style
-	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style]
+	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist]
 	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and (old[3]!=now[3] or old[8]!=now[8]))):
 		_rebuild()
 
@@ -1257,33 +1262,34 @@ func _build_settings() -> void:
 	_settings_tabs()
 
 func _build_comfort_settings()->void:
-	_overlay_header(tr_ui("VISUAL COMFORT","الراحة البصرية"),tr_ui("Keep combat readable. Change the presentation, not the challenge.","اجعل القتال واضحاً. غيّر العرض لا التحدي."),"SETTINGS")
+	_overlay_header(tr_ui("PLAY COMFORT","راحة اللعب"),tr_ui("Choose motion, aim and precise timing preferences.","اختر تفضيلات الحركة والتصويب والتوقيت."),"SETTINGS")
 	var width:=_virtual.x-116.0
 	var rows:=[
 		{"title":tr_ui("Motion effects","مؤثرات الحركة"),"subtitle":tr_ui("Reduce camera shake and hand bob","خفّف اهتزاز الكاميرا وحركة اليد"),"icon":"camera","key":"reduced_motion","selected":reduced_motion,"options":[[tr_ui("STANDARD","عادي"),false],[tr_ui("REDUCED","مخفف"),true]]},
-		{"title":tr_ui("Aim marker","علامة التصويب"),"subtitle":tr_ui("Persistent center reference","مرجع ثابت في وسط الشاشة"),"icon":"interact","key":"reticle","selected":reticle_style,"options":[[tr_ui("STANDARD","عادي"),"standard"],[tr_ui("FOCUS DOT","نقطة"),"focus"],[tr_ui("HIGH CONTRAST","تباين عال"),"contrast"]]}
+		{"title":tr_ui("Aim marker","علامة التصويب"),"subtitle":tr_ui("Persistent center reference","مرجع ثابت في وسط الشاشة"),"icon":"interact","key":"reticle","selected":reticle_style,"options":[[tr_ui("STANDARD","عادي"),"standard"],[tr_ui("FOCUS DOT","نقطة"),"focus"],[tr_ui("HIGH CONTRAST","تباين عال"),"contrast"]]},
+		{"title":tr_ui("Anchor timing","توقيت المرساة"),"subtitle":tr_ui("Arm once, latch at alignment","جهّزها مرة، تثبت عند المحاذاة"),"icon":"inertia","key":"anchor_assist","selected":anchor_assist,"options":[[tr_ui("PRECISE","دقيق"),false],[tr_ui("ASSISTED","مساعد"),true]]}
 	]
 	for i in range(rows.size()):
 		var item:Dictionary=rows[i]
-		var y:=265.0+i*156.0
-		_panel(_r(58,y,width,144),Color(.06,.12,.14,.96),EDGE)
+		var y:=260.0+i*110.0
+		_panel(_r(58,y,width,102),Color(.06,.12,.14,.96),EDGE)
 		var label_w:=width*.35
 		var icon_x:=76.0 if language=="en" else 58+width-54
 		var label_x:=124.0 if language=="en" else 58+width-label_w
-		_texture(_r(icon_x,y+26,36,36),_icon(item.icon),AMBER)
-		_label(_r(label_x,y+14,label_w-75,40),item.title,26,BRIGHT,true)
-		_label(_r(label_x,y+56,label_w-75,66),item.subtitle,18,MUTED,false,-1,null,true)
+		_texture(_r(icon_x,y+22,36,36),_icon(item.icon),AMBER)
+		_label(_r(label_x,y+8,label_w-75,36),item.title,26,BRIGHT,true)
+		_label(_r(label_x,y+44,label_w-75,52),item.subtitle,18,MUTED,false,-1,null,true)
 		var xs:=58+label_w if language=="en" else 70.0
 		var options:Array=item.options
 		var slot:=(width-label_w-20.0-10.0*(options.size()-1))/options.size()
 		for j in range(options.size()):
 			var opt:Array=options[j];var column:=j if language=="en" else options.size()-1-j
-			_selector_button(_r(xs+column*(slot+10.0),y+28,slot,86),str(opt[0]),str(item.key),opt[1],opt[1]==item.selected,18,false)
+			_selector_button(_r(xs+column*(slot+10.0),y+8,slot,86),str(opt[0]),str(item.key),opt[1],opt[1]==item.selected,18,false)
 	# Small real reticle preview against both bright and dark samples.
 	var mid:=_virtual.x*.5
-	_label(_r(mid-123,570,246,20),tr_ui("AIM MARKER PREVIEW","معاينة علامة التصويب"),15,MUTED,true,HORIZONTAL_ALIGNMENT_CENTER)
+	_label(_r(mid-123,592,246,20),tr_ui("AIM MARKER PREVIEW","معاينة علامة التصويب"),15,MUTED,true,HORIZONTAL_ALIGNMENT_CENTER)
 	for k in 2:
-		var pos:=Vector2(mid-123+k*126,592)
+		var pos:=Vector2(mid-123+k*126,614)
 		_panel(Rect2(pos,Vector2(120,75)),Color("#c3d5c9") if k==0 else Color("#09131d"),EDGE,5)
 		var preview:=Reticle.new();preview.style=reticle_style;preview.compact_render=graphics_mode=="performance";preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;_frame.add_child(preview);_place(preview,Rect2(pos+Vector2(41,18),Vector2(38,38)))
 	_button(_r(_virtual.x-272,_virtual.y-102,214,86),tr_ui("BACK","رجوع"),"settings_back",null,"back",AMBER,false,true,true,22)
@@ -1938,6 +1944,9 @@ func _refresh_hud() -> void:
 			var progress:=clampf(float(_data.thread_progress),0.0,1.0)
 			dial.set_amount(1.0-progress)
 			caption_state="%d%%"%int(progress*100.0)
+		elif id=="inertia" and float(_data.get("inertia_pending",0.0))>0.0:
+			dial.set_amount(clampf(float(_data.inertia_pending)/7.2,0.0,1.0))
+			caption_state=tr_ui("CANCEL","إلغاء")
 		elif not allowed:
 			caption_state = tr_ui("LOCKED", "مغلق")
 		elif id == "shield" and bool(_data.get("shield", false)):

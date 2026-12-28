@@ -386,4 +386,100 @@ public final class ScrapStormGate extends InstrumentationTestCase {
     require(fppFPS>=30.0 && tppFPS>=30.0&&arcPerformance&&harborPerformance,"each real view mode in all three sectors meets preliminary 30 FPS");
    }finally{JSONArray scales=new JSONArray();for(JSONObject o:records())if("adaptive_scale".equals(o.optString("event")))scales.put(o);log("ADAPTIVE_SCALE_EVENTS",scales);log("SUMMARY",new JSONObject().put("checks",checks).put("taps",taps).put("swipes",swipes).put("shots",shots).put("verified",new JSONArray(verified)).put("latest",latest()));}
  }
+
+
+ /** Focused Cinder diagnostic on a disposable Firebase device. The prior
+  * checkpoint was earned through production input and shop purchases;
+  * no direct position, energy, physics or story writes after launch. */
+ private void nativeWaypoint(double x,double z,double tolerance,int maximum)throws Exception{
+   for(int i=0;i<maximum;i++){
+    JSONObject f=latest();require(f!=null&&"play".equals(f.optString("state")),"Cinder native play during walk");
+    JSONArray p=f.getJSONArray("pos"),vp=f.getJSONArray("viewport");
+    double dx=x-p.getDouble(0),dz=z-p.getDouble(2),d=Math.hypot(dx,dz);
+    if(d<tolerance){log("CINDER_WALK_TARGET",new JSONObject().put("x",x).put("z",z).put("actual",p));return;}
+    double yaw=f.optDouble("yaw"),lx=(Math.cos(yaw)*dx-Math.sin(yaw)*dz)/d,lz=(Math.sin(yaw)*dx+Math.cos(yaw)*dz)/d;
+    float[] size=deviceSize();
+    long held=(long)Math.max(120,Math.min(1000,(d-tolerance*.50)/5.3*1000));
+    drag(size[0]*.08f,size[1]*.83f,(float)(lx*74*size[0]/vp.getDouble(0)),(float)(lz*74*size[1]/vp.getDouble(1)),250,held);
+    JSONObject moved=newerFrame(f.optLong("ms"),"Cinder actual touch movement");
+    require(moved.getJSONArray("pos").getDouble(1)>-.55,"no fall through actual bridge or dry deck");
+   }
+   JSONArray p=latest().getJSONArray("pos");
+   require(Math.hypot(x-p.getDouble(0),z-p.getDouble(2))<tolerance,"actual native waypoint reached");
+ }
+ private JSONObject cinderStation(JSONObject frame,String id)throws Exception{
+   JSONObject state=frame.optJSONObject("inertia_state");
+   require(state!=null&&state.optJSONObject("stations")!=null,"read-only native Cinder station telemetry");
+   JSONObject station=state.getJSONObject("stations").optJSONObject(id);
+   require(station!=null,"actual native station "+id);return station;
+ }
+ private void faceStation(String id)throws Exception{
+   for(int i=0;i<8;i++){
+    JSONObject f=latest();JSONArray target=cinderStation(f,id).getJSONArray("target");
+    if(aimStep(f,target))return;
+   }
+   require(false,"native view aligned to "+id);
+ }
+ private void assistStation(String id)throws Exception{
+   faceStation(id);
+   JSONObject far=awaitFrame(f->{
+    JSONObject state=f.optJSONObject("inertia_state");
+    JSONObject station=state==null||state.optJSONObject("stations")==null?null:state.optJSONObject("stations").optJSONObject(id);
+    return station!=null&&Math.abs(Math.sin(station.optDouble("phase")))>0.80&&!station.optBoolean("aligned")&&"play".equals(f.optString("state"));
+   },30000,"actual far-from-aligned phase "+id);
+   JSONObject b=findButton(far,new String[]{"inertia"},null);
+   require(b!=null,"actual Anchor button available");
+   float[] xy=point(far,b);lastActionMs=far.optLong("ms");
+   contact(xy[0],xy[1],90);
+   awaitEvent("inertia_arm","station",id,lastActionMs,12000);
+   JSONObject latched=awaitEvent("ability","station",id,lastActionMs,24000);
+   require("inertia".equals(latched.optString("kind"))&&latched.optDouble("hold")>0,"actual latch via same ability path");
+   awaitFrame(f->{
+    JSONObject state=f.optJSONObject("inertia_state");
+    return state!=null&&id.equals(state.optString("held"))&&state.optString("pending").isEmpty();
+   },12000,"actual held bridge "+id);
+ }
+ public void testCinderTimingAndBridge()throws Exception{
+   ctx=getInstrumentation().getTargetContext();ui=getInstrumentation().getUiAutomation();
+   require("true".equals(Settings.System.getString(ctx.getContentResolver(),"firebase.test.lab")),"disposable Firebase device only");
+   log("DEVICE",Build.MODEL+" API "+Build.VERSION.SDK_INT);
+   // Actual completed Meridian controller route: 742 earned, 468 spent
+   // using Campaign.buy, 274 remaining. SHA exact fixture recorded in docs.
+   byte[] seed=android.util.Base64.decode("eyJhZnRlcmxpZ2h0X2RlY2lzaW9uIjoidHJhbnNtaXQiLCJhbmNob3JfYXNzaXN0IjpmYWxzZSwiY2FtZXJhIjoiZnBwIiwiY2hhcHRlciI6MTUsImNpbmRlcl9kZWNpc2lvbiI6IiIsImRpZmZpY3VsdHkiOjEsImVjaG9lcyI6e30sImVuZGluZyI6ImF3YWtlbiIsImZpZWxkX3JlY29yZHMiOnt9LCJncmFwaGljcyI6InBlcmZvcm1hbmNlIiwiaGFwdGljcyI6dHJ1ZSwiaGFyYm9yX2RlY2lzaW9uIjoiYmx1ZXByaW50cyIsImhhc19jaGVja3BvaW50Ijp0cnVlLCJsYW5ndWFnZSI6ImVuIiwibWVyaWRpYW5fZGVjaXNpb24iOiJicm9hZGNhc3QiLCJyZWR1Y2VkX21vdGlvbiI6ZmFsc2UsInJldGljbGUiOiJzdGFuZGFyZCIsInNjcmFwIjoyNzQsInNlbnNpdGl2aXR5Ijoibm9ybWFsIiwidXBncmFkZXMiOnsiYXJtb3IiOjMsImJhdHRlcnkiOjMsImNhbm5vbiI6MiwiY2hyb25vbWV0ZXIiOjEsImNvbmR1Y3RvciI6MSwic2hpZWxkIjozfSwidmVyc2lvbiI6MSwidm9sdW1lIjoxMDB9",android.util.Base64.DEFAULT);
+   File save=new File(ctx.getFilesDir(),"scrapstorm-rebuild-v1.json"),staged=new File(ctx.getFilesDir(),"scrapstorm-cinder-lab-fixture.pending");
+   try(FileOutputStream stream=new FileOutputStream(staged)){stream.write(seed);stream.getFD().sync();}
+   require(staged.renameTo(save),"disposable earned checkpoint installed before launch");
+   Intent launch=ctx.getPackageManager().getLaunchIntentForPackage(PKG);require(launch!=null,"target launch activity");launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);ctx.startActivity(launch);
+   try{
+    awaitFrame(f->"menu".equals(f.optString("state"))&&!f.optBoolean("world_loaded")&&findButton(f,new String[]{"continue"},null)!=null,45000,"actual saved title");
+    shot("01_cinder_saved_title");tap("continue",null);waitScreen("meridian_review");tap("cinder_begin",null);
+    JSONObject arrival=awaitFrame(f->f.optInt("chapter")==17&&("cinematic".equals(f.optString("state"))||"chapter".equals(f.optString("state"))),60000,"Cinder actual arrival");
+    awaitEvent("load_cpu","sector","8",lastActionMs,12000);
+    if("cinematic".equals(arrival.optString("state")))tap("cinematic_skip",null);
+    waitState("chapter");tap("chapter_begin",null);
+    JSONObject start=awaitFrame(f->f.optInt("chapter")==17&&"play".equals(f.optString("state"))&&"fpp".equals(f.optString("camera")),45000,"Cinder actual FPP");
+    shot("02_cinder_fpp");double fpsA=sampleFPS("cinder_fpp",5);
+    tap("pause",null);waitState("pause");tap("settings",null);waitScreen("settings");tap("settings_comfort",null);
+    tap("anchor_assist",true);awaitFrame(f->"settings".equals(f.optString("state"))&&f.optBoolean("anchor_assist"),15000,"actual optional selection saved");
+    shot("03_cinder_assist_settings");tap("settings_back",null);waitState("pause");tap("resume",null);waitState("play");
+    nativeWaypoint(0.0,19.1,1.0,25);handleThreat(true);
+    assistStation("intake");shot("04_intake_held");
+    nativeWaypoint(0.0,2.6,0.9,14);
+    awaitEvent("inertia_crossing","id","intake",lastActionMs,12000);
+    JSONObject first=awaitFrame(f->f.optInt("progress")==1&&f.getJSONArray("pos").getDouble(2)<4.0,12000,"actual first crossing progress");
+    require(dist(start.getJSONArray("pos"),first.getJSONArray("pos"))>40,"meaningful real traversal");
+    tap("camera",null);awaitFrame(f->"tpp".equals(f.optString("camera"))&&f.optDouble("blend",0)>.98,20000,"Cinder actual TPP");
+    shot("05_cinder_tpp");double fpsB=sampleFPS("cinder_tpp",5);
+    nativeWaypoint(0.0,-12.0,1.0,16);handleThreat(true);
+    assistStation("return");shot("06_return_held");
+    nativeWaypoint(0.0,-31.2,1.0,18);
+    awaitEvent("inertia_crossing","id","return",lastActionMs,12000);
+    JSONObject second=awaitFrame(f->f.optInt("progress")==2&&f.getJSONArray("pos").getDouble(2)<-30.0,12000,"actual second crossing progress");
+    shot("07_both_crossed");
+    tap("camera",null);awaitFrame(f->"fpp".equals(f.optString("camera"))&&f.optDouble("blend",1)<.02,20000,"Cinder actual return FPP");
+    log("CINDER_NATIVE_RESULT",new JSONObject().put("functional",true).put("walk_first_m",dist(start.getJSONArray("pos"),first.getJSONArray("pos"))).put("walk_second_m",dist(first.getJSONArray("pos"),second.getJSONArray("pos"))).put("fpp_fps",fpsA).put("tpp_fps",fpsB));
+    require(fpsA>=30.0&&fpsB>=30.0,"separate preliminary 30 FPS in both modes");
+   }finally{log("CINDER_NATIVE_SUMMARY",new JSONObject().put("checks",checks).put("taps",taps).put("swipes",swipes).put("shots",shots).put("verified",new JSONArray(verified)).put("latest",latest()));}
+ }
+
 }

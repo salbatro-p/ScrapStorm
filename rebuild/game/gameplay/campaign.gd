@@ -83,6 +83,7 @@ var sensitivity := "normal"
 var volume := 100
 var haptics := true
 var reduced_motion:=false
+var anchor_assist:=false
 var reticle_style:="standard"
 var ending := ""
 var afterlight_decision := ""
@@ -282,7 +283,7 @@ func archive_entries(echo_catalog:Array)->Array:
  return rows
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -388,7 +389,7 @@ func load_at(path:String=SAVE) -> bool:
  return false
 
 func _settings_snapshot()->Dictionary:
- return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style}
+ return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}
 
 func _valid_settings(data:Variant)->bool:
  return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION
@@ -414,8 +415,9 @@ func _restore_runtime_preferences(data:Dictionary)->void:
  volume=_integer(pv,0,100,100)
  haptics=bool(data.get("haptics",true)) if data.get("haptics",true) is bool else true
  reduced_motion=bool(data.get("reduced_motion",false)) if data.get("reduced_motion",false) is bool else false
+ anchor_assist=bool(data.get("anchor_assist",false)) if data.get("anchor_assist",false) is bool else false
  var style:=str(data.get("reticle","standard"))
  reticle_style=style if style in ["standard","focus","contrast"] else "standard"
 
 func runtime_preferences()->Dictionary:
- return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style}
+ return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}

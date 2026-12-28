@@ -1,7 +1,11 @@
 {
   "README.md": {
-    "bytes": 7277,
-    "sha256": "6df630b7c05a25e4db1d67ba9faa50cb2bf4373eca9d825efd155757f48f39f5"
+    "bytes": 7559,
+    "sha256": "f3365c16a09b5a177eab77fae48cfa65688c3dffda735e7bc8794c2fb6953e6f"
+  },
+  "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
+    "bytes": 11959,
+    "sha256": "bd22b17ea467cd0749f2c814261caff66b70d53a2bc60a72d7e626f0b2190380"
   },
   "docs/AAA-ENGINEERING-RESEARCH-AR.md": {
     "bytes": 13349,
@@ -87,6 +91,10 @@
     "bytes": 6075,
     "sha256": "3ffcfd722b812760fd6a0f7c3cb48bd00a104930b2f612c5369d23fe6bd0711a"
   },
+  "docs/R4-QUOTA-REFUSAL.md": {
+    "bytes": 1251,
+    "sha256": "7ec8ba4429dd9430826a5f01440b9b04b2396449046f0fcd2dc3ff80890c7486"
+  },
   "docs/SAFE-NAVIGATION-V24.md": {
     "bytes": 4823,
     "sha256": "578f20a43a56b89a07f4524acf557d5dfdd0dc9edf32ce9a9a567ed39d6ccd9b"
@@ -134,6 +142,10 @@
   "docs/V45-CINDER-EDGE-QA.md": {
     "bytes": 3739,
     "sha256": "317a385d352e6df449f069840af90c8da7f613cda605e0f68b2750f1e59a5eba"
+  },
+  "docs/V46-SOUND-MIX-QA.md": {
+    "bytes": 2525,
+    "sha256": "8e2cc8b125556634f97d092acbfc96f69410b732e9c9dc30a193207ef5170063"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -1496,8 +1508,8 @@
     "sha256": "4fd092d4e9026f074040646d61bb3611879039ee3a305229fc91b88d9c41e31d"
   },
   "game/default_bus_layout.tres": {
-    "bytes": 384,
-    "sha256": "550b576a01acd5a2bf9bf4705cd1366762d678a15a47ca4ef3b08b0770a842d0"
+    "bytes": 775,
+    "sha256": "37f04c6cbe6cc6741899509eb79313756a9c25929a40ab3a3652976665be0c89"
   },
   "game/docs/enemy.md": {
     "bytes": 9623,
@@ -1508,24 +1520,24 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1800,
-    "sha256": "7af3c89f095af170dead3e7921c3de231a0197ab7a7ebaca953445c90cc1ba96"
+    "bytes": 1798,
+    "sha256": "20c407a1885b38ba2ca7b34d719ae06984f66fae6e4bfbf97fb3f397c01eda40"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
     "sha256": "7bd3bec6e995ab272b82e4a15bd480e42501a29530d37370984755e885ae1713"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 39635,
-    "sha256": "aaaef2bab4601365f17962189605158c802535fdcba9fc53c7754030a02a58b8"
+    "bytes": 40133,
+    "sha256": "2690754745a280deb06a6a91545f0929419a8ac23651742646f0d052d417d82c"
   },
   "game/gameplay/echo_thread.gd": {
     "bytes": 3052,
     "sha256": "6ad2a0aadaa0ab8182031146430e853bc6790b3619417ef16e7f7513e1be2f61"
   },
   "game/gameplay/effects.gd": {
-    "bytes": 13205,
-    "sha256": "98f5ff08ffbe3cfaab7e003b48115b297fbc1cb8a05ac16953885cb0948cd2ac"
+    "bytes": 13363,
+    "sha256": "498251caf56fffa31605d1060a9e580d669cf7be2c76a43d6ef6052555a9583a"
   },
   "game/gameplay/enemy.gd": {
     "bytes": 68688,
@@ -1564,8 +1576,8 @@
     "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
   },
   "game/main.gd": {
-    "bytes": 126822,
-    "sha256": "e08402db352a7e1fa57faf2b9d94c833c37bdcfc997885f64370fb7d13ae8cfc"
+    "bytes": 127611,
+    "sha256": "d99e5412682ec7c6e6c06505db924e6d0b445cbc0cb91b1240c2641ba44860c6"
   },
   "game/main.tscn": {
     "bytes": 155,
@@ -1622,6 +1634,10 @@
   "game/tests/arrival_cinematic_gate.gd": {
     "bytes": 2226,
     "sha256": "aab008f01f94f18ad692515f1db5f954c19faa22fa54f788d6513cec5e24343d"
+  },
+  "game/tests/audio_mix_gate.gd": {
+    "bytes": 6411,
+    "sha256": "5538dd9471b2a29507352f3516ff9acd4b141877f5e65efc6f913699290fa421"
   },
   "game/tests/camera_gate.gd": {
     "bytes": 2846,
@@ -1739,6 +1755,10 @@
     "bytes": 23478,
     "sha256": "598e286ddb99280fec58ffaaeb2467fca7d50591cd10a2cdde9b408694ba25bc"
   },
+  "game/tests/eighteen_chapter_harbor_trace.gd": {
+    "bytes": 27147,
+    "sha256": "2d6272ac4f2cf63b0287801a9f4fe20179e5f1ff6fd3959d37ed64cd9b4d2848"
+  },
   "game/tests/eighteen_chapter_playthrough.gd": {
     "bytes": 22754,
     "sha256": "5ab23b6a02b09fc8e0a62fc69ddba6ef619c73adfa5581f37aa23e366a389291"
@@ -1746,6 +1766,14 @@
   "game/tests/eighteen_chapter_strict_camera_playthrough.gd": {
     "bytes": 23069,
     "sha256": "3369f973ba3c82c227ed67dec1fa1ef02b2341329e9dd7b89f45ed59262461c0"
+  },
+  "game/tests/eighteen_chapter_strict_trace.gd": {
+    "bytes": 24126,
+    "sha256": "5e16689d369fb68062106ea82a50f412b394f42307792815d88121ef8d4cf43e"
+  },
+  "game/tests/eighteen_chapter_support_safe_trace.gd": {
+    "bytes": 26337,
+    "sha256": "7d31cc2eabb2394ec639424fe3b6866c6e8001d308b15e25fd6e9ac7eb44328a"
   },
   "game/tests/enemy_behavior_test.gd": {
     "bytes": 20829,
@@ -1952,8 +1980,8 @@
     "sha256": "aae48c603bdc21bf61407be4d2c078ed1d02e8ac219fb2bc08caf67bf3a2c393"
   },
   "game/ui/hud.gd": {
-    "bytes": 104222,
-    "sha256": "2fd957e076644d76ebafd6b5f53ff0ecb8134dfb003ab676f5e4cc0a68f80124"
+    "bytes": 108013,
+    "sha256": "4849e6620a48453ab482f37fd25feae8c5354ec8afbb844328ff949994569ba9"
   },
   "game/ui/safe_area.gd": {
     "bytes": 1388,
@@ -1966,6 +1994,10 @@
   "game/ui/tests/anchor_assist_ui_gate.gd": {
     "bytes": 2875,
     "sha256": "8fa57c4e38c34f828a703062dae232a214a87e501631a68ac638ce16ef9a9661"
+  },
+  "game/ui/tests/audio_mix_ui_gate.gd": {
+    "bytes": 1796,
+    "sha256": "f78221e969cd4722cefaf18e8973896449429559984ca06961509a043658adb3"
   },
   "game/ui/tests/campaign_menu_count_gate.gd": {
     "bytes": 1866,

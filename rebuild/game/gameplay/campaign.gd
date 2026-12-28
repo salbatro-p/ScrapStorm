@@ -81,6 +81,9 @@ var camera_mode := "fpp"
 var graphics := "balanced"
 var sensitivity := "normal"
 var volume := 100
+var sfx_volume:=100
+var ambience_volume:=100
+var cue_volume:=100
 var haptics := true
 var reduced_motion:=false
 var anchor_assist:=false
@@ -283,7 +286,7 @@ func archive_entries(echo_catalog:Array)->Array:
  return rows
 
 func snapshot() -> Dictionary:
- return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"has_checkpoint":has_checkpoint}
+ return {"version":SAVE_VERSION,"chapter":chapter,"scrap":scrap,"upgrades":upgrades.duplicate(),"echoes":echoes.duplicate(),"field_records":field_records.duplicate(),"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist,"ending":ending,"afterlight_decision":afterlight_decision,"harbor_decision":harbor_decision,"meridian_decision":meridian_decision,"cinder_decision":cinder_decision,"has_checkpoint":has_checkpoint}
 
 func _integer(value:Variant,lower:int,upper:int,fallback:int)->int:
  if value is int or value is float:
@@ -389,7 +392,7 @@ func load_at(path:String=SAVE) -> bool:
  return false
 
 func _settings_snapshot()->Dictionary:
- return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}
+ return {"version":SAVE_VERSION,"language":language,"difficulty":difficulty,"camera":camera_mode,"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}
 
 func _valid_settings(data:Variant)->bool:
  return data is Dictionary and _integer(data.get("version",0),0,100,0)==SAVE_VERSION
@@ -413,6 +416,9 @@ func _restore_runtime_preferences(data:Dictionary)->void:
  sensitivity=str(data.get("sensitivity","normal")) if str(data.get("sensitivity","normal")) in ["low","normal","high"] else "normal"
  var pv:Variant=data.get("volume",100)
  volume=_integer(pv,0,100,100)
+ sfx_volume=_integer(data.get("sfx_volume",100),0,100,100)
+ ambience_volume=_integer(data.get("ambience_volume",100),0,100,100)
+ cue_volume=_integer(data.get("cue_volume",100),0,100,100)
  haptics=bool(data.get("haptics",true)) if data.get("haptics",true) is bool else true
  reduced_motion=bool(data.get("reduced_motion",false)) if data.get("reduced_motion",false) is bool else false
  anchor_assist=bool(data.get("anchor_assist",false)) if data.get("anchor_assist",false) is bool else false
@@ -420,4 +426,4 @@ func _restore_runtime_preferences(data:Dictionary)->void:
  reticle_style=style if style in ["standard","focus","contrast"] else "standard"
 
 func runtime_preferences()->Dictionary:
- return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}
+ return {"graphics":graphics,"sensitivity":sensitivity,"volume":volume,"sfx_volume":sfx_volume,"ambience_volume":ambience_volume,"cue_volume":cue_volume,"haptics":haptics,"reduced_motion":reduced_motion,"reticle":reticle_style,"anchor_assist":anchor_assist}

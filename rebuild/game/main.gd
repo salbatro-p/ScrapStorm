@@ -813,7 +813,10 @@ func _action(name:String,value:Variant=null)->void:
   "sensitivity":
    if str(value) in ["low","normal","high"]:campaign.sensitivity=str(value);_apply_runtime_preferences();campaign.save_settings()
   "volume":
-   if value is float or value is int:campaign.volume=clampi(int(value),0,100);_apply_runtime_preferences();campaign.save_settings()
+   if value is float or value is int:campaign.volume=clampi(int(value),0,100);_apply_audio_preferences();campaign.save_settings()
+  "sfx_volume","ambience_volume","cue_volume":
+   if value is float or value is int:
+    campaign.set(name,clampi(int(value),0,100));_apply_audio_preferences();campaign.save_settings()
   "haptics":
    if value is bool:campaign.haptics=value;campaign.save_settings()
   "reduced_motion":
@@ -946,10 +949,23 @@ func _apply_player_stats(fill:bool)->void:
   if fill:player.health=player.max_health
   else:player.health=minf(previous_health,player.max_health)
 
+func _set_audio_level(bus:StringName,value:int)->void:
+ var index:=AudioServer.get_bus_index(bus)
+ if index<0:return
+ var ratio:=float(clampi(value,0,100))/100.0
+ AudioServer.set_bus_mute(index,ratio<=0.0)
+ AudioServer.set_bus_volume_db(index,linear_to_db(maxf(ratio,0.001)))
+
+func _apply_audio_preferences()->void:
+ # This cheap path does not reconfigure the renderer, avatar or world.
+ _set_audio_level(&"Master",campaign.volume)
+ _set_audio_level(&"Effects",campaign.sfx_volume)
+ _set_audio_level(&"Ambience",campaign.ambience_volume)
+ _set_audio_level(&"Cues",campaign.cue_volume)
+ if hud and hud.has_method("set_runtime_preferences"):hud.set_runtime_preferences(campaign.runtime_preferences())
+
 func _apply_runtime_preferences()->void:
- var ratio:=float(campaign.volume)/100.0
- AudioServer.set_bus_mute(0,ratio<=0.0)
- AudioServer.set_bus_volume_db(0,linear_to_db(maxf(ratio,0.001)))
+ _apply_audio_preferences()
  if player:
   player.look_multiplier={"low":0.70,"normal":1.0,"high":1.4}.get(campaign.sensitivity,1.0)
   player.reduced_motion=campaign.reduced_motion
@@ -988,7 +1004,7 @@ func _create_ambience(index:int)->void:
  var source:AudioStreamWAV=load(path)
  if source==null:return
  var stream:AudioStreamWAV=source.duplicate();stream.loop_mode=AudioStreamWAV.LOOP_FORWARD;stream.loop_begin=0;stream.loop_end=int(stream.get_length()*stream.mix_rate)
- ambience=AudioStreamPlayer.new();ambience.stream=stream;ambience.volume_db=-23.0;live.add_child(ambience)
+ ambience=AudioStreamPlayer.new();ambience.bus=&"Ambience";ambience.stream=stream;ambience.volume_db=-23.0;live.add_child(ambience)
 
 func _ray(a:Vector3,b:Vector3,mask:int=1|4)->Dictionary:
  var q:=PhysicsRayQueryParameters3D.create(a,b,mask,[player.get_rid()])

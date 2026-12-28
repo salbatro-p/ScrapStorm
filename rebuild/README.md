@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark — v22.6 / code46 QA candidate
+
+[Sound mix, controller tracing and localization](docs/V46-SOUND-MIX-QA.md). [Production engineering research](docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md). Earlier diagnostic preserved; physical acceptance pending.
+
+---
+
 # ScrapStorm: The Last Spark — v22.5 / code45 QA candidate
 
 [Current Cinder edge policy, exact geometry batching and acceptance scope](docs/V45-CINDER-EDGE-QA.md). Previous diagnostic preserved, no physical or AAA claim. 18 chapters, nine sectors, five arcs. No Arc VI.

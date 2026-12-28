@@ -32,6 +32,9 @@ var camera_mode := "fpp"
 var graphics_mode := "balanced"
 var sensitivity_mode := "normal"
 var master_volume := 100
+var sfx_volume:=100
+var ambience_volume:=100
+var cue_volume:=100
 var haptics_enabled := true
 var reduced_motion:=false
 var anchor_assist:=false
@@ -540,6 +543,9 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 			master_volume = clampi(int(event_value), 0, 100)
 			if screen == "settings":
 				_rebuild()
+		"sfx_volume","ambience_volume","cue_volume":
+			set(event_name,clampi(int(event_value),0,100))
+			if screen=="settings":_rebuild()
 		"haptics":
 			haptics_enabled = bool(event_value)
 			if screen == "settings":
@@ -553,6 +559,10 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 		"reticle":
 			if str(event_value) in ["standard","focus","contrast"]:reticle_style=str(event_value)
 			if screen=="settings":_rebuild()
+		"settings_audio":
+			_settings_page="audio"
+			_rebuild()
+			return
 		"settings_comfort":
 			_settings_page="comfort"
 			_rebuild()
@@ -937,7 +947,7 @@ func set_language(code: String) -> void:
 
 func set_runtime_preferences(data: Dictionary) -> void:
 	## Restore persisted preferences without triggering game actions.
-	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist]
+	var old := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist,sfx_volume,ambience_volume,cue_volume]
 	var code := str(data.get("language", language))
 	if code in ["en", "ar"]:
 		language = code
@@ -955,12 +965,15 @@ func set_runtime_preferences(data: Dictionary) -> void:
 		sensitivity_mode = next_sens
 	var incoming_volume := clampi(int(data.get("volume", master_volume)), 0, 100)
 	master_volume = 0 if incoming_volume < 25 else 50 if incoming_volume < 75 else 100
+	for key:String in ["sfx_volume","ambience_volume","cue_volume"]:
+		var v:=clampi(int(data.get(key,get(key))),0,100)
+		set(key,0 if v<25 else 50 if v<75 else 100)
 	haptics_enabled = bool(data.get("haptics", haptics_enabled))
 	reduced_motion=bool(data.get("reduced_motion",reduced_motion))
 	anchor_assist=bool(data.get("anchor_assist",anchor_assist))
 	var style:=str(data.get("reticle",reticle_style))
 	if style in ["standard","focus","contrast"]:reticle_style=style
-	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist]
+	var now := [language, difficulty, camera_mode, graphics_mode, sensitivity_mode, master_volume, haptics_enabled, reduced_motion, reticle_style, anchor_assist,sfx_volume,ambience_volume,cue_volume]
 	if old != now and (screen == "settings" or old[0] != now[0] or (screen=="game" and (old[3]!=now[3] or old[8]!=now[8]))):
 		_rebuild()
 
@@ -1069,7 +1082,14 @@ func _build_menu() -> void:
 func _overlay_header(title: String, subtitle: String, brand := "02") -> void:
 	_overlay_field()
 	_texture(_r(54, 43, 63, 63), MARK)
-	_label(_r(133, 43, 390, 27), "SCRAPSTORM  /  " + brand, 23, AMBER, true, HORIZONTAL_ALIGNMENT_LEFT, null, false, true)
+	var localized_sections:={"SETTINGS":"الإعدادات","PAUSE":"توقف مؤقت","LOG":"السجل","MODES":"الأنماط","EXPEDITION":"الاستكشاف","NEW STORY":"قصة جديدة","EXIT":"الخروج","FINAL":"النهاية","WORKSHOP":"الورشة"}
+	if language=="ar" and localized_sections.has(brand):
+		# Preserve the original game wordmark, but shape the translated
+		# section in its own Arabic font and bounds; no mixed-direction text.
+		_label(_r(133,43,174,27),"SCRAPSTORM  /",23,AMBER,true,HORIZONTAL_ALIGNMENT_LEFT,null,false,true)
+		_label(_r(311,42,212,31),str(localized_sections[brand]),22,AMBER,true,HORIZONTAL_ALIGNMENT_LEFT)
+	else:
+		_label(_r(133, 43, 390, 27), "SCRAPSTORM  /  " + brand, 23, AMBER, true, HORIZONTAL_ALIGNMENT_LEFT, null, false, true)
 	_label(_r(133, 71, 390, 22), tr_ui("THE LAST SPARK", "آخر شرارة"), 15, MUTED, true, HORIZONTAL_ALIGNMENT_LEFT)
 	_label(_r(54, 118, _virtual.x - 108, 76), title, 49, BRIGHT, true)
 	_label(_r(56, 194, _virtual.x - 112, 36), subtitle, 22, MUTED)
@@ -1263,18 +1283,19 @@ func _selector_button(rect: Rect2, title: String, key: String, value: Variant, s
 	choice.accessibility_description = tr_ui("Selected", "محدد") if selected else tr_ui("Not selected", "غير محدد")
 
 func _settings_tabs() -> void:
-	# Three navigation targets above the page, never in the gameplay HUD.
+	# Four navigation targets above the page, never in the gameplay HUD.
 	var tabs_x:=_virtual.x-636.0
-	var tabs:=[["general",tr_ui("GENERAL","عام"),"settings_general"],["display",tr_ui("DISPLAY & INPUT","العرض والتحكم"),"settings_display"],["comfort",tr_ui("COMFORT","الراحة"),"settings_comfort"]]
+	var tabs:=[["general",tr_ui("GENERAL","عام"),"settings_general"],["display",tr_ui("DISPLAY","العرض"),"settings_display"],["comfort",tr_ui("COMFORT","الراحة"),"settings_comfort"],["audio",tr_ui("AUDIO","الصوت"),"settings_audio"]]
 	for i in range(tabs.size()):
 		var row:Array=tabs[i]
 		var slot:=i if language=="en" else tabs.size()-1-i
-		_button(_r(tabs_x+slot*190,34,178,86),row[1],row[2],null,"",TEAL,_settings_page==row[0],true,true,17)
+		_button(_r(tabs_x+slot*145,34,135,86),row[1],row[2],null,"",TEAL,_settings_page==row[0],true,true,17)
 
 func _build_settings() -> void:
 	match _settings_page:
 		"display":_build_runtime_settings()
 		"comfort":_build_comfort_settings()
+		"audio":_build_audio_settings()
 		_:_build_general_settings()
 	_settings_tabs()
 
@@ -1360,6 +1381,40 @@ func _build_runtime_settings() -> void:
 		{"title": tr_ui("Look sensitivity", "حساسية النظر"), "subtitle": tr_ui("Camera movement speed", "سرعة تحريك الكاميرا"), "icon": "interact", "key": "sensitivity", "selected": sensitivity_mode, "options": [[tr_ui("LOW", "منخفض"), "low"], [tr_ui("NORMAL", "عادي"), "normal"], [tr_ui("HIGH", "عالٍ"), "high"]]},
 		{"title": tr_ui("Master volume", "مستوى الصوت"), "subtitle": tr_ui("Set all game audio", "اضبط كل أصوات اللعبة"), "icon": "volume", "key": "volume", "selected": master_volume, "options": [[tr_ui("MUTED", "صامت"), 0], ["50%", 50], ["100%", 100]]},
 		{"title": tr_ui("Haptic feedback", "الاهتزاز"), "subtitle": tr_ui("Vibration on supported devices", "اهتزاز الأجهزة المدعومة"), "icon": "haptics", "key": "haptics", "selected": haptics_enabled, "options": [[tr_ui("OFF", "متوقف"), false], [tr_ui("ON", "مفعّل"), true]]}
+	]
+	for i: int in range(entries.size()):
+		var entry: Dictionary = entries[i]
+		var col: int = i % 2
+		if language == "ar":
+			col = 1 - col
+		var row := floori(i / 2.0)
+		var x := 58.0 + col * (half + 20)
+		var y := 263.0 + row * 177.0
+		_panel(_r(x, y, half, 165), Color(0.06, 0.12, 0.14, 0.96), Color(0.38, 0.56, 0.54, 0.55))
+		var ic_x := x + 15 if language == "en" else x + half - 50
+		var copy_x := x + 63 if language == "en" else x + 18
+		_texture(_r(ic_x, y + 20, 35, 35), _icon(entry.icon), AMBER)
+		_label(_r(copy_x, y + 7, half - 86, 34), entry.title, 25, BRIGHT, true)
+		_label(_r(copy_x, y + 40, half - 86, 28), entry.subtitle, 17, MUTED)
+		var opts: Array = entry.options
+		var available := half - 28.0
+		var slot := (available - 8.0 * (opts.size() - 1)) / opts.size()
+		for j: int in range(opts.size()):
+			var option: Array = opts[j]
+			var visual_slot := j if language == "en" else opts.size() - 1 - j
+			_selector_button(_r(x + 14 + visual_slot * (slot + 8), y + 70, slot, 86), str(option[0]), str(entry.key), option[1], entry.selected == option[1], 17 if opts.size() == 3 else 22, false)
+	_button(_r(_virtual.x - 272, _virtual.y - 102, 214, 86), tr_ui("BACK", "رجوع"), "settings_back", null, "back", AMBER, false, true, true, 22)
+
+func _build_audio_settings() -> void:
+	_overlay_header(tr_ui("SOUND MIX", "مزيج الصوت"), tr_ui("Make the ship sound the way you want.", "تحكّم في أصوات السفينة كما ترغب."), "SETTINGS")
+	var width := _virtual.x - 116.0
+	var half := (width - 20.0) * 0.5
+	var levels:=[[tr_ui("MUTED","صامت"),0],["50%",50],["100%",100]]
+	var entries := [
+		{"title":tr_ui("Master volume","الصوت العام"),"subtitle":tr_ui("Set all game audio","اضبط كل أصوات اللعبة"),"icon":"volume","key":"volume","selected":master_volume,"options":levels},
+		{"title":tr_ui("Effects & footsteps","المؤثرات والخطوات"),"subtitle":tr_ui("Combat, abilities and movement","قتال وقدرات وحركة"),"icon":"volume","key":"sfx_volume","selected":sfx_volume,"options":levels},
+		{"title":tr_ui("World ambience","أصوات البيئة"),"subtitle":tr_ui("The atmosphere of each sector","أجواء كل منطقة"),"icon":"volume","key":"ambience_volume","selected":ambience_volume,"options":levels},
+		{"title":tr_ui("Alerts & signals","التنبيهات والإشارات"),"subtitle":tr_ui("Warnings, radio and objectives","تحذيرات واتصال وأهداف"),"icon":"volume","key":"cue_volume","selected":cue_volume,"options":levels}
 	]
 	for i: int in range(entries.size()):
 		var entry: Dictionary = entries[i]

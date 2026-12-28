@@ -21,6 +21,7 @@ static var _shared_signal_mesh: SphereMesh
 static var _shared_cone_mesh: ArrayMesh
 static var _shared_sweep_cone_mesh: ArrayMesh
 static var _shared_lane_mesh: ArrayMesh
+static var _shared_piston_lane_mesh: ArrayMesh
 
 enum State { SPAWNING, SEEK, WINDUP, ACTIVE, RECOVER, STAGGER, PHASE_SHIFT, DEAD }
 
@@ -539,10 +540,13 @@ func _make_telegraphs() -> void:
 				if not is_instance_valid(_shared_cone_mesh):
 					_shared_cone_mesh = _cone_mesh()
 				_cone = _make_marker("IncomingCone",_shared_cone_mesh,_area_mat)
-		if attack["style"] in ["charge","piston"] and not is_instance_valid(_lane):
+		if attack["style"] in ["charge","piston"]:
 			if not is_instance_valid(_shared_lane_mesh):
-				_shared_lane_mesh = _lane_mesh()
-			_lane = _make_marker("ChargeLane",_shared_lane_mesh,_area_mat)
+				_shared_lane_mesh = _lane_mesh(false)
+			if attack["style"]=="piston" and not is_instance_valid(_shared_piston_lane_mesh):
+				_shared_piston_lane_mesh = _lane_mesh(true)
+			if not is_instance_valid(_lane):
+				_lane = _make_marker("ChargeLane",_shared_lane_mesh,_area_mat)
 	if kind in ["tidewarden","palimpsest"]:
 		_sweep_core_mat=_material(Color("#e1fff5"),true)
 		_sweep_core=_make_marker("TideSweepCore",_shared_guide_mesh,_sweep_core_mat)
@@ -651,15 +655,37 @@ func _sweep_cone_mesh() -> ArrayMesh:
 		_append_tri(vertices,colors,Vector3.ZERO,end,inner,.96)
 	return _ground_mesh(vertices,colors)
 
-func _lane_mesh() -> ArrayMesh:
+## A second visual channel distinguishes the moving dash (chevrons) from
+## a stationary piston strike (transverse shutter bands). Exact hazard bounds,
+## one surface, no overlapping transparent faces or extra render pass.
+func _lane_mesh(piston:bool=false) -> ArrayMesh:
 	var vertices := PackedVector3Array()
 	var colors := PackedColorArray()
-	_append_quad(vertices,colors,Vector3(-0.92,0,0),Vector3(0.92,0,0),Vector3(0.92,0,-1),Vector3(-0.92,0,-1),0.13)
+	# The interior is partitioned into contiguous nonoverlapping strips.
+	# Outer boundaries and front cap remain at their original positions.
+	var xs:Array=[-.92,0.0,.92] if not piston else [-.92,.92]
+	var rows:Array=[0.0,.025,.19,.245,.40,.455,.61,.665,.82,.875,1.0] if not piston else [0.0,.025,.15,.215,.32,.385,.49,.555,.66,.725,.83,.895,1.0]
+	for i in rows.size()-1:
+		var near:float=rows[i]
+		var far:float=rows[i+1]
+		var opacity:float=.78 if i==0 else (.13 if i%2==1 else (.72 if not piston else .66))
+		for j in xs.size()-1:
+			var a:float=xs[j]
+			var b:float=xs[j+1]
+			var na:=_lane_row_z(near,a,piston)
+			var nb:=_lane_row_z(near,b,piston)
+			var fa:=_lane_row_z(far,a,piston)
+			var fb:=_lane_row_z(far,b,piston)
+			_append_quad(vertices,colors,Vector3(a,0,na),Vector3(b,0,nb),Vector3(b,0,fb),Vector3(a,0,fa),opacity)
 	for edge: float in [-1.0,1.0]:
 		var inner := edge*0.92
 		_append_quad(vertices,colors,Vector3(edge,0,0),Vector3(inner,0,0),Vector3(inner,0,-1),Vector3(edge,0,-1),0.96)
-	_append_quad(vertices,colors,Vector3(-0.92,0,0),Vector3(0.92,0,0),Vector3(0.92,0,-0.025),Vector3(-0.92,0,-0.025),0.78)
 	return _ground_mesh(vertices,colors)
+
+func _lane_row_z(depth:float,x:float,piston:bool)->float:
+	if piston or depth<=.025 or depth>=1.0:return -depth
+	# Tips point forward (negative Z); rows remain monotonic.
+	return -depth+.105*absf(x)/.92
 
 func _make_guard() -> void:
 	if kind not in ["silence","rust","zero","witness","cartographer","gyrekeeper","palimpsest","orisonwarden"]:
@@ -1691,11 +1717,13 @@ func _update_telegraph() -> void:
 		_set_ring(center,float(_attack["reach"]),tone,alpha*.72)
 		_guide.hide()
 	elif attack_style=="piston":
+		if _lane.mesh!=_shared_piston_lane_mesh:_lane.mesh=_shared_piston_lane_mesh
 		var length:=_piston_length();var end:=_attack_origin+_attack_direction*length;end.y=_ground_y(end)
 		_show_ground_area(_lane,radius,length,tone,alpha)
 		_set_ring(end,radius,tone,alpha)
 		_show_line(_attack_origin+Vector3.UP*.45,end+Vector3.UP*.45)
 	elif attack_style == "charge":
+		if _lane.mesh!=_shared_lane_mesh:_lane.mesh=_shared_lane_mesh
 		var dash_length := float(_attack.get("speed",9.0))*float(_attack.get("active",0.55))
 		var dash_end := _attack_origin + _attack_direction*dash_length
 		dash_end.y = _ground_y(dash_end)

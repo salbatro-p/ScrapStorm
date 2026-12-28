@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 13383,
-    "sha256": "1d1253872b4f21df0ea61ad5e8485dec136500a3cd0bb9d3a9b3b46b784b5458"
+    "bytes": 13684,
+    "sha256": "7261a35e1f263cd74819085a89848281de823904547ab8807ebef051b062c54c"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -294,6 +294,14 @@
   "docs/V63-ORISON-RESOURCE-REUSE.md": {
     "bytes": 3201,
     "sha256": "bfb2604749e6df155fd00470d2564a2db404ccc511986bfc61e2923ea8a21803"
+  },
+  "docs/V64-EXACT-LOCAL-QA.md": {
+    "bytes": 1083,
+    "sha256": "5fbd5124130dd071e04ff05e11da1e42bbf23ac1ea6e906d3aef900746e5f90d"
+  },
+  "docs/V64-HAZARD-VISUAL-LANGUAGE.md": {
+    "bytes": 2008,
+    "sha256": "1b8b95af4a2dae03d003b1288dc14281771a01e0e96cb9e0b3e089eb2fedb054"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3304,8 +3312,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1816,
-    "sha256": "a121de9f522cef353e98947940a843455e877a76f1ef3fab12196e2e075f0d08"
+    "bytes": 1818,
+    "sha256": "f5c87074e098750df5a13d03dd3229d4d5df774f2dfc03f3877320d267a018ed"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3540,8 +3548,8 @@
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 85160,
-    "sha256": "e79a83e0d5ec89aca28a9358f72f7fbead31e6e6376fbc2e0ac81a02347a4a85"
+    "bytes": 86534,
+    "sha256": "e673bd308968f7b899eb5fb1bd1253ae20162a97a98a870127ca96cbcdb03142"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3688,8 +3696,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1007,
-    "sha256": "bcdd34efcd3434e1d76bb756571726c2fc7d62eae4dcf4e90bac019f84b8af99"
+    "bytes": 1009,
+    "sha256": "fd69b108cc1722abfeeb31273efeb4610faa70ae8f9fb8e2242dc5c98cb549ff"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3804,8 +3812,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1267,
-    "sha256": "37fc6baf595cccf91c082696774f757313782e26816c92df8610653544068485"
+    "bytes": 1269,
+    "sha256": "3b5a4bde3c4d0386b883ab8c1375365a3c4268cbbafd820ae5432737a39f009f"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4618,6 +4626,14 @@
   "game/tests/integration_gate.gd.uid": {
     "bytes": 20,
     "sha256": "05ff716358d0e3ee7e428b7b05f00b23ee41d59f9d2504505803497c9417e3fa"
+  },
+  "game/tests/lane_language_gate.gd": {
+    "bytes": 4712,
+    "sha256": "7d352456558657be935d38fc86d4b4c558c2792c0b6927a7964598b1a4aa813a"
+  },
+  "game/tests/lane_language_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "dafde3e77e5b80cb2edaa59231a4bdb9f992669beff9def902aa707885d5c655"
   },
   "game/tests/live_localization_gate.gd": {
     "bytes": 6000,

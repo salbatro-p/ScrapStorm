@@ -1,0 +1,10 @@
+# Non-color hazard communication — v22.24 / code 64
+
+## Rationale
+A dangerous lane should communicate direction and attack class without relying on color. Microsoft Xbox Accessibility Guideline 103 (https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) recommends redundant sensory channels, while Epic's Beyond Average accessibility material (https://dev.epicgames.com/community/learning/tutorials/2XEv/unreal-engine-beyond-average-how-tech-artists-can-make-games-more-accessible) and Fortnite mobile documentation (https://dev.epicgames.com/documentation/fortnite/designing-for-mobile-in-fortnite) support readable and economical effects. These are design references, not copied assets.
+
+## Implementation
+The shared lane geometry has an identical unit rectangle extent, with directional chevrons for charge and transverse stripes for the Gyrekeeper's piston. Tessellation fills the original surface exactly once and uses vertex alpha. Both variants use one surface, one existing lane node and the existing material. No new light, node, damage, attack timing, range, hit shape, collision or movement rules. Geometry 44 triangles for charge / 28 for piston versus 8 previously. The pattern differentiates both attacks even when their colors match.
+
+## Evidence
+Native geometry/attack gate 1433/1433, including exact covered surface area 2.0, 600 interior samples per variant with no overlap or holes, real Gyrekeeper transitions, original scale and clear behavior. Twelve matched before/after actual Godot WebGL windup renders: Deep beast and Cinder Gyrekeeper attacks at two camera angles, Performance and Quality. All twelve preserve draw call count and lane scale; visible primitive increase exactly +36 or +20. Diagnostic frames are not user gameplay or phone FPS tests. Review confirms the repeated direction marks and transverse pressure bands are distinguishable in the same color. This is a visual communication improvement, not an accessibility certification.

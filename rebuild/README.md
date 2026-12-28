@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.31 / code71 QA candidate
+
+Trace Connections dossier links eleven earlier and later discoveries without exposing unearned records. [Engineering](docs/V71-TRACE-LEDGER.md) | [Exact local QA](docs/V71-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Known compact archive issue; successor addresses it. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.30 / code70 QA candidate
 
 Eleven choice-dependent, interconnected afterwords, hidden prior clues and Empty Signature payoff. [Engineering](docs/V70-AFTERWORDS-CONNECTED-NARRATIVE.md) | [Exact local QA](docs/V70-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

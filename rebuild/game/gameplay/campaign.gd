@@ -320,14 +320,27 @@ func epilogue_complete()->bool:
 func synthesis_record()->Dictionary:
  if not epilogue_complete():return {}
  var marks:Array=[]
+ var traces:Array=[]
  for row:Dictionary in FieldRecords.afterwords():
-  marks.append(localized(row,"mark","mark_ar"))
+  var mark:=localized(row,"mark","mark_ar")
+  marks.append(mark)
+  var old:=FieldRecords.find(row.anchor_record)
+  var now:=FieldRecords.resolved(row.id,orison_decision)
+  var owned:bool=field_records.get(row.anchor_record,false)==true
+  var sector_name:String=SECTORS_AR[row.sector] if language=="ar" else SECTORS[row.sector]
+  traces.append({
+   "mark":mark,"sector":sector_name,"anchor_recovered":owned,
+   "old_title":localized(old,"title","ar") if owned else ("أثر سابق لم يُستعد" if language=="ar" else "Earlier trace unrecovered"),
+   "old_body":localized(old,"body","body_ar") if owned else (("لا يزال الأثر الأول مخفياً في "+sector_name+". يمكنك العودة إلى هذا العالم واستعادته؛ لن يعرض الأرشيف نصاً لم تكتشفه.") if language=="ar" else ("The earlier trace is still hidden in "+sector_name+". Return to that world to recover it; the archive does not reveal unread records.")),
+   "new_title":localized(now,"title","ar"),"new_body":localized(now,"body","body_ar")
+  })
  return {
   "id":"afterword_synthesis",
   "category":"echo",
   "title":"التوقيع الفارغ" if language=="ar" else "THE EMPTY SIGNATURE",
   "subtitle":"أحد عشر عالماً · حقيقة واحدة" if language=="ar" else "Eleven worlds · one truth",
   "marks":marks,
+  "traces":traces,
   "reveal":("حفظت أستيريون رفض كل نسخة سابقة من صقر في قطاع مختلف. محت القيادة ذاكرته لغياب الموافقة، لا لفشله. الخانة الثانية عشرة تخص صقر وحده؛ يستطيع تركها فارغة. الرصيف المتروك والبذرة بلا اسم والثانية الزائدة حفظت جميعها مساحة لهذا الاختيار." if language=="ar" else "Asterion filed each earlier Saqr's refusal in a different sector. Command erased him for missing approval, not failure. The twelfth field belongs to Saqr alone. He can leave it blank. The spare berth, unnamed seed and extra second all preserved room for that choice."),
   "choice":(("تُسمع الأصوات معاً، لكن لا يستطيع أي صوت أن يوقّع نيابة عن آخر." if orison_decision=="all_voices" else "يبقى وقت محمي لكل صوت لم يختر بعد. لا يُحسب الصمت موافقة.") if language=="ar" else ("The voices are heard together; none can sign for another." if orison_decision=="all_voices" else "A protected interval remains for those who have not chosen. Silence cannot count as consent.")),
   "body":"السجلات الإحدى عشرة إيصالات رفض موزعة عبر أستيريون، لا رموز فشل. لا تملك القيادة خانة صقر الثانية عشرة. حفظت المساحات الفارغة الاختيار." if language=="ar" else "The eleven records are refusals filed across Asterion, not failures. Command cannot fill Saqr's twelfth field. The empty spaces preserved the choice."

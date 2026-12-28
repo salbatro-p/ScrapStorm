@@ -65,6 +65,7 @@ var _chapter_tip := ""
 var _ending_body := ""
 var _orison_synthesis_ready:=false
 var _synthesis:Dictionary={}
+var _synthesis_trace_index:=0
 var _notice_title := ""
 var _notice_body := ""
 var _notice_caption := ""
@@ -787,6 +788,8 @@ func _rebuild() -> void:
 			_build_orison_review()
 		"synthesis":
 			_build_synthesis()
+		"synthesis_trace":
+			_build_synthesis_trace()
 		"challenge":
 			_build_challenge()
 		"expeditions":
@@ -959,6 +962,18 @@ func show_orison_review(body:String,synthesis_ready:bool=false)->void:
 	_ending_body=body;_orison_synthesis_ready=synthesis_ready;screen="orison_review";_rebuild()
 func show_synthesis(data:Dictionary)->void:
 	_synthesis=data.duplicate(true);screen="synthesis";_rebuild()
+func show_synthesis_trace()->void:
+	var traces:Array=_synthesis.get("traces",[])
+	if traces.is_empty():return
+	_synthesis_trace_index=0;screen="synthesis_trace";_rebuild()
+func advance_synthesis_trace(step:int)->void:
+	if screen!="synthesis_trace" or step not in [-1,1]:return
+	var rows:Array=_synthesis.get("traces",[])
+	if rows.is_empty():return
+	var next:=clampi(_synthesis_trace_index+step,0,rows.size()-1)
+	if next!=_synthesis_trace_index:_synthesis_trace_index=next;_rebuild()
+func return_synthesis()->void:
+	if screen=="synthesis_trace":screen="synthesis";_rebuild()
 func show_foundry_review(body:String)->void:
 	_ending_body=body;screen="foundry_review";_rebuild()
 
@@ -1774,7 +1789,35 @@ func _build_synthesis()->void:
 	if not reduced_motion:
 		conclusion.modulate.a=.26
 		var conclusion_tween:=conclusion.create_tween();conclusion_tween.tween_interval(.72);conclusion_tween.tween_property(conclusion,"modulate:a",1.0,.38).set_trans(Tween.TRANS_SINE)
-	_button(_r(_virtual.x-322,_virtual.y-110,264,104),tr_ui("RETURN","رجوع"),"synthesis_back",null,"back",AMBER,true,true,true,22)
+	if not _synthesis.get("traces",[]).is_empty():
+		_button(_r(58,_virtual.y-110,350,104),tr_ui("TRACE THE CONNECTIONS","تتبّع الروابط"),"synthesis_trace",null,"archive",TEAL,true,true,true,22)
+	_button(_r(_virtual.x-322,_virtual.y-110,264,104),tr_ui("RETURN","رجوع"),"synthesis_back",null,"back",AMBER,false,true,true,22)
+
+## This is a read-only retrospect, not an automatic revelation of
+## missed old records. Each page pairs an earned afterword with the
+## earlier artifact only when the real archive says it was collected.
+func _build_synthesis_trace()->void:
+	var rows:Array=_synthesis.get("traces",[])
+	if rows.is_empty():return
+	_synthesis_trace_index=clampi(_synthesis_trace_index,0,rows.size()-1)
+	var trace:Dictionary=rows[_synthesis_trace_index]
+	_overlay_header(tr_ui("TRACE %02d / %02d","الرابط %02d / %02d")%[_synthesis_trace_index+1,rows.size()],str(trace.sector)+"  ·  "+str(trace.mark),"LOG")
+	var width:=_virtual.x-116.0
+	var half:=(width-26.0)*.5
+	for i in range(2):
+		var old:=i==0
+		var x:=58.0+float(i if language=="en" else 1-i)*(half+26.0)
+		var tone:=MUTED if old and not bool(trace.anchor_recovered) else (TEAL if old else AMBER)
+		_panel(_r(x,251,half,335),Color(.045,.09,.12,.97),tone,8)
+		_label(_r(x+22,264,half-44,38),tr_ui("THEN","حينها") if old else tr_ui("AFTER THE REPLY","بعد الرد"),19,tone,true)
+		_label(_r(x+22,308,half-44,59),str(trace.old_title) if old else str(trace.new_title),27,BRIGHT,true,-1,null,true)
+		_color_rect(_r(x+22,372,half-44,1),EDGE)
+		_label(_r(x+22,384,half-44,188),str(trace.old_body) if old else str(trace.new_body),22,MUTED,false,-1,null,true)
+	_color_rect(_r(58+half+5,405,16,2),TEAL)
+	_button(_r(58,_virtual.y-110,178,104),tr_ui("PREV","السابق"),"synthesis_trace_step",-1,"",TEAL,false,_synthesis_trace_index>0,true,22)
+	_label(_r(244,_virtual.y-100,106,84),"%02d / %02d"%[_synthesis_trace_index+1,rows.size()],22,TEAL,true,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
+	_button(_r(358,_virtual.y-110,178,104),tr_ui("NEXT","التالي"),"synthesis_trace_step",1,"",TEAL,false,_synthesis_trace_index<rows.size()-1,true,22)
+	_button(_r(_virtual.x-362,_virtual.y-110,304,104),tr_ui("BACK TO LEDGER","العودة للسجل"),"synthesis_trace_back",null,"back",AMBER,true,true,true,21)
 
 func _build_archive_choice() -> void:
 	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")

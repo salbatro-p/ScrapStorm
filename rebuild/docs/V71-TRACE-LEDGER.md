@@ -1,0 +1,6 @@
+# v22.31 Trace Connections
+After the eleven afterwords have genuinely been recovered, the Empty Signature synthesis offers a read-only, bilingual companion dossier. Eleven pages reconnect the later discovery to the earlier anchor record. Prior text is revealed only when that record is owned in the original checkpoint; unrecovered anchors show an explicit neutral state. The dossier does not grant currency, alter the campaign, add a power, expose unearned records, or change the 22-chapter story. Pagination and back return to the existing synthesis page. The evidence ledger's organization is informed by Remedy's published Alan Wake 2 development talks and Northlight case-board discussion, not a reproduction of their game.
+- https://www.remedygames.com/article/explore-remedys-gdc2024-talks-on-creating-alan-wake-2
+- https://www.remedygames.com/article/how-northlight-makes-alan-wake-2-shine
+
+Full exact QA includes two earned save variants with mixed acquired/unacquired anchors, touch navigation, full-screen and inset layouts, and matched native visuals. An expanded archive audit then exposed a pre-existing compact viewport touch target problem; this is documented as an outstanding issue in this candidate, not silently accepted. v22.32 is the isolated correction.

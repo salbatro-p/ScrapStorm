@@ -1093,6 +1093,16 @@ func _action(name:String,value:Variant=null)->void:
      if hud:hud.show_synthesis(record)
   "synthesis_back":
    if state=="synthesis":_show_orison_outcome()
+  "synthesis_trace":
+   if state=="synthesis" and campaign.epilogue_complete():
+    _set_state("synthesis_trace")
+    if hud:hud.show_synthesis_trace()
+  "synthesis_trace_step":
+   if state=="synthesis_trace" and value is int and hud:hud.advance_synthesis_trace(value)
+  "synthesis_trace_back":
+   if state=="synthesis_trace":
+    _set_state("synthesis")
+    if hud:hud.return_synthesis()
   "expeditions_menu":
    if state in ["menu","ending_done"] and not campaign.expedition_sectors().is_empty():
     expedition_return=str(hud.screen) if hud else "challenge"
@@ -2085,6 +2095,7 @@ func _unhandled_input(event:InputEvent)->void:
    elif state=="play":_action("pause")
    elif state=="archive":_action("archive_back")
    elif state=="synthesis":_action("synthesis_back")
+   elif state=="synthesis_trace":_action("synthesis_trace_back")
    elif state in ["pause","shop"]:_action("resume")
    elif state=="settings":_action("settings_back")
    elif state=="expeditions":_action("expeditions_back")
@@ -2358,6 +2369,7 @@ func _system_back()->void:
   "pause","shop":_action("resume")
   "archive":_action("archive_back")
   "synthesis":_action("synthesis_back")
+  "synthesis_trace":_action("synthesis_trace_back")
   "expeditions":_action("expeditions_back")
   "settings":_action("settings_back")
   "cinematic":_finish_cinematic()

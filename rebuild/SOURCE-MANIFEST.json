@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 6999,
-    "sha256": "dd51cda3ac66a9d652d64790bab342c2f77d11c107152014a6f60811badc9e1b"
+    "bytes": 7277,
+    "sha256": "6df630b7c05a25e4db1d67ba9faa50cb2bf4373eca9d825efd155757f48f39f5"
   },
   "docs/AAA-ENGINEERING-RESEARCH-AR.md": {
     "bytes": 13349,
@@ -126,6 +126,14 @@
   "docs/V44-CINDER-RELEASE-WITNESS-QA.md": {
     "bytes": 5533,
     "sha256": "ae31aeec3516528b087fa59d057cc25cfcf18017ce1670b73e60f0ebd0df8d70"
+  },
+  "docs/V44-native-r3-result.md": {
+    "bytes": 2292,
+    "sha256": "ac5b35d37e01e3c6bd9a7e01f35c709f70cbcac954438ad6593c47c5c7bfab23"
+  },
+  "docs/V45-CINDER-EDGE-QA.md": {
+    "bytes": 3739,
+    "sha256": "317a385d352e6df449f069840af90c8da7f613cda605e0f68b2750f1e59a5eba"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -1500,8 +1508,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1811,
-    "sha256": "2d1898d0dec78125c09b7492aa67f7449e4db7ae3968c0e6470392c0c7c3f3c3"
+    "bytes": 1800,
+    "sha256": "7af3c89f095af170dead3e7921c3de231a0197ab7a7ebaca953445c90cc1ba96"
   },
   "game/gameplay/adaptive_resolution.gd": {
     "bytes": 1267,
@@ -1520,8 +1528,8 @@
     "sha256": "98f5ff08ffbe3cfaab7e003b48115b297fbc1cb8a05ac16953885cb0948cd2ac"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 65660,
-    "sha256": "15d8e1ed5b83d0de71b843fe5e64f931a5e79da2e8930043b1920456d4598b22"
+    "bytes": 68688,
+    "sha256": "da3fe365506085364d77b6ed09f375cf803a98f5da6f901b4de507109e7df9a4"
   },
   "game/gameplay/enemy_catalog.gd": {
     "bytes": 6415,
@@ -1556,8 +1564,8 @@
     "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
   },
   "game/main.gd": {
-    "bytes": 125544,
-    "sha256": "294199354bd110ae5bf9f7f03e666da12d1f300dbdc531a9040a22bd596ce804"
+    "bytes": 126822,
+    "sha256": "e08402db352a7e1fa57faf2b9d94c833c37bdcfc997885f64370fb7d13ae8cfc"
   },
   "game/main.tscn": {
     "bytes": 155,
@@ -1655,6 +1663,10 @@
     "bytes": 1742,
     "sha256": "02b5be806857a083ecedf8968a375c278f66ea13ac7670bd49257ff9a7ac54fc"
   },
+  "game/tests/cinder_edge_cpu_probe.gd": {
+    "bytes": 1754,
+    "sha256": "cc9a53f99302b8c4eabbe1fbd84085ec4210f7e7bea69feb308fdda313569687"
+  },
   "game/tests/cinder_expedition_gate.gd": {
     "bytes": 6753,
     "sha256": "fc6bc1142fb438a108c96920c33d605a74911e0f7bd8042bca5bca42f3ea3589"
@@ -1670,6 +1682,14 @@
   "game/tests/cinder_touch_release_gate.gd": {
     "bytes": 5129,
     "sha256": "dd5b8a4cc4dd1e5373babbfae7002aff91d6aa163131db490b900074367ffce8"
+  },
+  "game/tests/cinder_trim_structure_gate.gd": {
+    "bytes": 2954,
+    "sha256": "8b261a39c7741195cd2ba7e95f7dd27db03f8d2dee58ceec01673fb378a71edd"
+  },
+  "game/tests/cinder_void_policy_gate.gd": {
+    "bytes": 5556,
+    "sha256": "9980ab7905cbab8b16ea980ea4a69767997c2fcc58db6ec15ab4e0016f5068fc"
   },
   "game/tests/cinder_ward_camera_range_gate.gd": {
     "bytes": 4592,
@@ -2004,8 +2024,8 @@
     "sha256": "d712257784c4a493b76a7f51a6b68de38f173c79e20b41024056718c310f79f3"
   },
   "game/world/inertia_anchor_system.gd": {
-    "bytes": 11301,
-    "sha256": "a686169231627057e91797b0b891ba68e932cbf7e44848743768eab0d2fa3fca"
+    "bytes": 12482,
+    "sha256": "7dfb67bd75aa8ef0758fe5d069467cb9f29163d831e18657e75928cadfe462c0"
   },
   "game/world/lattice_forge_system.gd": {
     "bytes": 9357,
@@ -2048,6 +2068,22 @@
     "sha256": "17db3a0094ae0b0c6b892bd882c298ec59ec7ccb1a775093ad7c6e59fe82a6ad"
   },
   "tools/android_qa/build_runner.py": {
+    "bytes": 2057,
+    "sha256": "9dcfc4cc7eab7cb50427bb7a1c7588ce72581bd46729e1751440e8847e0fe95f"
+  },
+  "tools/android_qa/cinder_continuous/AndroidManifest.xml": {
+    "bytes": 659,
+    "sha256": "56bd8588d2c34b95cce35d34baf2bac12554185d7448b49e71c0aea7e34a6ac3"
+  },
+  "tools/android_qa/cinder_continuous/ScrapStormGate.java": {
+    "bytes": 48693,
+    "sha256": "0359ce87d62af5ce2470f1b1c2c6579da0e40d259da9199f4526619cb66bc421"
+  },
+  "tools/android_qa/cinder_continuous/TelemetryDecoder.java": {
+    "bytes": 2658,
+    "sha256": "5fb67f2e7199d4212fd47466a7a9a0bcf5d3264dc13751112a4b86a260156329"
+  },
+  "tools/android_qa/cinder_continuous/build_runner.py": {
     "bytes": 2057,
     "sha256": "9dcfc4cc7eab7cb50427bb7a1c7588ce72581bd46729e1751440e8847e0fe95f"
   },
@@ -2383,6 +2419,14 @@
     "bytes": 187,
     "sha256": "d040d54658e5c2a2d060749dadff205fdf60dde942c6204361ed46594ed80963"
   },
+  "tools/visual_qa/cinder_trim_profile_fixture.gd": {
+    "bytes": 3550,
+    "sha256": "792c0f9591b6649cd5ad8f529289547be75606ddd69cb81c13a341c34afdca81"
+  },
+  "tools/visual_qa/cinder_trim_profile_fixture.tscn": {
+    "bytes": 192,
+    "sha256": "ca1eee21e8145195298e58bc840c4252a561ce8441c70fcb44fed4cbeaee7275"
+  },
   "tools/visual_qa/cinder_visual_fixture.gd": {
     "bytes": 5794,
     "sha256": "d0903d6bb8a773c085186b615b65384c6632633cbcaaba70417b2f3d937b89d0"
@@ -2554,6 +2598,14 @@
   "tools/visual_qa/v46-dial-final-decision.json": {
     "bytes": 1383,
     "sha256": "dd414c8d74b89b1f359e21bbdd496bec82be23c970279e27b9dc08c6b0196bdf"
+  },
+  "tools/visual_qa/v47-trim-capture.cjs": {
+    "bytes": 2682,
+    "sha256": "109ac4170c51faa166a9217315b8db09df77ca652c0a942d9e36f81e5e84e198"
+  },
+  "tools/visual_qa/v47-trim-final-metrics.json": {
+    "bytes": 2167,
+    "sha256": "651e0fd6a84a4d7ceca914a9c710d4b5ee20f34b7bde22bf52d13afaab82152f"
   },
   "tools/visual_qa/vfx_visual_fixture.gd": {
     "bytes": 2391,

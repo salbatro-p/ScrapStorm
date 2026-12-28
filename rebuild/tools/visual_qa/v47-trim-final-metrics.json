@@ -1,0 +1,108 @@
+{
+  "local_static_ABBA": {
+    "A": {
+      "draws": 45.25,
+      "primitives": 6693,
+      "p50_ms": 69.577,
+      "p95_ms": 137.012,
+      "p99_ms": 165.496,
+      "over100": 5.875
+    },
+    "B": {
+      "draws": 37.75,
+      "primitives": 6693,
+      "p50_ms": 68.441,
+      "p95_ms": 129.644,
+      "p99_ms": 151.357,
+      "over100": 6.5
+    }
+  },
+  "pixels": [
+    {
+      "leg": 1,
+      "stage": 0,
+      "mean_abs_rgb": 0.0005418113425925925,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 1,
+      "stage": 1,
+      "mean_abs_rgb": 0.00014793113425925927,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 1,
+      "stage": 2,
+      "mean_abs_rgb": 0.0006969762731481482,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 1,
+      "stage": 3,
+      "mean_abs_rgb": 0.0002072482638888889,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 1,
+      "stage": 4,
+      "mean_abs_rgb": 0.0,
+      "max_rgb": 0,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 1,
+      "stage": 5,
+      "mean_abs_rgb": 0.0,
+      "max_rgb": 0,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 2,
+      "stage": 0,
+      "mean_abs_rgb": 0.0005418113425925925,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 2,
+      "stage": 1,
+      "mean_abs_rgb": 0.00014793113425925927,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 2,
+      "stage": 2,
+      "mean_abs_rgb": 0.0006969762731481482,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 2,
+      "stage": 3,
+      "mean_abs_rgb": 0.0002072482638888889,
+      "max_rgb": 1,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 2,
+      "stage": 4,
+      "mean_abs_rgb": 0.0,
+      "max_rgb": 0,
+      "fraction_gt8": 0.0
+    },
+    {
+      "leg": 2,
+      "stage": 5,
+      "mean_abs_rgb": 0.0,
+      "max_rgb": 0,
+      "fraction_gt8": 0.0
+    }
+  ],
+  "actual_renderer_transform_bounds_passes": 48,
+  "scope": "real WebGL software renderer, four performance views each, two separate legs per version; high quality original mesh path. No native FPS claim."
+}

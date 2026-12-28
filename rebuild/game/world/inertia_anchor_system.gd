@@ -33,6 +33,8 @@ var _rail_material:StandardMaterial3D
 var _deco_material:StandardMaterial3D
 var _lamp_materials:Dictionary={}
 var _deck_status_materials:Dictionary={}
+var _deck_status_meshes:Dictionary={}
+var _deck_status_batches:Dictionary={}
 var _labels:Dictionary={}
 var ward_enabled:=false
 var ward_phase:=1.4
@@ -71,11 +73,24 @@ func setup(add_ward:=false)->void:
   # Each bridge has its own opaque status material; no added mesh or light.
   var status_material:=_mat("#bf9a62",.20)
   _deck_status_materials[id]=status_material
+  var trim:Array[MeshInstance3D]=[]
   for side in [-1,1]:
    _box(body,Vector3(side*(WIDTH*.5-.12),.72,0),Vector3(.22,1.08,length-.16),_rail_material,true)
-   _box(body,Vector3(side*(WIDTH*.5-.12),1.28,0),Vector3(.27,.12,length-.16),status_material)
+   trim.append(_box(body,Vector3(side*(WIDTH*.5-.12),1.28,0),Vector3(.27,.12,length-.16),status_material))
   for i in range(1,5):
-   _box(body,Vector3(0,.19,-length*.5+i*length/5.0),Vector3(WIDTH-.62,.025,.08),status_material)
+   trim.append(_box(body,Vector3(0,.19,-length*.5+i*length/5.0),Vector3(WIDTH-.62,.025,.08),status_material))
+  # Render-only local instancing; the same six authored boxes, transforms,
+  # shared status material and physics body. Quality keeps original meshes.
+  # No trim piece ever had a collider, and the physical rails are unchanged.
+  var instanced:=MultiMesh.new();instanced.transform_format=MultiMesh.TRANSFORM_3D
+  var unit:=BoxMesh.new();unit.size=Vector3.ONE;instanced.mesh=unit
+  instanced.instance_count=trim.size()
+  for i in trim.size():
+   var size:Vector3=(trim[i].mesh as BoxMesh).size
+   instanced.set_instance_transform(i,Transform3D(Basis.from_scale(size),trim[i].position))
+  var batch:=MultiMeshInstance3D.new();batch.name="StatusTrimBatch";batch.multimesh=instanced
+  batch.material_override=status_material;batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;batch.visible=false
+  body.add_child(batch);_deck_status_batches[id]=batch;_deck_status_meshes[id]=trim
   bridges[id]={"body":body,"phase":float(row.phase),"near":near,"far":far,"entered":false,"crossed":false,"x":body.position.x,"occupied":false}
   _add_station(id,row.station,id)
   # A real controller on the opposite bank allows safe return in Expedition.
@@ -223,3 +238,6 @@ func set_profile(profile:String)->void:
   m.specular_mode=BaseMaterial3D.SPECULAR_DISABLED if low else BaseMaterial3D.SPECULAR_SCHLICK_GGX
  for n in find_children("*","MeshInstance3D",true,false):
   n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if low else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+ for id:String in _deck_status_batches:
+  _deck_status_batches[id].visible=low
+  for trim:MeshInstance3D in _deck_status_meshes[id]:trim.visible=not low

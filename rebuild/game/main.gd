@@ -440,10 +440,23 @@ func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
  var e:Node3D=load("res://gameplay/enemy.gd").new()
  e.position=live.to_local(pos)
  e.configure(kind,player,[0.78,1.0,1.23][campaign.difficulty])
+ if is_instance_valid(world) and world._sector==8 and is_instance_valid(world.inertia_system):
+  var gaps:Array[Vector2]=[]
+  for row:Dictionary in world.inertia_system.LAYOUT:gaps.append(Vector2(float(row.far_z),float(row.near_z)))
+  e.set_cinder_edge_policy(true,pos,gaps)
+  e.cinder_void_resolution.connect(_cinder_enemy_void)
  live.add_child(e);e.global_position=pos
  e.defeated.connect(_enemy_defeated)
  return e
 
+func _cinder_enemy_void(enemy:Node3D,resolution:String)->void:
+ if not is_instance_valid(enemy):return
+ _qa_event("cinder_enemy_void",{"kind":str(enemy.kind),"resolution":resolution,"health":enemy.health})
+ if resolution=="boss_recovered":
+  if is_instance_valid(fx):fx.pop(enemy.global_position+Vector3.UP,Color("#f2b966"),.9)
+  _notice("Gyre guardian recovered · Ward unchanged","عاد حارس الدوامة · الحاجز دون تغيير",2.0)
+ elif resolution=="boss_recovery_blocked":
+  _notice("Guardian recovery unavailable · Restart checkpoint","تعذرت استعادة الحارس · أعد نقطة الحفظ",4.0)
 func _enemy_defeated(enemy:Node3D,reward:int)->void:
  if not is_instance_valid(enemy):return
  fx.loot(enemy.global_position,reward)
@@ -1192,6 +1205,10 @@ func _inertia_crossed(id:String)->void:
   _notice("Crossing verified · +10 scrap","تم التحقق من العبور · +١٠ خردة")
  _qa_event("inertia_crossing",{"id":id,"progress":campaign.progress})
 func _inertia_released(id:String)->void:
+ if qa_telemetry and is_instance_valid(world) and is_instance_valid(world.inertia_system) and is_instance_valid(player):
+  var p:Vector3=player.global_position
+  var sys=world.inertia_system
+  _qa_event("inertia_released",{"id":id,"pos":[p.x,p.y,p.z],"crossed":sys.crossed(id),"grounded":player.is_on_floor()})
  if not is_instance_valid(world) or not is_instance_valid(world.inertia_system) or not world.inertia_system.bridges.has(id) or world.inertia_system.crossed(id):return
  for marker:Node3D in mission_markers:
   if is_instance_valid(marker) and not marker.completed and str(marker.get_meta("inertia_station",""))==id:

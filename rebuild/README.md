@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark — v22.5 / code45 QA candidate
+
+[Current Cinder edge policy, exact geometry batching and acceptance scope](docs/V45-CINDER-EDGE-QA.md). Previous diagnostic preserved, no physical or AAA claim. 18 chapters, nine sectors, five arcs. No Arc VI.
+
+---
+
 # ScrapStorm: The Last Spark — v22.4 (code 44) QA candidate
 
 18 story chapters, nine sectors, five arcs. [Current candidate scope and native gate](docs/V44-CINDER-RELEASE-WITNESS-QA.md). All prior QA versions are preserved; Android physical acceptance and sustained 30 FPS remain open. [Cinder design and previous v22.3 tests](docs/CINDER-ANCHOR-ASSIST-V43.md).

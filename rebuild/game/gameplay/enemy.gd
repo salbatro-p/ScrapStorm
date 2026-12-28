@@ -5,6 +5,7 @@ extends CharacterBody3D
 class_name ScrapEnemy
 
 signal defeated(enemy: Node3D, scrap: int)
+signal cinder_void_resolution(enemy:Node3D,kind:String)
 
 const Catalog = preload("res://gameplay/enemy_catalog.gd")
 const RenderBudget = preload("res://gameplay/render_budget.gd")
@@ -812,6 +813,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD or not _initialized or not is_instance_valid(player):
 		return
 	if bool(player.get_meta("simulation_suspended",false)):return
+	if _resolve_cinder_void():return
 	# Duration is real simulation seconds. AI clocks and locomotion use a local
 	# rate; the physics timestep/gravity/colliders remain global and unchanged.
 	echo_exposed_left=maxf(0.0,echo_exposed_left-delta)
@@ -1249,9 +1251,73 @@ func _enter_phase_shift() -> void:
 	_hit_committed = true
 	_clear_telegraph()
 
+## Cinder has actual unsupported trenches. Its opt-in enemy policy avoids
+## voluntary movement over unsupported edges while preserving real collisions
+## and physical knockback for normal foes.
+var _cinder_edges:=false
+var _cinder_recovery_world:=Vector3.ZERO
+var _cinder_gap_ranges:Array[Vector2]=[]
+
+func set_cinder_edge_policy(enabled:bool,recovery_world:Vector3,gaps:Array[Vector2])->void:
+	_cinder_edges=enabled and not gaps.is_empty()
+	_cinder_recovery_world=recovery_world
+	_cinder_gap_ranges=gaps.duplicate()
+
+func _cinder_near_gap(p:Vector3,reach:float)->bool:
+	for gap:Vector2 in _cinder_gap_ranges:
+		if p.z+reach>=gap.x and p.z-reach<=gap.y:return true
+	return false
+
+func _cinder_floor_support(at:Vector3)->bool:
+	if not is_inside_tree():return false
+	var q:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.85,at-Vector3.UP*.95,ENVIRONMENT,[get_rid()])
+	q.collide_with_areas=false
+	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+	return not hit.is_empty() and hit.normal.y>.64 and absf(float(hit.position.y)-at.y)<.48
+
+func _cinder_ground_motion(wanted:Vector3,acceleration:float)->Vector3:
+	if not _cinder_edges or not is_on_floor() or wanted.length_squared()<.01:return wanted
+	var dir:=_horizontal(wanted).normalized()
+	var speed:=maxf(_horizontal(velocity).length(),_horizontal(wanted).length())
+	var reach:=float(_profile["radius"])+.22+speed*.10+speed*speed/(2.0*maxf(acceleration,1.0))
+	if not _cinder_near_gap(global_position,reach):return wanted
+	if _cinder_floor_support(global_position+dir*reach):return wanted
+	# Keep the tangential component only when physically supported.
+	var tangent:=Vector3(wanted.x,0,0)
+	if absf(tangent.x)>.05 and _cinder_floor_support(global_position+tangent.normalized()*reach):return tangent
+	return Vector3.ZERO
+
+func _resolve_cinder_void()->bool:
+	if not _cinder_edges or global_position.y>=-8.0:return false
+	_cancel_prediction();_release_attack_slot();_clear_telegraph()
+	velocity=Vector3.ZERO;_knockback=Vector3.ZERO
+	if is_boss:
+		# Explicit NPC-only recovery below the abyss, not an automatic victory.
+		# Health, guard, progression retain their real values.
+		if _cinder_floor_support(_cinder_recovery_world):
+			global_position=_cinder_recovery_world
+			_enter_seek()
+			_cooldown=maxf(_cooldown,.55)
+			cinder_void_resolution.emit(self,"boss_recovered")
+		else:
+			set_physics_process(false)
+			cinder_void_resolution.emit(self,"boss_recovery_blocked")
+		return true
+	# Foes lost to the void leave no loot or story credit.
+	state=State.DEAD
+	remove_from_group("enemy")
+	if is_instance_valid(_collider):_collider.set_deferred("disabled",true)
+	set_deferred("collision_layer",0);set_deferred("collision_mask",0)
+	set_physics_process(false)
+	cinder_void_resolution.emit(self,"normal_void")
+	queue_free()
+	return true
+
 func _apply_movement(desired: Vector3, delta: float) -> void:
 	var acceleration := 12.0 if state != State.ACTIVE else 34.0
 	var motion := desired + _knockback
+	if _cinder_edges:
+		motion = _cinder_ground_motion(motion,acceleration) if is_boss else _cinder_ground_motion(desired,acceleration)+_knockback
 	velocity.x = move_toward(velocity.x,motion.x,delta*acceleration)
 	velocity.z = move_toward(velocity.z,motion.z,delta*acceleration)
 	if is_on_floor():

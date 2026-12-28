@@ -1,0 +1,14 @@
+# v22.19 — stable enemy decision scheduling
+
+## Reproduced defect
+Previous enemy decision timing used Object instance IDs modulo small integers for orbit sign, initial cooldown, obstacle/visibility rechecks, deferred attack arbitration and LOD scheduling. These IDs depend on unrelated resources/objects allocated earlier. Adding an animation resource could therefore change the schedule of another actor. A real controlled negative experiment adds 73 irrelevant nodes with no physics/colliders. In the old version, all seven orbit signs flipped, the initial cooldown changed by 0.14s, and trajectories diverged up to 1.88963m despite identical authored geometry and starting poses.
+
+## Professional practice
+[Epic Random Streams](https://dev.epicgames.com/documentation/en-us/unreal-engine/random-streams-in-unreal-engine) separates seeded reproducibility from unrelated work; [Godot RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html) documents reproducible seeded sequences and hashing the seed. This is an original application of stable content identity, not reliance on object identity. We derive a 31-bit seed using FNV-1a over role, quantized spawn position and a stable chapter/sector/spawn ordinal. Main resets the ordinal when the sector runtime is built. Fixtures without explicit ordinal derive a stable local seed from role and starting location. The scheduler still uses the original modulus/ranges, so variation and staggered query cadence remain. No change to base damage, enemy health, attack telegraph durations, level geometry, player controls or save schema.
+
+## Measured result
+- Seven-role normal and allocation-noise real collision trajectories: 490/490 samples exactly identical in position, body yaw, state, health and player damage, with same orbit and initial cooldown. This is a targeted test, not a guarantee of cross-platform deterministic physics.
+- Actual Main campaign chapter reload after137 unrelated node allocations keeps identical authored spawn seeds; 700 distinct generated identities, 350 odd/even variation; six checks pass.
+- Full Normal FPP route with137 dummy objects added: exact 22/22 chapter records match normal run, same 2533.14125861251 m, 703 actions, 35,631 physics ticks and seven decisions. No teleport or debug progression. This is repeatability for the tested scenario, not perfect determinism for all game states/devices.
+
+Additional allocation-noise full routes: both TPP alternate and FPP Hard have exactly all 22 chapter records, equal physical distance, action count and physics ticks compared with unperturbed final-candidate runs. All retained branch choices equal; a real end-to-end repeatability improvement. This does not assert equivalence between different Android/Godot versions.

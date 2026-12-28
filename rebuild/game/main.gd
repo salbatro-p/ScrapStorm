@@ -62,6 +62,7 @@ var challenge_score:=0
 var end_pending:=false
 var hud_timer:=0.0
 var random:=RandomNumberGenerator.new()
+var enemy_spawn_serial:=0
 var move_touch:=-1
 var look_touch:=-1
 var move_origin:=Vector2.ZERO
@@ -277,6 +278,7 @@ func _release_sector()->void:
  has_loaded=false
 
 func _load_sector(index:int,preview:bool=false)->void:
+ enemy_spawn_serial=0
  var load_begin:=Time.get_ticks_usec()
  _release_sector()
  var after_release:=Time.get_ticks_usec()
@@ -531,7 +533,10 @@ func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
  if not ResourceLoader.exists("res://gameplay/enemy.gd"):return null
  var e:Node3D=load("res://gameplay/enemy.gd").new()
  e.position=live.to_local(pos)
- e.configure(kind,player,[0.78,1.0,1.23][campaign.difficulty])
+ # Stable authored slot: unrelated resource allocations cannot affect AI.
+ var seed_key:int=int(campaign.chapter)*100000+int(world._sector)*1000+enemy_spawn_serial
+ enemy_spawn_serial+=1
+ e.configure(kind,player,[0.78,1.0,1.23][campaign.difficulty],seed_key)
  if is_instance_valid(world) and world._sector==8 and is_instance_valid(world.inertia_system):
   var gaps:Array[Vector2]=[]
   for row:Dictionary in world.inertia_system.LAYOUT:gaps.append(Vector2(float(row.far_z),float(row.near_z)))

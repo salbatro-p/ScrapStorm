@@ -59,6 +59,7 @@ var _attack_origin: Vector3 = Vector3.ZERO
 var _hit_committed: bool = false
 var _elapsed: float = 0.0
 var _orbit_sign: float = 1.0
+var decision_seed:int=0
 var _obstacle_clock: float = 0.0
 var _visibility_clock: float = 0.0
 var _cached_visibility: bool = true
@@ -174,8 +175,17 @@ var _last_repeat_direction := Vector3.ZERO
 var _visual_base_height: float = 0.0
 var _mobile_budget := false
 
-func configure(actor_kind: String, target_player: Node3D, level: float = 1.0) -> void:
+# FNV-1a over content-derived identifiers, not runtime Object IDs. This
+# preserves staggered sensor schedules even if art resources are added/removed.
+static func stable_spawn_seed(actor_kind:String,at:Vector3,spawn_key:int=-1)->int:
+	var text:="%s|%d|%d|%d|%d"%[actor_kind,roundi(at.x*100.),roundi(at.y*100.),roundi(at.z*100.),spawn_key]
+	var result:int=2166136261
+	for c in text.to_utf8_buffer():result=((result^int(c))*16777619)&0xffffffff
+	return result&0x7fffffff
+
+func configure(actor_kind: String, target_player: Node3D, level: float = 1.0, spawn_key:int=-1) -> void:
 	kind = actor_kind if Catalog.valid_kind(actor_kind) else "patrol"
+	decision_seed=stable_spawn_seed(kind,position,spawn_key)
 	player = target_player
 	difficulty = clampf(level if is_finite(level) else 1.0, 0.6, 1.8)
 	_profile = Catalog.get_profile(kind)
@@ -190,6 +200,7 @@ func configure(actor_kind: String, target_player: Node3D, level: float = 1.0) ->
 
 func _ready() -> void:
 	if _profile.is_empty():
+		decision_seed=stable_spawn_seed(kind,position)
 		_profile = Catalog.get_profile(kind)
 		if not is_instance_valid(player):
 			# Allows the scene to be added first, then configure() called.
@@ -221,7 +232,7 @@ func _setup() -> void:
 	_distance_pack = null
 	lod_level = 0
 	lod_switches = 0
-	_lod_clock = float(get_instance_id()%7)*0.045
+	_lod_clock = float(decision_seed%7)*0.045
 	_clip_cache.clear()
 	_animation_clip = &""
 	_animation_rate = 1.0
@@ -261,7 +272,7 @@ func _setup() -> void:
 	last_damage_applied = 0.0
 	_release_attack_slot()
 	_hit_committed = false
-	_orbit_sign = -1.0 if get_instance_id() % 2 == 0 else 1.0
+	_orbit_sign = -1.0 if decision_seed % 2 == 0 else 1.0
 	_collider = CollisionShape3D.new()
 	_collider.name = "WorldCapsule"
 	var capsule := CapsuleShape3D.new()
@@ -275,7 +286,7 @@ func _setup() -> void:
 	_make_guard()
 	_elapsed = 0.0
 	_remaining = 1.10 if is_boss else 1.0
-	_cooldown = 0.45 + float(get_instance_id() % 4) * 0.14
+	_cooldown = 0.45 + float(decision_seed % 4) * 0.14
 	state = State.SPAWNING
 	_update_guard(0.0)
 	_play_animation("Idle")
@@ -1001,7 +1012,7 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 	# receive fresh same-tick geometry validation.
 	_visibility_clock -= delta
 	if _visibility_clock <= 0.0:
-		_visibility_clock = 0.10 + float(get_instance_id()%6)*0.012
+		_visibility_clock = 0.10 + float(decision_seed%6)*0.012
 		_cached_visibility = _line_of_sight(player.global_position)
 	var visible := _cached_visibility
 	var candidate: Dictionary = _select_attack(distance)
@@ -1011,7 +1022,7 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 			return Vector3.ZERO
 		# Attack arbitration prevents a whole crowd from delivering a burst in the
 		# same instant; cooldown after an attack allows later actors a fair turn.
-		_cooldown = 0.14 + float(get_instance_id()%5)*0.037
+		_cooldown = 0.14 + float(decision_seed%5)*0.037
 	var preferred := float(_profile["preferred"])
 	var speed := float(_profile["speed"]) * (1.0 + float(phase-1)*0.07)
 	var side := Vector3(-direction.z,0,direction.x) * _orbit_sign
@@ -1031,7 +1042,7 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 		# no per-enemy global neighbor search. Capsule collisions keep actors apart.
 		_obstacle_clock -= delta
 		if _obstacle_clock <= 0.0:
-			_obstacle_clock = 0.19 + float(get_instance_id()%7)*0.012
+			_obstacle_clock = 0.19 + float(decision_seed%7)*0.012
 			_steer_bias = _wall_avoidance(intended.normalized())
 		if _steer_bias.length_squared() > 0.01:
 			intended = (intended.normalized()+_steer_bias*0.95).normalized()

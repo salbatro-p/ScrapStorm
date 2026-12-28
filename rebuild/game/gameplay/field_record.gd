@@ -106,7 +106,7 @@ func _ready()->void:
  base=make_part(family.mesh[0],family.materials[0],family.pos[0]);base.rotation=family.rot[0]
  core=make_part(family.mesh[1],family.materials[1],family.pos[1]);core.rotation=family.rot[1]
  indicator=make_part(family.mesh[2],family.materials[2],family.pos[2]);indicator.rotation=family.rot[2]
- label=Label3D.new();label.pixel_size=.004;label.font_size=30;label.outline_size=6;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.position.y=.83;label.modulate=Color("#f2e4ff")
+ label=Label3D.new();label.pixel_size=.004;label.font_size=30;label.outline_size=6;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.position.y=.83;label.modulate=Color("#b9f7e6") if bool(get_meta("epilogue",false)) else Color("#f2e4ff")
  label.visibility_range_end=8.5;label.visibility_range_end_margin=.5;label.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
  add_child(label);set_caption(title)
 func make_part(mesh:Mesh,material:Material,at:Vector3)->MeshInstance3D:

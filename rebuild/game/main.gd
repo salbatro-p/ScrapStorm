@@ -388,12 +388,12 @@ func _populate_mission(index:int)->void:
    var pos:Vector3=sector_data.get("echo_position",positions[3])
    var echo:=_waypoint(pos,"ARCHIVE ECHO","صدى الأرشيف",Color("#b8a0ff"));echo.set_meta("echo_id",echo_id);echo.set_meta("echo_sector",index);bonus_markers.append(echo)
   # Local, tangible discoveries remain optional; no additional main objectives.
-  for spec:Dictionary in FieldRecords.available(index,campaign.chapter):
+  for spec:Dictionary in FieldRecords.available(index,campaign.chapter,campaign.mode=="expedition" and campaign.epilogue_available()):
    if campaign.field_records.has(spec.id):continue
    var point:Vector2=spec.point
    var height:=BasinTerrain.height_at(point) if index==5 else (.15 if index==6 else 0.0)
    var artifact:=FieldRecord.new()
-   artifact.set_meta("field_record_id",spec.id);artifact.set_meta("field_sector",index)
+   artifact.set_meta("field_record_id",spec.id);artifact.set_meta("field_sector",index);artifact.set_meta("epilogue",bool(spec.get("epilogue",false)))
    _set_marker_caption(artifact,spec.title,spec.ar)
    live.add_child(artifact);artifact.global_position=Vector3(point.x,height+.035,point.y)
    bonus_markers.append(artifact)
@@ -742,13 +742,14 @@ func _interact()->void:
  if marker.has_meta("inertia_station"):
   _notice("Aim at the station and use Inertia Anchor when aligned","صوّب نحو المحطة واستعمل مرساة القصور عند المحاذاة");return
  if marker.has_meta("field_record_id"):
-  var spec:=FieldRecords.find(str(marker.get_meta("field_record_id")))
+  var spec:=FieldRecords.resolved(str(marker.get_meta("field_record_id")),campaign.orison_decision)
   if not spec.is_empty() and _discover_record("field",spec.id,int(spec.reward)):
    marker.mark_done()
    if spec.id=="foundry_invalid_form" and is_instance_valid(world):world.set_foundry_cradle_recovered(true)
    _speak(spec.title,spec.ar,spec.body,spec.body_ar,8.0)
    fx.sound("relay",marker.global_position);fx.ring(marker.global_position,.82,Color("#c7b4ff"))
-   _notice("Field record recovered · +%d scrap"%int(spec.reward),"استُعيد السجل الميداني · +%d خردة"%int(spec.reward),2.8)
+   if bool(spec.get("epilogue",false)):_notice("Afterword recovered · +%d scrap"%int(spec.reward),"استُعيد سجل ما بعد الرد · +%d خردة"%int(spec.reward),2.8)
+   else:_notice("Field record recovered · +%d scrap"%int(spec.reward),"استُعيد السجل الميداني · +%d خردة"%int(spec.reward),2.8)
   return
  if marker.has_meta("echo_id"):
   if _discover_record("echo",str(marker.get_meta("echo_id")),7):
@@ -1084,6 +1085,14 @@ func _action(name:String,value:Variant=null)->void:
   "language","difficulty","camera","graphics","sensitivity","volume","sfx_volume","ambience_volume","cue_volume","haptics","reduced_motion","anchor_assist","reticle","touch_layout":
    _change_preference(name,value)
   "settings_error_back":_settings_error_back()
+  "synthesis":
+   if state=="ending_done" and campaign.epilogue_complete():
+    var record:=campaign.synthesis_record()
+    if not record.is_empty():
+     _set_state("synthesis")
+     if hud:hud.show_synthesis(record)
+  "synthesis_back":
+   if state=="synthesis":_show_orison_outcome()
   "expeditions_menu":
    if state in ["menu","ending_done"] and not campaign.expedition_sectors().is_empty():
     expedition_return=str(hud.screen) if hud else "challenge"
@@ -1204,7 +1213,13 @@ func _show_meridian_outcome()->void:
 
 func _show_orison_outcome()->void:
  _set_state("ending_done")
- if hud:hud.show_orison_review(local("The crew receives the reply together.","يتلقى الطاقم الرد معاً.") if campaign.orison_decision=="all_voices" else local("The reply is preserved during a quiet listening interval.","حُفظ الرد خلال فترة استماع هادئة."))
+ if hud:
+  var body:=local("The crew receives the reply together.","يتلقى الطاقم الرد معاً.") if campaign.orison_decision=="all_voices" else local("The reply is preserved during a quiet listening interval.","حُفظ الرد خلال فترة استماع هادئة.")
+  if campaign.epilogue_available():
+   var count:=FieldRecords.RECORDS.filter(func(row):return bool(row.get("epilogue",false)) and not campaign.field_records.has(row.id)).size()
+   if count>0:body+=local(" %d afterwords remain across the eleven worlds."%count," تبقت %d سجلات لما بعد الرد عبر العوالم الإحدى عشرة.")
+   else:body+=local(" Every afterword has been recovered. The Empty Signature is ready."," استُعيدت جميع سجلات ما بعد الرد. اكتمل التوقيع الفارغ.")
+  hud.show_orison_review(body,campaign.epilogue_complete())
 func _show_foundry_outcome()->void:
  _set_state("ending_done")
  if hud:
@@ -1928,7 +1943,7 @@ func _refresh_hud()->void:
   elif interaction.has_meta("forge_id"):prompt=local("Verify crossing","تحقق من المعبر") if bool(interaction.get_meta("forge_survey",false)) else local("Aim and use Lattice Forge","صوّب واستعمل نسج الشبكة")
   elif interaction.has_meta("prism_receiver"):prompt=local("Verify receiver","تحقق من المستقبل") if world.prism_system.solved else local("Link the prisms first","اربط المناشير أولاً")
   elif interaction.has_meta("inertia_station"):prompt=local("Aim · Anchor when aligned","صوّب · ثبّت عند المحاذاة")
-  elif interaction.has_meta("field_record_id"):prompt=local("Read field record","اقرأ السجل الميداني")
+  elif interaction.has_meta("field_record_id"):prompt=local("Read afterword","اقرأ سجل ما بعد الرد") if bool(interaction.get_meta("epilogue",false)) else local("Read field record","اقرأ السجل الميداني")
   elif interaction.has_meta("echo_id"):prompt=local("Recover memory","استعد الذاكرة")
   elif bool(interaction.get_meta("relay_locked",false)):
    if str(interaction.get_meta("relay_mode"))=="resonance":
@@ -2069,6 +2084,7 @@ func _unhandled_input(event:InputEvent)->void:
    elif state=="cinematic":_finish_cinematic()
    elif state=="play":_action("pause")
    elif state=="archive":_action("archive_back")
+   elif state=="synthesis":_action("synthesis_back")
    elif state in ["pause","shop"]:_action("resume")
    elif state=="settings":_action("settings_back")
    elif state=="expeditions":_action("expeditions_back")
@@ -2341,6 +2357,7 @@ func _system_back()->void:
   "play":_action("pause")
   "pause","shop":_action("resume")
   "archive":_action("archive_back")
+  "synthesis":_action("synthesis_back")
   "expeditions":_action("expeditions_back")
   "settings":_action("settings_back")
   "cinematic":_finish_cinematic()

@@ -63,6 +63,8 @@ var _chapter_title := ""
 var _chapter_body := ""
 var _chapter_tip := ""
 var _ending_body := ""
+var _orison_synthesis_ready:=false
+var _synthesis:Dictionary={}
 var _notice_title := ""
 var _notice_body := ""
 var _notice_caption := ""
@@ -783,6 +785,8 @@ func _rebuild() -> void:
 			_build_orison_choice()
 		"orison_review":
 			_build_orison_review()
+		"synthesis":
+			_build_synthesis()
 		"challenge":
 			_build_challenge()
 		"expeditions":
@@ -951,8 +955,10 @@ func show_foundry_choice(body:String)->void:
 	_ending_body=body;screen="foundry_choice";_rebuild()
 func show_orison_choice(body:String)->void:
 	_ending_body=body;screen="orison_choice";_rebuild()
-func show_orison_review(body:String)->void:
-	_ending_body=body;screen="orison_review";_rebuild()
+func show_orison_review(body:String,synthesis_ready:bool=false)->void:
+	_ending_body=body;_orison_synthesis_ready=synthesis_ready;screen="orison_review";_rebuild()
+func show_synthesis(data:Dictionary)->void:
+	_synthesis=data.duplicate(true);screen="synthesis";_rebuild()
 func show_foundry_review(body:String)->void:
 	_ending_body=body;screen="foundry_review";_rebuild()
 
@@ -1728,8 +1734,47 @@ func _build_orison_review()->void:
 	_panel(_r(58,265,width,207),Color(.04,.08,.10,.96),EDGE)
 	_label(_r(83,282,width-50,173),_ending_body,26,BRIGHT,false,HORIZONTAL_ALIGNMENT_CENTER,null,true)
 	var each:=(width-18)/2.0
-	_button(_r(58,_virtual.y-168,each,94),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,23)
-	_button(_r(58+each+18,_virtual.y-168,each,94),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,23)
+	if _orison_synthesis_ready:
+		each=(width-36)/3.0
+		_button(_r(58,_virtual.y-168,each,108),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",TEAL,false,true,true,22)
+		_button(_r(58+each+18,_virtual.y-168,each,108),tr_ui("EMPTY SIGNATURE","التوقيع الفارغ"),"synthesis",null,"archive",AMBER,true,true,true,22)
+		_button(_r(58+2*(each+18),_virtual.y-168,each,108),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,22)
+	else:
+		_button(_r(58,_virtual.y-168,each,108),tr_ui("EXPEDITIONS","رحلات الاستكشاف"),"expeditions_menu",null,"interact",AMBER,true,true,true,23)
+		_button(_r(58+each+18,_virtual.y-168,each,108),tr_ui("RETURN TO TITLE","العودة للقائمة"),"chapter_begin",null,"back",MUTED,false,true,true,23)
+
+## The assembled ledger is unlocked only by the real campaign record set.
+## A 12th empty field is the visual payoff, not an extra currency or power.
+func _build_synthesis()->void:
+	_overlay_header(str(_synthesis.get("title","")),str(_synthesis.get("subtitle","")),"12")
+	var width:=_virtual.x-116.0
+	var marks:Array=_synthesis.get("marks",[])
+	var tile_w:=(width-50)/6.0
+	for i in range(12):
+		var row:=int(i/6);var col:=i%6
+		var x:=58.0+float(col if language=="en" else 5-col)*(tile_w+10.0)
+		var y:=251.0+row*65.0
+		var empty:=i==11
+		var tone:=AMBER if empty else TEAL
+		var tile:=_panel(_r(x,y,tile_w,58),Color(.08,.12,.13,.96) if empty else Color(.04,.09,.11,.95),tone,5)
+		tile.name="WitnessSlot_%02d"%(i+1)
+		_label(_r(7,3,30,52),"%02d"%(i+1),15,tone,true,HORIZONTAL_ALIGNMENT_CENTER,tile,false,true)
+		_label(_r(36,3,tile_w-43,52),tr_ui("UNASSIGNED","فارغ") if empty else str(marks[i]) if i<marks.size() else "",18,tone,true,HORIZONTAL_ALIGNMENT_CENTER,tile)
+		# No strobing or locked controls. The assembled ledger gently reveals
+		# its 11 filled fields, then the final blank, unless motion is reduced.
+		if not reduced_motion:
+			tile.modulate.a=.26
+			var reveal_tween:=tile.create_tween();reveal_tween.tween_interval(float(i)*.042);reveal_tween.tween_property(tile,"modulate:a",1.0,.26).set_trans(Tween.TRANS_SINE)
+	var panel_y:=387.0
+	var conclusion:=_panel(_r(58,panel_y,width,221),Color(.045,.09,.12,.97),EDGE,8)
+	conclusion.name="SynthesisConclusion"
+	_label(_r(24,12,width-48,151),str(_synthesis.get("reveal","")),24,BRIGHT,false,-1,conclusion,true)
+	_color_rect(_r(25,169,width-50,1),EDGE,conclusion)
+	_label(_r(24,174,width-48,39),str(_synthesis.get("choice","")),20,AMBER,true,-1,conclusion,true)
+	if not reduced_motion:
+		conclusion.modulate.a=.26
+		var conclusion_tween:=conclusion.create_tween();conclusion_tween.tween_interval(.72);conclusion_tween.tween_property(conclusion,"modulate:a",1.0,.38).set_trans(Tween.TRANS_SINE)
+	_button(_r(_virtual.x-322,_virtual.y-110,264,104),tr_ui("RETURN","رجوع"),"synthesis_back",null,"back",AMBER,true,true,true,22)
 
 func _build_archive_choice() -> void:
 	_overlay_header(tr_ui("THE WITNESS RECORD","سجل الشاهد"),tr_ui("Two ways to preserve a truth.","طريقان لحفظ الحقيقة."),"12")

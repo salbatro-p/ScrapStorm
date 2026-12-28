@@ -302,13 +302,44 @@ func expedition_sectors()->Array[int]:
  unlocked.sort()
  return unlocked
 
+func epilogue_available()->bool:
+ return has_checkpoint and chapter==ORISON_LAST and orison_decision in ["all_voices","quiet_interval"]
+
+func afterword_count()->int:
+ if not epilogue_available():return 0
+ var count:=0
+ for row:Dictionary in FieldRecords.afterwords():
+  if field_records.get(row.id,false)==true:count+=1
+ return count
+
+func epilogue_complete()->bool:
+ var marks:=FieldRecords.afterwords()
+ return epilogue_available() and not marks.is_empty() and afterword_count()==marks.size()
+
+## Derived payoff: no separate save flag or extra currency. No early reveal.
+func synthesis_record()->Dictionary:
+ if not epilogue_complete():return {}
+ var marks:Array=[]
+ for row:Dictionary in FieldRecords.afterwords():
+  marks.append(localized(row,"mark","mark_ar"))
+ return {
+  "id":"afterword_synthesis",
+  "category":"echo",
+  "title":"التوقيع الفارغ" if language=="ar" else "THE EMPTY SIGNATURE",
+  "subtitle":"أحد عشر عالماً · حقيقة واحدة" if language=="ar" else "Eleven worlds · one truth",
+  "marks":marks,
+  "reveal":("حفظت أستيريون رفض كل نسخة سابقة من صقر في قطاع مختلف. محت القيادة ذاكرته لغياب الموافقة، لا لفشله. الخانة الثانية عشرة تخص صقر وحده؛ يستطيع تركها فارغة. الرصيف المتروك والبذرة بلا اسم والثانية الزائدة حفظت جميعها مساحة لهذا الاختيار." if language=="ar" else "Asterion filed each earlier Saqr's refusal in a different sector. Command erased him for missing approval, not failure. The twelfth field belongs to Saqr alone. He can leave it blank. The spare berth, unnamed seed and extra second all preserved room for that choice."),
+  "choice":(("تُسمع الأصوات معاً، لكن لا يستطيع أي صوت أن يوقّع نيابة عن آخر." if orison_decision=="all_voices" else "يبقى وقت محمي لكل صوت لم يختر بعد. لا يُحسب الصمت موافقة.") if language=="ar" else ("The voices are heard together; none can sign for another." if orison_decision=="all_voices" else "A protected interval remains for those who have not chosen. Silence cannot count as consent.")),
+  "body":"السجلات الإحدى عشرة إيصالات رفض موزعة عبر أستيريون، لا رموز فشل. لا تملك القيادة خانة صقر الثانية عشرة. حفظت المساحات الفارغة الاختيار." if language=="ar" else "The eleven records are refusals filed across Asterion, not failures. Command cannot fill Saqr's twelfth field. The empty spaces preserved the choice."
+ }
+
 ## Count only records already available from the actual entered chapter.
 ## A fresh or future world never leaks its names, count or art into the menu.
 func expedition_stat(sector:int)->Dictionary:
  if not expedition_sectors().has(sector):return {}
  var total:=1;var owned:=1 if echoes.has("%d:signal"%sector) else 0
  for row:Dictionary in FieldRecords.RECORDS:
-  if int(row.sector)!=sector or chapter<int(row.chapter):continue
+  if int(row.sector)!=sector or chapter<int(row.chapter) or (bool(row.get("epilogue",false)) and not epilogue_available()):continue
   total+=1
   if field_records.has(row.id):owned+=1
  return {"recovered":owned,"total":total}
@@ -327,7 +358,7 @@ func recover_expedition_echo(sector:int)->bool:
 func recover_expedition_record(id:String,sector:int)->bool:
  if mode!="story" or field_records.has(id) or not expedition_sectors().has(sector):return false
  var spec:=FieldRecords.find(id)
- if spec.is_empty() or int(spec.sector)!=sector or chapter<int(spec.chapter):return false
+ if spec.is_empty() or int(spec.sector)!=sector or chapter<int(spec.chapter) or (bool(spec.get("epilogue",false)) and not epilogue_available()):return false
  field_records[id]=true;add_scrap(int(spec.reward))
  return true
 
@@ -340,7 +371,7 @@ func discover_echo(id:String)->bool:
 func discover_field_record(id:String)->bool:
  if mode!="story" or field_records.has(id):return false
  var spec:=FieldRecords.find(id)
- if spec.is_empty() or int(spec.sector)!=int(mission().sector) or chapter<int(spec.chapter):return false
+ if spec.is_empty() or int(spec.sector)!=int(mission().sector) or chapter<int(spec.chapter) or bool(spec.get("epilogue",false)):return false
  field_records[id]=true;add_scrap(int(spec.reward))
  return true
 
@@ -359,7 +390,9 @@ func archive_entries(echo_catalog:Array)->Array:
   rows.append({"category":"echo","title":("صدى %02d"%(i+1)) if language=="ar" else ("ARCHIVE ECHO %02d"%(i+1)),"body":echo_catalog[i][1] if language=="ar" else echo_catalog[i][0],"subtitle":SECTORS_AR[i] if language=="ar" else SECTORS[i]})
  for spec:Dictionary in FieldRecords.RECORDS:
   if not field_records.has(spec.id):continue
-  rows.append({"category":"echo","title":localized(spec,"title","ar"),"body":localized(spec,"body","body_ar"),"subtitle":SECTORS_AR[spec.sector] if language=="ar" else SECTORS[spec.sector]})
+  var resolved:=FieldRecords.resolved(spec.id,orison_decision)
+  if resolved.is_empty():continue
+  rows.append({"category":"echo","title":localized(resolved,"title","ar"),"body":localized(resolved,"body","body_ar"),"subtitle":SECTORS_AR[resolved.sector] if language=="ar" else SECTORS[resolved.sector]})
  if not ending.is_empty():
   rows.append({"category":"decision","title":"قرار السفينة" if language=="ar" else "THE ARK DECISION","body":("أيقظت الركاب." if ending=="awaken" else "حافظت على الحجر وبثثت الأدلة.") if language=="ar" else ("You awakened the sleepers." if ending=="awaken" else "You maintained quarantine and broadcast the evidence."),"subtitle":"القوس الأول" if language=="ar" else "ARC I"})
  if chapter>=AFTERLIGHT_FIRST:
@@ -382,6 +415,8 @@ func archive_entries(echo_catalog:Array)->Array:
   rows.append({"category":"decision","title":"اختيار المسبك" if language=="ar" else "THE FOUNDRY DECISION","body":("مخططات مشتركة: مُنحت ٣٥ خردة." if foundry_decision=="share_forms" else "حفظ القوالب: تكلفة الطي أقل بشحنتين.") if language=="ar" else ("Shared Forms: +35 salvage awarded." if foundry_decision=="share_forms" else "Preserved Templates: Fold costs 2 fewer charge."),"subtitle":"القوس السادس" if language=="ar" else "ARC VI"})
  if chapter>=ORISON_FIRST:
   rows.append({"category":"relic","title":"النظير" if language=="ar" else "COUNTERPART","body":"سجّل مساراً أرضياً حتى ٦ ثوان وأعده كشبح بصري. الإعادة تكلف ١٨ شحنة؛ لا يهاجم الأثر ولا يجمع الموارد." if language=="ar" else "Record a grounded route up to six seconds and replay a visual projection. Playback costs 18 charge; the trace cannot attack or collect.","subtitle":"مصفوفة أوريسون" if language=="ar" else "ORISON ARRAY"})
+ var synthesis:=synthesis_record()
+ if not synthesis.is_empty():rows.append(synthesis)
  if not orison_decision.is_empty():
   rows.append({"category":"decision","title":"اختيار الرد" if language=="ar" else "THE ORISON REPLY","body":("يسمع الطاقم الرد معاً." if orison_decision=="all_voices" else "حُفظ الرد لفترة استماع هادئة.") if language=="ar" else ("The crew hears the reply together." if orison_decision=="all_voices" else "The reply is preserved for a quiet listening interval."),"subtitle":"القوس السابع" if language=="ar" else "ARC VII"})
  return rows
@@ -462,7 +497,7 @@ func restore(data:Dictionary) -> bool:
  var raw_records:Variant=data.get("field_records",{})
  if raw_records is Dictionary:
   for spec:Dictionary in FieldRecords.RECORDS:
-   if idx>=int(spec.chapter) and raw_records.get(spec.id,false)==true:field_records[spec.id]=true
+   if idx>=int(spec.chapter) and raw_records.get(spec.id,false)==true and (not bool(spec.get("epilogue",false)) or epilogue_available()):field_records[spec.id]=true
  progress=0; elapsed=0; mode="story"
  return true
 

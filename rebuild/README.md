@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.30 / code70 QA candidate
+
+Eleven choice-dependent, interconnected afterwords, hidden prior clues and Empty Signature payoff. [Engineering](docs/V70-AFTERWORDS-CONNECTED-NARRATIVE.md) | [Exact local QA](docs/V70-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.29 / code69 QA candidate
 
 Distinct Foundry and Orison field artifact identity. [Engineering](docs/V69-FIELD-ARTIFACT-IDENTITY.md) | [Exact local QA](docs/V69-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

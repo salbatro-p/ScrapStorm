@@ -16,7 +16,8 @@ func run()->void:
  var row:=Records.find("foundry_invalid_form");game._speak(row.title,row.ar,row.body,row.body_ar,8.0);await ticks(3)
  var total:float=game.radio_total
  check(total>8.0 and game.radio_time<=total and total>=float(row.body.length())/17.0+1.0-.01,"real reading duration extended for longest translation")
- check(game.hud._radio_pages.size()==2 and game.hud._radio_pages[0]==game.hud._hud.radio_line.text and game.hud._hud.radio_line.get_theme_font_size("font_size")==20,"first actual readable English page")
+ var en_pages:int=game.hud._radio_pages.size()
+ check(en_pages>=2 and game.hud._radio_pages[0]==game.hud._hud.radio_line.text and game.hud._hud.radio_line.get_theme_font_size("font_size")==20 and " ".join(game.hud._radio_pages)==" ".join(String(row.body).split(" ",false)),"first actual readable English page and complete expanded text")
  var current:float=game.radio_time
  game.hud.action.emit("pause",null);await ticks(60)
  check(game.radio_time==current,"pause preserves actual reading clock")
@@ -25,11 +26,16 @@ func run()->void:
  game.hud.action.emit("resume",null);await ticks(8)
  check(" ".join(game.hud._radio_pages)==" ".join(String(row.body_ar).split(" ",false)) and game.hud._hud.radio_line.get_theme_font_size("font_size")==20,"actual Arabic full text paginated without shrink")
  game.hud.action.emit("pause",null);await ticks(3);game.hud.action.emit("language","en");await ticks(3);game.hud.action.emit("resume",null);await ticks(5)
- await ticks(ceili(total*.65*60.0))
- check(game.hud._hud.radio_line.text==game.hud._radio_pages[-1] and game.hud._hud.radio_page.text=="02/02","real elapsed time advances to second full-size page")
- await ticks(ceili(total*.55*60.0))
+ # Adaptive pagination must advance at the actual page boundaries when
+ # narrative text grows. Do not hard-code the former two-page old text.
+ for page in range(1,en_pages):
+  var desired_elapsed:=total*(float(page)+.30)/float(en_pages)
+  var remaining_delay:=maxf(0.0,desired_elapsed-(total-game.radio_time))
+  await ticks(ceili(remaining_delay*60.0)+5)
+  check(game.hud._hud.radio_line.text==game.hud._radio_pages[page] and game.hud._hud.radio_page.text=="%02d/%02d"%[page+1,en_pages] and game.hud._hud.radio_line.get_theme_font_size("font_size")==20,"real elapsed time advances to full-size page "+str(page+1))
+ await ticks(ceili(maxf(0.0,game.radio_time)*60.0)+10)
  check(game.radio_time<=0 and not game.hud._hud.radio_panel.visible,"finished caption disappears without stale overlay")
- print("RADIO_RUNTIME_GATE ",checks-fails.size(),"/",checks," duration=",total," failures=",JSON.stringify(fails))
+ print("RADIO_RUNTIME_GATE ",checks-fails.size(),"/",checks," duration=",total," english_pages=",en_pages," failures=",JSON.stringify(fails))
  if is_instance_valid(game.ambience):game.ambience.stop();game.ambience.stream=null
  for item in game.fx.audio_voices:
   if is_instance_valid(item.node):item.node.stop();item.node.stream=null

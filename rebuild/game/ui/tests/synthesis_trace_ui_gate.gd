@@ -18,15 +18,19 @@ func _run()->void:
     for i in range(rows.size()):
      fields[rows[i].id]=true
      if i%2==0:fields[rows[i].anchor_record]=true
+    if decision=="all_voices":
+     fields["harbor_vault"]=true;fields["cinder_reserve"]=true
     check(c.restore({"version":1,"chapter":21,"ending":"awaken","afterlight_decision":"transmit","harbor_decision":"blueprints","meridian_decision":"broadcast","cinder_decision":"cadence","foundry_decision":"share_forms","orison_decision":decision,"field_records":fields,"has_checkpoint":true,"upgrades":{},"scrap":110}),"valid UI-only trace fixture")
     c.language=lang;ui.show_synthesis(c.synthesis_record());await process_frame
     var tag:String=str(rec[0])+"/"+lang+"/"+decision
     _check_layout(tag+"/ledger")
     ui.show_synthesis_trace();await process_frame
-    for i in range(11):
+    var page_count:=13 if decision=="all_voices" else 11
+    check(ui._synthesis.traces.size()==page_count,tag+" optional evidence count")
+    for i in range(page_count):
      _check_layout(tag+"/trace-"+str(i))
      check(ui._synthesis_trace_index==i,tag+" actual page "+str(i))
-     if i<10:ui.advance_synthesis_trace(1);await process_frame
+     if i<page_count-1:ui.advance_synthesis_trace(1);await process_frame
     check(_find_button("synthesis_trace_back")!=null,tag+" return action")
     ui.return_synthesis();await process_frame;check(ui.screen=="synthesis",tag+" return retains ledger")
  vp.queue_free();await process_frame

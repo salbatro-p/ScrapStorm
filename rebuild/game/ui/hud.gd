@@ -1837,7 +1837,7 @@ func _build_synthesis_trace()->void:
 		var x:=58.0+float(i if language=="en" else 1-i)*(half+26.0)
 		var tone:=MUTED if old and not bool(trace.anchor_recovered) else (TEAL if old else AMBER)
 		_panel(_r(x,251,half,335),Color(.045,.09,.12,.97),tone,8)
-		_label(_r(x+22,264,half-44,38),tr_ui("THEN","حينها") if old else tr_ui("AFTER THE REPLY","بعد الرد"),19,tone,true)
+		_label(_r(x+22,264,half-44,38),(tr_ui("ALSO THEN","أثر سابق آخر") if trace.get("supporting",false) else tr_ui("THEN","حينها")) if old else tr_ui("AFTER THE REPLY","بعد الرد"),19,tone,true)
 		_label(_r(x+22,308,half-44,59),str(trace.old_title) if old else str(trace.new_title),27,BRIGHT,true,-1,null,true)
 		_color_rect(_r(x+22,372,half-44,1),EDGE)
 		_label(_r(x+22,384,half-44,188),str(trace.old_body) if old else str(trace.new_body),22,MUTED,false,-1,null,true)

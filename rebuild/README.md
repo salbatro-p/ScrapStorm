@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.33 / code73 QA candidate
+
+Optional, earned supporting traces complete two earlier evidence links without changing eleven required discoveries. [Engineering](docs/V73-SUPPORTING-TRACES.md) | [Exact local QA](docs/V73-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.32 / code72 QA candidate
 
 Connected narrative, read-only Trace Connections and adaptive archive touch targets. [Engineering](docs/V72-RESPONSIVE-ARCHIVE.md) | [Exact local QA](docs/V72-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

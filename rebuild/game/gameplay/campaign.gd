@@ -324,16 +324,14 @@ func synthesis_record()->Dictionary:
  for row:Dictionary in FieldRecords.afterwords():
   var mark:=localized(row,"mark","mark_ar")
   marks.append(mark)
-  var old:=FieldRecords.find(row.anchor_record)
   var now:=FieldRecords.resolved(row.id,orison_decision)
-  var owned:bool=field_records.get(row.anchor_record,false)==true
   var sector_name:String=SECTORS_AR[row.sector] if language=="ar" else SECTORS[row.sector]
-  traces.append({
-   "mark":mark,"sector":sector_name,"anchor_recovered":owned,
-   "old_title":localized(old,"title","ar") if owned else ("أثر سابق لم يُستعد" if language=="ar" else "Earlier trace unrecovered"),
-   "old_body":localized(old,"body","body_ar") if owned else (("لا يزال الأثر الأول مخفياً في "+sector_name+". يمكنك العودة إلى هذا العالم واستعادته؛ لن يعرض الأرشيف نصاً لم تكتشفه.") if language=="ar" else ("The earlier trace is still hidden in "+sector_name+". Return to that world to recover it; the archive does not reveal unread records.")),
-   "new_title":localized(now,"title","ar"),"new_body":localized(now,"body","body_ar")
-  })
+  # Keep all eleven primary links. Supplementary evidence is never required
+  # to finish the reveal and never exposes a record that was not recovered.
+  traces.append(_synthesis_trace(row.anchor_record,now,mark,sector_name,false))
+  var supporting:String=str(row.get("supporting_anchor_record",""))
+  if not supporting.is_empty() and field_records.get(supporting,false)==true:
+   traces.append(_synthesis_trace(supporting,now,mark,sector_name,true))
  return {
   "id":"afterword_synthesis",
   "category":"echo",
@@ -344,6 +342,16 @@ func synthesis_record()->Dictionary:
   "reveal":("حفظت أستيريون رفض كل نسخة سابقة من صقر في قطاع مختلف. محت القيادة ذاكرته لغياب الموافقة، لا لفشله. الخانة الثانية عشرة تخص صقر وحده؛ يستطيع تركها فارغة. الرصيف المتروك والبذرة بلا اسم والثانية الزائدة حفظت جميعها مساحة لهذا الاختيار." if language=="ar" else "Asterion filed each earlier Saqr's refusal in a different sector. Command erased him for missing approval, not failure. The twelfth field belongs to Saqr alone. He can leave it blank. The spare berth, unnamed seed and extra second all preserved room for that choice."),
   "choice":(("تُسمع الأصوات معاً، لكن لا يستطيع أي صوت أن يوقّع نيابة عن آخر." if orison_decision=="all_voices" else "يبقى وقت محمي لكل صوت لم يختر بعد. لا يُحسب الصمت موافقة.") if language=="ar" else ("The voices are heard together; none can sign for another." if orison_decision=="all_voices" else "A protected interval remains for those who have not chosen. Silence cannot count as consent.")),
   "body":"السجلات الإحدى عشرة إيصالات رفض موزعة عبر أستيريون، لا رموز فشل. لا تملك القيادة خانة صقر الثانية عشرة. حفظت المساحات الفارغة الاختيار." if language=="ar" else "The eleven records are refusals filed across Asterion, not failures. Command cannot fill Saqr's twelfth field. The empty spaces preserved the choice."
+ }
+
+func _synthesis_trace(anchor_id:String,now:Dictionary,mark:String,sector_name:String,supporting:bool)->Dictionary:
+ var old:=FieldRecords.find(anchor_id)
+ var owned:bool=field_records.get(anchor_id,false)==true
+ return {
+  "mark":mark,"sector":sector_name,"anchor_recovered":owned,"supporting":supporting,
+  "old_title":localized(old,"title","ar") if owned else ("أثر سابق لم يُستعد" if language=="ar" else "Earlier trace unrecovered"),
+  "old_body":localized(old,"body","body_ar") if owned else (("لا يزال الأثر الأول مخفياً في "+sector_name+". يمكنك العودة إلى هذا العالم واستعادته؛ لن يعرض الأرشيف نصاً لم تكتشفه.") if language=="ar" else ("The earlier trace is still hidden in "+sector_name+". Return to that world to recover it; the archive does not reveal unread records.")),
+  "new_title":localized(now,"title","ar"),"new_body":localized(now,"body","body_ar")
  }
 
 ## Count only records already available from the actual entered chapter.

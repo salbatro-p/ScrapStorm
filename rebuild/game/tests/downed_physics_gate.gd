@@ -12,7 +12,7 @@ func _initialize()->void:call_deferred("run")
 func run()->void:
  root.size=Vector2i(1280,720)
  game=Main.instantiate();root.add_child(game);await ticks(8)
- game.campaign.restart();game._start_chapter();await ticks(8);game._action("chapter_begin");await ticks(30)
+ game.campaign.restart();check(game.campaign.save_at(),"actual valid starting checkpoint for retry");game._start_chapter();await ticks(8);game._action("chapter_begin");await ticks(30)
  # Low-health fixture. Enemy AI supplies the actual lethal strike, not QA.
  game.player.health=1.0
  var foe:Node3D=game._spawn_enemy("patrol",game.player.global_position+Vector3(0,0,-1.7))

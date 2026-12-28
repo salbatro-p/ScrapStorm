@@ -16,11 +16,16 @@ var adaptive_resolution:=AdaptiveResolution.new()
 const Counterpart=preload("res://gameplay/counterpart.gd")
 const CounterpartVisual=preload("res://gameplay/counterpart_visual.gd")
 const OrisonGuidance=preload("res://gameplay/orison_guidance.gd")
+const OrisonReply=preload("res://gameplay/orison_reply_shot.gd")
+const OrisonReplyVisual=preload("res://gameplay/orison_reply_visual.gd")
 const Orison=preload("res://world/orison_receivers.gd")
 const OrisonFinal=preload("res://world/orison_final.gd")
 var counterpart:RefCounted
 var counterpart_visual:Node3D
 var orison_nav_guide:Node3D
+var checkpoint_error_origin:=""
+var reply_audio:AudioStreamPlayer
+var unreadable_checkpoint:=false
 var counterpart_resume_frames:=0
 const FoundryPath=preload("res://world/foundry_traversal.gd")
 const FoundryDesign=preload("res://world/iteration_foundry_design.gd")
@@ -169,12 +174,14 @@ func _ready()->void:
  qa_telemetry=OS.is_debug_build() and (OS.has_feature("android") or "--qa-telemetry" in OS.get_cmdline_user_args())
  touch_enabled=OS.has_feature("mobile") or "--touch-ui" in OS.get_cmdline_user_args()
  var loaded_checkpoint:=campaign.load_at()
+ unreadable_checkpoint=not loaded_checkpoint and campaign.checkpoint_artifacts_present()
  if not campaign.load_settings() and not loaded_checkpoint and OS.has_feature("android"):
   campaign.graphics="performance"
  _load_ui()
  if hud==null: get_tree().quit(1);return
  _menu()
  _apply_runtime_preferences()
+ if unreadable_checkpoint:_show_checkpoint_read_error()
  print("SCRAPSTORM_REBUILD_BOOT version=",ProjectSettings.get_setting("application/config/version","0.1")," engine=",Engine.get_version_info().string)
 
 func _load_ui()->void:
@@ -248,11 +255,12 @@ func _sync_live_processing(expected_id:int)->void:
 
 func _menu()->void:
  _set_state("menu")
- if hud: hud.show_menu(campaign.has_checkpoint)
+ if hud: hud.show_menu(campaign.has_checkpoint or unreadable_checkpoint)
  # The full-screen authored title art needs no 3D sector. Release world on return.
  _release_sector()
 
 func _release_sector()->void:
+ _stop_reply_audio(false)
  if counterpart!=null:counterpart.reset()
  counterpart=null;counterpart_visual=null;counterpart_resume_frames=0;orison_nav_guide=null
  _cancel_thread(false);thread_visual=null;forge_markers.clear();forge_spending.clear()
@@ -754,40 +762,84 @@ func _on_mission_complete()->void:
  fx.sound("relay",player.global_position)
  _notice("Objective complete. Reach extraction.","اكتمل الهدف. بلغ بوابة العبور.",4.0)
 
-func _advance()->void:
- if not campaign.ready_to_advance() or state!="play":return
+func _show_checkpoint_write_error(body:String="")->void:
+ checkpoint_error_origin=state
+ _set_state("checkpoint_error")
+ if hud:
+  if body.is_empty():body=local("This change was not saved. Check available storage, then return and try again.","لم يُحفظ هذا التغيير. تحقق من المساحة المتاحة ثم عد وحاول مجدداً.")
+  hud.show_notice(local("CHECKPOINT NOT SAVED","لم يُحفظ التقدم"),body,local("RETURN","عودة"),"checkpoint_back")
+
+func _show_checkpoint_read_error()->void:
+ unreadable_checkpoint=true
+ _set_state("checkpoint_read_error")
+ if hud:
+  hud.show_notice(local("CHECKPOINT UNAVAILABLE","تعذر فتح نقطة الحفظ"),local("No verified checkpoint could be read. Existing save files have not been changed. Return to the title and try again.","تعذر قراءة نقطة حفظ موثوقة. لم تتغير ملفات الحفظ الموجودة. عد إلى القائمة وحاول مجدداً."),local("RETURN TO TITLE","العودة للقائمة"),"checkpoint_read_back")
+ _qa_event("checkpoint_read_error",{})
+
+func _commit_story_transition(kind:String,value:String="")->bool:
+ var result:String=campaign.commit_story_step(kind,value)
+ if result==Campaign.STORY_COMMITTED:return true
+ if result==Campaign.STORY_STORAGE_ERROR:
+  _show_checkpoint_write_error()
+  _qa_event("checkpoint_storage_error",{"action":kind})
+ return false
+
+func _show_story_choice()->bool:
  if campaign.chapter==Campaign.ORISON_LAST:
   end_pending=true;_set_state("orison_ending")
   if hud:hud.show_orison_choice(local("The reply can be heard by the crew now or held in a protected interval. Choose who hears it first.","يمكن للطاقم سماع الرد الآن أو حفظه لفترة محمية. اختر من يسمعه أولاً."))
-  return
+  return true
  if campaign.chapter==Campaign.FOUNDRY_LAST:
   end_pending=true;_set_state("foundry_ending")
   if hud:hud.show_foundry_choice(local("The foundry can repair a person without erasing their form. Share the blueprints, or preserve the original templates for careful recovery.","يمكن للمسبك إصلاح شخص دون محو شكله. شارك المخططات أو احفظ القوالب الأصلية لاستعادة متأنية."))
-  return
+  return true
  if campaign.chapter==Campaign.CINDER_LAST:
   end_pending=true;_set_state("cinder_ending")
   if hud:hud.show_cinder_choice(local("The engine's schedule can finally include those who wait. Share the short holds across every crew, or retain a reserve so a crossing can remain safe for longer.","يمكن لجدول المحرك أخيراً أن يشمل المنتظرين. وزّع التثبيت القصير بين جميع الأطقم، أو احتفظ باحتياطي يطيل زمن العبور الآمن."))
-  return
+  return true
  if campaign.chapter==Campaign.MERIDIAN_LAST:
   end_pending=true;_set_state("meridian_ending")
   if hud:hud.show_meridian_choice(local("The archive contains drafts, not commands. Publish the maps so future crews can choose their own routes, or leave a quiet corridor outside the old registry.","يحتوي الأرشيف على مسودات لا أوامر. انشر الخرائط ليختار القادمون مساراتهم، أو اترك ممراً هادئاً خارج السجل القديم."))
-  return
+  return true
  if campaign.chapter==Campaign.HARBOR_LAST:
   end_pending=true;_set_state("harbor_ending")
   if hud:hud.show_harbor_choice(local("The ledger confirms the harbor deferred evacuation to power the tide gate. Share repair blueprints with Asterion, or reserve the material for the people still here.","يؤكد السجل تأجيل إجلاء المرفأ لإبقاء بوابة المد قيد التشغيل. شارك مخططات الإصلاح مع أستيريون أو احتفظ بالمواد لمن لا يزالون هنا."))
-  return
+  return true
  if campaign.chapter==Campaign.AFTERLIGHT_LAST:
   end_pending=true;_set_state("archive_ending")
   if hud:hud.show_archive_choice(local("The witness record predates the ark. Transmit the full record to the sleepers and risk an uncertain response, or seal it locally so the evidence survives without changing the ark's decision.","يسبق سجل الشاهد السفينة. بث السجل كاملاً للنائمين مع احتمال رد مجهول، أو احفظه محلياً ليبقى الدليل دون تغيير قرار السفينة."))
-  return
+  return true
  if campaign.chapter==Campaign.BASE_LAST_CHAPTER:
   end_pending=true;_set_state("ending")
   if hud:hud.show_ending(local("The command seal is broken. Awaken ten thousand sleepers and risk contact with the unknown signal, or maintain quarantine and broadcast the evidence for a future crew to decide.","انكسر ختم القيادة. أيقظ عشرة آلاف نائم وخاطر بالاتصال بالإشارة المجهولة، أو حافظ على الحجر وابث الأدلة ليقرر طاقم مستقبلي."))
-  return
- campaign.add_scrap(12)
- if campaign.advance():
-  campaign.save_at()
-  _start_chapter()
+  return true
+ return false
+
+func _checkpoint_back()->void:
+ if state!="checkpoint_error":return
+ var origin:=checkpoint_error_origin;checkpoint_error_origin=""
+ if origin=="play":
+  _set_state("play")
+  if hud:hud.show_game()
+  _notice("Checkpoint not saved · retry extraction","لم يُحفظ التقدم · أعد محاولة العبور",4.0)
+ elif origin=="ending_done":
+  match campaign.chapter:
+   Campaign.BASE_LAST_CHAPTER:_show_afterlight_offer()
+   Campaign.AFTERLIGHT_LAST:_show_archive_outcome()
+   Campaign.HARBOR_LAST:_show_harbor_outcome()
+   Campaign.MERIDIAN_LAST:_show_meridian_outcome()
+   Campaign.CINDER_LAST:_show_cinder_outcome()
+   Campaign.FOUNDRY_LAST:_show_foundry_outcome()
+   Campaign.ORISON_LAST:_show_orison_outcome()
+   _:_menu()
+ elif origin in ["ending","archive_ending","harbor_ending","meridian_ending","cinder_ending","foundry_ending","orison_ending"]:
+  if not _show_story_choice():_menu()
+ else:_menu()
+
+func _advance()->void:
+ if not campaign.ready_to_advance() or state!="play":return
+ if _show_story_choice():return
+ if _commit_story_transition("advance"):_start_chapter()
 
 func _start_chapter(with_intro:bool=false)->void:
  if state=="loading":return
@@ -870,13 +922,21 @@ func _restore_story()->void:
 
 func _action(name:String,value:Variant=null)->void:
  if state=="loading":return
+ if state=="checkpoint_error" and name!="checkpoint_back":return
+ if state=="checkpoint_read_error" and name!="checkpoint_read_back":return
  _qa_event("action",{"action":name,"value":value})
  match name:
   "new_game":
-   _restore_story();campaign.restart();campaign.save_at();_start_chapter(true)
+   if unreadable_checkpoint and not campaign.preserve_unreadable_checkpoint():
+    _show_checkpoint_write_error(local("The old checkpoint could not be preserved. No new story was started. Check available storage and try again.","تعذر حفظ نسخة من نقطة الحفظ القديمة. لم تبدأ قصة جديدة. تحقق من المساحة المتاحة ثم حاول مجدداً."));return
+   if _commit_story_transition("restart"):
+    unreadable_checkpoint=false;story_snapshot.clear();expedition_sector=-1;expedition_return="challenge";_start_chapter(true)
+  "checkpoint_back":_checkpoint_back()
+  "checkpoint_read_back":_menu()
   "continue":
-   if campaign.has_checkpoint:
-    campaign.load_at();campaign.load_settings()
+   if campaign.has_checkpoint or unreadable_checkpoint:
+    if not campaign.load_at():_show_checkpoint_read_error();return
+    unreadable_checkpoint=false;campaign.load_settings()
     if campaign.chapter>=Campaign.ORISON_FIRST:
      if campaign.orison_decision.is_empty():_start_chapter()
      else:_show_orison_outcome()
@@ -895,7 +955,9 @@ func _action(name:String,value:Variant=null)->void:
     else:_show_harbor_outcome()
   "chapter_begin":
    if state=="downed":
-    if campaign.mode=="story":campaign.load_at();campaign.load_settings();_start_chapter()
+    if campaign.mode=="story":
+     if not campaign.load_at():_show_checkpoint_read_error();return
+     unreadable_checkpoint=false;campaign.load_settings();_start_chapter()
     else:_start_challenge(campaign.mode)
    elif state in ["ending_done","challenge_done"]:
     _restore_story();_menu()
@@ -992,45 +1054,47 @@ func _action(name:String,value:Variant=null)->void:
      _notice("Upgrade fitted","تم تركيب الترقية")
     if hud:hud.show_shop(campaign.shop_items(),campaign.scrap)
   "afterlight_begin":
-   if state=="ending_done" and campaign.begin_afterlight():
-    campaign.save_at();_start_chapter(true)
+   if state=="ending_done" and _commit_story_transition("afterlight_begin"):
+    _start_chapter(true)
   "afterlight_explore":
    if state=="ending_done" and not campaign.afterlight_decision.is_empty():_start_challenge("afterlight_free")
   "harbor_begin":
-   if state=="ending_done" and campaign.begin_harbor():campaign.save_at();_start_chapter(true)
+   if state=="ending_done" and _commit_story_transition("harbor_begin"):_start_chapter(true)
   "harbor_explore":
    if state=="ending_done" and not campaign.harbor_decision.is_empty():_start_challenge("harbor_free")
   "meridian_begin":
-   if state=="ending_done" and campaign.begin_meridian():campaign.save_at();_start_chapter(true)
+   if state=="ending_done" and _commit_story_transition("meridian_begin"):_start_chapter(true)
   "orison_decision":
-   if state=="orison_ending" and end_pending and campaign.choose_orison(str(value)):
-    campaign.save_at();end_pending=false;_show_orison_outcome()
+   if state=="orison_ending" and end_pending and _commit_story_transition("orison_decision",str(value)):
+    end_pending=false
+    if is_instance_valid(live) and is_instance_valid(player):_start_cinematic("orison_reply")
+    else:_show_orison_outcome()
   "orison_begin":
-   if state=="ending_done" and campaign.begin_orison():campaign.save_at();_start_chapter(true)
+   if state=="ending_done" and _commit_story_transition("orison_begin"):_start_chapter(true)
   "foundry_begin":
-   if state=="ending_done" and campaign.begin_foundry():campaign.save_at();_start_chapter(true)
+   if state=="ending_done" and _commit_story_transition("foundry_begin"):_start_chapter(true)
   "foundry_decision":
-   if state=="foundry_ending" and end_pending and campaign.choose_foundry(str(value)):
-    campaign.save_at();end_pending=false;_show_foundry_outcome()
+   if state=="foundry_ending" and end_pending and _commit_story_transition("foundry_decision",str(value)):
+    end_pending=false;_show_foundry_outcome()
   "cinder_begin":
-   if state=="ending_done" and campaign.begin_cinder():campaign.save_at();_start_chapter(true)
+   if state=="ending_done" and _commit_story_transition("cinder_begin"):_start_chapter(true)
   "cinder_decision":
-   if state=="cinder_ending" and end_pending and campaign.choose_cinder(str(value)):
-    campaign.save_at();end_pending=false;_show_cinder_outcome()
+   if state=="cinder_ending" and end_pending and _commit_story_transition("cinder_decision",str(value)):
+    end_pending=false;_show_cinder_outcome()
   "meridian_explore":
    if state=="ending_done" and not campaign.meridian_decision.is_empty():_start_challenge("meridian_free")
   "meridian_decision":
-   if state=="meridian_ending" and end_pending and campaign.choose_meridian(str(value)):
-    campaign.save_at();end_pending=false;_show_meridian_outcome()
+   if state=="meridian_ending" and end_pending and _commit_story_transition("meridian_decision",str(value)):
+    end_pending=false;_show_meridian_outcome()
   "harbor_decision":
-   if state=="harbor_ending" and end_pending and campaign.choose_harbor(str(value)):
-    campaign.save_at();end_pending=false;_show_harbor_outcome()
+   if state=="harbor_ending" and end_pending and _commit_story_transition("harbor_decision",str(value)):
+    end_pending=false;_show_harbor_outcome()
   "archive_decision":
-   if state=="archive_ending" and end_pending and campaign.choose_archive(str(value)):
-    campaign.save_at();end_pending=false;_show_archive_outcome()
+   if state=="archive_ending" and end_pending and _commit_story_transition("archive_decision",str(value)):
+    end_pending=false;_show_archive_outcome()
   "ending":
-   if state=="ending" and end_pending and str(value) in ["awaken","wait"]:
-    campaign.ending=str(value);campaign.save_at();end_pending=false
+   if state=="ending" and end_pending and _commit_story_transition("ending",str(value)):
+    end_pending=false
     _start_cinematic("finale")
   "cinematic_skip":
    if state=="cinematic":_finish_cinematic()
@@ -1933,7 +1997,9 @@ func _navigation_target(cached_guidance:Variant=null)->Node3D:
 func _unhandled_input(event:InputEvent)->void:
  if event is InputEventKey and event.pressed and not event.echo:
   if event.physical_keycode==KEY_ESCAPE:
-   if state=="cinematic":_finish_cinematic()
+   if state=="checkpoint_error":_checkpoint_back()
+   elif state=="checkpoint_read_error":_menu()
+   elif state=="cinematic":_finish_cinematic()
    elif state=="play":_action("pause")
    elif state=="archive":_action("archive_back")
    elif state in ["pause","shop"]:_action("resume")
@@ -2006,6 +2072,7 @@ func _start_cinematic(kind:String)->void:
  cinematic_kind=kind
  cinematic_elapsed=0.0;cinematic_last_caption=-1
  cinematic_duration=(ExpeditionArrival.REDUCED_DURATION if campaign.reduced_motion else ExpeditionArrival.DURATION) if kind in ["expedition_arrival","orison_arrival"] else (12.0 if kind=="opening" else (8.0 if kind in ["afterlight_arrival","harbor_arrival","meridian_arrival","cinder_arrival","foundry_arrival"] else 10.0))
+ if kind=="orison_reply":cinematic_duration=OrisonReply.REDUCED_DURATION if campaign.reduced_motion else OrisonReply.DURATION
  cinematic_anchor=player.global_position
  if kind=="finale" and is_instance_valid(exit_marker):cinematic_anchor=exit_marker.global_position
  cinematic_camera=Camera3D.new();cinematic_camera.name="CinematicCamera";cinematic_camera.fov=56;cinematic_camera.near=0.08;cinematic_camera.far=180;live.add_child(cinematic_camera)
@@ -2015,7 +2082,36 @@ func _start_cinematic(kind:String)->void:
   player.animation.process_mode=Node.PROCESS_MODE_ALWAYS
   player._play_clip(["Idle"])
  if kind=="finale":_make_final_signal()
+ elif kind=="orison_reply":
+  cinematic_fx=OrisonReplyVisual.new();live.add_child(cinematic_fx);cinematic_fx.global_position=OrisonReply.CENTER
+  # A real scene camera frames the signal and Saqr, not the first-person hand.
+  if is_instance_valid(player.first_person_gear):player.first_person_gear.hide()
+  if is_instance_valid(player.avatar):player.avatar.show()
+  _play_reply_audio()
  _tick_cinematic(0.0)
+
+## A short original non-musical communications cue runs on this always-active
+## root, not the paused gameplay sound pool. The Cues slider still owns volume.
+func _play_reply_audio()->void:
+ _stop_reply_audio(false)
+ var path:="res://assets/audio/orison_reply_quiet.wav" if campaign.orison_decision=="quiet_interval" else "res://assets/audio/orison_reply_public.wav"
+ var stream:=load(path) as AudioStream
+ if stream==null:return
+ reply_audio=AudioStreamPlayer.new();reply_audio.name="ReplyCinematicAudio"
+ reply_audio.process_mode=Node.PROCESS_MODE_ALWAYS
+ reply_audio.bus=&"Cues";reply_audio.volume_db=-11.0
+ reply_audio.stream=stream;add_child(reply_audio);reply_audio.play()
+ _qa_event("reply_audio_started",{"choice":campaign.orison_decision})
+
+func _stop_reply_audio(fade:bool)->void:
+ if not is_instance_valid(reply_audio):reply_audio=null;return
+ var voice:=reply_audio;reply_audio=null
+ if fade and voice.playing and not voice.stream_paused:
+  var transition:=voice.create_tween();transition.tween_property(voice,"volume_db",-60.0,.16)
+  transition.tween_callback(func():
+   if is_instance_valid(voice):voice.stop();voice.stream=null;voice.queue_free())
+ else:
+  voice.stop();voice.stream=null;voice.queue_free()
 
 func _make_final_signal()->void:
  cinematic_fx=Node3D.new();live.add_child(cinematic_fx);cinematic_fx.global_position=cinematic_anchor
@@ -2038,6 +2134,14 @@ func _tick_cinematic(dt:float)->void:
  var look:Vector3
  var caption:=""
  var index:=mini(3,int(t*4))
+ if cinematic_kind=="orison_reply":
+  var reply:=OrisonReply.pose(campaign.orison_decision,t,campaign.reduced_motion)
+  cinematic_camera.global_transform=reply.transform;cinematic_camera.fov=reply.fov
+  if is_instance_valid(cinematic_fx):cinematic_fx.call("set_presentation",campaign.orison_decision,t,campaign.reduced_motion)
+  if hud:hud.show_cinematic(OrisonReply.caption(campaign.orison_decision,campaign.language,t),t,true,OrisonReply.title(campaign.language))
+  if index!=cinematic_last_caption:cinematic_last_caption=index
+  if cinematic_elapsed>=cinematic_duration:_finish_cinematic()
+  return
  if cinematic_kind=="orison_arrival":
   var opening:=ExpeditionArrival.pose(10,at,player.camera.global_transform,t,campaign.reduced_motion)
   cinematic_camera.global_transform=opening.transform;cinematic_camera.fov=lerpf(58.0,player.camera.fov,float(opening.blend))
@@ -2136,7 +2240,13 @@ func _finish_cinematic()->void:
   player.camera.current=true
   if player.animation:player.animation.process_mode=Node.PROCESS_MODE_INHERIT
  if is_instance_valid(cinematic_camera):cinematic_camera.queue_free();cinematic_camera=null
- if cinematic_kind=="expedition_arrival":
+ if cinematic_kind=="orison_reply":
+  _stop_reply_audio(true)
+  if is_instance_valid(cinematic_fx):
+   live.remove_child(cinematic_fx);cinematic_fx.queue_free();cinematic_fx=null
+  if is_instance_valid(player):player._camera_geometry()
+  _show_orison_outcome()
+ elif cinematic_kind=="expedition_arrival":
   _set_state("play")
   if hud:hud.show_game()
   _notice("Free exploration · Recover missed records","استكشاف حر · استعد السجلات الفائتة",4.0)
@@ -2146,11 +2256,14 @@ func _finish_cinematic()->void:
 
 
 func _exit_tree()->void:
+ _stop_reply_audio(false)
  if is_instance_valid(ambience):ambience.stop();ambience.stream=null
 
 func _system_back()->void:
  _qa_event("system_back",{"state":state,"screen":str(hud.get("screen")) if hud else ""})
  match state:
+  "checkpoint_error":_checkpoint_back()
+  "checkpoint_read_error":_menu()
   "play":_action("pause")
   "pause","shop":_action("resume")
   "archive":_action("archive_back")
@@ -2167,6 +2280,9 @@ func _system_back()->void:
   _:pass
 
 func _notification(what:int)->void:
+ if is_instance_valid(reply_audio):
+  if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:reply_audio.stream_paused=true
+  elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN] and state=="cinematic":reply_audio.stream_paused=false
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT:_cancel_inertia(false)
  if what==NOTIFICATION_WM_GO_BACK_REQUEST:
   _system_back()

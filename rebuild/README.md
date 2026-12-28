@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.11 / code51 QA candidate
+
+Fail-safe story checkpoints and original choice-specific Orison reply cinematic. [Engineering](docs/V51-STORY-INTEGRITY.md) | [Exact local QA](docs/V51-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.10 / code50 QA candidate
 
 Runtime polish with 22 chapters and 11 sectors. [Engineering](docs/V50-RUNTIME-ENGINEERING.md) | [Exact local QA](docs/V50-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.

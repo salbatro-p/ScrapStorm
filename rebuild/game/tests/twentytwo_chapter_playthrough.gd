@@ -683,6 +683,10 @@ func run()->void:
   if chapter==21:
    if game.state=="orison_ending":
     action("orison_decision",orison_choice);await frame(4)
+    if game.state!="cinematic" or game.cinematic_kind!="orison_reply":failures.append("real reply cinematic not reached")
+    else:
+     action("cinematic_skip");await frame(4)
+     if game.state!="ending_done":failures.append("reply skip did not reach ending review")
     var disk=preload("res://gameplay/campaign.gd").new()
     if not disk.load_at() or disk.chapter!=21 or disk.orison_decision!=orison_choice or disk.foundry_decision!=foundry_choice or disk.cinder_decision!=cinder_choice or disk.meridian_decision!=meridian_choice or disk.harbor_decision!=harbor_choice or disk.afterlight_decision!=archive_choice or disk.ending!=base_choice:failures.append("seven independent decisions did not persist")
    else:failures.append("Orison decision not reached")

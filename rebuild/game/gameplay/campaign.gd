@@ -211,6 +211,54 @@ func choose_orison(decision:String)->bool:
  orison_decision=decision
  return true
 
+## Application-level transaction around the verified checkpoint writer.
+## The normal load/restore path deliberately clears in-progress mission state,
+## so rollback must preserve the exact live story values instead.
+const STORY_TRANSITION_FIELDS:=["chapter","progress","elapsed","mode","has_checkpoint","scrap","upgrades","echoes","field_records","ending","afterlight_decision","harbor_decision","meridian_decision","cinder_decision","foundry_decision","orison_decision"]
+const STORY_COMMITTED:="committed"
+const STORY_INVALID:="invalid"
+const STORY_STORAGE_ERROR:="storage_error"
+
+func _capture_story_transition()->Dictionary:
+ var before:Dictionary={}
+ for key:String in STORY_TRANSITION_FIELDS:
+  var value:Variant=get(key)
+  before[key]=value.duplicate(true) if value is Dictionary else value
+ return before
+
+func _rollback_story_transition(before:Dictionary)->void:
+ for key:String in STORY_TRANSITION_FIELDS:set(key,before[key])
+
+func commit_story_step(kind:String,decision:String="",path:String=SAVE)->String:
+ var before:=_capture_story_transition()
+ var changed:=false
+ match kind:
+  "restart":
+   restart();changed=true
+  "advance":
+   if advance():
+    add_scrap(12);changed=true
+  "ending":
+   if mode=="story" and chapter==BASE_LAST_CHAPTER and ready_to_advance() and ending.is_empty() and decision in ["awaken","wait"]:
+    ending=decision;changed=true
+  "archive_decision":changed=choose_archive(decision)
+  "harbor_decision":changed=choose_harbor(decision)
+  "meridian_decision":changed=choose_meridian(decision)
+  "cinder_decision":changed=choose_cinder(decision)
+  "foundry_decision":changed=choose_foundry(decision)
+  "orison_decision":changed=choose_orison(decision)
+  "afterlight_begin":changed=begin_afterlight()
+  "harbor_begin":changed=begin_harbor()
+  "meridian_begin":changed=begin_meridian()
+  "cinder_begin":changed=begin_cinder()
+  "foundry_begin":changed=begin_foundry()
+  "orison_begin":changed=begin_orison()
+  _:return STORY_INVALID
+ if not changed:return STORY_INVALID
+ if save_at(path):return STORY_COMMITTED
+ _rollback_story_transition(before)
+ return STORY_STORAGE_ERROR
+
 func shop_items() -> Array:
  var result := []
  for key in UPGRADES:
@@ -439,6 +487,36 @@ func _save_verified(path:String,payload:Dictionary,validator:Callable)->bool:
 
 func save_at(path:String=SAVE) -> bool:
  return _save_verified(path,snapshot(),_valid_snapshot)
+
+func checkpoint_artifacts_present(path:String=SAVE)->bool:
+ for p in [path,path+".previous",path+".pending",path+".previous.pending"]:
+  if FileAccess.file_exists(p) or DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(p)):return true
+ return false
+
+## Before an expressly confirmed new story overwrites an unreadable save,
+## preserve its existing byte-for-byte evidence locally. This never interprets
+## or promotes a damaged/staged file. Content-addressed copies avoid duplicates.
+func preserve_unreadable_checkpoint(path:String=SAVE)->bool:
+ for p in [path,path+".previous",path+".pending",path+".previous.pending"]:
+  var absolute:=ProjectSettings.globalize_path(p)
+  if DirAccess.dir_exists_absolute(absolute):return false
+  if not FileAccess.file_exists(p):continue
+  var file:=FileAccess.open(p,FileAccess.READ)
+  if file==null:return false
+  var size:=file.get_length();file.close()
+  if size>1048576:return false # not a normal checkpoint; do not duplicate arbitrary data
+  var digest:=FileAccess.get_sha256(p)
+  if digest.is_empty():return false
+  var target:String=str(p)+".unreadable-"+digest
+  if not FileAccess.file_exists(target):
+   var stage:String=target+".partial"
+   if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(stage)):return false
+   if not FileAccess.file_exists(stage) or FileAccess.get_sha256(stage)!=digest:
+    if DirAccess.copy_absolute(absolute,ProjectSettings.globalize_path(stage))!=OK:return false
+   if FileAccess.get_sha256(stage)!=digest:return false
+   if DirAccess.rename_absolute(ProjectSettings.globalize_path(stage),ProjectSettings.globalize_path(target))!=OK:return false
+  if FileAccess.get_sha256(target)!=digest:return false
+ return true
 
 func load_at(path:String=SAVE) -> bool:
  for p in [path,path+".previous"]:

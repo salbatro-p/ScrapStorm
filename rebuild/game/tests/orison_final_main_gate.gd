@@ -74,6 +74,7 @@ func run()->void:
  root.size=Vector2i(1280,720)
  var flags:=OS.get_cmdline_user_args();var hard:bool="--orison-hard" in flags;var tpp:bool="--orison-tpp" in flags
  var old={"version":1,"chapter":21,"ending":"wait","afterlight_decision":"preserve","harbor_decision":"reserve","meridian_decision":"shelter","cinder_decision":"reserve_motion","foundry_decision":"keep_templates","upgrades":{"armor":2,"conductor":1},"scrap":325,"has_checkpoint":true,"graphics":"performance","difficulty":2 if hard else 1,"camera":"tpp" if tpp else "fpp","language":"ar" if tpp else "en"}
+ if "--orison-reply-reduced" in flags:old["reduced_motion"]=true
  game=Main.instantiate();root.add_child(game);await process_frame
  check(game.campaign.restore(old),"isolated valid chapter22 checkpoint");game.campaign.save_at();game.campaign.save_settings()
  game.hud.action.emit("continue",null);await ticks(12);game.hud.action.emit("chapter_begin",null);await ticks(40)
@@ -115,9 +116,31 @@ func run()->void:
   check(await walk(Vector3(0,.015,-15)) and await walk(end),"real walk to extraction")
   game.hud.action.emit("interact",null);await ticks(5)
   check(game.state=="orison_ending" and game.hud.screen=="orison_choice","authentic final choice screen")
-  game.hud.action.emit("orison_decision","all_voices");await ticks(5)
-  check(game.state=="ending_done" and game.campaign.orison_decision=="all_voices","one decision commits")
-  var saved:=Campaign.new();check(saved.load_at() and saved.orison_decision=="all_voices" and saved.foundry_decision=="keep_templates" and saved.cinder_decision=="reserve_motion","all seven choices persisted in isolated save")
+  var selected:="all_voices"
+  if "--orison-save-failure" in flags:
+   var baseline:Dictionary=game.campaign._capture_story_transition()
+   var primary:=FileAccess.get_sha256(Campaign.SAVE);var backup:=FileAccess.get_sha256(Campaign.SAVE+".previous")
+   var collision:=ProjectSettings.globalize_path(Campaign.SAVE+".pending")
+   check(not FileAccess.file_exists(Campaign.SAVE+".pending") and DirAccess.make_dir_absolute(collision)==OK,"real write obstruction after genuine combat victory")
+   game.hud.action.emit("orison_decision","all_voices");await ticks(3)
+   check(game.state=="checkpoint_error" and game.hud.screen=="notice" and game.end_pending,"actual failure notice, ending still pending")
+   check(game.campaign._capture_story_transition()==baseline and game.campaign.orison_decision.is_empty(),"actual completed fight and choice retained for retry")
+   check(FileAccess.get_sha256(Campaign.SAVE)==primary and FileAccess.get_sha256(Campaign.SAVE+".previous")==backup,"no previous checkpoint replaced")
+   game._system_back();await ticks(3)
+   check(game.state=="orison_ending" and game.hud.screen=="orison_choice","system back restores final choice")
+   check(DirAccess.remove_absolute(collision)==OK,"remove only fixture obstruction")
+   selected="quiet_interval"
+  game.hud.action.emit("orison_decision",selected);await ticks(5)
+  check(game.state=="cinematic" and game.cinematic_kind=="orison_reply" and game.campaign.orison_decision==selected,"one committed choice starts actual reply cinematic")
+  var before_cutscene:=Campaign.new();check(before_cutscene.load_at() and before_cutscene.orison_decision==selected,"decision persisted before cinematic")
+  check(is_instance_valid(game.cinematic_camera) and game.cinematic_camera.current and not game.player.first_person_gear.visible,"actual reply camera, no floating hand")
+  if "--orison-reply-natural" in flags:
+   for i in 660:
+    if game.state=="ending_done":break
+    await process_frame
+  else:game.hud.action.emit("cinematic_skip",null);await ticks(5)
+  check(game.state=="ending_done" and game.cinematic_fx==null,"natural finish or authentic skip returns to final review and releases effect")
+  var saved:=Campaign.new();check(saved.load_at() and saved.orison_decision==selected and saved.foundry_decision=="keep_templates" and saved.cinder_decision=="reserve_motion","all seven choices persisted in isolated save")
  print("ORISON_FINAL_MAIN ",checks-fails.size(),"/",checks," walk=",distance," failures=",JSON.stringify(fails))
  game.hud.action.emit("menu",null);await ticks(8)
  if is_instance_valid(game.ambience):game.ambience.stop();game.ambience.stream=null

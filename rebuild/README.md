@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.27 / code67 QA candidate
+
+Reusable transient effect geometry and protected combat audio priority. [Engineering](docs/V67-EFFECT-RESOURCE-REUSE.md) | [Exact local QA](docs/V67-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.26 / code66 QA candidate
 
 Distinct guardian cores, localized collection receipts and original mechanical pickup cue. [Engineering](docs/V66-GUARDIAN-REWARD-IDENTITY.md) | [Exact local QA](docs/V66-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

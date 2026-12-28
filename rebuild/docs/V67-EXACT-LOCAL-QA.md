@@ -1,0 +1,2 @@
+# ScrapStorm v22.27/code67 — exact local QA
+Same signed QA installation package/API 24 min, based on frozen v22.26. Original main and save format unchanged. 160 native invocations, including effect resource and reward-priority checks. Three complete unseeded automated 22-chapter routes in FPP, alternate-choice TPP and Hard retain exact chapter records. Eight matched WebGL renders have same draw/primitive counts and maximum channel error 2/255. Isolated CPU resource preparation benchmark is separate from physical phone FPS. No Samsung acceptance for code67.

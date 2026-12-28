@@ -8,11 +8,14 @@ var _scrap_band:TorusMesh
 var _core_mesh:ArrayMesh
 var _core_cage:ArrayMesh
 var _core_material:StandardMaterial3D
+var _ring_geometry:TorusMesh
+var _pop_geometry:SphereMesh
+var _debris_geometry:BoxMesh
 var fx_count:int=0
 var rng:=RandomNumberGenerator.new()
 var mats:Dictionary={}
 const MAX_AUDIO_VOICES:=8
-const AUDIO_PRIORITY:={"enemy_step":-1,"enemy_warning":3,"core_collect":3,"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
+const AUDIO_PRIORITY:={"enemy_step":-1,"enemy_warning":3,"core_collect":2,"meteor":4,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
 const AUDIO_GAIN:={"enemy_warning":-10.0,"core_collect":-9.0,"meteor":-8.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"thread":-10.0,"forge":-9.0,"collect":-12.0,"radio":-13.0}
 var audio_voices:Array[Dictionary]=[]
 var audio_streams:Dictionary={}
@@ -84,15 +87,17 @@ func update_magnetic_tether(from:Vector3,to:Vector3,enabled:bool)->void:
 
 func ring(at:Vector3,radius:float,color:Color,duration:float=0.55)->void:
  if fx_count>30:return
- var mesh:=TorusMesh.new();mesh.inner_radius=0.89;mesh.outer_radius=1.0;mesh.rings=32;mesh.ring_segments=6
- var node:=piece(mesh,at+Vector3.UP*0.12,color,true);node.scale=Vector3(0.3,0.3,0.3)
+ if _ring_geometry==null:
+  _ring_geometry=TorusMesh.new();_ring_geometry.inner_radius=.89;_ring_geometry.outer_radius=1.0;_ring_geometry.rings=32;_ring_geometry.ring_segments=6
+ var node:=piece(_ring_geometry,at+Vector3.UP*0.12,color,true);node.scale=Vector3(0.3,0.3,0.3)
  fx_count+=1
  var t:=node.create_tween();t.tween_property(node,"scale",Vector3(radius,0.22,radius),duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);t.tween_callback(func():fx_count=maxi(0,fx_count-1);node.queue_free())
 
 func pop(at:Vector3,color:Color,size:float=0.60)->void:
  if fx_count>35:return
- var m:=SphereMesh.new();m.radius=0.5;m.height=1.0;m.radial_segments=10;m.rings=5
- var n:=piece(m,at,color,true);n.scale=Vector3.ONE*size
+ if _pop_geometry==null:
+  _pop_geometry=SphereMesh.new();_pop_geometry.radius=.5;_pop_geometry.height=1.0;_pop_geometry.radial_segments=10;_pop_geometry.rings=5
+ var n:=piece(_pop_geometry,at,color,true);n.scale=Vector3.ONE*size
  fx_count+=1
  var t:=n.create_tween();t.tween_property(n,"scale",Vector3.ONE*0.04,0.24);t.tween_callback(func():fx_count=maxi(0,fx_count-1);n.queue_free())
 
@@ -106,7 +111,8 @@ func shatter(at:Vector3,size:float,color:Color,count:int=9)->void:
   var r:=RigidBody3D.new();r.mass=0.7;r.collision_layer=8;r.collision_mask=1;r.linear_damp=0.4;r.angular_damp=0.8;r.continuous_cd=true
   var v:=Vector3(rng.randf_range(0.22,0.45),rng.randf_range(0.18,0.39),rng.randf_range(0.20,0.42))*clampf(size,0.5,1.8)
   var c:=CollisionShape3D.new();var s:=BoxShape3D.new();s.size=v;c.shape=s;r.add_child(c)
-  var mesh:=BoxMesh.new();mesh.size=v;var model:=MeshInstance3D.new();model.mesh=mesh;model.material_override=mat(color.darkened(rng.randf_range(0,0.24)));r.add_child(model)
+  if _debris_geometry==null:_debris_geometry=BoxMesh.new();_debris_geometry.size=Vector3.ONE
+  var model:=MeshInstance3D.new();model.mesh=_debris_geometry;model.scale=v;model.material_override=mat(color.darkened(rng.randf_range(0,0.24)));r.add_child(model)
   add_child(r);r.global_position=at+Vector3(rng.randf_range(-0.4,0.4),rng.randf_range(0.3,1.4),rng.randf_range(-0.4,0.4))
   r.set_meta("magnet_size",float(v.length()));r.linear_velocity=Vector3(rng.randf_range(-3.0,3.0),rng.randf_range(2.1,4.4),rng.randf_range(-3.0,3.0));r.angular_velocity=Vector3(rng.randf_range(-5,5),rng.randf_range(-5,5),rng.randf_range(-5,5))
   debris.append(r)

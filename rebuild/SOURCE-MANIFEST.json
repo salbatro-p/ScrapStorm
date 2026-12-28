@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 10614,
-    "sha256": "4246c23250ab4b161768f04f8e39222ff7b94d480ed912cf02edd0b0e38c55e0"
+    "bytes": 10973,
+    "sha256": "20e44abb10e765f28db5d5f51a204f9e5fac8963425b3f562cc9e21285ac8ce1"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -230,6 +230,14 @@
   "docs/V55-WORLD-READABILITY.md": {
     "bytes": 5218,
     "sha256": "b52acad648b0d9b44a48a7e94c5abae6b26856ba5eeea80d059ab65a4eaf8317"
+  },
+  "docs/V56-ENEMY-NAVIGATION.md": {
+    "bytes": 5530,
+    "sha256": "d1c6f45b0b772ee92a49f72be6cff4a38d059e82befa71ea8b36a2f8a5910dd9"
+  },
+  "docs/V56-EXACT-LOCAL-QA.md": {
+    "bytes": 1715,
+    "sha256": "0f416cf44a9e363cc49c92dbea8b6c41e6c71705eea08433568a10688cd56692"
   },
   "docs/actor-mobile-validation-v32.txt": {
     "bytes": 280,
@@ -3164,8 +3172,20 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1817,
-    "sha256": "c422a914ddb1c0ce31312e6d110d3f338505d8f35487c20260f3f7b2b726cda3"
+    "bytes": 1814,
+    "sha256": "4bb65cd009605d316187b426e26dd6abaf949b484db0cbd6f4eabbbc7e3c270f"
+  },
+  "game/fixtures/enemy_corner_visual.gd": {
+    "bytes": 3828,
+    "sha256": "75e8a177044018876efeba2e861e4366664a9eeeb4b2fb9ad93f5567c0e68350"
+  },
+  "game/fixtures/enemy_corner_visual.gd.uid": {
+    "bytes": 20,
+    "sha256": "11c5f919a50bd878aa2a5796ed6f69190fab41deb91d6d1829f9f28e26f66d79"
+  },
+  "game/fixtures/enemy_corner_visual.tscn": {
+    "bytes": 179,
+    "sha256": "c06c874dc62c9f24fd15d41110be33abe3b7e9213e02c59fbd38377ab5815bcf"
   },
   "game/fixtures/hud_before_dial_trial.gd": {
     "bytes": 121563,
@@ -3364,8 +3384,8 @@
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 74203,
-    "sha256": "72ba27485287241dccf41ae5b03c095d476d14bbdf71e3c99c29e7383d172489"
+    "bytes": 80150,
+    "sha256": "197f6e6e84f27b8b5822d021d70869dfbe57b73316b650d5d9b0dfeba27bc43a"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
@@ -3512,8 +3532,8 @@
     "sha256": "0695ec3baaa3a5fed38503d1c12057973f2f15b51e77c3b625f0392c7f6f215a"
   },
   "game/project.godot": {
-    "bytes": 1008,
-    "sha256": "18516c66a8a50d73eec2c3243b27c25d99b416674dc720690876a1ae14f5565b"
+    "bytes": 1005,
+    "sha256": "776b1a2fc7ac21b39096001a455abf0853332e61c1aac5151164a0e6f438cc71"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3628,8 +3648,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1268,
-    "sha256": "266f6f588cb9a7d0eb4457698cbcdc1b998e0cd04387ceef03c93a37186a1db5"
+    "bytes": 1265,
+    "sha256": "d67afcd9c605b26ff1b3a1732426a18ddb683da8e91a0091fdd252855d238976"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -3994,6 +4014,46 @@
   "game/tests/enemy_boss_combat_gate.gd.uid": {
     "bytes": 20,
     "sha256": "9a169e304a513eb9434e9c3edef07ac12d3cb2264f3cc93670fb8737c6fcbc09"
+  },
+  "game/tests/enemy_corner_budget_probe.gd": {
+    "bytes": 1532,
+    "sha256": "22fd57e48c2f39133423b3b2b5f8f98ea37e5a5f19d76d8ed7c37edc2c7a8612"
+  },
+  "game/tests/enemy_corner_budget_probe.gd.uid": {
+    "bytes": 20,
+    "sha256": "e157357e53de5f189d6d6bf98952e8a9cc1bca73672d6be692344348e63c21cf"
+  },
+  "game/tests/enemy_corner_pillar_repeat.gd": {
+    "bytes": 3515,
+    "sha256": "59a23edd4b4efb1efc76fdb3e830357368b92805fbcf9dc11660a633f244f011"
+  },
+  "game/tests/enemy_corner_pillar_repeat.gd.uid": {
+    "bytes": 19,
+    "sha256": "839f7e9cb94b9361b512949d20be6967d004cc13653223a096895cd1ba10b730"
+  },
+  "game/tests/enemy_corner_probe.gd": {
+    "bytes": 3433,
+    "sha256": "d5e5fb56b6393dd31e17563e6850a26376d21064d237da71a31658cb55df0a3f"
+  },
+  "game/tests/enemy_corner_probe.gd.uid": {
+    "bytes": 19,
+    "sha256": "6ae261eba5d5f4ef9bee3517a0febe36474ca5fd23fa8563d3e96d4b6eedcb10"
+  },
+  "game/tests/enemy_corner_safety_probe.gd": {
+    "bytes": 2422,
+    "sha256": "73568804fe527de0456a73892ab162571d369b8a0451053590b0b7d70cd5b362"
+  },
+  "game/tests/enemy_corner_safety_probe.gd.uid": {
+    "bytes": 20,
+    "sha256": "8f01748ccbc5cdc14f911039d1d61451280b9cefad7e0cf48ae81862d389e542"
+  },
+  "game/tests/enemy_corner_support_gate.gd": {
+    "bytes": 1127,
+    "sha256": "6919b96a5d848559ab5a8c650a5d439df65e602b6aea72af80278642aaa23a6b"
+  },
+  "game/tests/enemy_corner_support_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "6305179f558a665fcedfed329d0aff73d8faefd7aee96c51d2434a063e3ef27a"
   },
   "game/tests/enemy_pause_gate.gd": {
     "bytes": 3307,

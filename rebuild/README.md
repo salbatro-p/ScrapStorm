@@ -1,3 +1,9 @@
+# ScrapStorm: The Last Spark - v22.16 / code56 QA candidate
+
+Bounded collision-aware enemy recovery, real floor support, global search budget and Gyrekeeper contact fix. [Engineering](docs/V56-ENEMY-NAVIGATION.md) | [Exact local QA](docs/V56-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.
+
+---
+
 # ScrapStorm: The Last Spark - v22.15 / code55 QA candidate
 
 Bilingual in-world signs, corrected physical plaques, original Meridian dome and live optical signal flow. [Engineering](docs/V55-WORLD-READABILITY.md) | [Exact local QA](docs/V55-EXACT-LOCAL-QA.md). Experimental signed QA; physical-device acceptance is not established. Original saves and main branch preserved.

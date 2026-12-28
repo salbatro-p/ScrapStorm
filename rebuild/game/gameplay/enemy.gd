@@ -67,6 +67,29 @@ var _orison_stall:=0.0
 var _orison_recovery_left:=0.0
 var _orison_recovery_dir:=Vector3.ZERO
 var orison_recoveries:=0
+# Occluded corner recovery is deliberately bounded and event-driven. Probe the
+# real swept capsule only after measured standstill, not on every enemy tick.
+const CORNER_STEP:=1.45
+const CORNER_LIMIT:=56
+const CORNER_FRAME_EXPANSIONS:=2
+static var _corner_budget_frame:=-1
+static var _corner_budget_left:=0
+const CORNER_DIRS=[Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1),Vector2i(1,1),Vector2i(-1,1),Vector2i(-1,-1),Vector2i(1,-1)]
+var _corner_anchor:=Vector3.ZERO
+var _corner_watch:=0.0
+var _corner_retry:=0.0
+var _corner_origin:=Vector3.ZERO
+var _corner_target:=Vector3.ZERO
+var _corner_open:Array[Vector2i]=[]
+var _corner_parent:Dictionary={}
+var _corner_cost:Dictionary={}
+var _corner_closed:Dictionary={}
+var _corner_path:Array[Vector3]=[]
+var _corner_progress:=0.0
+var _corner_last_distance:=INF
+var corner_searches:=0
+var corner_sweeps:=0
+
 var _knockback: Vector3 = Vector3.ZERO
 var _death_signaled: bool = false
 var _animation: AnimationPlayer
@@ -175,7 +198,9 @@ func _setup() -> void:
 		add_to_group("enemy")
 	collision_layer = ENEMY_LAYER
 	collision_mask = ENVIRONMENT | PLAYER_LAYER | ENEMY_LAYER
-	floor_snap_length = 0.35
+	# The wide Gyrekeeper capsule exhibited a one-frame 0.175m downward
+	# snap at a pillar corner using 0.35m; constrain this actor only.
+	floor_snap_length = 0.12 if kind=="gyrekeeper" else 0.35
 	floor_max_angle = deg_to_rad(50)
 	max_slides = 4
 	safe_margin = 0.025
@@ -207,6 +232,7 @@ func _setup() -> void:
 	_cached_visibility = true
 	_steer_bias = Vector3.ZERO
 	_reset_orison_recovery();orison_recoveries=0
+	_clear_corner();corner_searches=0;corner_sweeps=0
 	_attack.clear()
 	attack_style = ""
 	_impact_time = 0.0
@@ -962,6 +988,7 @@ func _physics_process(delta: float) -> void:
 
 func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 	if distance > float(_profile["range"]):
+		_clear_corner()
 		_play_animation("Idle")
 		return Vector3.ZERO
 	_face(direction,delta)
@@ -1005,7 +1032,10 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 			intended = (intended.normalized()+_steer_bias*0.95).normalized()
 		if kind=="orisonwarden":
 			intended=_orison_recover_seek(intended,direction,visible,delta)
-		_play_animation("Walk",clampf(speed/3.2,0.65,1.6))
+		else:
+			intended=_corner_recover(intended,visible,delta)
+		if intended.length_squared()>.01:_play_animation("Walk",clampf(speed/3.2,0.65,1.6))
+		else:_play_animation("Idle")
 	else:
 		if kind=="orisonwarden":_reset_orison_recovery()
 		_play_animation("Idle")
@@ -1281,6 +1311,7 @@ func _deal_damage() -> void:
 
 func _enter_seek() -> void:
 	_reset_orison_recovery()
+	_clear_corner()
 	_release_attack_slot()
 	_parry_remaining = 0.0
 	state = State.SEEK
@@ -1424,6 +1455,122 @@ func _orison_recover_seek(intended:Vector3,toward:Vector3,visible:bool,dt:float)
 			_steer_bias=Vector3.ZERO;_obstacle_clock=0.0;orison_recoveries+=1
 			return heading
 	return intended
+
+func _clear_corner()->void:
+	_corner_watch=0.0
+	_corner_retry=0.0
+	_corner_open.clear()
+	_corner_parent.clear()
+	_corner_cost.clear()
+	_corner_closed.clear()
+	_corner_path.clear()
+	_corner_progress=0.0
+	_corner_last_distance=INF
+
+func _corner_point(key:Vector2i)->Vector3:
+	return _corner_origin+Vector3(key.x*CORNER_STEP,0,key.y*CORNER_STEP)
+
+func _corner_start()->void:
+	_corner_origin=global_position
+	_corner_target=player.global_position
+	_corner_open.assign([Vector2i.ZERO])
+	_corner_parent.clear()
+	_corner_cost={Vector2i.ZERO:0.0}
+	_corner_closed.clear()
+	corner_searches+=1
+
+func _corner_search()->void:
+	var tick:=Engine.get_physics_frames()
+	if tick!=_corner_budget_frame:
+		_corner_budget_frame=tick;_corner_budget_left=CORNER_FRAME_EXPANSIONS
+	if _corner_budget_left<=0:return
+	_corner_budget_left-=1
+	# Expand at most one grid cell per tick, each with <=8 real body sweeps.
+	# The route is local and transient; no persistent navigation mesh required.
+	if _corner_open.is_empty() or _corner_closed.size()>=CORNER_LIMIT:
+		_corner_open.clear();_corner_retry=1.4;return
+	var best:=0
+	var best_score:=INF
+	for j in _corner_open.size():
+		var key:=_corner_open[j]
+		var score:float=float(_corner_cost[key])+_corner_point(key).distance_to(_corner_target)*.8
+		if score<best_score:best=j;best_score=score
+	var key:=_corner_open[best];_corner_open.remove_at(best)
+	if _corner_closed.has(key):return
+	_corner_closed[key]=true
+	var pos:=_corner_point(key)
+	if key!=Vector2i.ZERO and not _environment_ray(pos+Vector3.UP*clampf(float(_profile["height"])*.63,.52,1.75),player.global_position+Vector3.UP*.78):
+		var route:Array[Vector3]=[]
+		var at:=key
+		while at!=Vector2i.ZERO:
+			route.push_front(_corner_point(at))
+			at=_corner_parent[at]
+		_corner_path=route;_corner_open.clear();_corner_last_distance=INF;return
+	var pose:=global_transform;pose.origin=pos
+	for j in CORNER_DIRS.size():
+		var dir:Vector2i=CORNER_DIRS[j if _orbit_sign>0 else CORNER_DIRS.size()-1-j]
+		var next:Vector2i=key+dir
+		if maxi(absi(next.x),absi(next.y))>7 or _corner_closed.has(next):continue
+		var to:=_corner_point(next)
+		var motion:=to-pos
+		var cost:float=float(_corner_cost[key])+motion.length()
+		if _corner_cost.has(next) and cost>=float(_corner_cost[next]):continue
+		corner_sweeps+=1
+		if test_move(pose,motion,null,safe_margin):continue
+		# Support the full segment at regular intervals, not just the endpoint.
+		if not _corner_supported_segment(pos,motion):continue
+		_corner_parent[next]=key;_corner_cost[next]=cost
+		if not _corner_open.has(next):_corner_open.append(next)
+	# The frontier may run dry during the final expansion, before the next tick.
+	# Apply failure backoff here as well as the expansion-limit exit.
+	if _corner_open.is_empty():_corner_retry=1.4
+
+func _corner_supported_segment(from:Vector3,motion:Vector3)->bool:
+	# Spacing below 0.5m keeps probes conservative on the authored terrain.
+	var steps:=maxi(1,ceili(motion.length()/.45))
+	for i in range(1,steps+1):
+		if not _cinder_floor_support(from+motion*float(i)/float(steps)):return false
+	return true
+
+func _corner_recover(intended:Vector3,visible:bool,dt:float)->Vector3:
+	if visible or _cinder_edges:
+		if _corner_watch>0.0 or _corner_retry>0.0 or not _corner_open.is_empty() or not _corner_closed.is_empty() or not _corner_path.is_empty():_clear_corner()
+		return intended
+	if not is_on_floor():
+		# A brief physics contact loss must not reset a failed-search backoff.
+		if not _corner_open.is_empty() or not _corner_path.is_empty():
+			_clear_corner();_corner_retry=1.4
+		_corner_watch=0.0
+		return intended
+	if not _corner_path.is_empty():
+		var offset:=_horizontal(_corner_path[0]-global_position)
+		var dist:=offset.length()
+		if dist<.24:
+			_corner_path.pop_front();_corner_last_distance=INF;_corner_progress=0.0
+			if _corner_path.is_empty():return intended
+			offset=_horizontal(_corner_path[0]-global_position);dist=offset.length()
+		if dist<_corner_last_distance-.04:
+			_corner_last_distance=dist;_corner_progress=0.0
+		else:_corner_progress+=dt
+		if _corner_progress>.55:
+			_clear_corner();_corner_retry=.7;return intended
+		return offset.normalized()
+	if not _corner_open.is_empty():
+		# A moving target can make a stale plan counterproductive.
+		if _horizontal(player.global_position-_corner_target).length()>2.5:
+			_clear_corner();return intended
+		_corner_search()
+		return Vector3.ZERO
+	if _corner_retry>0.0:
+		_corner_retry=maxf(0.0,_corner_retry-dt);return intended
+	if _corner_watch<=0.0:_corner_anchor=global_position
+	_corner_watch+=dt
+	if _horizontal(global_position-_corner_anchor).length()>.20:
+		_corner_watch=0.0;return intended
+	if _corner_watch>=.55:
+		_corner_watch=0.0;_corner_start()
+	return intended
+
 
 func _wall_avoidance(direction: Vector3) -> Vector3:
 	if not is_inside_tree() or not get_world_3d():

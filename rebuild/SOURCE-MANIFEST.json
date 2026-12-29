@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 17158,
-    "sha256": "1f961474b742e9f47e1187408efb8f0e389451af444567ee1d7f726544a48163"
+    "bytes": 17697,
+    "sha256": "74df5ff047cd45e7ad7f0d2dd2a2eeef02f670b1f5112b0d51b5a44b11637246"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -491,6 +491,18 @@
     "bytes": 4376,
     "sha256": "2cf8e5759d06bdc8e50acd7fa370ff72ecd742f93ed21951217b1ec73c0c405c"
   },
+  "docs/player-presentation-reforge.md": {
+    "bytes": 6926,
+    "sha256": "e33c9d98953043db15ca042ec7f162321a1b6c6c0e6c4ea2da75d7834ce9e6c6"
+  },
+  "docs/production/REFORGE_ENGINEERING.md": {
+    "bytes": 4579,
+    "sha256": "14b753b15cc64e347263ed449539bc3b5fb91c75a45ce516d2635b82549513a2"
+  },
+  "docs/production/SCRAPSTORM_VISUAL_REFORGE.md": {
+    "bytes": 10436,
+    "sha256": "7c8570e22de86310c0b245e53189018b4382a683786781ec226e252b128e0cc3"
+  },
   "docs/surface-comparison-v27.json": {
     "bytes": 4640,
     "sha256": "1267ce5f3faf341198bcd91d68c4dd2d3583eff7840ae25fc27ca6f2ff438c7e"
@@ -883,6 +895,22 @@
     "bytes": 566,
     "sha256": "e3483d329b104998097dd8d730070caf6344a4a8d9e9c1e85bc827881a592326"
   },
+  "game/assets/audio/cascade_charge.wav": {
+    "bytes": 30124,
+    "sha256": "c471311a61bab7feb2137e1b7dc65c6c0f6377c1ec08732bc57a68a2cc65466e"
+  },
+  "game/assets/audio/cascade_charge.wav.import": {
+    "bytes": 513,
+    "sha256": "f1356384584e66c1f711a44683a61350f00863bad4fffc78edb4fa5fd8f73425"
+  },
+  "game/assets/audio/cascade_link.wav": {
+    "bytes": 15404,
+    "sha256": "6a190e4de37a999553f7a747066fdec04d7514c6f1c329471725f32005aab818"
+  },
+  "game/assets/audio/cascade_link.wav.import": {
+    "bytes": 507,
+    "sha256": "612e5ec98556df6272b07ff0e4dcce55671e80a08666d9648ac94f9d16c163c9"
+  },
   "game/assets/audio/collect.wav": {
     "bytes": 13484,
     "sha256": "30b0fc353591467757759618ec82613d164adea700778bb2b3c34c0d8b48e9b9"
@@ -1151,6 +1179,10 @@
     "bytes": 486,
     "sha256": "12d0fd271aa307f0c707d4789ff1ddfe753313c9049c41259c82367226c8a910"
   },
+  "game/assets/audio/reforge_module_audio_manifest.json": {
+    "bytes": 838,
+    "sha256": "fa77b55a5379d9f2e9735f552907b2fc12a3199eb04f902febc2dcde77a52f32"
+  },
   "game/assets/audio/relay.wav": {
     "bytes": 37164,
     "sha256": "9b8256fa0e3c7b86f275966c76760525b091331fb2f3cf141899c333e3d65b6a"
@@ -1158,6 +1190,14 @@
   "game/assets/audio/relay.wav.import": {
     "bytes": 486,
     "sha256": "5fc57662d819a215d31908847e82b09e52c20a6c44a3eb9291029b317938530c"
+  },
+  "game/assets/audio/servo_jam.wav": {
+    "bytes": 35884,
+    "sha256": "1a3bd27fd6a525a013357ef607a1199bd1cf373ec6d7d5e63c8eab1d16ee8124"
+  },
+  "game/assets/audio/servo_jam.wav.import": {
+    "bytes": 498,
+    "sha256": "d45e3a108fb58d7750ba011785b43dda81179e2a4548aafa81d5ef9498499baf"
   },
   "game/assets/audio/shatter.wav": {
     "bytes": 48684,
@@ -1664,8 +1704,8 @@
     "sha256": "40e064689bd1eee1a02b0829c43de7bb615eef197214a025efc616694fb960c4"
   },
   "game/assets/characters/hero.glb": {
-    "bytes": 1577420,
-    "sha256": "b464b4aed83170ba4f6abd589537978010c24966f0a409da75b479ccca0954c2"
+    "bytes": 1272556,
+    "sha256": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99"
   },
   "game/assets/characters/hero.glb.import": {
     "bytes": 1197,
@@ -1697,7 +1737,7 @@
   },
   "game/assets/characters/hero_gauntlet.glb": {
     "bytes": 1196168,
-    "sha256": "05bb992293b45a08c7e50c6d7624229621b1335639d8c63d5bba7a30cf5a4c5f"
+    "sha256": "59c52851266458dbdcdc5dbd2298dcda50a52b5f67ee24e90d5f03aac663c41a"
   },
   "game/assets/characters/hero_gauntlet.glb.import": {
     "bytes": 1224,
@@ -1729,7 +1769,7 @@
   },
   "game/assets/characters/hero_gauntlet_mobile.glb": {
     "bytes": 1207568,
-    "sha256": "96d1d6ffe2902940dbde073c940f0ec8fa4f67d35a0b72ec58efd4edd4f5a29f"
+    "sha256": "efdc877c703f72ed2ab855e722f96bb4dfe8d19c0056362b748b61ece17624de"
   },
   "game/assets/characters/hero_gauntlet_mobile.glb.import": {
     "bytes": 1245,
@@ -1742,6 +1782,78 @@
   "game/assets/characters/hero_gauntlet_mobile_Saqr periodic base atlas.png.import": {
     "bytes": 1228,
     "sha256": "0a4489c3ab9fef11b280440683595cb841f49be03919d9308a8d72b72bec72be"
+  },
+  "game/assets/characters/hero_sleeve_extension.glb": {
+    "bytes": 83624,
+    "sha256": "670a358fc340f722f33651c9efa8cda7064c994e65eb1a1b84c8143d53230692"
+  },
+  "game/assets/characters/hero_sleeve_extension.glb.import": {
+    "bytes": 1248,
+    "sha256": "ee57803fe7917930890abf6938c29064198373899faa19d66730c40f086fbf77"
+  },
+  "game/assets/characters/hero_sleeve_extension_Factory metal Grain.png": {
+    "bytes": 18356,
+    "sha256": "e30f9b085a6812da8c9f82e8eda29ba79b1722c5861bcc0229ba13fbdf3b53d8"
+  },
+  "game/assets/characters/hero_sleeve_extension_Factory metal Grain.png.import": {
+    "bytes": 1215,
+    "sha256": "4c3eadad91ed53c12e48389aac29e345cf14e291965e05a677f5882747859241"
+  },
+  "game/assets/characters/hero_sleeve_extension_Factory textile Grain.png": {
+    "bytes": 18118,
+    "sha256": "668de5dde2e096d4477affb86d91d15e4354545e0ccc2d19250c81957d5aa4c1"
+  },
+  "game/assets/characters/hero_sleeve_extension_Factory textile Grain.png.import": {
+    "bytes": 1222,
+    "sha256": "0ce08c167ac61863802b5a42e6fefbb66e2d1a43964fac4a37a9177b696bbdb7"
+  },
+  "game/assets/characters/hero_support_hand.glb": {
+    "bytes": 549460,
+    "sha256": "77e40f18931685ce95078fc719844a9c6e741acadbe3e47081ba48c354b3ed5b"
+  },
+  "game/assets/characters/hero_support_hand.glb.import": {
+    "bytes": 1235,
+    "sha256": "9d4da250bd2390e43bb9524ec4ddb0e844726eca7d4132d966389e6609881544"
+  },
+  "game/assets/characters/hero_support_hand_Factory metal Grain.png": {
+    "bytes": 18356,
+    "sha256": "e30f9b085a6812da8c9f82e8eda29ba79b1722c5861bcc0229ba13fbdf3b53d8"
+  },
+  "game/assets/characters/hero_support_hand_Factory metal Grain.png.import": {
+    "bytes": 1204,
+    "sha256": "accff0ae91fbeb7f6330a13e1e77310ae1b458bdd43de6240455902203e45811"
+  },
+  "game/assets/characters/hero_support_hand_Factory paint Grain.png": {
+    "bytes": 18377,
+    "sha256": "bbd566330267a0fd45883a6c91d43a827d85853e30b277fa2dd2dad3ff37c67c"
+  },
+  "game/assets/characters/hero_support_hand_Factory paint Grain.png.import": {
+    "bytes": 1204,
+    "sha256": "b2a15f35093c875714c5f1fd8cce573c617b0a8714b5006c50a474f484434674"
+  },
+  "game/assets/characters/hero_support_hand_Factory textile Grain.png": {
+    "bytes": 18118,
+    "sha256": "668de5dde2e096d4477affb86d91d15e4354545e0ccc2d19250c81957d5aa4c1"
+  },
+  "game/assets/characters/hero_support_hand_Factory textile Grain.png.import": {
+    "bytes": 1210,
+    "sha256": "523fd084f598b5a18f23d6e6ef1454e5226f1036629ba3e914cf7cb91485a79b"
+  },
+  "game/assets/characters/hero_support_hand_mobile.glb": {
+    "bytes": 592892,
+    "sha256": "311fed38817c7015af9a4f3f5b200eab9eade9b3b46ad088aa21553a7732f88a"
+  },
+  "game/assets/characters/hero_support_hand_mobile.glb.import": {
+    "bytes": 1257,
+    "sha256": "b4b137c71a405e9a5b426d6e403b9931ef4c409ecf26102e69164a63c6f9a7f5"
+  },
+  "game/assets/characters/hero_support_hand_mobile_Saqr periodic base atlas.png": {
+    "bytes": 103207,
+    "sha256": "be4f954cd79ed7d3bd9b02321eb4ba4bd6507f36851b373bbcb061a7f158fa41"
+  },
+  "game/assets/characters/hero_support_hand_mobile_Saqr periodic base atlas.png.import": {
+    "bytes": 1240,
+    "sha256": "841e7ff1fb00a3e3a48b855e872295cabf5cb27c019ab0fd227320cd9e165fbe"
   },
   "game/assets/characters/lod1/beast.glb": {
     "bytes": 362460,
@@ -1896,8 +2008,8 @@
     "sha256": "89f91220789857f05ad8931d943e32a9aed408035c3a8f69d6acc3cdc3819b37"
   },
   "game/assets/characters/mobile/hero.glb": {
-    "bytes": 1514412,
-    "sha256": "742c59a0a595784e07e3a60a1efd9af82a1eb77528c6c4a2b0c05739454ea407"
+    "bytes": 1198688,
+    "sha256": "6349cdb252e6e177c1bd9596be74973d03bf81e058c268199076cd2a3ee77fee"
   },
   "game/assets/characters/mobile/hero.glb.import": {
     "bytes": 1203,
@@ -1905,7 +2017,7 @@
   },
   "game/assets/characters/mobile/manifest.json": {
     "bytes": 5972,
-    "sha256": "092246056aabd4793d1d238a955166523b4b30e52cb822fef8950fa61d1cd651"
+    "sha256": "21cb8a401728f0ba810b5bc23ba5cce19f107a7fd584deb97ce63fea22f6070c"
   },
   "game/assets/characters/mobile/nora.glb": {
     "bytes": 1166868,
@@ -2260,8 +2372,8 @@
     "sha256": "fe5643caa9ae96c71ade81bad455acf5d26a7ce2198a420ed5c1a6922718b05e"
   },
   "game/assets/effects/shield_lattice.gdshader": {
-    "bytes": 1064,
-    "sha256": "22e5f2b6b51d0b44fc7a11b20df0869086a4543c3a8c3147434626ce635b5bd7"
+    "bytes": 968,
+    "sha256": "f9c8d22de4ac755c7bf2d321a7756eb880c52db377a7e5e44136b551d051216b"
   },
   "game/assets/effects/shield_lattice.gdshader.uid": {
     "bytes": 20,
@@ -2891,25 +3003,393 @@
     "bytes": 19,
     "sha256": "120995af3da5ffc1ba7cb0f4a292d60beda63e3850c333b44bee2e0a34fcea7e"
   },
+  "game/assets/environment/reforge_hdr/cinder_gyre.hdr": {
+    "bytes": 3398047,
+    "sha256": "f38a716062805de8b5c64d605d6abc757b27811bca97fced883ff7475019ef61"
+  },
+  "game/assets/environment/reforge_hdr/cinder_gyre.hdr.import": {
+    "bytes": 1073,
+    "sha256": "1947a4eb3b520d82f978386e2edf90315f5f4fc1ab8af813b862851608da0dc5"
+  },
+  "game/assets/environment/reforge_hdr/cinder_gyre_performance.hdr": {
+    "bytes": 1509181,
+    "sha256": "26ed4312d00d40d1fbf30987d16ed23f9194b62b7c69dcbfb0c1f4d9697862bc"
+  },
+  "game/assets/environment/reforge_hdr/cinder_gyre_performance.hdr.import": {
+    "bytes": 1109,
+    "sha256": "ae19a0528cf21bed14c60ca94f65aae767c35850b480199e4e03d5be0ba17a88"
+  },
+  "game/assets/environment/reforge_hdr/echolight.hdr": {
+    "bytes": 3377280,
+    "sha256": "b8be1ca396a0cd3d00aac09faaa3eaf037848e8926e67e1308397a3cee738b60"
+  },
+  "game/assets/environment/reforge_hdr/echolight.hdr.import": {
+    "bytes": 1067,
+    "sha256": "38e573626a38e93e93f58061a6cb4931147d0b094eeb1a2ab2bbe3ea9cd19e6c"
+  },
+  "game/assets/environment/reforge_hdr/echolight_performance.hdr": {
+    "bytes": 1518586,
+    "sha256": "df2a42abfb0f5586e9985c5c2dbf7b61b771bcb750cc960a2899159c70780c34"
+  },
+  "game/assets/environment/reforge_hdr/echolight_performance.hdr.import": {
+    "bytes": 1103,
+    "sha256": "be73583bbc76a6819841f542b3f9bac78f82e6a501f85d203559094d6d461087"
+  },
+  "game/assets/environment/reforge_hdr/edge_of_ship.hdr": {
+    "bytes": 888813,
+    "sha256": "b07498b86eebae6462ac2d08529bf770e8e73ce3815aa07d37fd13ed86a187e7"
+  },
+  "game/assets/environment/reforge_hdr/edge_of_ship.hdr.import": {
+    "bytes": 1076,
+    "sha256": "2b5bb5488369e460b59d8f1be89947bf773750be83ec57a262e91c769a492454"
+  },
+  "game/assets/environment/reforge_hdr/edge_of_ship_performance.hdr": {
+    "bytes": 478553,
+    "sha256": "a93f26de4820354f004c764f9bfb4c7928e026a0206b8843b80fcd9b206a3383"
+  },
+  "game/assets/environment/reforge_hdr/edge_of_ship_performance.hdr.import": {
+    "bytes": 1112,
+    "sha256": "c967f6db671799aaa1c9bbdbaca9bbeb79ad9278a8a8223390afd7056d6cfe50"
+  },
+  "game/assets/environment/reforge_hdr/folded_harbor.hdr": {
+    "bytes": 3124920,
+    "sha256": "fa7f26cee6bc441a1f0cfb5b9a571d9fe1446bd3c02f0ed9270a395f623265b9"
+  },
+  "game/assets/environment/reforge_hdr/folded_harbor.hdr.import": {
+    "bytes": 1078,
+    "sha256": "7c3f341bdb344e8dfb2bedf19f9f52a0a23cc000f8f0a314213c054dfb2335f7"
+  },
+  "game/assets/environment/reforge_hdr/folded_harbor_performance.hdr": {
+    "bytes": 1409891,
+    "sha256": "ebd7921b931a25937cd3e3c628267a462a8910e4aea2caaeb69598bbb5b3fefb"
+  },
+  "game/assets/environment/reforge_hdr/folded_harbor_performance.hdr.import": {
+    "bytes": 1115,
+    "sha256": "ba2d781e1b4f689f8cd86cb8af4fb95e551c0aacc2494b48e58128330c6fb16c"
+  },
+  "game/assets/environment/reforge_hdr/frost_garden.hdr": {
+    "bytes": 3051068,
+    "sha256": "55904a99154baaf8afa782d797b63d1430144443bee48455a6bb40fea3202e4c"
+  },
+  "game/assets/environment/reforge_hdr/frost_garden.hdr.import": {
+    "bytes": 1076,
+    "sha256": "677f70c3cdb793d94bc42f069ea16f8e92f82c0da49c5618c76dc41ac018672d"
+  },
+  "game/assets/environment/reforge_hdr/frost_garden_performance.hdr": {
+    "bytes": 1380097,
+    "sha256": "b7b18aa755cf40100fe1181d752da35c94ee2eb752f5f70cb32b43344673fcd9"
+  },
+  "game/assets/environment/reforge_hdr/frost_garden_performance.hdr.import": {
+    "bytes": 1111,
+    "sha256": "95f3686dd0b3605b5d465f9ad5be38174ab3c20fa555f64d0a661b26d35513ac"
+  },
+  "game/assets/environment/reforge_hdr/iron_city.hdr": {
+    "bytes": 3108317,
+    "sha256": "a1b6654700f6fdf0febbffc37bf6d88b6d23203ba04dca7093863838969cee4b"
+  },
+  "game/assets/environment/reforge_hdr/iron_city.hdr.import": {
+    "bytes": 1067,
+    "sha256": "beabd72fe56b9ad39356da210d129f340fbb392c7911a3752057fd4512109732"
+  },
+  "game/assets/environment/reforge_hdr/iron_city_performance.hdr": {
+    "bytes": 1421435,
+    "sha256": "b3f5967222f40bbc65fd976a0200cb6a9b185785ca17580fc8abfb70021cd56b"
+  },
+  "game/assets/environment/reforge_hdr/iron_city_performance.hdr.import": {
+    "bytes": 1103,
+    "sha256": "cb1e57b33449f28915278325494a556fb0825ab33e40cbbd32e94bbef9b15a41"
+  },
+  "game/assets/environment/reforge_hdr/iron_roof_open.hdr": {
+    "bytes": 1015419,
+    "sha256": "2b81afa9a85b68ba9d26b804cc4d57561393e2dc4e7845925a416fec07939f8b"
+  },
+  "game/assets/environment/reforge_hdr/iron_roof_open.hdr.import": {
+    "bytes": 1082,
+    "sha256": "b6cb4d1753cb241737ef5d3ef40d77c8c0cd164a1925a97c7327d1af18f1f688"
+  },
+  "game/assets/environment/reforge_hdr/iron_roof_open_performance.hdr": {
+    "bytes": 554692,
+    "sha256": "4a74d5e28a0bec0138305ad19f7f03f10014b23e1a49fe694a3f106f3aea8f2a"
+  },
+  "game/assets/environment/reforge_hdr/iron_roof_open_performance.hdr.import": {
+    "bytes": 1118,
+    "sha256": "7b6cf69f441b65ee5b8d1d76db0afba35389126c1cb3b7bb3a32ee5d7afeb1fa"
+  },
+  "game/assets/environment/reforge_hdr/iteration_foundry.hdr": {
+    "bytes": 3060585,
+    "sha256": "a08076843fd1c41a3fc4dfdee66f6a22896fdcb225c70e1ada279d4b63751c81"
+  },
+  "game/assets/environment/reforge_hdr/iteration_foundry.hdr.import": {
+    "bytes": 1090,
+    "sha256": "d7a41082ba3da212ddab73ac7597fcca278a287060545bd060559ee85b748dc0"
+  },
+  "game/assets/environment/reforge_hdr/iteration_foundry_performance.hdr": {
+    "bytes": 1408649,
+    "sha256": "c1476d64db7158bd9812985cb6b3750f8a7b4859de31c5f9d8aefa868b5c76bf"
+  },
+  "game/assets/environment/reforge_hdr/iteration_foundry_performance.hdr.import": {
+    "bytes": 1127,
+    "sha256": "ba77c4c2d4e4fbd507a72207adb3d254c8e060488ba5be5876c8ca4fb883f14d"
+  },
+  "game/assets/environment/reforge_hdr/meridian_vault.hdr": {
+    "bytes": 5181984,
+    "sha256": "1e31c8706ecbe142e294de421b6f9b4266e6d1288867348309669e2c27dafc50"
+  },
+  "game/assets/environment/reforge_hdr/meridian_vault.hdr.import": {
+    "bytes": 1081,
+    "sha256": "5493f3d0183f1f7a93f79118eb049722b15c2520448fcffb7e44556a17a0b0a8"
+  },
+  "game/assets/environment/reforge_hdr/meridian_vault_performance.hdr": {
+    "bytes": 1409249,
+    "sha256": "1b6c02452dc36528faf5147fcffb8e4aecea8a29fb106a676136a7349e8b8983"
+  },
+  "game/assets/environment/reforge_hdr/meridian_vault_performance.hdr.import": {
+    "bytes": 1118,
+    "sha256": "76897f493064e1cfa057a3cfcf690baf0c08b4dffd92829b6aa8bb2902c63b8f"
+  },
+  "game/assets/environment/reforge_hdr/orison_array.hdr": {
+    "bytes": 990892,
+    "sha256": "a698bff50c5324209248fd309a0589395f76e35b5f0c99415005e856d4530c88"
+  },
+  "game/assets/environment/reforge_hdr/orison_array.hdr.import": {
+    "bytes": 1075,
+    "sha256": "382ebaec05e6976204bc3b4ec584b085b74c08c39f908302d0eb0a211572b4c9"
+  },
+  "game/assets/environment/reforge_hdr/orison_array_performance.hdr": {
+    "bytes": 543874,
+    "sha256": "eebac570f1266e4a0854edc1dd5e3bcaa95d139fb729a95e72ca05cf4e528b1d"
+  },
+  "game/assets/environment/reforge_hdr/orison_array_performance.hdr.import": {
+    "bytes": 1112,
+    "sha256": "26278c1193901333914bd3ce86d9f61cdc8f074398f15fd875b0b9028ef84dd3"
+  },
+  "game/assets/environment/reforge_hdr/pressure_deep.hdr": {
+    "bytes": 2967327,
+    "sha256": "8270e297042345c7753c8ba3644474130860888d9baa6b468ef26c663a555a5f"
+  },
+  "game/assets/environment/reforge_hdr/pressure_deep.hdr.import": {
+    "bytes": 1079,
+    "sha256": "5da4347f8474c4eb979f681f2029b483c40f5802d9a4c7e47eadcb123e628b75"
+  },
+  "game/assets/environment/reforge_hdr/pressure_deep_performance.hdr": {
+    "bytes": 1365237,
+    "sha256": "dd444f93713b4747f8ba6da2756dbc5f6b4daf93cfd1e23cc9523213607aa2ae"
+  },
+  "game/assets/environment/reforge_hdr/pressure_deep_performance.hdr.import": {
+    "bytes": 1115,
+    "sha256": "93df3ef32e0759ba70677670dda0df2e629883c08a945dceb237d73ac0638493"
+  },
+  "game/assets/environment/reforge_hdr/rust_desert.hdr": {
+    "bytes": 2951174,
+    "sha256": "f3c88c2a051bb8abe33727df6d3f385c4c3e681f4192077c5bb7e170179c6e76"
+  },
+  "game/assets/environment/reforge_hdr/rust_desert.hdr.import": {
+    "bytes": 1073,
+    "sha256": "3238faa918fdc2091222a1d295abdd23c4138dbda354560060f6a1a15833a81d"
+  },
+  "game/assets/environment/reforge_hdr/rust_desert_performance.hdr": {
+    "bytes": 1311181,
+    "sha256": "e7ce3193699d922941aed58fdf1c674b837dec0047af96dc5177dbf1b91e65c3"
+  },
+  "game/assets/environment/reforge_hdr/rust_desert_performance.hdr.import": {
+    "bytes": 1109,
+    "sha256": "8f6b2f5578289f1810f058628561e9e2c8437ba9d3d6002a0072bfb9587ca11e"
+  },
+  "game/assets/environment/reforge_surfaces/cinder_gyre.png": {
+    "bytes": 180080,
+    "sha256": "c1c58cdbea9acc20d6ed1525a77e7d5394a9d9baa8e47e3505ea99948c620d0e"
+  },
+  "game/assets/environment/reforge_surfaces/cinder_gyre.png.import": {
+    "bytes": 1078,
+    "sha256": "a674dbb646b7ed4831237a7b41cf2c3a4e9792afe03925f2c23d3935526adb6e"
+  },
+  "game/assets/environment/reforge_surfaces/cinder_gyre_normal.png": {
+    "bytes": 334445,
+    "sha256": "83cd64afce746e56f9a0ec8dd01d761836b473870c9c778777766a71bcec7818"
+  },
+  "game/assets/environment/reforge_surfaces/cinder_gyre_normal.png.import": {
+    "bytes": 1099,
+    "sha256": "248027acecb81cdbfdc7fa144787a7eb7b96bc6fc5ca6dc4269c2e0d16d3ec11"
+  },
+  "game/assets/environment/reforge_surfaces/echolight.png": {
+    "bytes": 194972,
+    "sha256": "ba7ce34f56e82632cf9481e73d2184675e2ebaac353fbee1f1e7420eb03b8e54"
+  },
+  "game/assets/environment/reforge_surfaces/echolight.png.import": {
+    "bytes": 1072,
+    "sha256": "75d6316012fe401dcc99f4dc51a89bbfdfd0b7bdc9971a03f604fc4fd769b43d"
+  },
+  "game/assets/environment/reforge_surfaces/echolight_normal.png": {
+    "bytes": 377185,
+    "sha256": "9d786ae8e72e75ffb9012cfa0177e31f1bc35096af14608debf4703099adbf53"
+  },
+  "game/assets/environment/reforge_surfaces/echolight_normal.png.import": {
+    "bytes": 1093,
+    "sha256": "878203cd9318ff90590b2bef14fbcbeab0b27df147ceda0bc9d572bacb2ed409"
+  },
+  "game/assets/environment/reforge_surfaces/edge_of_ship.png": {
+    "bytes": 185263,
+    "sha256": "71e4f711859223c8305b91b1491adc39f533a22a981d78015a51ba572d2585e1"
+  },
+  "game/assets/environment/reforge_surfaces/edge_of_ship.png.import": {
+    "bytes": 1081,
+    "sha256": "007ec61d0e77b7f91719550bb51f424b3389e0dfe335e29fe2c8b96780df32e4"
+  },
+  "game/assets/environment/reforge_surfaces/edge_of_ship_normal.png": {
+    "bytes": 346559,
+    "sha256": "a557014b2f0ab3f4b067b0bc5786136da4e96d0345c996bdfcf981bfd07ed492"
+  },
+  "game/assets/environment/reforge_surfaces/edge_of_ship_normal.png.import": {
+    "bytes": 1101,
+    "sha256": "780a797d3795e29940672ac5b11424de0519c94d2746335e577649c456e0d258"
+  },
+  "game/assets/environment/reforge_surfaces/folded_harbor.png": {
+    "bytes": 190253,
+    "sha256": "22604f210eaf2e58bfe1d4c1dba2587cd3896a94af6cb10509a28a716a893d97"
+  },
+  "game/assets/environment/reforge_surfaces/folded_harbor.png.import": {
+    "bytes": 1084,
+    "sha256": "aed885f29a44994726be89e413744d3d035f32a4189dce3b23741f92beb93f9c"
+  },
+  "game/assets/environment/reforge_surfaces/folded_harbor_normal.png": {
+    "bytes": 349034,
+    "sha256": "5ce8fb018bc88893f5b79107f935124d454466f985b143049bbd30bf40142660"
+  },
+  "game/assets/environment/reforge_surfaces/folded_harbor_normal.png.import": {
+    "bytes": 1105,
+    "sha256": "5d7e8347a21aa828b39738a6a4ab6340e959e9d16ace74ab379590ec30208905"
+  },
+  "game/assets/environment/reforge_surfaces/frost_garden.png": {
+    "bytes": 203037,
+    "sha256": "0b18feb1e0cf34b85b81caa194c73774d4321500cfb33e57ba737d745cfbcb69"
+  },
+  "game/assets/environment/reforge_surfaces/frost_garden.png.import": {
+    "bytes": 1081,
+    "sha256": "a2d733e57714a4cb1aacb8eebc34f3b5085e51535c6113f24ee6209858f0a955"
+  },
+  "game/assets/environment/reforge_surfaces/frost_garden_normal.png": {
+    "bytes": 396729,
+    "sha256": "ee59242622ab62bd8771656c523049670c4c5f4af4952cdac021d6005eee83ae"
+  },
+  "game/assets/environment/reforge_surfaces/frost_garden_normal.png.import": {
+    "bytes": 1101,
+    "sha256": "c67032460add83d4e05c9ecc5db19ca38dca01ef49d8bdecaa12753c51a1cee3"
+  },
+  "game/assets/environment/reforge_surfaces/iron_city.png": {
+    "bytes": 186261,
+    "sha256": "689aee045fb4c22955a5dd4aa9b3a93af8686f657ca2da0702ebdb0134ce5b4e"
+  },
+  "game/assets/environment/reforge_surfaces/iron_city.png.import": {
+    "bytes": 1071,
+    "sha256": "008e484384fa9a97fb18d52bbe61f648fcda236b65317b88cf007e5ed4c73a35"
+  },
+  "game/assets/environment/reforge_surfaces/iron_city_normal.png": {
+    "bytes": 360727,
+    "sha256": "bc0f4b1895dedc03e47aab65d50ce68e3bf41848eae39bcdd2920901ec2b062c"
+  },
+  "game/assets/environment/reforge_surfaces/iron_city_normal.png.import": {
+    "bytes": 1093,
+    "sha256": "37a687b938e883da16b5f0f25a70fd3ce8f324877fef5ec8ce42147bc97900a7"
+  },
+  "game/assets/environment/reforge_surfaces/iteration_foundry.png": {
+    "bytes": 184283,
+    "sha256": "8a0b6ce0afaf79b58653642cde412364ba1e54aa84a3ce0fdb7b57a27c9e0d08"
+  },
+  "game/assets/environment/reforge_surfaces/iteration_foundry.png.import": {
+    "bytes": 1096,
+    "sha256": "943973bbfe2f298dc7e729043ffc97d133f3ddd0799c4c13baf648635fa2c40c"
+  },
+  "game/assets/environment/reforge_surfaces/iteration_foundry_normal.png": {
+    "bytes": 336202,
+    "sha256": "a443c98a7f2510023a34b227668a5d9b2ce84574cf1527187e9803b2a490e62b"
+  },
+  "game/assets/environment/reforge_surfaces/iteration_foundry_normal.png.import": {
+    "bytes": 1117,
+    "sha256": "de40217699210322b900ca3b1a85af48b4b1028be8b5fea44c4b3fb9e2c93953"
+  },
+  "game/assets/environment/reforge_surfaces/meridian_vault.png": {
+    "bytes": 173128,
+    "sha256": "21d9e5642246dae5c4ff92d4e0ba7c154a2cd4526926ecf7d9217614569e492d"
+  },
+  "game/assets/environment/reforge_surfaces/meridian_vault.png.import": {
+    "bytes": 1087,
+    "sha256": "678706f553afed2e0a3dad64c5862f4dcce2091ddd4620226229d0e0dfded248"
+  },
+  "game/assets/environment/reforge_surfaces/meridian_vault_normal.png": {
+    "bytes": 327595,
+    "sha256": "8eab78dda333b5a19d0704ad4afdf0128a0e91ccf89463c7e2fb02de170cbebd"
+  },
+  "game/assets/environment/reforge_surfaces/meridian_vault_normal.png.import": {
+    "bytes": 1108,
+    "sha256": "151ca9962dc0fef5342d8f322e965d06f4705046df6ded009e3bfce320d49809"
+  },
+  "game/assets/environment/reforge_surfaces/orison_array.png": {
+    "bytes": 170813,
+    "sha256": "ae0555180cbd478e4a5fd2a6e73b20e9d584bd9f8e61451bfd4c4030fe1c10b9"
+  },
+  "game/assets/environment/reforge_surfaces/orison_array.png.import": {
+    "bytes": 1081,
+    "sha256": "8b1f9ffdb576a90e8239b9cc3e4aed1b602b1f48e80f3817cfce105fc6616e58"
+  },
+  "game/assets/environment/reforge_surfaces/orison_array_normal.png": {
+    "bytes": 326484,
+    "sha256": "8b693fec4d1c43beb64fb4365368139cbae02ab74dab41f1353aa8a40545e714"
+  },
+  "game/assets/environment/reforge_surfaces/orison_array_normal.png.import": {
+    "bytes": 1102,
+    "sha256": "dd63c0de2ee44f340df6a8173b90f8561a80b55271b807e9dcd4a9a4c5ff7e0d"
+  },
+  "game/assets/environment/reforge_surfaces/pressure_deep.png": {
+    "bytes": 172439,
+    "sha256": "e9311672e802056bf499de8888e7b1b4af835dfa9b434f81002a6740611f2f3d"
+  },
+  "game/assets/environment/reforge_surfaces/pressure_deep.png.import": {
+    "bytes": 1084,
+    "sha256": "2fbbef4d6f78002cac379432837ff197310319da011b73afa83a477ea3daf2aa"
+  },
+  "game/assets/environment/reforge_surfaces/pressure_deep_normal.png": {
+    "bytes": 328237,
+    "sha256": "e66ad8f8fc5cc24e553fdec9f92ff382e4ae81aa201de6625269713831beb289"
+  },
+  "game/assets/environment/reforge_surfaces/pressure_deep_normal.png.import": {
+    "bytes": 1105,
+    "sha256": "28b3dcba86c457606612bbfe0cd74928a6afa8ef23cc964ff0da093b98e79c32"
+  },
+  "game/assets/environment/reforge_surfaces/rust_desert.png": {
+    "bytes": 176748,
+    "sha256": "0b70b32e26c865dabe275f4a0c63d11e4c2c1fbe789054f5885209d6fa042e22"
+  },
+  "game/assets/environment/reforge_surfaces/rust_desert.png.import": {
+    "bytes": 1078,
+    "sha256": "e8b44b97cd90c4768d0d25dd941ac91d702bafabdaa0acc0e72b54a297753be5"
+  },
+  "game/assets/environment/reforge_surfaces/rust_desert_normal.png": {
+    "bytes": 331478,
+    "sha256": "2139f9120b350e0ff918fbea939f224370214d8a0e44ae1f16d7dececc12d2a7"
+  },
+  "game/assets/environment/reforge_surfaces/rust_desert_normal.png.import": {
+    "bytes": 1099,
+    "sha256": "7f2ad1713cd52a9a322c0d5963f46b4af6d11cc0db934db49e913a332af704a8"
+  },
   "game/assets/environment/sector_floor.gdshader": {
-    "bytes": 4239,
-    "sha256": "0fcac53cdb0a3a679fad8ed4d3b8d61495c30fbaa80328f3b7d8c7e8177f31c6"
+    "bytes": 4596,
+    "sha256": "2fb0445d4fec7facecba17bd4267ed5babb61d1ecb457b2d0b9b7ce921612478"
   },
   "game/assets/environment/sector_floor.gdshader.uid": {
     "bytes": 20,
     "sha256": "e92df5f6182f8324254e96bababe09ff5afeceedcad889c1d5ddba06a179ddb4"
   },
   "game/assets/environment/sector_floor_mobile.gdshader": {
-    "bytes": 1726,
-    "sha256": "cab4bcf8edecabe918132f9efb5314514774ac7b3ef6bf935bbfb12f788dcadb"
+    "bytes": 2586,
+    "sha256": "f961131047ab8298f3fb21d95a8fa3feb5b56c4a99e562125edcfc7d356e7da3"
   },
   "game/assets/environment/sector_floor_mobile.gdshader.uid": {
     "bytes": 20,
     "sha256": "674b8c1d1acedd59d0c47af9e43f5af5864564fce5bbe45820954ffed5637fb8"
   },
   "game/assets/icon.svg": {
-    "bytes": 584,
-    "sha256": "3966fd412924e8f1e30e727c7de504647b77ba93409eb50cdfa7a84f51f707da"
+    "bytes": 869,
+    "sha256": "1a9b130c296d44845e877bf113c16a9e2a43fadf7b7726040327626ed9fd6d21"
   },
   "game/assets/icon.svg.import": {
     "bytes": 1124,
@@ -3220,16 +3700,16 @@
     "sha256": "2cd6c6e628e07360860d786fa7e9ccfc65d550527bfc59aff36bcdfc5d804ad7"
   },
   "game/assets/ui/icons/magnet.svg": {
-    "bytes": 263,
-    "sha256": "9846483d16d569e5f793971c36ac10064c3e6e20246284c980964752ec1f6eea"
+    "bytes": 356,
+    "sha256": "25895f379786e1067600a9dbe2de88c3aa8fbf8afd2d19acc16343824615a36a"
   },
   "game/assets/ui/icons/magnet.svg.import": {
     "bytes": 1140,
     "sha256": "b61633cf9615ddd894aea7b94c9c0a41d94a7cdf3d2c68e03f98e1ba8c6f9fbf"
   },
   "game/assets/ui/icons/meteor.svg": {
-    "bytes": 281,
-    "sha256": "03cb16a787823b2a67c0bce4daded39c1cff70631d7fdae8407a7988ab73539f"
+    "bytes": 452,
+    "sha256": "1dd6741391667c1a8d540ec04891927fb95d34be98706951ada0a8d2e351a3bd"
   },
   "game/assets/ui/icons/meteor.svg.import": {
     "bytes": 1140,
@@ -3260,8 +3740,8 @@
     "sha256": "2197339f8b78315acf9ff9e46661bf284bda7b9d5d19565606543f2853c456d5"
   },
   "game/assets/ui/icons/pulse.svg": {
-    "bytes": 226,
-    "sha256": "4141e03062e2a74873ee348aa798aaed29590b9c91c683b09016d526c05eb38c"
+    "bytes": 292,
+    "sha256": "323aafb7d88b688ab0a2546f6fd1a020091beca3b11a92a74e19050cabc973d9"
   },
   "game/assets/ui/icons/pulse.svg.import": {
     "bytes": 1136,
@@ -3292,8 +3772,8 @@
     "sha256": "0f6acf377d3bfac8706bf0570b81a2854d7b7d25905bcd41203c976655bb3b08"
   },
   "game/assets/ui/icons/shield.svg": {
-    "bytes": 259,
-    "sha256": "23bb376f6aeee736bdfa6afd519f388aedea4669b469e8c8c9da740d5dcdd2a9"
+    "bytes": 302,
+    "sha256": "8aa8a80f882893903b781e2c214b8e43c4f91f2b250b2097b908e7773a7a0e97"
   },
   "game/assets/ui/icons/shield.svg.import": {
     "bytes": 1140,
@@ -3316,8 +3796,8 @@
     "sha256": "5e4019e7d8d20c57b8ac2ea021692460f899c105969782b3795b231aaebbc01d"
   },
   "game/assets/ui/icons/slow.svg": {
-    "bytes": 290,
-    "sha256": "9184509c25ca95d607c0cd22f35a76c4ac24cc4f71d9ab6025393708d4986086"
+    "bytes": 303,
+    "sha256": "73df4065a2ff24b2148546d949da9c905c86b316d0ca1478737cca4ef56fd7df"
   },
   "game/assets/ui/icons/slow.svg.import": {
     "bytes": 1134,
@@ -3356,8 +3836,8 @@
     "sha256": "6bc478519b970d4fa607425422ed664ff327a30965e315eeb9a93526be53930b"
   },
   "game/assets/ui/mark.svg": {
-    "bytes": 756,
-    "sha256": "fa73adce81a43837651d8dd1739296d2dfe4f4905eb39c5ef743bf38a86f6d59"
+    "bytes": 770,
+    "sha256": "7260b8cfe151b05aa2c967f49e8d7636e058640eb0716a85b13a5191e08dd501"
   },
   "game/assets/ui/mark.svg.import": {
     "bytes": 1127,
@@ -3372,8 +3852,8 @@
     "sha256": "10d6583910e52eb4429f91bcac6eb70aa1cd25de52490f0a74ac01b4f4563710"
   },
   "game/assets/ui/menu_field_art.svg": {
-    "bytes": 1873,
-    "sha256": "7be7efa1d7492dc713cf1dd7802510d948f174cd24070ee8a36a80f068f39c7d"
+    "bytes": 1021,
+    "sha256": "c0fdc2889ba01159584183c361b0c80600e82376fdfe7e0603a09d18baf9f058"
   },
   "game/assets/ui/menu_field_art.svg.import": {
     "bytes": 1158,
@@ -3428,8 +3908,8 @@
     "sha256": "28ac102a1f6655b57d1db83d16a4561bc611904a78b616fc883b380a9ceb1274"
   },
   "game/assets/ui/title_art.jpg": {
-    "bytes": 350495,
-    "sha256": "4fd092d4e9026f074040646d61bb3611879039ee3a305229fc91b88d9c41e31d"
+    "bytes": 540201,
+    "sha256": "58a61108e3796ea61519a66d12d1335f10b9efd6f892e7c7057f8cbba99edcab"
   },
   "game/assets/ui/title_art.jpg.import": {
     "bytes": 1046,
@@ -3448,8 +3928,8 @@
     "sha256": "127d8e72faa61c68fb37c05ab9f8d8b1951cbc30a237a88a0fbdc74e0d7ac450"
   },
   "game/export_presets.cfg": {
-    "bytes": 1819,
-    "sha256": "08ccbcacec676d0057a2eab2272b2c166b805e52da3827da5187342f58576b9a"
+    "bytes": 1810,
+    "sha256": "30770379b5e8c2a1197959a905b41a3d9bd532a7e0eb52b83bd8fe674f097417"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -3636,8 +4116,8 @@
     "sha256": "f1659d0859e2ec52bf4e88d2f90d92412f81d84c9e9d17f5518d5f2697eb244e"
   },
   "game/gameplay/campaign.gd": {
-    "bytes": 61971,
-    "sha256": "642b97749083f229eec5f7c64d13cfc27f83089bf6ea3046f75c161d2f4bdc2c"
+    "bytes": 62127,
+    "sha256": "a06b29ae6647bc7b84cb5ec5079207dc3fc31ea4abf56ff3c645953f084e79d2"
   },
   "game/gameplay/campaign.gd.uid": {
     "bytes": 19,
@@ -3676,8 +4156,8 @@
     "sha256": "7515d24f146e226b672b07799f5724e1be75b51ff4a57e7053466e1c71f41893"
   },
   "game/gameplay/effects.gd": {
-    "bytes": 18017,
-    "sha256": "6ab8e230b582c4564fc8b3c379b280b262e8a03f7b0d414a5159ae94906d098a"
+    "bytes": 18128,
+    "sha256": "db81cb32aa9464e3c0420807f279257051dfba95c5c37933423d6fe01e309b21"
   },
   "game/gameplay/effects.gd.uid": {
     "bytes": 20,
@@ -3747,6 +4227,14 @@
     "bytes": 20,
     "sha256": "019551fae639435a959bab28673c979c9fc5ab7b20921eb7bc590ea2e9fecd7a"
   },
+  "game/gameplay/industrial_tools.gd": {
+    "bytes": 2963,
+    "sha256": "1405e721e8e8c8524bde5fefe7263aa455d6ba59e33606d55c4990253d8797c0"
+  },
+  "game/gameplay/industrial_tools.gd.uid": {
+    "bytes": 20,
+    "sha256": "65bf02721b3a05809fe9bce0c55efa006a07b65b542eefe423688965e6e88cf4"
+  },
   "game/gameplay/orison_guidance.gd": {
     "bytes": 2390,
     "sha256": "d76b6f742f1f741df76351dc98a9455863fb472b87426f18d345ecfa61038ca9"
@@ -3772,8 +4260,8 @@
     "sha256": "eb61ccad4a84919eb5584940054de3cfbd0645e24760ce61f1de06920c648b31"
   },
   "game/gameplay/player.gd": {
-    "bytes": 16167,
-    "sha256": "57cdfb3d6d706aa76f25a20b9a3b7839501bc60f57b4504f7a86cb39be333e2f"
+    "bytes": 23700,
+    "sha256": "785912e0134b6e918555fb3edb3d5675d7dde75f8ccf4c485f9ff0756d57148b"
   },
   "game/gameplay/player.gd.uid": {
     "bytes": 19,
@@ -3795,6 +4283,14 @@
     "bytes": 19,
     "sha256": "24290eaae4b3c568babe0956aa68d59a445bc57cf381fab47f3e1bc52826ef3e"
   },
+  "game/gameplay/survey_route.gd": {
+    "bytes": 3019,
+    "sha256": "8a34edad145be3bb7112eee2f822dae644638516319109469fefe1893ff305c7"
+  },
+  "game/gameplay/survey_route.gd.uid": {
+    "bytes": 19,
+    "sha256": "617c422a2d33c7eb7882e5a31d0c2edbdd33c01a32b255d19843df297bd261fe"
+  },
   "game/gameplay/touch_layout.gd": {
     "bytes": 738,
     "sha256": "568fcb9e0de4d23f7ee04d61a8e289037fcfcee18135eccadd5bdbfc6281e19c"
@@ -3812,16 +4308,16 @@
     "sha256": "112c2ac682a2665cae11216c3acd41c00c9839d98fa7d065a5defe455565bb9d"
   },
   "game/gameplay/waypoint.gd": {
-    "bytes": 6452,
-    "sha256": "e0a4ca1f4eb9fa78934017ba8859a0d4ba45838be525af241b4858566e521130"
+    "bytes": 8612,
+    "sha256": "f7f18ad6c7353164e7aaad14dd29838e3121f58d7d14be52bce1604b20c2c285"
   },
   "game/gameplay/waypoint.gd.uid": {
     "bytes": 19,
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 164780,
-    "sha256": "593ac31b12265fe6938e1bdb4243f953f8277333c90a023582c79a3a75ad4e72"
+    "bytes": 170510,
+    "sha256": "8659a4455edee938f823a308b12beb4fc0bd9262b4d2ed27f48b1130041ba3c2"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -3833,7 +4329,7 @@
   },
   "game/project.godot": {
     "bytes": 1010,
-    "sha256": "95656d6bffd52abe6db244736bf6d770f9fc9d52f7025fa058779c2ac5160c68"
+    "sha256": "24bee2beafee2dc633eabbee8cc4597afc5dd11e613b5544f669e6edaa3aae14"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -3956,8 +4452,8 @@
     "sha256": "d68c6df1284bf4205f023d3ebbf9ef66f0bde401c6eaebb5c4f31275bab77f5f"
   },
   "game/tests/build_identity_gate.gd": {
-    "bytes": 1270,
-    "sha256": "8f08d7b9fa932a3fa14616ea694b7548facf9c019b5908fdb55c1eb173947f2e"
+    "bytes": 1412,
+    "sha256": "ac29a41ecf61019e0a953385b21b0353739a868629b542a65e36b6cdea1ee8e5"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -3988,8 +4484,8 @@
     "sha256": "e143320007414fa6f900e2e106b15bacdddf95f4bc3a8a94608abe7e621dc6be"
   },
   "game/tests/campaign_gate.gd": {
-    "bytes": 7221,
-    "sha256": "25149bfd909fe97782859c84e315c8c74462b0169b250ceb9cc5bdf7c525784b"
+    "bytes": 7348,
+    "sha256": "3dd53a4911c581c099ede47de35fd8fbbf5026bd450ae1096b9764c59fdc696f"
   },
   "game/tests/campaign_gate.gd.uid": {
     "bytes": 20,
@@ -4740,8 +5236,8 @@
     "sha256": "6b7be0d3fb0f39d47f42806d695cd1e729199910a5a3c29e67edf7cc707e08c5"
   },
   "game/tests/gyrekeeper_gate.gd": {
-    "bytes": 6630,
-    "sha256": "f0fa3e1b1899a5941db7702c36e45a4289531c7fbd16f0f9e8d30ca086152804"
+    "bytes": 6749,
+    "sha256": "2ae6f3e1d596d0c51c6c3954c60706b727d9ef1ce3257d1caad553a116e8a963"
   },
   "game/tests/gyrekeeper_gate.gd.uid": {
     "bytes": 20,
@@ -4788,12 +5284,16 @@
     "sha256": "f9ee0390aa56dfb1f538da3c18d7c75a49b0bf5bcb25c8a0bfe352a885f1530b"
   },
   "game/tests/hud_dial_parity_gate.gd": {
-    "bytes": 3125,
-    "sha256": "fee2c8f8069bf9e231afb642468a13ff91685ff859c060c9d54683200beb1789"
+    "bytes": 3814,
+    "sha256": "cdbb4d4478ce5ac5429c863831ad7272fba097c87b152fc48b0814e940ce4340"
   },
   "game/tests/hud_dial_parity_gate.gd.uid": {
     "bytes": 19,
     "sha256": "9c030ef1a9f79143202a8d80bf2408156a705f61449aa24109307f4a8c976391"
+  },
+  "game/tests/hybrid_pointer_gate.gd": {
+    "bytes": 2481,
+    "sha256": "0bbaae9c7154c74e89e2a3ce5e53937e7f387fedce2632751f5a1c7190663601"
   },
   "game/tests/incoming_feedback_gate.gd": {
     "bytes": 2286,
@@ -4802,6 +5302,14 @@
   "game/tests/incoming_feedback_gate.gd.uid": {
     "bytes": 20,
     "sha256": "64bdae5b4531477eab145677f544c2621680ddec12f745862276d3bf6ebb3419"
+  },
+  "game/tests/industrial_module_gate.gd": {
+    "bytes": 5414,
+    "sha256": "d9d110f34981121ad7a805c03515a8955de94fcf7240f637fe22717e0193c8fe"
+  },
+  "game/tests/industrial_module_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "d927d0f037672f52c2f03e223b3fb396e08ed841c139774e00e175b38108cb57"
   },
   "game/tests/inertia_anchor_gate.gd": {
     "bytes": 5567,
@@ -4826,6 +5334,14 @@
   "game/tests/integration_gate.gd.uid": {
     "bytes": 20,
     "sha256": "05ff716358d0e3ee7e428b7b05f00b23ee41d59f9d2504505803497c9417e3fa"
+  },
+  "game/tests/interaction_cover_gate.gd": {
+    "bytes": 2173,
+    "sha256": "bafdc4442c96a9861e26df1f017ceaa28926f72ca2cfcc320fc49da15c0349fb"
+  },
+  "game/tests/interaction_cover_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "77f703f440e60e2b540cab20da70ea3ad1453c291d1f29efd23bbaf98138bb3b"
   },
   "game/tests/lane_language_gate.gd": {
     "bytes": 4712,
@@ -5068,12 +5584,20 @@
     "sha256": "46393ebb52d574504f8e01e81d89416cb0fda42d5c32acad494b3c87d931edbc"
   },
   "game/tests/player_camera_trial.gd": {
-    "bytes": 1318,
-    "sha256": "c8f80d1f60d2ed1f679f272c8b5d4a57cda9cdf9fc0f8da26188d3217ea37eab"
+    "bytes": 834,
+    "sha256": "ff003aaf2f036b1aa3ccbf56ab99049b655d2de0849c8f70c1f91d1dad8a0490"
   },
   "game/tests/player_camera_trial.gd.uid": {
     "bytes": 20,
     "sha256": "760df14a7310917a6ff4b8fd881f79c1082fc259f110116f6ff41de0eb30e6dc"
+  },
+  "game/tests/player_reforge_gate.gd": {
+    "bytes": 5771,
+    "sha256": "7782c56de9cc0f847f9b626432bd761e8152857a40714d76beb62afa448b2686"
+  },
+  "game/tests/player_reforge_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "8045a83694b2cb1b4b6e145dffe4852a6dc4d1fe2341886a68f95b88aeca3b93"
   },
   "game/tests/prism_link_system_gate.gd": {
     "bytes": 4878,
@@ -5098,6 +5622,38 @@
   "game/tests/radio_runtime_gate.gd.uid": {
     "bytes": 20,
     "sha256": "9dcc324658cf1adba2d3be68b6ed05b9b6f8b59ff6a14db8bf23ffc11736ce40"
+  },
+  "game/tests/reforge_module_audio_gate.gd": {
+    "bytes": 2309,
+    "sha256": "55f49ec603bbd3b1b79240819d0d93a8047ab940f637d13e71ebcca1ca4ae930"
+  },
+  "game/tests/reforge_module_audio_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "794ecb6267cc520a3e8b7bc95319851aff93dd87cdb2a8f2db416b12bf49069b"
+  },
+  "game/tests/reforge_save_compatibility_gate.gd": {
+    "bytes": 1886,
+    "sha256": "e0c1e30186f66ee604728a57e575da916ad64345ed47eee9bf0727b407c5cfba"
+  },
+  "game/tests/reforge_save_compatibility_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "6dfab1da0d7659c7d8e4a7326c770d3ac2c79eae11bd605331d2e3b243e1e46c"
+  },
+  "game/tests/reforge_sector_identity_gate.gd": {
+    "bytes": 3822,
+    "sha256": "495f3b66fc7a6921be9e7eb068176b2a1c1d3e299f94f9d5d85cb8f68a9f4d60"
+  },
+  "game/tests/reforge_sector_identity_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "9984e7957ff9b172fe95f400183ac25f120a14720262b48ce9025de57e1d61e4"
+  },
+  "game/tests/reforge_visual_capture.gd": {
+    "bytes": 2781,
+    "sha256": "2db7f3624d9f26a22fcb77d1765fd3e28a2c9e77ff29dc65a184dc2b04794b8f"
+  },
+  "game/tests/reforge_visual_capture.gd.uid": {
+    "bytes": 20,
+    "sha256": "c443334ba50d47bf41700d065ed716f7b07874365ae585730d280b2b0cb1ff22"
   },
   "game/tests/render_budget_gate.gd": {
     "bytes": 3006,
@@ -5146,6 +5702,14 @@
   "game/tests/safe_hud_gate.gd.uid": {
     "bytes": 20,
     "sha256": "30b7dbe9b634392ab35cf120890ea04a81a66d9d2b9ee87252499b7b9321d469"
+  },
+  "game/tests/saqr_contact_motion_gate.gd": {
+    "bytes": 2332,
+    "sha256": "6ffde5e40fa4ebc0c6f4e0a230c708014a6550915972120f21d2614f59da93ad"
+  },
+  "game/tests/saqr_contact_motion_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "56f057742d10de645f9a2220af3901c301a501aac4cc01df5f4e64b32225ea16"
   },
   "game/tests/settings_baseline_witness.gd": {
     "bytes": 3082,
@@ -5251,6 +5815,14 @@
     "bytes": 20,
     "sha256": "d149e86c9044ef639cc0fa31092ddea6d5edce013a387ed13ae33e17ccf89cae"
   },
+  "game/tests/survey_route_gate.gd": {
+    "bytes": 2638,
+    "sha256": "cdb9c30d786165c57c98c4e711beb7b77b800805aa18a73258e20a08bc6c774e"
+  },
+  "game/tests/survey_route_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "41adfa92cbdba8ec96157d1e9b9156482ee51635f8998ecc8eb1e9fde41b439f"
+  },
   "game/tests/synthesis_supporting_gate.gd": {
     "bytes": 5368,
     "sha256": "de446f8296812899b234e5493dd2a4bc9c15163fd82c75991b67663896fe1c0a"
@@ -5324,8 +5896,8 @@
     "sha256": "cb54a3197d261ef3c7d53330a1b930d290bed765ce47a3bde3df17ca4f6437fa"
   },
   "game/tests/twentytwo_chapter_playthrough.gd": {
-    "bytes": 39955,
-    "sha256": "2468bff3be7391137e901120ca95383d28d656bc593fdbcef34998c351a2af81"
+    "bytes": 40998,
+    "sha256": "4a2f43441323ffe033d240465634f3f34b38b2a0f075ec442ffb5123f1ea746e"
   },
   "game/tests/twentytwo_chapter_playthrough.gd.uid": {
     "bytes": 19,
@@ -5388,8 +5960,8 @@
     "sha256": "bf8afd6d2240fe2cbbeeea8983343e1459bf592a813c75c2675a5f9612bd2a72"
   },
   "game/ui/hud.gd": {
-    "bytes": 133099,
-    "sha256": "c304e902105021406f5f68ee32cf94077473ff9a2f180e388a2e899d5ebdacaf"
+    "bytes": 136156,
+    "sha256": "5d54f8a16a63e67ba8c5bcc997516c2f7c00c29ef19713817eb702cc7f086ff3"
   },
   "game/ui/hud.gd.uid": {
     "bytes": 20,
@@ -5727,6 +6299,22 @@
     "bytes": 19,
     "sha256": "c2e7eae6105be713a99f53c93733577e7b4229b1a0c66bbe37d9dbeac1360e98"
   },
+  "game/world/reforge_foreground_art.gd": {
+    "bytes": 15294,
+    "sha256": "5659b7c62a2d31a5a7acbe9df4d99122177303c11e5839ec359aa0120621412b"
+  },
+  "game/world/reforge_foreground_art.gd.uid": {
+    "bytes": 20,
+    "sha256": "e1da7269ff6a4eeb5d3fb2b74f9a5551c19d22011b3bb1396f6c9564f91ae022"
+  },
+  "game/world/reforge_sector_art.gd": {
+    "bytes": 14236,
+    "sha256": "31911f9ec2ee453744fdb086e2f4cbb8bd438b2193a1981eabe8c0f4c6732dec"
+  },
+  "game/world/reforge_sector_art.gd.uid": {
+    "bytes": 20,
+    "sha256": "4d1d78606622944f778cbab847a78c506af2aa9127312fc022de320d62362ddb"
+  },
   "game/world/spatial_batch_partition.gd": {
     "bytes": 1029,
     "sha256": "81c329429e4f2412d208ba27dfcbd6f7b382a20c97590c49123000c0a9eb0539"
@@ -5736,8 +6324,8 @@
     "sha256": "d392dea3fe6f73e840dec622395c20625db6dbbab2ad8de3da400c20e3cee3df"
   },
   "game/world/world.gd": {
-    "bytes": 103062,
-    "sha256": "78a14af3846f0dada17384fc8e0b9bf9a63549d793f7a906c97251851c392fdb"
+    "bytes": 105026,
+    "sha256": "b6fdc9fe706d9a0dce06adc14053c89702a90b05c3264c6642bca726324ecf41"
   },
   "game/world/world.gd.uid": {
     "bytes": 20,
@@ -5822,6 +6410,26 @@
   "tools/android_qa/fixtures/harbor-upgraded.json": {
     "bytes": 352,
     "sha256": "6bb8868443e36352a6d052efadb748003fa791671410a4fa9f3377e76ca91dbe"
+  },
+  "tools/android_qa/reforge_v76/AndroidManifest.xml": {
+    "bytes": 659,
+    "sha256": "5f4b9be3ddff4ec419006c7139d5e891829f8810cfcaeebd2646354019206ad7"
+  },
+  "tools/android_qa/reforge_v76/ScrapStormGate.java": {
+    "bytes": 40354,
+    "sha256": "1c83574b60bc3f555867c018a397f82a64ef1c46e34f1eabcbf36b6a1117dc3c"
+  },
+  "tools/android_qa/reforge_v76/TelemetryDecoder.java": {
+    "bytes": 2658,
+    "sha256": "73b52e6e6c145e2f6f5a372867bd1b25f7b7c83ef463014758df491e07599b8f"
+  },
+  "tools/android_qa/reforge_v76/TelemetryDecoderTest.java": {
+    "bytes": 2721,
+    "sha256": "88d02c931a2a0e66fa8cd776e803e3c364fceacb775096c23e4b419597903f14"
+  },
+  "tools/android_qa/reforge_v76/build_runner.py": {
+    "bytes": 2057,
+    "sha256": "9dcfc4cc7eab7cb50427bb7a1c7588ce72581bd46729e1751440e8847e0fe95f"
   },
   "tools/arc_vi_foundry/README.md": {
     "bytes": 864,
@@ -5935,6 +6543,10 @@
     "bytes": 1482,
     "sha256": "5e5e9b5c93857dba6004ed5f1278f0818de5179f14643663d93c7337cf95d5af"
   },
+  "tools/art/render_reforge_title.py": {
+    "bytes": 10411,
+    "sha256": "cbcb973da65c29227c81280b0c6da80bc0832bad2d7ccc673a45d5c77147fcbe"
+  },
   "tools/art/render_title.py": {
     "bytes": 7952,
     "sha256": "c8333c8bbd26b73db494e217b6f94ac994b794461f05bfde31275ed6609d47fd"
@@ -5942,6 +6554,10 @@
   "tools/art/render_title_v2.py": {
     "bytes": 7646,
     "sha256": "17f42e54f55bba7069000a60a424401bc298f1c4e7fa72a8dd99fd7f74903824"
+  },
+  "tools/art/source/ScrapStorm-Reforge-Title.blend": {
+    "bytes": 5608616,
+    "sha256": "829108af422673a4c756afa026b0c43db94221d571d6c75f53ca5d070842354d"
   },
   "tools/art/verify_expedition_preview_contrast.py": {
     "bytes": 1687,
@@ -5951,6 +6567,10 @@
     "bytes": 2248,
     "sha256": "c109902add19536c2752c4fb94ec0829e066c50ff183ed5eb47c84712fb59f71"
   },
+  "tools/audio/design_reforge_modules.py": {
+    "bytes": 2470,
+    "sha256": "bcd29fa0a0453a3e63402705c047bc718e0dcaecbd00a22fcf0bec2d16201587"
+  },
   "tools/audio/generate_attack_cues.py": {
     "bytes": 2649,
     "sha256": "219ca0690f2cc18fc44711714ea04f086e7bb3b54c4a6fa5b8caaa3907d15feb"
@@ -5958,6 +6578,10 @@
   "tools/audio/generate_core_collect.py": {
     "bytes": 1331,
     "sha256": "dd7643aebd865ca4ecb212395880d080816f27c798ce61e08f24c919caf18013"
+  },
+  "tools/characters/apply_viewmodel_palette.py": {
+    "bytes": 2651,
+    "sha256": "e0f2445f72343340ff8258b3a00f6594bbcef0f1fbf8857184b560c9f2dfa897"
   },
   "tools/characters/build_actor_palette.py": {
     "bytes": 3578,
@@ -5980,16 +6604,24 @@
     "sha256": "430a269e0a21d5c8cab5d1c781b1faba2348e694280e15faa0af87e947fa8322"
   },
   "tools/characters/build_hero_gauntlet.py": {
-    "bytes": 14015,
-    "sha256": "e22d4604142480c83d166b734af3976aacfed5a9a1e3708734494480fd3e1c97"
+    "bytes": 14517,
+    "sha256": "48729576a86d6ea66f4e01e810ea33f3a77f7f1b2b553333db726f4c5a78db05"
   },
   "tools/characters/build_lod1.py": {
     "bytes": 11672,
     "sha256": "a4d61660196b1c9cd8097a70c22d69ef2006eef277a0aed16c58a9d0d00c8317"
   },
   "tools/characters/build_role_gait.py": {
-    "bytes": 7034,
-    "sha256": "7ba71e41c8f97d4fdd821822ad5fdb8dbfbea35520354f16585c95d7c0b98cd1"
+    "bytes": 7706,
+    "sha256": "9548c797929dbc66f0a3c76a90aa443382c1b9c6f3fe79582437e21bc654ad7f"
+  },
+  "tools/characters/build_saqr_bilateral_viewmodel.py": {
+    "bytes": 7739,
+    "sha256": "8a8f48d83e9bef4c932a8bf9830bec8f20b1a13fac10b6b0360dd3191048ae91"
+  },
+  "tools/characters/build_saqr_pressure_suit.py": {
+    "bytes": 14117,
+    "sha256": "7b5bde1b3d63102cf1ddb5129ad7c541ba568466fd7c0aeb499c3013d47f1f77"
   },
   "tools/characters/build_tidewarden.py": {
     "bytes": 4561,
@@ -6016,8 +6648,8 @@
     "sha256": "934da1654509e19958aea728cffa68c03778ced0b248b0db96b9334704367a2c"
   },
   "tools/characters/pack_gauntlet_mobile.py": {
-    "bytes": 9597,
-    "sha256": "a89fc22c826c5557031af9c627ede76720005d43cf3791c9bd6e96a88a2103b5"
+    "bytes": 9826,
+    "sha256": "08e500880288e17de6d680f945ca4772b9cb472492f8070eb6ae4c41dd63e0ff"
   },
   "tools/characters/render_characters.py": {
     "bytes": 4303,
@@ -6059,6 +6691,10 @@
     "bytes": 2314,
     "sha256": "012b5879861ed91f0ffe73688a54eef9a54fe75e700cb7d5cd6d0dfe5d5c6f13"
   },
+  "tools/characters/validate_saqr_pressure_suit.py": {
+    "bytes": 2480,
+    "sha256": "023c8b7e2afb1688627fe208bd552b2962e265eef06c40c81ade1a97b67ecd6b"
+  },
   "tools/characters/verify_actor_palette.py": {
     "bytes": 2472,
     "sha256": "d112f3c3d082e8817e2745173187da97bbc627b192546ee58337f4e47ec084cb"
@@ -6075,6 +6711,18 @@
     "bytes": 3461,
     "sha256": "a3eeff7398ba58aa971d187dee759aba067e7e10d34063ac293e4e6b9607bf0b"
   },
+  "tools/environment/build_reforge_hdri.py": {
+    "bytes": 25654,
+    "sha256": "963e822c9f1572582a581e0e8465e50049453534023e28617c280209646d7481"
+  },
+  "tools/environment/build_reforge_open_roof.py": {
+    "bytes": 3733,
+    "sha256": "c3da7d5e9784b2829efe39a70d05e2be48d93ba88837195c8baa49517de33953"
+  },
+  "tools/environment/build_reforge_surface_materials.py": {
+    "bytes": 3087,
+    "sha256": "22be8e7a5908217e4514759cd7042b94c1415019b5b8448b3a48c1db45613921"
+  },
   "tools/environment/compare_webgl_floor.py": {
     "bytes": 1798,
     "sha256": "8376bde6cfcf9ad016ee62bf1c9c518555bf7095087e7be747a9fac24d80679f"
@@ -6083,9 +6731,209 @@
     "bytes": 1632,
     "sha256": "1075133311a4ae0c35133794f1f8ed90d08748f31c12714b9801d5edd8983f98"
   },
+  "tools/environment/derive_reforge_hdr_profiles.py": {
+    "bytes": 2266,
+    "sha256": "4aa820986e96ce912e3c259db330bb1c4c8dfa9465c6b81d727a8a7e944bb56e"
+  },
   "tools/environment/export_review_geometry.gd": {
     "bytes": 5335,
     "sha256": "568df889aeef647c24dc5478a712e30a61950ff2553b41be7924de8d725f44c8"
+  },
+  "tools/environment/reforge_hdri_sources/cinder_gyre.blend": {
+    "bytes": 9652132,
+    "sha256": "f419c58dbc20d8d7a551bf4a840a07fa328507610032a937154149553c10030d"
+  },
+  "tools/environment/reforge_hdri_sources/cinder_gyre.exr": {
+    "bytes": 3646737,
+    "sha256": "dbe1c0e5200e1163f4d357d606cfec33d2d71fee1069990b3b3760a5bfa491a2"
+  },
+  "tools/environment/reforge_hdri_sources/cinder_gyre.json": {
+    "bytes": 437,
+    "sha256": "51d85867ba64b8bb11ce6c130008e36ca156cea114ae7ca6a1557e06246b4be9"
+  },
+  "tools/environment/reforge_hdri_sources/cinder_gyre_proof.png": {
+    "bytes": 1236258,
+    "sha256": "d9becea599ba6d985a8783f20b55dec16fefc20a09af7207d987b57ef0e20dfd"
+  },
+  "tools/environment/reforge_hdri_sources/echolight.blend": {
+    "bytes": 2296408,
+    "sha256": "7973245413ece31b8c0d80d7a66404bb4088d219b8f84e02b28ad2f878b9b21e"
+  },
+  "tools/environment/reforge_hdri_sources/echolight.exr": {
+    "bytes": 3494493,
+    "sha256": "88d8a5175210457e9c375bd579e9272027566470ce58ab2c20f292b7a0bd9758"
+  },
+  "tools/environment/reforge_hdri_sources/echolight.json": {
+    "bytes": 432,
+    "sha256": "7b332ce817eb713c4463a38eb00341d96c97553fed9fea27c62971707f433a2c"
+  },
+  "tools/environment/reforge_hdri_sources/echolight_proof.png": {
+    "bytes": 1243459,
+    "sha256": "740fef73941ca4a473fb32607058ec7df4a5f2db9abf8ff2f15e32871a81385f"
+  },
+  "tools/environment/reforge_hdri_sources/edge_of_ship.blend": {
+    "bytes": 2981596,
+    "sha256": "bcf165268020e30a634188b943c3a3ca5943404a4578a9f9caaf3c47b87704b9"
+  },
+  "tools/environment/reforge_hdri_sources/edge_of_ship.exr": {
+    "bytes": 1675508,
+    "sha256": "026fe17baae12fc81abc3045e324be2caaaa3694082035531bc55ccf2d797864"
+  },
+  "tools/environment/reforge_hdri_sources/edge_of_ship.json": {
+    "bytes": 440,
+    "sha256": "db30e4e7a194667a6d549ad9b01436ac9037523704225ee28008bd0811de42c2"
+  },
+  "tools/environment/reforge_hdri_sources/edge_of_ship_proof.png": {
+    "bytes": 205747,
+    "sha256": "3b880806e11de04c68683fcf989cd47c935b2ac957a78662808d03a7a5f5a3bb"
+  },
+  "tools/environment/reforge_hdri_sources/folded_harbor.blend": {
+    "bytes": 1563332,
+    "sha256": "ca99ed53ce9371449995e75c4cb8e41175cee1c77955a524d2d199b74205ad46"
+  },
+  "tools/environment/reforge_hdri_sources/folded_harbor.exr": {
+    "bytes": 3469876,
+    "sha256": "0e75f1f4af1a569ef1c2dead45a917855601685232bf6d305364ea9e7c28dee1"
+  },
+  "tools/environment/reforge_hdri_sources/folded_harbor.json": {
+    "bytes": 441,
+    "sha256": "d7ce26bf6ce73551e36fbf372a40b07d93d84841ba39f372fe7da8272ec753a2"
+  },
+  "tools/environment/reforge_hdri_sources/folded_harbor_proof.png": {
+    "bytes": 1208778,
+    "sha256": "c973ea7ec07281573daab71eb669d08eb27f297ac998ff5f2dc6afde142bdb99"
+  },
+  "tools/environment/reforge_hdri_sources/frost_garden.blend": {
+    "bytes": 1948116,
+    "sha256": "546a067d3e5fd62e3ca48034583ac97adefaaefa871d046db1d866d6902c5b6c"
+  },
+  "tools/environment/reforge_hdri_sources/frost_garden.exr": {
+    "bytes": 3432190,
+    "sha256": "a837ec9242527f23a0bc8e99cf2d94ec00c1199475450072951f474eb3098bd4"
+  },
+  "tools/environment/reforge_hdri_sources/frost_garden.json": {
+    "bytes": 435,
+    "sha256": "65e747aafdf24fe667eff1fa33cbc2c8057160d64288e0fe40a7e7f444d54cdb"
+  },
+  "tools/environment/reforge_hdri_sources/frost_garden_proof.png": {
+    "bytes": 1272854,
+    "sha256": "fbbdc4a40ff74bcba3f4ff7c7a3917c0a903c696ebdf3e1c60690e5e051b81a8"
+  },
+  "tools/environment/reforge_hdri_sources/iron_city.blend": {
+    "bytes": 3236872,
+    "sha256": "c11c69384e069c89d85d6db2a7cb74ffb8307e608a7fe05d9280b0a88d844070"
+  },
+  "tools/environment/reforge_hdri_sources/iron_city.exr": {
+    "bytes": 3492606,
+    "sha256": "deb67733c22c99adff05920103b02bb17ca142377f1e3cac1b2e466541126393"
+  },
+  "tools/environment/reforge_hdri_sources/iron_city.json": {
+    "bytes": 431,
+    "sha256": "a413c9afe49610b8818e4bb4bdc6854a095957549f6a46ab10c640e773b19543"
+  },
+  "tools/environment/reforge_hdri_sources/iron_city_proof.png": {
+    "bytes": 1249954,
+    "sha256": "f9f42f81f8fb300d6a097dc675e12ec1db31259445bd6f624dffc518a131d0d4"
+  },
+  "tools/environment/reforge_hdri_sources/iron_roof_open.blend": {
+    "bytes": 4076488,
+    "sha256": "afa02abddb614d9aeb59a6a960eb28fbd8d1e10e9e7d7fefddd3890fbd59584f"
+  },
+  "tools/environment/reforge_hdri_sources/iron_roof_open.exr": {
+    "bytes": 1700320,
+    "sha256": "dd0dce77dcc7812d279efd37c6ea63a12c75027f33f8253eb1a7534c04aa4b3f"
+  },
+  "tools/environment/reforge_hdri_sources/iron_roof_open.json": {
+    "bytes": 180,
+    "sha256": "8b97d925a4dd778c613f1ce1e5f07a95f16e52c12d83ec5ace13e27349869038"
+  },
+  "tools/environment/reforge_hdri_sources/iron_roof_open_proof.png": {
+    "bytes": 118826,
+    "sha256": "84b404c33642c36bc54dadff34da298264d4aed8588eca9015ea8bea22392032"
+  },
+  "tools/environment/reforge_hdri_sources/iteration_foundry.blend": {
+    "bytes": 3602452,
+    "sha256": "8784725f2dc77ea1dfd04800cdcbe1dc88db3217221f093e983efcbf80e520a9"
+  },
+  "tools/environment/reforge_hdri_sources/iteration_foundry.exr": {
+    "bytes": 3390016,
+    "sha256": "958f65055303626c8d6666c1396047ddf1fb20da9a16618e115b570f219b3e5c"
+  },
+  "tools/environment/reforge_hdri_sources/iteration_foundry.json": {
+    "bytes": 447,
+    "sha256": "33c8a64a7a15e0fcd4f386a1fb5b28a3948021ae810e8c4cac97cb1944485bf0"
+  },
+  "tools/environment/reforge_hdri_sources/iteration_foundry_proof.png": {
+    "bytes": 1165599,
+    "sha256": "d730a69cee660688a792b78c165a686a65b968036e96b3847f98aea5489d7d5b"
+  },
+  "tools/environment/reforge_hdri_sources/meridian_vault.blend": {
+    "bytes": 3604580,
+    "sha256": "49c025b6a21f754a549ebf9d2557f0e1de4dc52f092e126ae05fe24d8953ade6"
+  },
+  "tools/environment/reforge_hdri_sources/meridian_vault.exr": {
+    "bytes": 5803979,
+    "sha256": "be45594c4f666ff524c870cc4df8f4c5bf381b4078f6000bc1af8731651f4bde"
+  },
+  "tools/environment/reforge_hdri_sources/meridian_vault.json": {
+    "bytes": 442,
+    "sha256": "45d536d4ef46213dcd6e8300521e0c33730eb3b53f6cb513576f8aa6929bc96b"
+  },
+  "tools/environment/reforge_hdri_sources/meridian_vault_proof.png": {
+    "bytes": 2221700,
+    "sha256": "7a9d756cebbfdc5c681edb3b0be3070378470b60d96480debe22b1cc167c20ff"
+  },
+  "tools/environment/reforge_hdri_sources/orison_array.blend": {
+    "bytes": 5376460,
+    "sha256": "3975028944e733453dd57b887ed810ad095b5ed1285ece78560aae22c804f988"
+  },
+  "tools/environment/reforge_hdri_sources/orison_array.exr": {
+    "bytes": 1702898,
+    "sha256": "c25435e8baa5fa4279267eeb5f2b09151022421449295ac7853dcb63be5df87a"
+  },
+  "tools/environment/reforge_hdri_sources/orison_array.json": {
+    "bytes": 436,
+    "sha256": "3c7eda68fc5d204de7c34ee6df3809e1a687a20480d80a569165d8ffdc726fd4"
+  },
+  "tools/environment/reforge_hdri_sources/orison_array_proof.png": {
+    "bytes": 295330,
+    "sha256": "44671bcdce17eaab0f527a6787d99736409c9bad0033a5a76857a14ee6556c98"
+  },
+  "tools/environment/reforge_hdri_sources/pressure_deep.blend": {
+    "bytes": 4519548,
+    "sha256": "2e1ed57a3be6b8692000702ba51be5c08c2106cb2dcaf7ebfbb3852890ffe4d3"
+  },
+  "tools/environment/reforge_hdri_sources/pressure_deep.exr": {
+    "bytes": 3471307,
+    "sha256": "4dee9eb078d2337ec59b3d90128f81b4d0a85d6c6fc4c29e7d3cea7101d406db"
+  },
+  "tools/environment/reforge_hdri_sources/pressure_deep.json": {
+    "bytes": 443,
+    "sha256": "65cf23006a58c14e437451a87f16cc6491b48f887573e813a5dc5d35069c9c7b"
+  },
+  "tools/environment/reforge_hdri_sources/pressure_deep_proof.png": {
+    "bytes": 1059001,
+    "sha256": "3a994f5dafae434fd629e44e707a8378dc1053310d55033b887eeb6293771579"
+  },
+  "tools/environment/reforge_hdri_sources/rust_desert.blend": {
+    "bytes": 4744240,
+    "sha256": "058fa896397de373e756f81d291bbfa9ef576270a0072309ff5f0e79a64a6c23"
+  },
+  "tools/environment/reforge_hdri_sources/rust_desert.exr": {
+    "bytes": 3458728,
+    "sha256": "287b5736a4f9940524f9addbabe8d0731a94c31f7ffcd4c581d48414b920a488"
+  },
+  "tools/environment/reforge_hdri_sources/rust_desert.json": {
+    "bytes": 439,
+    "sha256": "b3c701525035da6f9b3eec179dc2631eef9d972ab9d5a31c0f9e9d52d4d91e7a"
+  },
+  "tools/environment/reforge_hdri_sources/rust_desert_proof.png": {
+    "bytes": 1208866,
+    "sha256": "ff4c9d722d3cbd5332a6e06e5dff0d2c059e5fbccc6d073b0043c20019cc7b83"
+  },
+  "tools/environment/reforge_native_art_review.gd": {
+    "bytes": 3326,
+    "sha256": "18c5d0334586f5017f6733cafb9a832457185a9c0a67220c0c169a29cb693963"
   },
   "tools/environment/render_review_blender.py": {
     "bytes": 12951,
@@ -6106,6 +6954,10 @@
   "tools/environment/sector_qa.gd": {
     "bytes": 11269,
     "sha256": "6678439d095911fe1d157fe877443f2f953c1ea95c49d17988bcd53c61b98234"
+  },
+  "tools/environment/verify_reforge_hdri.py": {
+    "bytes": 2204,
+    "sha256": "584b4fa6464b81b40aede87bcc7e7bad15fdb5fe4ac778c56b520804295cde21"
   },
   "tools/environment/web_render_fixture.cjs": {
     "bytes": 3968,
@@ -6223,9 +7075,17 @@
     "bytes": 3407,
     "sha256": "94aed9a0acb5fb0b2c8605f181608d9b78dee0abd05cb8c7b4fa002240ae2af2"
   },
+  "tools/qa/foundry_signature_fixture.gd": {
+    "bytes": 2121,
+    "sha256": "998823aa6bcab3cf15e01788910c43a3789f6423878121968935e390c1158dda"
+  },
   "tools/qa/physical_supporting_gate.gd": {
     "bytes": 5421,
     "sha256": "27dff8e0204cd4ceadec419d35c43b28c19f724db7aa51c85d80a45e41b007dc"
+  },
+  "tools/qa/run_reforge_regression.py": {
+    "bytes": 3206,
+    "sha256": "0f452e788bd0b7eadf954231c1bbd76138fbe9582e2eb8da79ac185edb59b575"
   },
   "tools/qa/verify_enemy_seed_invariance.py": {
     "bytes": 567,
@@ -6443,6 +7303,14 @@
     "bytes": 177,
     "sha256": "f86b1eee9c014a3831f16754b8380474f2c234f9b3baa3a4644d1b602bacb25b"
   },
+  "tools/visual_qa/player_reforge_visual_fixture.gd": {
+    "bytes": 1060,
+    "sha256": "cdd90a4bc7b6914c910a3f02f443471c9b18a1226d32d4a5c2f0a616aff1dd76"
+  },
+  "tools/visual_qa/player_reforge_visual_fixture.tscn": {
+    "bytes": 183,
+    "sha256": "f05f905970b799f4d54e2820d9635bea72da998619617a59e8deb368dd0205bb"
+  },
   "tools/visual_qa/render_profile_fixture.gd": {
     "bytes": 3429,
     "sha256": "152f3c03892ec00c38578c59d2e512bd787e9474d3985a9e8c93d52526354531"
@@ -6454,6 +7322,22 @@
   "tools/visual_qa/route_live_localization.cjs": {
     "bytes": 7900,
     "sha256": "df9ca62ccea50d702e08b4f7c16d9e49c91e59673b51b009d51a20722fcca682"
+  },
+  "tools/visual_qa/saqr_pressure_suit_visual_fixture.gd": {
+    "bytes": 1851,
+    "sha256": "067c06efdb10d30131b6e5e36820f414ffd73227d0e43d76e6dcf7a2f3db2618"
+  },
+  "tools/visual_qa/saqr_pressure_suit_visual_fixture.tscn": {
+    "bytes": 187,
+    "sha256": "f36eb6fb1d895c584f4a05d2364a80d8c6c632434c82792510a642f6d9cfedaa"
+  },
+  "tools/visual_qa/saqr_viewmodel_touch_fixture.gd": {
+    "bytes": 2472,
+    "sha256": "4a4370508820a8d4e1526069f2de605c5119a258291e08b775beca42d6c39cae"
+  },
+  "tools/visual_qa/saqr_viewmodel_touch_fixture.tscn": {
+    "bytes": 182,
+    "sha256": "338e336c16e8227aa619be2670e04b5e5054b614c689de404f7c4bddfa194358"
   },
   "tools/visual_qa/spatial_runtime_fixture.gd": {
     "bytes": 4073,
@@ -6536,7 +7420,7 @@
     "sha256": "880cfbeedda93f2aa2bec594ca4ac8570b1232f5669bb132c4369d5ebd262141"
   },
   "tools/web_qa/integrated_gate.cjs": {
-    "bytes": 6949,
-    "sha256": "47829bcf876f481f32e0b6284a3efff01b824b9b984db86cb74a97f0cae0b1b3"
+    "bytes": 8391,
+    "sha256": "39ca3a91f0ba4ac51608b1b46ce22d2a1dac04d40a799c135360c8a813962ee9"
   }
 }

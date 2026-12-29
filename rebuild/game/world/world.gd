@@ -87,6 +87,9 @@ var _render_batch_nodes: Array[MultiMeshInstance3D] = []
 var _profile_applied := ""
 const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship","echolight","folded_harbor","meridian_vault","cinder_gyre","iteration_foundry"]
 const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar","basalt","shale","obsidian","harbor_deck","harbor_trim","harbor_body","harbor_edge","meridian_porcelain","meridian_stone","cinder_steel","cinder_char","cinder_brass"]
+const REFORGE_ART := preload("res://world/reforge_sector_art.gd")
+const REFORGE_FOREGROUND := preload("res://world/reforge_foreground_art.gd")
+var _suppress_replaced_visuals := false
 const FINISH_PATH := "res://assets/environment/finishes/"
 var _surface_maps:Dictionary = {}
 var world_language:="en"
@@ -100,6 +103,7 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		remove_child(_generated)
 		_generated.queue_free()
 	_sector = index
+	_suppress_replaced_visuals=false
 	forge_system=null
 	prism_system=null
 	inertia_system=null
@@ -159,9 +163,12 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 	else:
 		_lighting(index)
 		_floor(index)
+		_suppress_replaced_visuals=index in [1,2,3]
 		_perimeter(index)
-		_ship_canopy(index)
-		_pack_canopy()
+		_suppress_replaced_visuals=false
+		if index == 0:
+			_ship_canopy(index)
+			_pack_canopy()
 		_route_markings(index)
 		match index:
 			0: _iron_city()
@@ -182,6 +189,8 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		inertia_system=INERTIA.new();inertia_system.name="InertiaAnchor";_generated.add_child(inertia_system);inertia_system.setup(cinder_restored)
 		_counts["dynamic_bridge_bodies"]=2;_counts["anchor_stations"]=5 if cinder_restored else 4
 		if cinder_restored:expansion["spawn"]=Vector3(0,.15,-34.0)
+	REFORGE_ART.install(self,index)
+	REFORGE_FOREGROUND.install(self,index)
 	set_graphics_profile(graphics_profile)
 	build_report = _counts.duplicate()
 	build_report["batches"] = _batches.size()
@@ -235,6 +244,7 @@ func _build_orison(final_stage:bool)->Dictionary:
 	_counts["batches"]=orison_system.static_batches.size()
 	_counts["render_batches"]=orison_system.static_batches.size()
 	_counts["sector"]=SECTOR_NAMES[10];_counts["landmark"]=LANDMARKS[10]
+	REFORGE_ART.install(self,10)
 	build_report=_counts.duplicate();set_graphics_profile(graphics_profile)
 	if final_stage:
 		return {"spawn":ORISON_FINAL.START,"objective_positions":[ORISON_FINAL.CYAN,ORISON_FINAL.IVORY,ORISON_FINAL.BOSS,Vector3(8,.015,11),ORISON_FINAL.EXTRACTION],"enemy_positions":[Vector3(-6,.015,-8),Vector3(6,.015,-8),ORISON_FINAL.BOSS],"echo_position":Vector3(8,.015,11),"landmark":LANDMARKS[10],"bounds":Rect2(-12,-20,24,36),"sector_name":SECTOR_NAMES[10],"sector_code":WORLD_CODES[10],"build_report":build_report.duplicate()}
@@ -412,6 +422,7 @@ func _xf(pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> Transform3D:
 	return Transform3D(Basis.from_euler(rot) * Basis.from_scale(size), pos)
 
 func _record(kind: String, mat: String, xf: Transform3D) -> void:
+	if _suppress_replaced_visuals:return
 	var id = kind + ":" + mat
 	if not _batches.has(id):
 		_batches[id] = {"mesh": _meshes[kind], "material": _materials[mat], "transforms": []}
@@ -743,6 +754,7 @@ func set_graphics_profile(profile:String)->void:
 			for light in _generated.find_children("*","OmniLight3D",true,false):light.visible=not low
 			for light in _generated.find_children("*","DirectionalLight3D",true,false):light.shadow_enabled=false
 			if _sector_environment:_sector_environment.ambient_light_energy=.62 if low else .48
+		REFORGE_ART.apply_profile(self,next)
 		_profile_applied=next
 		return
 	_apply_surface_finish(next)
@@ -792,6 +804,7 @@ func set_graphics_profile(profile:String)->void:
 		shaft.visible=not low
 	if is_instance_valid(forge_system):forge_system.set_profile(next)
 	if is_instance_valid(inertia_system):inertia_system.set_profile(next)
+	REFORGE_ART.apply_profile(self,next)
 	_profile_applied=next
 
 func set_foundry_cradle_recovered(recovered:bool)->void:
@@ -832,17 +845,37 @@ func _floor(index: int) -> void:
 	ground.material_override = material
 	_visuals.add_child(ground)
 	_box_collision(Vector3(0,-0.3,0),Vector3(80.0,0.6,80.0))
-	# Framed avenue, cross courts and sightline toward the main Lock.
-	for side in [-1,1]:
-		_box(Vector3(side*7.0,.011,0.0),Vector3(.18,.02,73.0),"secondary")
-		_box(Vector3(side*7.33,.016,0.0),Vector3(.07,.03,73.0),
-			"cool" if index in [2,3,4] else "warm")
-	for z in [-19.0,1.0,19.0]:
-		for side in [-1,1]:
-			_box(Vector3(side*15.7,.018,z+3.9),Vector3(15.5,.03,.10),"secondary")
-			_box(Vector3(side*15.7,.018,z-3.9),Vector3(15.5,.03,.10),"secondary")
-	for z in range(-31, 32, 8):
-		_waymark(Vector3(0.0,.033,float(z)), "cool" if index in [2,3,4] else "symbol")
+	# Preserve navigation symbols but give ground-level composition real variety.
+	# All replacements are flush inlays; the original floor collider stays intact.
+	match index:
+		0,4:
+			for side in [-1,1]:
+				_box(Vector3(side*7.0,.011,0.0),Vector3(.18,.02,73.0),"secondary")
+				_box(Vector3(side*7.33,.016,0.0),Vector3(.07,.03,73.0),"cool" if index==4 else "warm")
+			for z in [-19.0,1.0,19.0]:
+				for side in [-1,1]:
+					_box(Vector3(side*15.7,.018,z+3.9),Vector3(15.5,.03,.10),"secondary")
+					_box(Vector3(side*15.7,.018,z-3.9),Vector3(15.5,.03,.10),"secondary")
+		1:
+			# Fragments of the buried freight track, not painted city lanes.
+			for side in [-1.,1.]:
+				for z in [-28.,-17.,-3.,12.,29.]:
+					_box(Vector3(side*4.8,.012,z),Vector3(.24,.024,5.5+2.0*sin(z)),"oxide")
+					_box(Vector3(side*4.4,.018,z),Vector3(.07,.022,3.2),"secondary")
+		2:
+			# Radial energy channels trace the conservatory's branching growth.
+			for side in [-1.,1.]:
+				for z in [-23.,-6.,11.,28.]:
+					_box(Vector3(side*8,.019,z),Vector3(12,.023,.12),"cool",false,Vector3(0,side*.31,0))
+					_box(Vector3(side*14,.018,z+2.4),Vector3(3.5,.023,.10),"secondary",false,Vector3(0,-side*.40,0))
+		3:
+			# Transverse rib-and-grille path through the pressure vessel.
+			for z in [-30.,-19.,-8.,3.,14.,25.]:
+				_box(Vector3(0,.015,z),Vector3(15,.025,.18),"secondary")
+				for x in [-7.,7.]:
+					_box(Vector3(x,.021,z+.4),Vector3(.8,.025,1.0),"warm")
+	for z in range(-31,32,8):
+		_waymark(Vector3(0.0,.033,float(z)),"cool" if index in [2,3,4] else "symbol")
 
 func _waymark(pos: Vector3, tint: String) -> void:
 	# Inlaid chevron facing toward the destination (-Z).
@@ -943,8 +976,8 @@ func _perimeter(index: int) -> void:
 		for x in range(-34,35,8):
 			_box(Vector3(float(x),3.2,-37.65),Vector3(1.5,4.8,.8),"body")
 			_box(Vector3(float(x),2.4,-37.16),Vector3(.55,1.2,.14),"warm")
-	# Overhead structure gives every interior sector the scale of a ship.
-	if index < 4:
+	# Only Iron retains this industrial structural language; other sectors have their own authored reforge assemblies.
+	if index == 0:
 		for z in [-29.0,-9.0,11.0]:
 			var h: float = [20.0,23.0,19.0,17.0][index]
 			_beam(Vector3(-39,h*.43,z),Vector3(-27,h,z),1.0,"body")
@@ -1058,8 +1091,7 @@ func _rust_desert() -> void:
 	_column(Vector3(0,5.4,-35.8),10.0,10.8,"inset",true)
 	_include("tapered",Vector3(0,12.8,-35.8),Vector3(10,3.0,10),"body")
 	_include("ring",Vector3(0,8.3,-35.8),Vector3(10.5,2.0,10.5),"warm")
-	_ring(Vector3(0,5.5,-30.4),7.7,"trim")
-	_ring(Vector3(0,5.5,-30.2),6.5,"warm")
+	# Visual-only circular extraction rim replaced by the reforge kiln shutter.
 	_column(Vector3(0,15.2,-35.8),4.4,2.8,"body")
 	_ring(Vector3(0,16.45,-35.8),4.9,"dark",false)
 	_label("KILN  02",Vector3(0,11.2,-30.3),.48,"symbol")
@@ -1067,6 +1099,7 @@ func _rust_desert() -> void:
 		_beam(Vector3(x,2.1,-31.2),Vector3(x,8.6,-33.5),.62,"body","cylinder")
 
 func _refinery(base: Vector3, h: float, j: int) -> void:
+	_suppress_replaced_visuals=true
 	var x = base.x
 	var z = base.z
 	_column(Vector3(x,.52,z),11,1.04,"dark",true,"octagon")
@@ -1091,6 +1124,7 @@ func _refinery(base: Vector3, h: float, j: int) -> void:
 	_include("sphere",Vector3(x2,5.8,z+2.7),Vector3(3.4,2.5,3.4),"body")
 	_beam(Vector3(x2,5.6,z+2.7),Vector3(x,5.6,z+2.7),.62,"trim","cylinder")
 	_column(Vector3(x2,1.75,z+2.7),3.7,.38,"trim")
+	_suppress_replaced_visuals=false
 
 func _frost_garden() -> void:
 	for side in [-1,1]:
@@ -1117,8 +1151,7 @@ func _frost_garden() -> void:
 	_gate_base("SEED  ARCHIVE", "cool", 13.0, 10.4, -34.0)
 	_include("sphere",Vector3(0,5.45,-36.3),Vector3(13.6,11.2,13.6),"inset")
 	_box_collision(Vector3(0,4.0,-35.9),Vector3(11.5,8.0,7.4))
-	_ring(Vector3(0,5.65,-30.5),8.4,"trim")
-	_ring(Vector3(0,5.65,-30.3),7.4,"cool")
+	# Visual-only circular extraction rim replaced by the reforge seed capsule.
 	for i in range(8):
 		var a = TAU*float(i)/8.0
 		_beam(Vector3(cos(a)*6.0,2.2,-36.3+sin(a)*6.0),Vector3(cos(a)*3.4,10.1,-36.3+sin(a)*3.4),.38,"light")
@@ -1129,6 +1162,7 @@ func _frost_garden() -> void:
 	_label("DORMANCY  / 03",Vector3(0,8.3,-29.52),.44,"symbol")
 
 func _greenhouse(cx: float, z: float) -> void:
+	_suppress_replaced_visuals=true
 	# Open rib greenhouse with opaque raised planters. No misleading glass
 	# invisible collisions. The plants are decorative inside the planters.
 	_box(Vector3(cx,.54,z),Vector3(12.8,1.08,14.8),"body",true)
@@ -1147,6 +1181,7 @@ func _greenhouse(cx: float, z: float) -> void:
 	_box(Vector3(cx,2.2,z+7.3),Vector3(5.5,.75,.25),"dark")
 	_label("BIO / %02d" % (1 if cx < 0 else 2),Vector3(cx,2.2,z+7.48),.44,"symbol")
 	_box(Vector3(cx,1.46,z+7.3),Vector3(8.4,.14,.22),"cool")
+	_suppress_replaced_visuals=false
 
 func _crystal_tree(origin: Vector3, scale_value: float, variant: int) -> void:
 	var s = scale_value
@@ -1226,6 +1261,7 @@ func _apply_deep_panel_profile(profile:String)->void:
 	_deep_seal_material.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
 
 func _pressure_tank(base: Vector3, h: float, diameter: float) -> void:
+	_suppress_replaced_visuals=true
 	_column(base+Vector3(0,.55,0),diameter+1.5,1.1,"dark",true,"octagon")
 	_column(base+Vector3(0,h*.5+.55,0),diameter,h,"body",true)
 	_include("sphere",base+Vector3(0,h+.55,0),Vector3(diameter,diameter*.45,diameter),"trim")
@@ -1239,6 +1275,7 @@ func _pressure_tank(base: Vector3, h: float, diameter: float) -> void:
 	_box(base+Vector3(0,2.8,diameter*.51),Vector3(3.4,3.7,.46),"inset")
 	_box(base+Vector3(0,3.3,diameter*.51+.3),Vector3(2.2,.46,.1),"danger")
 	_label("N2 / SEALED",base+Vector3(0,4.8,diameter*.51+.25),.40,"symbol")
+	_suppress_replaced_visuals=false
 
 func _reservoir(cx: float, z: float) -> void:
 	# Water is a scenic sealed coolant reservoir with continuous raised collision,
@@ -1623,14 +1660,17 @@ func set_roof_open(open: bool, animate := false) -> void:
 		else:
 			n.position.x = destination
 	if open and is_instance_valid(_sector_environment):
-		var sky = Sky.new()
-		var sm = ShaderMaterial.new()
-		sm.shader = ORBIT_SKY
-		sm.set_shader_parameter("horizon",Vector3(.021,.032,.065))
-		sm.set_shader_parameter("zenith",Vector3(.002,.007,.021))
-		sm.set_shader_parameter("focal_star_strength",1.7)
-		sky.sky_material = sm
-		_sector_environment.sky = sky
+		var sky:Sky=REFORGE_ART.open_roof_sky(graphics_profile)
+		if not sky:
+			# Defensive fallback: story reveal still works if an imported asset is missing.
+			sky=Sky.new()
+			var sm=ShaderMaterial.new()
+			sm.shader=ORBIT_SKY
+			sm.set_shader_parameter("horizon",Vector3(.021,.032,.065))
+			sm.set_shader_parameter("zenith",Vector3(.002,.007,.021))
+			sm.set_shader_parameter("focal_star_strength",1.7)
+			sky.sky_material=sm
+		_sector_environment.sky=sky
 		_sector_environment.fog_sky_affect=0.0
 	elif is_instance_valid(_sector_environment) and _closed_sky != null:
 		_sector_environment.sky = _closed_sky
@@ -1903,6 +1943,7 @@ func _rust_excavator(base: Vector3) -> void:
 	_animated_fan(Vector3(x,4.6,z+2.05),1.65,.82,"warm")
 
 func _frost_conservatory(cx: float,z: float) -> void:
+	_suppress_replaced_visuals=true
 	# Radial botanical archive; open rib dome and giant gem-tree. The entire
 	# shallow ceramic basin is solid, so decorative shards are not walk-through.
 	_column(Vector3(cx,.62,z),13.7,1.24,"dark",true,"hexagon")
@@ -1927,6 +1968,7 @@ func _frost_conservatory(cx: float,z: float) -> void:
 		var off=Vector3(cos(a),0,sin(a))
 		_beam(Vector3(cx,3.5,z),Vector3(cx+off.x*2.65,6.3+float(j%2)*.75,z+off.z*2.65),.45,"trim")
 	_label("SEED VAULT / N",Vector3(cx,2.2,z+6.9),.42,"symbol")
+	_suppress_replaced_visuals=false
 
 func _deep_intake(base: Vector3) -> void:
 	# Offset turbine and filter shed across a sealed coolant trough, industrial

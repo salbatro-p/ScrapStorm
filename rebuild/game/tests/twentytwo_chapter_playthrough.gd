@@ -41,6 +41,15 @@ var foundry_fold_commits:=0
 var foundry_crossings:=0
 var foundry_unlocks:=0
 
+func archive_earned_checkpoint(label:String)->void:
+ var folder:=OS.get_environment("SCRAPSTORM_EARNED_DIR")
+ if folder.is_empty():return
+ DirAccess.make_dir_recursive_absolute(folder)
+ var source:=ProjectSettings.globalize_path("user://scrapstorm-rebuild-v1.json")
+ var destination:=folder+"/"+label+".json"
+ if FileAccess.file_exists(source) and DirAccess.copy_absolute(source,destination)==OK:
+  print("EARNED_CHECKPOINT ",label," sha256=",FileAccess.get_sha256(destination))
+
 func _initialize()->void:
  call_deferred("run")
 
@@ -483,7 +492,7 @@ func run()->void:
     var mission:Dictionary=game.campaign.mission()
     var task:String=mission.task
     var threat:=nearest_enemy(8.5)
-    if threat and task!="boss" and not (task=="anchor" and game.world.inertia_system!=null and not game.world.inertia_system.held_id.is_empty()) and (chapter<12 or game._target_visible(threat,game.player.global_position+Vector3.UP,target_center(threat))):
+    if threat and task!="boss" and not (task=="anchor" and game.world.inertia_system!=null and not game.world.inertia_system.held_id.is_empty()) and (chapter<10 or game._target_visible(threat,game.player.global_position+Vector3.UP,target_center(threat))):
      fight(threat)
     elif task=="demolish":
      var target:Node3D=null;var dmin:=INF
@@ -514,9 +523,16 @@ func run()->void:
         var power:String=["pulse","magnet","shield"][int(target.get_meta("relay_index"))]
         if float(game.cooldowns[power])<.05 and game.player.energy>32:action(power)
        elif target.has_meta("thread_attuned") and not bool(target.get_meta("thread_attuned")):
-        aim(target.global_position+Vector3.UP*1.26)
+        aim(game._thread_center(target))
         if game.cooldowns.thread<.05 and game.player.energy>20:action("thread")
-       else:action("interact")
+       else:
+        if game._nearest_interaction()==target:action("interact")
+        else:
+         var delta:Vector3=target.global_position-game.player.global_position;delta.y=0.
+         var side:=Vector3(-delta.z,0,delta.x).normalized()
+         var offset:Vector3=target.global_position+side*3.1
+         if int((steps-chapter_steps)/180)%2==1:offset=target.global_position-side*3.1
+         go_toward(offset)
       else:go_toward(target.global_position)
     elif task=="forge":
      var target:Node3D=null;var dmin:=INF
@@ -645,7 +661,7 @@ func run()->void:
    else:failures.append("harbor decision not reached");break
   if chapter==15:
    if game.state=="meridian_ending":
-    action("meridian_decision",meridian_choice);await frame(4)
+    action("meridian_decision",meridian_choice);await frame(4);archive_earned_checkpoint("meridian")
     if game.campaign.meridian_decision!=meridian_choice or game.campaign.harbor_decision!=harbor_choice or game.campaign.afterlight_decision!=archive_choice or game.campaign.ending!=base_choice:failures.append("four decisions not preserved")
     var disk=preload("res://gameplay/campaign.gd").new()
     if not disk.load_at() or disk.meridian_decision!=meridian_choice or disk.chapter!=15:failures.append("independent final save readback failed")
@@ -656,7 +672,7 @@ func run()->void:
    if game.campaign.chapter!=16:failures.append("Cinder episode did not begin");break
   if chapter==17:
    if game.state=="cinder_ending":
-    action("cinder_decision",cinder_choice);await frame(4)
+    action("cinder_decision",cinder_choice);await frame(4);archive_earned_checkpoint("cinder")
     if game.campaign.cinder_decision!=cinder_choice or game.campaign.meridian_decision!=meridian_choice or game.campaign.harbor_decision!=harbor_choice or game.campaign.afterlight_decision!=archive_choice or game.campaign.ending!=base_choice:failures.append("five decisions not preserved")
     var disk=preload("res://gameplay/campaign.gd").new()
     if not disk.load_at() or disk.cinder_decision!=cinder_choice or disk.chapter!=17:failures.append("independent Cinder save readback failed")
@@ -670,7 +686,7 @@ func run()->void:
    if foundry_fold_commits<3 or foundry_crossings!=3:failures.append("insufficient physical Foundry crossing witnesses")
   if chapter==19:
    if game.state=="foundry_ending":
-    action("foundry_decision",foundry_choice);await frame(4)
+    action("foundry_decision",foundry_choice);await frame(4);archive_earned_checkpoint("foundry")
     var disk=preload("res://gameplay/campaign.gd").new()
     if not disk.load_at() or disk.chapter!=19 or disk.foundry_decision!=foundry_choice or disk.cinder_decision!=cinder_choice or disk.meridian_decision!=meridian_choice or disk.harbor_decision!=harbor_choice or disk.afterlight_decision!=archive_choice or disk.ending!=base_choice:failures.append("six independent decisions did not persist")
    else:failures.append("Foundry decision not reached")
@@ -678,11 +694,12 @@ func run()->void:
    if game.state=="ending_done":action("orison_begin");await frame(8)
    if game.state=="cinematic":action("cinematic_skip");await frame(4)
    if game.campaign.chapter!=20:failures.append("Orison episode did not begin");break
+   archive_earned_checkpoint("orison")
   if chapter==20:
    if exit_progress!=3:failures.append("three actual Orison crossings not witnessed")
   if chapter==21:
    if game.state=="orison_ending":
-    action("orison_decision",orison_choice);await frame(4)
+    action("orison_decision",orison_choice);await frame(4);archive_earned_checkpoint("completed")
     if game.state!="cinematic" or game.cinematic_kind!="orison_reply":failures.append("real reply cinematic not reached")
     else:
      action("cinematic_skip");await frame(4)

@@ -1,19 +1,19 @@
 {
   "hero": {
-    "source_sha256": "b464b4aed83170ba4f6abd589537978010c24966f0a409da75b479ccca0954c2",
-    "mobile_sha256": "742c59a0a595784e07e3a60a1efd9af82a1eb77528c6c4a2b0c05739454ea407",
-    "source_bytes": 1577420,
-    "mobile_bytes": 1514412,
-    "triangles": 27064,
-    "vertices": 32405,
-    "source_surfaces": 39,
-    "mobile_surfaces": 19,
-    "animation_channels": 38,
+    "source_sha256": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99",
+    "mobile_sha256": "6349cdb252e6e177c1bd9596be74973d03bf81e058c268199076cd2a3ee77fee",
+    "source_bytes": 1272556,
+    "mobile_bytes": 1198688,
+    "triangles": 26896,
+    "vertices": 24019,
+    "source_surfaces": 45,
+    "mobile_surfaces": 20,
+    "animation_channels": 66,
     "validation": {
-      "checks": 258,
-      "passed": 258,
+      "checks": 350,
+      "passed": 350,
       "failed": [],
-      "triangles": 27064
+      "triangles": 26896
     }
   },
   "nora": {

@@ -36,7 +36,8 @@ def build(src,dst):
   "rust":(.60,.45,.075,.135,1.,-.065,.008),
   "captain":(.57,.49,.105,.155,1.,-.045,.009),
   "silence":(.59,.37,.065,.105,1.,-.035,.006),
-  "zero":(.49,.48,.155,.175,1.,-.12,.013)
+  "zero":(.49,.48,.155,.175,1.,-.12,.013),
+  "hero":(.50,.47,.14,.17,.48,-.085,.012)
  }
  STANCE,AMP,LIFT,DROP,T,LEAN,BOB=settings[role]
  j,raw=read(src);names={n.get('name'):i for i,n in enumerate(j['nodes'])}
@@ -47,6 +48,14 @@ def build(src,dst):
   if typ=='SCALAR':d.update(min=[float(x.min())],max=[float(x.max())])
   j['accessors'].append(d);return idx
  clip=copy.deepcopy(next(a for a in j['animations'] if a['name']=='Walk'));clip['name']='StrideRun';j['animations'].append(clip)
+ # Retiming inherited arm/hand/torso channels to the same contact-cycle
+ # duration is required; otherwise a shorter foot track freezes at its end.
+ if role=="hero":
+  original_duration=max(j['accessors'][sampler['input']]['max'][0] for sampler in clip['samplers'])
+  for sampler in clip['samplers']:
+   acc=j['accessors'][sampler['input']];view=j['bufferViews'][acc['bufferView']]
+   values=np.ndarray((acc['count'],),np.dtype('<f4'),buffer=raw,offset=view.get('byteOffset',0)+acc.get('byteOffset',0),strides=(view.get('byteStride',4),)).copy()
+   sampler['input']=add(values*T/original_duration,'SCALAR')
  times=np.linspace(0,T,STEPS+1);timeacc=add(times,'SCALAR')
  def set_channel(anim,node,kind,data,inputacc):
   output=add(data,'VEC4' if kind=='rotation' else 'VEC3');si=len(anim['samplers']);anim['samplers'].append({'input':inputacc,'output':output,'interpolation':'LINEAR'})
@@ -56,7 +65,7 @@ def build(src,dst):
  rootposes=[];tracks={};metrics=[]
  # A fixed deep crouch made the heavy roles look squat. Determine the highest
  # pelvis that keeps both feet reachable, with a smooth conservative maximum.
- minimum={"rust":.035,"captain":.025,"silence":.018,"zero":.050}[role]
+ minimum={"rust":.035,"captain":.025,"silence":.018,"zero":.050,"hero":.028}[role]
  def smoothmax(a,b,k=.012):return .5*(a+b+math.sqrt((a-b)**2+k*k))
  def root_y(tt):
   need=minimum
@@ -77,9 +86,9 @@ def build(src,dst):
   hip=np.array(j['nodes'][leg]['translation'],float);a=np.array(j['nodes'][shin]['translation'],float);b=np.array(j['nodes'][foot]['translation'],float);rest=hip+a+b
   L1=np.linalg.norm(a);L2=np.linalg.norm(b);rots=[[],[],[]];errors=[];target_rows=[]
   for tt in times:
-   t=(tt+phase)%1;z,lift,pitch=path(t)
+   t=(tt/T+phase)%1;z,lift,pitch=path(t)
    if role=="zero" and side=="L":lift*=.70
-   ry=root_y(tt)
+   ry=root_y(tt/T)
    h=hip+np.array([0,ry,0]);f=rest+np.array([0,lift,z])
    d=f-h;length=np.linalg.norm(d)
    if not abs(L1-L2)+.001<length<L1+L2-.001:raise ValueError(f'IK reach {side} {tt} {length} / {L1+L2}')
@@ -94,15 +103,15 @@ def build(src,dst):
    errors.append(np.linalg.norm(solved-f));target_rows.append((tt,*f))
   for node,track in zip([leg,shin,foot],rots):set_channel(clip,node,'rotation',track,timeacc)
   metrics.append({'side':side,'max_ik_error_m':float(max(errors)),'target_foot_positions':target_rows,'stance_contact_speed_mps':2*AMP/STANCE/T})
- for tt in times:rootposes.append(root_translation+np.array([0,root_y(tt),0]))
+ for tt in times:rootposes.append(root_translation+np.array([0,root_y(tt/T),0]))
  set_channel(clip,root,'translation',rootposes,timeacc)
  # Original role-specific asymmetry and forward pursuit lean, in the independent run only.
  for part,offset in [('Torso',LEAN),('Head',-LEAN*.28)]:
   if part not in names:continue
   node=names[part];base=R.from_quat(j['nodes'][node].get('rotation',[0,0,0,1]));tracks=[]
   for tt in times:
-   angle=offset+(.012 if role in ("rust","captain","silence") else .025)*math.sin(4*math.pi*tt)
-   tracks.append((base*R.from_rotvec([angle,0,.02*math.sin(2*math.pi*tt)])).as_quat())
+   angle=offset+(.012 if role in ("rust","captain","silence") else .025)*math.sin(4*math.pi*tt/T)
+   tracks.append((base*R.from_rotvec([angle,0,.02*math.sin(2*math.pi*tt/T)])).as_quat())
   set_channel(clip,node,'rotation',tracks,timeacc)
  # All other clips retain their original poses. Add constant reset channels
  # exactly at original rest values so animation blending cannot leave a root offset.

@@ -1,3 +1,9 @@
+# ScrapStorm Reforge — v22.36 / code76 QA checkpoint
+
+Original industrial identity, revised Saqr pressure suit, bilateral FPP, TPP movement, physical targeting and HDR environments. [Engineering](docs/production/REFORGE_ENGINEERING.md) · [Environment production](docs/production/SCRAPSTORM_VISUAL_REFORGE.md) · [Player production](docs/player-presentation-reforge.md). This is a QA checkpoint, not a claim of AAA or Samsung performance acceptance. Android side-by-side package preserves earlier installed app and its saved data.
+
+---
+
 # ScrapStorm: The Last Spark - v22.34 / code74 QA candidate
 
 Complete unlocked power reference, responsive archive and original connected narrative. [Engineering](docs/V74-ARCHIVE-RELIC-COMPLETENESS.md) | [Exact local QA](docs/V74-EXACT-LOCAL-QA.md). Experimental signed QA, not physical-device acceptance. Original saves and main preserved.

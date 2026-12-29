@@ -1,0 +1,38 @@
+{
+  "servo_jam": {
+    "sha256": "1a3bd27fd6a525a013357ef607a1199bd1cf373ec6d7d5e63c8eab1d16ee8124",
+    "duration": 0.56,
+    "sample_rate": 32000,
+    "peak_dbfs": -6.000000000000001,
+    "rms_dbfs": -26.741981105396583,
+    "clipped": 0,
+    "boundary": [
+      0,
+      0
+    ]
+  },
+  "cascade_charge": {
+    "sha256": "c471311a61bab7feb2137e1b7dc65c6c0f6377c1ec08732bc57a68a2cc65466e",
+    "duration": 0.47,
+    "sample_rate": 32000,
+    "peak_dbfs": -4.5,
+    "rms_dbfs": -23.444120009342004,
+    "clipped": 0,
+    "boundary": [
+      0,
+      0
+    ]
+  },
+  "cascade_link": {
+    "sha256": "6a190e4de37a999553f7a747066fdec04d7514c6f1c329471725f32005aab818",
+    "duration": 0.24,
+    "sample_rate": 32000,
+    "peak_dbfs": -7.0,
+    "rms_dbfs": -27.920264139059398,
+    "clipped": 0,
+    "boundary": [
+      0,
+      0
+    ]
+  }
+}

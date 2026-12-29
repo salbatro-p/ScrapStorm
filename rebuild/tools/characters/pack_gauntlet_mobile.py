@@ -42,7 +42,9 @@ def linear_to_srgb(values):
 def pack(source,dest):
     doc,bin0=read_glb(source)
     src=copy.deepcopy(doc);source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
-    assert [m['name'] for m in src['materials']]==['Factory metal','Factory textile','Factory paint','Amber spark']
+    names=[m['name'] for m in src['materials']]
+    assert names in (['Factory metal','Factory textile','Factory paint','Amber spark'],['Factory textile','Factory metal','Factory paint','Cyan beacon'])
+    assert [m['pbrMetallicRoughness']['baseColorTexture']['index'] for m in src['materials'][:3]]==[0,1,2]
     assert len(src['images'])==3 and len(src['animations'])==5
     out=bytearray(bin0)
     def append_view(data,target=None):
@@ -65,7 +67,7 @@ def pack(source,dest):
     cells.append(np.broadcast_to(linear_to_srgb(amber),(128,128,3)).copy())
     # 32 texels of periodic padding is wider than the maximum observed UV overflow.
     # Four 192x192 slots. GPU still samples original 128x128 texel density.
-    w=128;pad=32;slot=w+2*pad;atlas_size=2*slot
+    w=128;pad=64 if names[-1]=='Cyan beacon' else 32;slot=w+2*pad;atlas_size=2*slot
     atlas=np.zeros((atlas_size,atlas_size,3),dtype=np.uint8)
     for i,cell in enumerate(cells):
         x=(i%2)*slot;y=(i//2)*slot

@@ -8,7 +8,7 @@ func check(x:bool,label:String)->void:
 func _initialize()->void:
  var c=Campaign.new()
  check(not c.has_checkpoint,"fresh state")
- check(Campaign.BASE_LAST_CHAPTER==9 and Campaign.AFTERLIGHT_FIRST==10 and Campaign.AFTERLIGHT_LAST==11 and Campaign.HARBOR_FIRST==12 and Campaign.HARBOR_LAST==13 and Campaign.MERIDIAN_FIRST==14 and Campaign.MERIDIAN_LAST==15 and Campaign.CINDER_FIRST==16 and Campaign.CINDER_LAST==17 and Campaign.CHAPTERS.size()==18,"unchanged original ten plus four two-chapter arcs")
+ check(Campaign.BASE_LAST_CHAPTER==9 and Campaign.AFTERLIGHT_FIRST==10 and Campaign.AFTERLIGHT_LAST==11 and Campaign.HARBOR_FIRST==12 and Campaign.HARBOR_LAST==13 and Campaign.MERIDIAN_FIRST==14 and Campaign.MERIDIAN_LAST==15 and Campaign.CINDER_FIRST==16 and Campaign.CINDER_LAST==17 and Campaign.FOUNDRY_FIRST==18 and Campaign.FOUNDRY_LAST==19 and Campaign.ORISON_FIRST==20 and Campaign.ORISON_LAST==21 and Campaign.CHAPTERS.size()==22,"preserved ten original chapters and six two-chapter arcs")
  c.restart()
  check(c.has_checkpoint,"new game available")
  check(not c.advance(),"cannot skip mission")

@@ -249,7 +249,7 @@ class CooldownDial extends Control:
 ## Rotating the arrow changes a CanvasItem transform, not its draw cache.
 class NavigationArrow extends Polygon2D:
 	func _ready()->void:
-		polygon=PackedVector2Array([Vector2(0,-11),Vector2(5.5,6.5),Vector2(0,2.5),Vector2(-5.5,6.5)])
+		polygon=PackedVector2Array([Vector2(0,-12),Vector2(7,1),Vector2(3,1),Vector2(3,9),Vector2(-3,9),Vector2(-3,1),Vector2(-7,1)])
 		color=Color("#86dbcb")
 	func set_tint(value:Color)->void:
 		if color!=value:color=value
@@ -276,7 +276,13 @@ class NavigationCue extends Control:
 				arrow.set_tint(Color("#86dbcb") if aligned else Color("#eab477"))
 	func _draw() -> void:
 		var c := size * 0.5
-		draw_arc(c, minf(size.x, size.y) / 2.0 - 2.0, 0, TAU, 32, Color(0.45, 0.68, 0.64, 0.60), 1.3, true)
+		var radius:=minf(size.x,size.y)*.5-3.0
+		var ink:=Color(.45,.68,.64,.65)
+		for x in [-1.0,1.0]:
+			for y in [-1.0,1.0]:
+				var a:=c+Vector2(x*radius,y*radius)
+				draw_polyline(PackedVector2Array([a+Vector2(-x*6,0),a,a+Vector2(0,-y*6)]),ink,1.6,true)
+		for d in [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT]:draw_line(c+d*(radius-4.),c+d*radius,ink,1.25,true)
 
 class MoveGuide extends Control:
 	const BASE_TEXTURE=preload("res://assets/ui/performance/move_base.svg")
@@ -400,7 +406,21 @@ func _box_style(bg: Color, border: Color, radius := 8, thickness := 1, pad := 14
 func _panel(rect: Rect2, bg := Color(0.045, 0.085, 0.11, 0.90), border := Color(0.35, 0.54, 0.52, 0.55), radius := 8, parent: Control = null) -> Panel:
 	var c := Panel.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.add_theme_stylebox_override("panel", _box_style(bg, border, radius, 1))
+	if screen=="game":
+		# An industrial telemetry surface: solid glass only where text needs it,
+		# an open upper/lower rail instead of a rounded floating spell card.
+		var graphite:=Color(.024,.035,.044,clampf(bg.a*.94,.72,.89))
+		if bg.r>bg.b+.015:graphite=Color(.062,.032,.032,clampf(bg.a,.78,.94))
+		var rail:=Color(border.r,border.g,border.b,minf(.75,border.a*1.12))
+		var plate:=_box_style(graphite,rail,3,1)
+		plate.border_width_left=0;plate.border_width_right=0
+		c.add_theme_stylebox_override("panel",plate)
+	elif screen=="settings":
+		# Flat, readable control groups with a single structural divider.
+		var row_surface:=_box_style(Color(.035,.046,.055,.91),Color(.31,.39,.39,.5),0,0)
+		row_surface.border_width_bottom=1
+		c.add_theme_stylebox_override("panel",row_surface)
+	else:c.add_theme_stylebox_override("panel", _box_style(bg, border, radius, 1))
 	(parent if parent != null else _frame).add_child(c)
 	_place(c, rect)
 	return c
@@ -507,7 +527,9 @@ func _button(rect: Rect2, title: String, event_name: String, value: Variant = nu
 	b.add_theme_font_size_override("font_size", font_size)
 	if icon_name != "":
 		b.icon = _icon(icon_name)
-	var base_bg := Color(0.07, 0.13, 0.16, 0.94)
+	var base_bg := Color(0.045,0.065,0.077,.84) if screen=="game" else Color(0.047,0.074,0.089,.94)
+	if screen=="game":radius=mini(radius,6)
+	elif screen=="menu":radius=mini(radius,6)
 	var fg := BRIGHT
 	var tinted := Color(accent.r, accent.g, accent.b, 0.82)
 	if primary:
@@ -1119,12 +1141,12 @@ func _build_menu() -> void:
 	var h := _virtual.y
 	_texture(_lead(52, 37, 68, 68), MARK)
 	_label(_lead(136, 42, 420, 27), tr_ui("ASTERION  /  DORMANT SIGNAL", "أستريون  /  إشارة خامدة"), 18, AMBER, true)
-	_label(_lead(136, 69, 420, 22), tr_ui("CYCLE 300  •  ATTEMPT 12", "الدورة ٣٠٠  •  المحاولة ١٢"), 16, MUTED, false)
+	_label(_lead(136, 69, 420, 22), tr_ui("OFFLINE SCI-FI ADVENTURE", "مغامرة خيال علمي دون اتصال"), 15, MUTED, false)
 	var title_align := HORIZONTAL_ALIGNMENT_RIGHT if language == "ar" else HORIZONTAL_ALIGNMENT_LEFT
 	_label(_lead(52, h * 0.158, 630, 89), "SCRAPSTORM", 68, BRIGHT, true, title_align, null, false, true)
-	_label(_lead(56, h * 0.164 + 101, 560, 40), tr_ui("T H E   L A S T   S P A R K", "آخر شرارة"), 25, AMBER, true, title_align)
+	_label(_lead(56, h * 0.164 + 101, 560, 40), tr_ui("THE LAST SPARK", "آخر شرارة"), 25, AMBER, true, title_align)
 	_menu_rule(56, h * 0.164 + 148, 458)
-	_label(_lead(56, h * 0.164 + 156, 520, 59), tr_ui("Three centuries under steel. One identity erased.", "ثلاثة قرون تحت الفولاذ. وهوية ممسوحة."), 21, MUTED, false, title_align)
+	_label(_lead(56, h * 0.164 + 156, 520, 59), tr_ui("An ark adrift. A signal that never should have arrived.", "سفينة نجاة تائهة، وإشارة ما كان يجب أن تصل."), 21, MUTED, false, title_align)
 	var menu_x := 54.0
 	var menu_y := maxf(338.0, h * 0.47)
 	var menu_w := 492.0
@@ -1150,12 +1172,13 @@ func _build_menu() -> void:
 		glow.tween_property(signal_mark, "modulate:a", 0.56, 2.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		_label(_r(signal_x, h * 0.178, signal_w, 28), "S I G N A L   1 2", 22, AMBER, true, HORIZONTAL_ALIGNMENT_CENTER, null, false, true)
 		_label(_r(signal_x, h * 0.222, signal_w, 30), tr_ui("LAST KNOWN TRANSMISSION", "آخر إرسال مُسجّل"), 17, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER)
-	var quote_col := Color(0.023, 0.059, 0.077, 0.80)
-	var quote_rect := _r(signal_x, h - (190.0 if _menu_has_art else 225.0), signal_w, 136 if _menu_has_art else 171)
-	_panel(quote_rect, quote_col, Color(0.46, 0.62, 0.59, 0.54), 6)
-	_color_rect(_r(signal_x + 3, quote_rect.position.y + 4, 3, quote_rect.size.y - 8), AMBER)
-	_label(_r(signal_x + 24, quote_rect.position.y + 14, signal_w - 48, 26), tr_ui("BLACK BOX  •  TRANSMISSION 12", "الصندوق الأسود  •  الإرسال ١٢"), 17, AMBER, true)
-	_label(_r(signal_x + 24, quote_rect.position.y + 39, signal_w - 48, quote_rect.size.y - 50), tr_ui("ATTEMPT 11 TERMINATED. MEMORY PURGED.\nINITIATE ATTEMPT 12.", "انتهت المحاولة ١١. مُحيت الذاكرة.\nابدأ المحاولة ١٢."), 20 if _menu_has_art else 24, BRIGHT, false, -1, null, true)
+	if not _menu_has_art:
+		var quote_col := Color(0.023, 0.059, 0.077, 0.80)
+		var quote_rect := _r(signal_x, h - (190.0 if _menu_has_art else 225.0), signal_w, 136 if _menu_has_art else 171)
+		_panel(quote_rect, quote_col, Color(0.46, 0.62, 0.59, 0.54), 6)
+		_color_rect(_r(signal_x + 3, quote_rect.position.y + 4, 3, quote_rect.size.y - 8), AMBER)
+		_label(_r(signal_x + 24, quote_rect.position.y + 14, signal_w - 48, 26), tr_ui("BLACK BOX  •  TRANSMISSION 12", "الصندوق الأسود  •  الإرسال ١٢"), 17, AMBER, true)
+		_label(_r(signal_x + 24, quote_rect.position.y + 39, signal_w - 48, quote_rect.size.y - 50), tr_ui("ATTEMPT 11 TERMINATED. MEMORY PURGED.\nINITIATE ATTEMPT 12.", "انتهت المحاولة ١١. مُحيت الذاكرة.\nابدأ المحاولة ١٢."), 20 if _menu_has_art else 24, BRIGHT, false, -1, null, true)
 	var build_version:=str(ProjectSettings.get_setting("application/config/version","")).get_slice("-",0)
 	var footer:=tr_ui("OFFLINE CAMPAIGN","قصة بدون اتصال")
 	if not build_version.is_empty():footer+=tr_ui("  ·  v","  ·  الإصدار ")+build_version
@@ -1425,8 +1448,24 @@ func _build_notice() -> void:
 	_label(_r(mid - 476, 374, 952, 158), _notice_body, 27, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
 	_button(_r(mid - 260, _virtual.y - 125, 520, 108 if _compact_touch_targets() else 90), _notice_caption, _notice_event, _notice_value, "arrow", AMBER, true, true, true, 25)
 
+func _settings_segment(button:Button,selected:bool,tab:bool=false)->void:
+	# The actual selection is shown with a machined amber rail and text,
+	# rather than filling a whole option with an unrelated bright hue.
+	var surface:=Color("#302b24") if selected else Color("#141d24")
+	var edge:=Color("#eab477") if selected else Color("#566469")
+	var foreground:=Color("#ffd89a") if selected else BRIGHT
+	for key:String in ["normal","hover","pressed"]:
+		var color:=surface.lightened(.045 if key=="hover" else (.085 if key=="pressed" else 0.))
+		var plate:=_box_style(color,edge,3,0,16)
+		if selected:plate.border_width_bottom=3
+		elif not tab:plate.border_width_bottom=1
+		if key!="normal":plate.border_width_top=1;plate.border_width_left=1;plate.border_width_right=1
+		button.add_theme_stylebox_override(key,plate)
+	for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","icon_normal_color","icon_hover_color","icon_pressed_color","icon_focus_color"]:button.add_theme_color_override(key,foreground)
+
 func _selector_button(rect: Rect2, title: String, key: String, value: Variant, selected: bool, font_size := 22, show_check := true) -> void:
-	var choice := _button(rect, title, key, value, "check" if selected and show_check else "", TEAL if selected else EDGE, selected, true, true, font_size)
+	var choice := _button(rect, title, key, value, "check" if selected and show_check else "", AMBER if selected else EDGE, selected, true, true, font_size)
+	if screen=="settings":_settings_segment(choice,selected)
 	choice.accessibility_description = tr_ui("Selected", "محدد") if selected else tr_ui("Not selected", "غير محدد")
 
 func _compact_touch_targets()->bool:
@@ -1444,7 +1483,8 @@ func _settings_tabs() -> void:
 	for i in range(tabs.size()):
 		var row:Array=tabs[i]
 		var slot:=i if language=="en" else tabs.size()-1-i
-		_button(_r(tabs_x+slot*145,tab_y,135,tab_h),row[1],row[2],null,"",TEAL,_settings_page==row[0],true,true,17)
+		var tab:=_button(_r(tabs_x+slot*145,tab_y,135,tab_h),row[1],row[2],null,"",AMBER,_settings_page==row[0],true,true,17)
+		_settings_segment(tab,_settings_page==row[0],true)
 
 func _settings_back_button()->void:
 	var height:=108.0 if _compact_touch_targets() else 86.0
@@ -1520,19 +1560,20 @@ func _build_general_settings() -> void:
 		var choices_x := x + label_w if language == "en" else x + 12.0
 		var choices_w := width - label_w - 12.0
 		var opt_y := yy + (0.0 if compact else 9.0)
-		if i == 0:
-			var each := (choices_w - 12.0) / 2.0
-			_selector_button(_r(choices_x, opt_y, each, button_h), "English", "language", "en", language == "en")
-			_selector_button(_r(choices_x + each + 12, opt_y, each, button_h), "العربية", "language", "ar", language == "ar")
-		elif i == 1:
-			var each := (choices_w - 20.0) / 3.0
-			_selector_button(_r(choices_x, opt_y, each, button_h), tr_ui("EASY", "سهل"), "difficulty", "easy", difficulty == "easy")
-			_selector_button(_r(choices_x + each + 10, opt_y, each, button_h), tr_ui("NORMAL", "عادي"), "difficulty", "normal", difficulty == "normal")
-			_selector_button(_r(choices_x + 2 * (each + 10), opt_y, each, button_h), tr_ui("HARD", "صعب"), "difficulty", "hard", difficulty == "hard")
+		var options:Array
+		var selection_key:String
+		var selected_value:String
+		if i==0:
+			selection_key="language";selected_value=language;options=[["English","en"],["العربية","ar"]]
+		elif i==1:
+			selection_key="difficulty";selected_value=difficulty;options=[[tr_ui("EASY","سهل"),"easy"],[tr_ui("NORMAL","عادي"),"normal"],[tr_ui("HARD","صعب"),"hard"]]
 		else:
-			var each := (choices_w - 12.0) / 2.0
-			_selector_button(_r(choices_x, opt_y, each, button_h), tr_ui("FIRST PERSON", "الشخص الأول"), "camera", "fpp", camera_mode == "fpp")
-			_selector_button(_r(choices_x + each + 12, opt_y, each, button_h), tr_ui("THIRD PERSON", "الشخص الثالث"), "camera", "tpp", camera_mode == "tpp")
+			selection_key="camera";selected_value=camera_mode;options=[[tr_ui("FIRST PERSON","الشخص الأول"),"fpp"],[tr_ui("THIRD PERSON","الشخص الثالث"),"tpp"]]
+		var gap:=12.0 if options.size()==2 else 10.0
+		var each:float=(choices_w-gap*(options.size()-1))/options.size()
+		for j in range(options.size()):
+			var column:=j if language=="en" or i==0 else options.size()-1-j
+			_selector_button(_r(choices_x+column*(each+gap),opt_y,each,button_h),options[j][0],selection_key,options[j][1],selected_value==options[j][1])
 	_settings_back_button()
 
 func _build_runtime_settings() -> void:
@@ -1607,20 +1648,34 @@ func _build_audio_settings() -> void:
 	_settings_back_button()
 
 func _build_chapter() -> void:
-	_overlay_field()
-	var mid := _virtual.x / 2.0
-	var h := _virtual.y
-	_texture(_r(mid - 58, 58, 116, 116), MARK)
-	_label(_r(mid - 390, 182, 780, 34), tr_ui("TRANSMISSION  /  CHAPTER ", "إرسال  /  الفصل ") + ("%02d" % _chapter_number), 24, AMBER, true, HORIZONTAL_ALIGNMENT_CENTER)
-	_color_rect(_r(mid - 150, 228, 300, 2), AMBER)
-	_label(_r(mid - 535, 251, 1070, 91), _chapter_title, 57, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER)
-	var has_tip := not _chapter_tip.is_empty()
-	_panel(_r(mid - 510, 363, 1020, 174 if has_tip else 185), Color(0.04, 0.09, 0.11, 0.93), Color(0.38, 0.56, 0.54, 0.52))
-	_hud["chapter_body"] = _label(_r(mid - 482, 381, 964, 138 if has_tip else 149), _chapter_body, 27, MUTED, false, HORIZONTAL_ALIGNMENT_CENTER, null, true)
+	# A maintenance order in front of the already-loaded real sector.
+	# The open right-hand view shows the destination, not a generic stage card.
+	var shade:=_texture(_bleed_rect(),FIELD_ART,Color.WHITE,null,TextureRect.STRETCH_SCALE)
+	shade.flip_h=language=="ar"
+	var h:=_virtual.y
+	var content_width:=minf(760.0,_virtual.x*.61)
+	var title_align:=HORIZONTAL_ALIGNMENT_RIGHT if language=="ar" else HORIZONTAL_ALIGNMENT_LEFT
+	_color_rect(_lead(35,33,3,h-66),AMBER)
+	_color_rect(_lead(39,34,content_width+30,h-68),Color(.025,.036,.047,.94))
+	_texture(_lead(62,51,52,52),MARK)
+	_label(_lead(125,48,content_width-62,29),tr_ui("ASTERION  /  SERVICE LOG","أستيريون  /  سجل الخدمة"),19,AMBER,true)
+	_label(_lead(125,77,content_width-62,26),tr_ui("MAINTENANCE ORDER  %02d","أمر الصيانة  %02d")%_chapter_number,18,MUTED)
+	_menu_rule(62,121,content_width-14)
+	_label(_lead(62,137,content_width,98),_chapter_title,48,BRIGHT,true,title_align,null,true)
+	var has_tip:=not _chapter_tip.is_empty()
+	var body_top:=250.0
+	if _chapter_number>0 and _chapter_number<=CampaignCatalog.CHAPTERS.size():
+		var order:Dictionary=CampaignCatalog.CHAPTERS[_chapter_number-1]
+		_label(_lead(62,231,content_width-18,49),tr_ui("TASK  /  ","المهمة  /  ")+str(order.objective_ar if language=="ar" else order.objective),23,GOLD,true,title_align,null,true)
+		body_top=291.0
+	var body_bottom:=458.0 if has_tip else 571.0
+	var body:Label=_label(_lead(62,body_top,content_width-18,body_bottom-body_top),_chapter_body,25,BRIGHT,false,title_align,null,true)
+	body.vertical_alignment=VERTICAL_ALIGNMENT_TOP
+	_hud["chapter_body"]=body
 	if has_tip:
-		var strip=_panel(_r(mid - 510, 543, 1020, 43), Color(0.037,0.11,0.12,0.96), Color(0.38,0.65,0.60,0.66),4)
-		_hud["chapter_tip"] = _label(_r(13,2,994,39), tr_ui("FIELD TIP  ·  ","إرشاد ميداني  ·  ")+_chapter_tip, 22, TEAL, false, HORIZONTAL_ALIGNMENT_CENTER, strip, true)
-	_button(_r(mid - 245, h - 123, 490, 88), tr_ui("BEGIN TRANSMISSION", "ابدأ الإرسال"), "chapter_begin", _chapter_number, "arrow", AMBER, true, true, true, 25)
+		_color_rect(_lead(62,468,content_width-18,1),Color("#52615e"))
+		_hud["chapter_tip"]=_label(_lead(62,480,content_width-18,100),tr_ui("FIELD TIP  ·  ","إرشاد ميداني  ·  ")+_chapter_tip,21,TEAL,false,title_align,null,true)
+	_button(_lead(62,h-122,minf(400.0,content_width-18),104),tr_ui("DEPLOY","باشر المهمة"),"chapter_begin",_chapter_number,"arrow",AMBER,true,true,true,25)
 
 func _build_ending() -> void:
 	_overlay_header(tr_ui("THE FINAL PROTOCOL", "البروتوكول الأخير"), tr_ui("One decision. Two futures.", "قرار واحد. مستقبلان."), "FINAL")
@@ -1987,7 +2042,7 @@ func _build_game() -> void:
 	_label(_r(x + 44, y + 53, 124, 27), tr_ui("CHARGE", "الشحنة"), 17, MUTED, true)
 	_hud["energy_text"] = _label(_r(x + 173, y + 51, 115, 29), "100/100", 18, BRIGHT, true, HORIZONTAL_ALIGNMENT_RIGHT, null, false, true)
 	_hud["energy"] = _bar(_r(x + 44, y + 84, 244, 10), TEAL)
-	var radio := _panel(_r(x, y + 116, 343, 137), Color(0.025, 0.068, 0.09, 0.91), Color(0.45, 0.70, 0.64, 0.57), 7)
+	var radio := _panel(_r(x, y + 110, 343, 137), Color(0.025, 0.068, 0.09, 0.91), Color(0.45, 0.70, 0.64, 0.57), 7)
 	_color_rect(_r(2, 2, 3, 133), TEAL, radio)
 	_hud["radio_panel"] = radio
 	var rtl:=language=="ar"
@@ -1999,18 +2054,19 @@ func _build_game() -> void:
 	var mid := w * 0.5
 	var ow := minf(484.0, w - 710.0)
 	var obj_x := mid - ow / 2.0
-	_panel(_r(obj_x, y, ow, 116), Color(0.036, 0.078, 0.096, 0.91), Color(0.43, 0.65, 0.60, 0.6))
-	_color_rect(_r(obj_x, y, ow, 2), AMBER)
-	_hud["chapter"] = _label(_r(obj_x + 14, y + 5, ow - 28, 28), "CH. 01", 16, AMBER, true, HORIZONTAL_ALIGNMENT_CENTER)
-	_hud["objective"] = _label(_r(obj_x + 10, y + 30, ow - 20, 52), "", 21, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, null, true)
-	_hud["progress"] = _bar(_r(obj_x + 15, y + 87, ow - 91, 9), AMBER)
-	_hud["progress_text"] = _label(_r(obj_x + ow - 72, y + 76, 59, 31), "0/3", 16, GOLD, true, HORIZONTAL_ALIGNMENT_RIGHT, null, false, true)
-	_panel(_r(obj_x, y + 117, ow, 35), Color(0.035, 0.078, 0.096, 0.86), Color(0.43, 0.65, 0.60, 0.46), 5)
-	_hud["sector"] = _label(_r(obj_x + 37, y + 120, ow - 44, 30), "", 18, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER)
+	_panel(_r(obj_x, y, ow, 100), Color(0.036, 0.078, 0.096, 0.91), Color(0.43, 0.65, 0.60, 0.6))
+	_color_rect(_r(obj_x, y, 26, 2), AMBER)
+	_color_rect(_r(obj_x+ow-26,y,26,2),AMBER)
+	_hud["chapter"] = _label(_r(obj_x + 14, y + 3, ow - 28, 24), "CH. 01", 16, AMBER, true, HORIZONTAL_ALIGNMENT_CENTER)
+	_hud["objective"] = _label(_r(obj_x + 10, y + 26, ow - 20, 43), "", 20, BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, null, true)
+	_hud["progress"] = _bar(_r(obj_x + 15, y + 79, ow - 91, 6), AMBER)
+	_hud["progress_text"] = _label(_r(obj_x + ow - 72, y + 69, 59, 28), "0/3", 15, GOLD, true, HORIZONTAL_ALIGNMENT_RIGHT, null, false, true)
+	_panel(_r(obj_x, y + 103, ow, 31), Color(0.035, 0.078, 0.096, 0.86), Color(0.43, 0.65, 0.60, 0.46), 5)
+	_hud["sector"] = _label(_r(obj_x + 37, y + 104, ow - 44, 27), "", 17, MUTED, true, HORIZONTAL_ALIGNMENT_CENTER)
 	var nav := NavigationCue.new()
 	nav.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(nav)
-	_place(nav, _r(obj_x + 6, y + 120, 31, 31))
+	_place(nav, _r(obj_x + 6, y + 104, 29, 29))
 	_hud["nav"] = nav
 	nav.hide()
 	# Right-hand information and buttons are compact, high contrast, and spatially separated.
@@ -2107,13 +2163,13 @@ func _build_game() -> void:
 			uy-=120.0
 			_ability(_touch_rect(215,uy,110,110),"foldframe",tr_ui("FOLD","اطوِ"),"foldframe",Color("#7fd8b5"),false,true)
 		_ability(_touch_rect(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
-		_ability(_touch_rect(w-262,h-134,110,110),"magnet",tr_ui("MAGNET","مغناطيس"),"magnet",TEAL)
-		_ability(_touch_rect(w-135,h-274,110,110),"pulse",tr_ui("PULSE","نبضة"),"pulse",TEAL)
-		_ability(_touch_rect(w-262,h-274,110,110),"shield",tr_ui("SHIELD","درع"),"shield",TEAL)
+		_ability(_touch_rect(w-262,h-134,110,110),"magnet",tr_ui("SALVAGE","خردة"),"magnet",TEAL)
+		_ability(_touch_rect(w-135,h-274,110,110),"pulse",tr_ui("COMPRESS","ضغط"),"pulse",TEAL)
+		_ability(_touch_rect(w-262,h-274,110,110),"shield",tr_ui("DEFLECT","عزل"),"shield",TEAL)
 		if _is_unlocked("slow"):
-			_ability(_touch_rect(w-384,h-274,110,110),"slow",tr_ui("SLOW","إبطاء"),"slow",TEAL,false,true)
+			_ability(_touch_rect(w-384,h-274,110,110),"slow",tr_ui("JAM","تعطيل"),"slow",TEAL,false,true)
 		if _is_unlocked("meteor"):
-			_ability(_touch_rect(w-384,h-134,110,110),"meteor",tr_ui("METEOR","نيزك"),"meteor",AMBER,false,true)
+			_ability(_touch_rect(w-384,h-134,110,110),"meteor",tr_ui("CASCADE","تتابع"),"meteor",AMBER,false,true)
 	else:
 		# Mouse/keyboard mode does not leave oversized touch controls on the screen.
 		var desktop_names := ["attack", "magnet", "pulse", "shield"]
@@ -2150,11 +2206,11 @@ func _ability_name(id: String) -> String:
 		"counterpart":return tr_ui("RECORD","سجّل")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
-		"magnet": return tr_ui("MAGNET", "مغناطيس")
-		"pulse": return tr_ui("PULSE", "نبضة")
-		"shield": return tr_ui("SHIELD", "درع")
-		"slow": return tr_ui("SLOW", "إبطاء")
-		"meteor": return tr_ui("METEOR", "نيزك")
+		"magnet": return tr_ui("SALVAGE", "خردة")
+		"pulse": return tr_ui("COMPRESS", "ضغط")
+		"shield": return tr_ui("DEFLECT", "عزل")
+		"slow": return tr_ui("JAM", "تعطيل")
+		"meteor": return tr_ui("CASCADE", "تتابع")
 		"lamp": return tr_ui("LAMP", "مصباح")
 	return tr_ui("DASH", "اندفاع")
 

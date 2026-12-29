@@ -46,13 +46,27 @@ var avatar:Node3D
 var hero_actor:Node3D
 var first_person_gear:Node3D
 var lamp:SpotLight3D
-var gear_base:=Vector3(0.40,-0.33,-0.42)
+const SUPPORT_PATH:="res://assets/characters/hero_support_hand.glb"
+const SUPPORT_MOBILE:="res://assets/characters/hero_support_hand_mobile.glb"
+const SLEEVE_PATH:="res://assets/characters/hero_sleeve_extension.glb"
+const VIEWMODEL_SCALE:=.66
+var gear_base:=Vector3(.095,-.31,-.24)
+var support_base:=Vector3(-.095,-.32,-.25)
+var support_gear:Node3D
+var support_animation:AnimationPlayer
+var support_model:Node3D
+var support_mobile:=false
+var _avatar_world_yaw:=0.0
+var viewmodel_fill:OmniLight3D
+var _step_bob:=0.0
 var gear_animation:AnimationPlayer
 var gear_authored:=false
 var gear_model:Node3D
 var gear_mobile:=false
 var animation:AnimationPlayer
 var attack_motion:=0.0
+var _view_action:="Idle"
+var _view_action_time:=0.0
 var impulse:=Vector3.ZERO
 var _moving:=false
 var footsteps:=0.0
@@ -100,7 +114,7 @@ func _ready()->void:
    var arm:=pack.instantiate()
    if arm is Node3D:
     first_person_gear.add_child(arm);gear_model=arm;gear_mobile=gear_path==GEAR_MOBILE;gear_animation=_find_animation(arm);gear_authored=true
-    first_person_gear.rotation=Vector3(0.12,0.27,-0.06)
+    first_person_gear.rotation=Vector3(.17,-.08,-.06)
     if gear_animation:
      for clip in gear_animation.get_animation_list():
       if str(clip).to_lower().ends_with("idle"):gear_animation.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
@@ -110,6 +124,31 @@ func _ready()->void:
  if not gear_authored:
   # Isolated QA fallback; not an accepted production asset.
   gear_base=Vector3(0.43,-0.33,-0.72);first_person_gear.position=gear_base;_make_gear()
+ if ResourceLoader.exists(SLEEVE_PATH,"PackedScene"):
+  first_person_gear.add_child((load(SLEEVE_PATH) as PackedScene).instantiate())
+ support_gear=Node3D.new();support_gear.name="SupportArm";camera.add_child(support_gear)
+ support_gear.position=support_base;support_gear.rotation=Vector3(.23,.08,.055)
+ var support_path:=SUPPORT_MOBILE if str(get_meta("graphics_preset","balanced"))=="performance" and ResourceLoader.exists(SUPPORT_MOBILE,"PackedScene") else SUPPORT_PATH
+ if ResourceLoader.exists(support_path,"PackedScene"):
+  support_model=(load(support_path) as PackedScene).instantiate() as Node3D
+  support_mobile=support_path==SUPPORT_MOBILE
+  support_gear.add_child(support_model);support_animation=_find_animation(support_model)
+  if support_animation:
+   for clip in support_animation.get_animation_list():
+    if str(clip).to_lower().ends_with("idle"):support_animation.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
+   support_animation.animation_finished.connect(func(_clip:StringName):_play_support("Idle"))
+   _play_support("Idle")
+ Budget.apply_actor(support_gear,str(get_meta("graphics_preset","balanced"))=="performance")
+ # A low-energy neutral bounce lights only the viewmodel mesh layer; this
+ # prevents blacked-out finger articulation without bleaching the world.
+ for holder in [first_person_gear,support_gear]:
+  for part:MeshInstance3D in holder.find_children("*","MeshInstance3D",true,false):
+   part.layers=2
+ viewmodel_fill=OmniLight3D.new();viewmodel_fill.name="ViewmodelBounce";camera.add_child(viewmodel_fill)
+ viewmodel_fill.position=Vector3(0,.22,-.42);viewmodel_fill.light_color=Color("#d7e1e9")
+ viewmodel_fill.omni_range=1.6;viewmodel_fill.omni_attenuation=1.7;viewmodel_fill.light_energy=.56
+ viewmodel_fill.light_cull_mask=2;viewmodel_fill.shadow_enabled=false
+ _avatar_world_yaw=rotation.y
  set_perspective(camera_mode)
  if foldframe!=null and is_instance_valid(hero_actor) and is_instance_valid(animation):
   fold_pose=FoldPose.new();fold_pose.bind(hero_actor,animation,str(get_meta("graphics_preset","balanced"))=="performance")
@@ -125,6 +164,8 @@ func set_avatar_render_profile(low:bool)->bool:
  return ok
 
 func set_gear_render_profile(low:bool)->bool:
+ if not _set_support_profile(low):return false
+ if is_instance_valid(support_gear):Budget.apply_actor(support_gear,low)
  if fold_wrist!=null and not fold_wrist.set_mobile(low):return false
  if not gear_authored or not is_instance_valid(gear_model):return false
  if gear_mobile==low:return true
@@ -154,6 +195,35 @@ func set_gear_render_profile(low:bool)->bool:
   part.mesh=entry.mesh
  source.free()
  gear_mobile=low
+ return true
+
+# Switch only support meshes: keep every joint and active animation intact.
+func _set_support_profile(low:bool)->bool:
+ if not is_instance_valid(support_model):return true
+ if support_mobile==low:return true
+ var path:=SUPPORT_MOBILE if low else SUPPORT_PATH
+ if not ResourceLoader.exists(path,"PackedScene"):return false
+ var src:Node3D=(load(path) as PackedScene).instantiate() as Node3D
+ if src==null:return false
+ var swaps:Array[Dictionary]=[]
+ for n:MeshInstance3D in support_model.find_children("*","MeshInstance3D",true,false):
+  var reference:=src.get_node_or_null(support_model.get_path_to(n)) as MeshInstance3D
+  if reference==null or reference.mesh==null:
+   src.free();return false
+  var a:=n.mesh.get_aabb();var b:=reference.mesh.get_aabb()
+  if a.position.distance_to(b.position)>.0001 or a.size.distance_to(b.size)>.0001:
+   src.free();return false
+  swaps.append({"node":n,"mesh":reference.mesh})
+ if swaps.size()!=12:
+  src.free();return false
+ for entry in swaps:
+  var part:MeshInstance3D=entry.node
+  for index in part.mesh.get_surface_count():part.set_surface_override_material(index,null)
+  for key in part.get_meta_list():
+   if str(key).begins_with("budget_original_") or str(key).begins_with("budget_fast_"):part.remove_meta(key)
+  part.mesh=entry.mesh
+ src.free()
+ support_mobile=low
  return true
 
 func _find_animation(n:Node)->AnimationPlayer:
@@ -205,15 +275,27 @@ func _camera_geometry()->void:
  var stance:float=float(foldframe.visual_mix) if foldframe!=null else 0.0
  camera_pivot.position=Vector3(0,lerpf(1.62,.87,stance),0).lerp(Vector3(lerpf(.38,.18,stance),lerpf(1.72,.94,stance),0),camera_blend)
  camera.fov=lerpf(78.0,68.0,camera_blend)
- # The physical spring arm may compress against scenery. Avoid rendering the
- # hero from inside its mesh even if the requested perspective is third person.
- var actual_distance:=spring.get_hit_length()
- var hero_clear:=actual_distance>0.82 or (not active and camera_blend>0.99)
- avatar.visible=camera_blend>0.32 and hero_clear
- first_person_gear.visible=camera_blend<0.25
- first_person_gear.scale=Vector3.ONE*clampf(1.0-smoothstep(0.0,0.25,camera_blend),0.05,1.0)
+ _camera_model_visibility()
  if camera_blend<0.001:camera.position.y=0.045
  else:camera.position.y=0.0
+
+# A compressed shoulder camera needs a coherent first-person fallback rather
+# than seeing through the head or losing both arms. Physical camera stays swept.
+func _camera_model_visibility()->void:
+ var actual_distance:=spring.get_hit_length()
+ var hero_clear:=actual_distance>.82 or (not active and camera_blend>.99)
+ var hero_visible:=camera_blend>.32 and hero_clear
+ var close_view:=active and camera_blend>.32 and not hero_clear
+ var gear_visible:=camera_blend<.25 or close_view
+ var gear_scale:=Vector3.ONE*VIEWMODEL_SCALE*(1.0 if close_view else clampf(1.0-smoothstep(0.0,.25,camera_blend),.05,1.0))
+ if avatar.visible!=hero_visible:avatar.visible=hero_visible
+ if first_person_gear.visible!=gear_visible:first_person_gear.visible=gear_visible
+ if first_person_gear.scale!=gear_scale:first_person_gear.scale=gear_scale
+ if is_instance_valid(viewmodel_fill) and viewmodel_fill.visible!=gear_visible:viewmodel_fill.visible=gear_visible
+ if is_instance_valid(support_gear):
+  if support_gear.visible!=gear_visible:support_gear.visible=gear_visible
+  if support_animation and support_animation.active!=gear_visible:support_animation.active=gear_visible
+  if support_gear.scale!=gear_scale:support_gear.scale=gear_scale
 
 func _update_camera(dt:float)->void:
  if camera_transition<1.0:
@@ -263,17 +345,28 @@ func _play_gear(wanted:String)->void:
    if gear_animation.current_animation!=clip or not gear_animation.is_playing():gear_animation.play(clip,0.03)
    return
 
+func _play_support(wanted:String)->void:
+ if not support_animation:return
+ for clip in support_animation.get_animation_list():
+  if str(clip).to_lower().ends_with(wanted.to_lower()):
+   if support_animation.current_animation!=clip or not support_animation.is_playing():support_animation.play(clip,.035)
+   return
+
 func animate_attack(kind:String="arc")->void:
  attack_motion=0.18
+ if animation:animation.speed_scale=1.0
  if animation: _play_clip(["Attack","attack","Hit"])
- if camera_mode=="fpp":_play_gear({"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike"))
+ if camera_mode=="fpp" or first_person_gear.visible:
+  var pose:String={"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike")
+  _view_action=pose;_view_action_time=0.0
+  _play_gear(pose);_play_support(pose)
 
 func _play_clip(names:Array)->bool:
  if not animation:return false
- for name_:String in animation.get_animation_list():
-  for wanted:String in names:
+ for wanted:String in names:
+  for name_:String in animation.get_animation_list():
    if name_.to_lower().ends_with(wanted.to_lower()):
-    if animation.current_animation!=name_: animation.play(name_,0.15)
+    if animation.current_animation!=name_ or not animation.is_playing(): animation.play(name_,0.15)
     return true
  return false
 
@@ -292,7 +385,13 @@ func _physics_process(dt:float)->void:
  var sprint:bool=Input.is_physical_key_pressed(KEY_SHIFT) or touch_sprint
  if foldframe!=null and (foldframe.compact() or foldframe.transitioning()):sprint=false
  var stance_speed:float=float(foldframe.speed_factor()) if foldframe!=null else 1.0
- var target:=global_transform.basis*Vector3(input.x,0,input.y)*(RUN if sprint else WALK)*stance_speed
+ # Project the actual camera heading onto the walk plane. Pitch and camera
+ # boom distance cannot alter speed, strafing or navigation direction.
+ var forward:Vector3=-camera.global_basis.z
+ forward.y=0.0
+ forward=forward.normalized()
+ var right:=forward.cross(Vector3.UP)
+ var target:Vector3=(right*input.x-forward*input.y)*(RUN if sprint else WALK)*stance_speed
  var rate:float=20.0 if input.length()>0.02 else 28.0
  velocity.x=move_toward(velocity.x,target.x,dt*rate);velocity.z=move_toward(velocity.z,target.z,dt*rate)
  velocity.y=0.0 if is_on_floor() else maxf(-25.0,velocity.y-22.0*dt)
@@ -303,7 +402,20 @@ func _physics_process(dt:float)->void:
  var moving:=input.length()>0.1
  # Footsteps are tied to measured grounded displacement, not key state alone.
  # Running in place against a collider or rotating the camera is silent.
- var travel:=Vector2(global_position.x-pre_move.x,global_position.z-pre_move.z).length()
+ var displacement:=global_position-pre_move
+ displacement.y=0.0
+ var travel:=displacement.length()
+ var horizontal_speed:=travel/maxf(dt,.0001)
+ var locomoting:=moving and is_on_floor() and horizontal_speed>.15
+ # The camera/root keeps its aim yaw; the visible third-person character
+ # follows displacement without rotating aim or the collider.
+ if camera_blend>.20:
+  var desired_heading:=_avatar_world_yaw
+  if attack_motion>0:desired_heading=rotation.y
+  elif locomoting:desired_heading=atan2(-displacement.x,-displacement.z)
+  _avatar_world_yaw=lerp_angle(_avatar_world_yaw,desired_heading,1.0-exp(-14.0*dt))
+ else:_avatar_world_yaw=rotation.y
+ avatar.rotation.y=wrapf(_avatar_world_yaw-rotation.y,-PI,PI)
  if moving and is_on_floor() and travel>0.0001 and travel<maxf(.30,RUN*dt*1.8):
   _step_travel+=travel
   var spacing:=2.5 if sprint else 1.95
@@ -312,23 +424,47 @@ func _physics_process(dt:float)->void:
    footfall.emit(sprint)
  elif not moving or not is_on_floor():_step_travel=0.0
  var folding_visual:=false
- if fold_pose!=null:folding_visual=fold_pose.apply(foldframe.visual_mix,dt,moving and travel>.001)
+ if fold_pose!=null:folding_visual=fold_pose.apply(foldframe.visual_mix,dt,locomoting)
  if fold_wrist!=null:fold_wrist.apply(foldframe.visual_mix)
  if attack_motion>0:
   attack_motion=maxf(0.0,attack_motion-dt)
- elif moving and not folding_visual:
-  _play_clip(["Run" if sprint else "Walk","Walk","Idle"])
+ elif locomoting and not folding_visual:
+  if animation:animation.speed_scale=clampf(horizontal_speed/(.94/.50/.48),.15,2.3)
+  _play_clip(["StrideRun","Run","Walk","Idle"])
  elif not folding_visual:
+  if animation:animation.speed_scale=1.0
   _play_clip(["Idle"])
+ _view_action_time+=dt
  if first_person_gear.visible:
-  footsteps+=dt*8.0*input.length()
+  # Separate visual-only staging from combat/aim and original finger
+  # articulation. Strike leads with primary arm; tool interaction leads
+  # with left support. The approach/return remains continuous.
+  var q:=sin(PI*clampf(_view_action_time/.46,0.0,1.0))
+  var right_pose:=Vector3.ZERO;var left_pose:=Vector3.ZERO
+  var right_rot:=Vector3.ZERO;var left_rot:=Vector3.ZERO
+  if _view_action=="Strike":
+   right_pose=Vector3(0,.035,-.10)*q;right_rot=Vector3(.07,0,-.08)*q
+   left_pose=Vector3(0,-.02,.035)*q
+  elif _view_action=="Magnet":
+   left_pose=Vector3(0,.045,-.09)*q;left_rot=Vector3(.15,-.05,.13)*q
+   right_pose=Vector3(0,-.015,.024)*q
+  elif _view_action=="Pulse" or _view_action=="Shield":
+   left_pose=Vector3(0,.035,-.05)*q;right_pose=Vector3(0,.025,-.05)*q
+   left_rot=Vector3(.08,-.03,.10)*q;right_rot=Vector3(.08,.03,-.10)*q
+  if locomoting:footsteps+=travel*1.65
+  _step_bob=lerpf(_step_bob,clampf(horizontal_speed/WALK,0.0,1.0) if locomoting else 0.0,1.0-exp(-14.0*dt))
   var retract:=0.0
-  var from:Vector3=camera.global_position;var direction:Vector3=-camera.global_basis.z
-  var query:=PhysicsRayQueryParameters3D.create(from,from+direction*0.85,1,[get_rid()])
-  var hit:=get_world_3d().direct_space_state.intersect_ray(query)
-  if not hit.is_empty():retract=clampf(0.85-from.distance_to(hit.position),0.0,0.38)
-  var bob:=0.0 if reduced_motion else 1.0
-  first_person_gear.position=gear_base+Vector3(sin(footsteps)*0.012*bob,-retract*0.38+absf(cos(footsteps))*0.010*bob,attack_motion*0.25+retract)
-  first_person_gear.rotation.x=(0.12 if gear_authored else 0.0)-attack_motion*0.65
-  first_person_gear.rotation.y=0.27 if gear_authored else 0.0
- _moving=moving
+  var from:Vector3=camera.global_position
+  # A central ray plus both arm paths catches oblique nearby walls.
+  for endpoint in [Vector3(0,0,-.85),Vector3(.23,-.16,-.82),Vector3(-.23,-.16,-.82)]:
+   var to:Vector3=camera.to_global(endpoint)
+   var query:=PhysicsRayQueryParameters3D.create(from,to,1,[get_rid()])
+   var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+   if not hit.is_empty():retract=maxf(retract,clampf(from.distance_to(to)-from.distance_to(hit.position),0.0,.22))
+  var bob:=0.0 if reduced_motion else _step_bob
+  first_person_gear.position=gear_base+Vector3(sin(footsteps)*.013*bob,-retract*.65+absf(cos(footsteps))*.010*bob,attack_motion*.18+retract)+right_pose*(1.0-retract/.22)
+  first_person_gear.rotation=Vector3((.17 if gear_authored else 0.0)-attack_motion*.65,-.08 if gear_authored else 0.0,-.06)+right_rot
+  if is_instance_valid(support_gear):
+   support_gear.position=support_base+Vector3(-sin(footsteps)*.011*bob,-retract*.66+absf(sin(footsteps))*.012*bob,attack_motion*.11+retract)+left_pose*(1.0-retract/.22)
+   support_gear.rotation=Vector3(.23-attack_motion*.35,.08,.055)+left_rot
+ _moving=locomoting

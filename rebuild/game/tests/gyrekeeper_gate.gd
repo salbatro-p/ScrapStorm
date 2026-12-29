@@ -72,7 +72,8 @@ func run()->void:
   await physics_frame
  energy=game.player.energy;action("inertia")
  check(sys.held_id=="ward" and boss.inertia_exposed and not boss.guarded and not boss._guard_shell.visible,"actual player action anchors ward and exposes guardian")
- check(absf(energy-game.player.energy-14.0)<.05,"ward uses same single Anchor cost")
+ var expected_cost:=14.0-(3.0 if game.campaign.cinder_decision=="cadence" else 0.0)
+ check(absf(energy-game.player.energy-expected_cost)<.05,"ward uses one Anchor cost including earned cadence discount")
  boss.take_damage(100,Vector3.FORWARD);check(is_equal_approx(boss.last_damage_applied,100),"opened ward full damage")
  var remaining:float=sys.hold_left;var pose:float=sys.ward_visual.rotation.z
  action("pause");await ticks(75);check(sys.hold_left==remaining and sys.ward_visual.rotation.z==pose and boss.inertia_exposed,"pause freezes actual actuator hold")

@@ -26,6 +26,17 @@ func snapshot(u:Node)->Dictionary:
  d["camera"]=[u._hud.camera_button.accessibility_name,u._hud.camera_button.tooltip_text,u._hud.camera_progress.visible,u._hud.camera_progress.value]
  d["prompt"]=[u._hud.prompt_button.accessibility_name,u._hud.prompt_button.tooltip_text,u._hud.prompt_button.visible]
  return d
+# The ScrapStorm Reforge intentionally changes the five legacy spell captions.
+# Every other property (including accessible status, cooldown, disabled and
+# dynamic chapter-specific controls) must remain exactly equal to old behavior.
+func expected_snapshot(u:Node,lang:String)->Dictionary:
+ var data:=snapshot(u)
+ var labels:Dictionary={"magnet":["SALVAGE","خردة"],"pulse":["COMPRESS","ضغط"],"shield":["DEFLECT","عزل"],"slow":["JAM","تعطيل"],"meteor":["CASCADE","تتابع"]}
+ for id in labels:
+  if not data.has(id):continue
+  var expected:String=labels[id][1 if lang=="ar" else 0]
+  for index in [3,5,6]:data[id][index]=expected
+ return data
 func run()->void:
  var vp:=SubViewport.new();vp.size=Vector2i(1280,720);root.add_child(vp)
  old=Old.new();now=New.new();vp.add_child(old);vp.add_child(now);await process_frame
@@ -39,10 +50,10 @@ func run()->void:
       for t in [0.0,.001,.1,.55,.95,1.0,1.25]:
        var d:=sample(lang,mode,power,t,stage)
        old.update_hud(d);now.update_hud(d)
-       check(snapshot(old)==snapshot(now),lang+" "+str(touch)+" "+mode+" "+power+" "+stage+" "+str(t))
+       check(expected_snapshot(old,lang)==snapshot(now),lang+" "+str(touch)+" "+mode+" "+power+" "+stage+" "+str(t))
        # Same data repeated must not change semantics.
        old.update_hud(d);now.update_hud(d)
-       check(snapshot(old)==snapshot(now),"repeat "+power+" "+str(t))
+       check(expected_snapshot(old,lang)==snapshot(now),"repeat "+power+" "+str(t))
       await process_frame
  print("HUD_DIAL_PARITY_GATE ",n-fails.size(),"/",n," failures=",JSON.stringify(fails))
  vp.queue_free();await process_frame;quit(1 if fails else 0)

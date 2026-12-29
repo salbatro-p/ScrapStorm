@@ -17,6 +17,18 @@ if old_act is None:os.environ.pop("SCRAP_ACTORS",None)
 else:os.environ["SCRAP_ACTORS"]=old_act
 if old_out is None:os.environ.pop("SCRAP_CHARACTER_OUT",None)
 else:os.environ["SCRAP_CHARACTER_OUT"]=old_out
+# Pressure-suit palette (same physical material classes as original).
+for _name,_rgb in {
+    "Undersuit ▪ carbon weave":"89969A",
+    "Satin gunmetal":"71848C",
+    "Milled graphite":"4A5A62",
+    "Glazed ceramic bone":"D3C9AD",
+    "Oxidized bronze":"967957",
+    "Dull brass edge":"B29B66",
+}.items():
+    A.M[_name].diffuse_color=A.rgb(_rgb)
+A.paint("Saqr camera teal ceramic","6B9698",.26,.51,grain=True)
+A.paint("Saqr camera teal titanium","6B9698",.65,.47,grain=True)
 # Original authored palette remains shared with Saqr body.
 M=A.M;box=A.box;ell=A.ell;cyl=A.cylinder;tube=A.tube;tor=A.torus;mesh=A.mesh
 A.start("hero_gauntlet")
@@ -70,13 +82,13 @@ def side_bolt(name,sig,y,z,r=.007):
 
 # Tapering forearm under-body; rear origin and pump/cuff rear opening physically layered.
 long_shell("Saqr FPP • carbon core underframe",[(.018,.099,.073,0,-.007),(.055,.118,.093,0,-.006),(.136,.125,.102,0,-.010),(.255,.113,.094,0,-.014),(.358,.083,.076,0,-.010),(.420,.061,.060,0,-.006)],"Milled graphite",ROOT,20,.72)
-sector("Saqr FPP • hollow rear articulated cuff",[(.004,.116,.091,0,-.008),(.018,.130,.108,0,-.008),(.055,.131,.111,0,-.008),(.075,.118,.092,0,-.008)],0,360,"Oxidized bronze",ROOT,.021,24,.004)
+sector("Saqr FPP • hollow rear articulated cuff",[(.004,.116,.091,0,-.008),(.018,.130,.108,0,-.008),(.055,.131,.111,0,-.008),(.075,.118,.092,0,-.008)],0,360,"Saqr camera teal titanium",ROOT,.021,24,.004)
 long_shell("Dark recessed carbon sleeve",[(.004,.089,.064,0,-.008),(.027,.096,.075,0,-.008),(.047,.103,.081,0,-.008)],"Undersuit ▪ carbon weave",ROOT,16,.78,.003)
 tor("Cuff protective ring",(0,.026,-.008),.106,.009,"Satin gunmetal",ROOT,axis="Y",seg=24,small=6)
 for sig in (-1,1):
     # Curved side armor sectors wrap around core, not primitive top box.
     theta=(0,83) if sig>0 else (97,180)
-    sector("Saqr FPP • glazed forearm side casing",[(.073,.128,.100,0,-.010),(.105,.138,.111,0,-.008),(.203,.137,.112,0,-.014),(.314,.110,.089,0,-.010),(.375,.079,.070,0,-.004)],*theta,"Glazed ceramic bone",ROOT,.018,7,.006)
+    sector("Saqr FPP • glazed forearm side casing",[(.073,.128,.100,0,-.010),(.105,.138,.111,0,-.008),(.203,.137,.112,0,-.014),(.314,.110,.089,0,-.010),(.375,.079,.070,0,-.004)],*theta,"Saqr camera teal ceramic",ROOT,.018,7,.006)
     btheta=(-73,-8) if sig>0 else (188,253)
     sector("Saqr FPP • lower protective shell",[(.084,.124,.100,0,-.01),(.165,.134,.109,0,-.013),(.280,.108,.092,0,-.012),(.355,.080,.077,0,-.008)],*btheta,"Satin gunmetal",ROOT,.015,6,.005)
     # Side inset bronze panel and visible vent slats.
@@ -92,8 +104,8 @@ for sig in (-1,1):
 # Sculpted split dorsal plates frame the recessed energy lens, broad amber lens is contained.
 def rear_top(x,y):return (x,y,.112+.105*(y-.076))
 def front_top(x,y):return (x,y,.122-.27*(y-.275))
-dorsal_plate("Rear pale armor keystone",[rear_top(x,y) for x,y in [(-.089,.076),(.087,.076),(.075,.135),(.047,.160),(-.047,.160),(-.075,.132)]],"Glazed ceramic bone",ROOT,.019,.005)
-dorsal_plate("Forward pale armor keystone",[front_top(x,y) for x,y in [(-.043,.275),(.043,.275),(.082,.301),(.072,.351),(.038,.372),(-.035,.372),(-.074,.346),(-.080,.301)]],"Glazed ceramic bone",ROOT,.019,.005)
+dorsal_plate("Rear pale armor keystone",[rear_top(x,y) for x,y in [(-.089,.076),(.087,.076),(.075,.135),(.047,.160),(-.047,.160),(-.075,.132)]],"Saqr camera teal ceramic",ROOT,.019,.005)
+dorsal_plate("Forward pale armor keystone",[front_top(x,y) for x,y in [(-.043,.275),(.043,.275),(.082,.301),(.072,.351),(.038,.372),(-.035,.372),(-.074,.346),(-.080,.301)]],"Saqr camera teal ceramic",ROOT,.019,.005)
 # Octagonal mounting recess and physical ring, lens faces up (+Z in Blender).
 cyl("Spark lens ceramic carrier",(0,.215,.086),(0,.215,.107),.076,"Glazed ceramic bone",ROOT,v=12,bevelw=.004)
 cyl("Graphite insulated lens socket",(0,.215,.102),(0,.215,.121),.066,"Milled graphite",ROOT,v=16,bevelw=.004)

@@ -53,9 +53,11 @@ void fragment() {
         c *= 1.0-groove*0.055*step(0.68,salt);
     } else if (sector_style == 1) {
         // Fine wind ripple over coarse deposits; no identical metal tiles.
-        float rippled = sin(p.y*9.1 + sin(p.x*.73)*2.9 + vnoise(p*.7)*2.6);
-        float crust = smoothstep(.38,.72,vnoise(p*.27));
-        c *= .9 + rippled*.035 + crust*.19;
+        float strata=vnoise(p*.18);float deposit=vnoise(p*.78);
+        float rippled = sin(p.y*7.5 + sin(p.x*.38)*2.5 + strata*3.2);
+        c=mix(base_color.rgb,accent_color.rgb,.13+strata*.46+deposit*.25);
+        c *= .93 + rippled*.055;
+        c=mix(c,seam_color.rgb,.18*smoothstep(.68,.98,deposit));
         c = mix(c,seam_color.rgb,.16*smoothstep(.91,.99,vnoise(p*13.0)));
     } else if (sector_style == 2) {
         // Angular ice fractures and blue crystalline plate boundaries.
@@ -71,9 +73,11 @@ void fragment() {
         float rib2 = 1.0-smoothstep(.035,.10,abs(fract(p.x*3.5-p.y*.55)-.5));
         float pattern = (rib+rib2)*.5;
         float stain = smoothstep(.59,.91,vnoise(p*.22));
-        c *= 1.0-.16*pattern-.26*stain;
-        c = mix(c,seam_color.rgb,seam*.85);
-        c += lip*.025;
+        float crossrib=1.-smoothstep(.07,.16,abs(fract(p.y*1.4)-.5));
+        float panelJoint=1.-smoothstep(.016,.038,abs(fract(p.x/3.1)-.5));
+        c=mix(base_color.rgb,accent_color.rgb,.22+.22*hash21(vec2(floor(p.x/3.1),0)));
+        c *= 1.0-.16*pattern-.16*stain-.23*crossrib;
+        c = mix(c,seam_color.rgb,panelJoint*.63);
     } else {
         // Interlocking orbital hull panels and thermal streaks.
         vec2 q = vec2(tile.x+floor(tile.y)*.5,tile.y);

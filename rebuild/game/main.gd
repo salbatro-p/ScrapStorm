@@ -1,5 +1,10 @@
 extends Node3D
 const Campaign=preload("res://gameplay/campaign.gd")
+const IndustrialTools=preload("res://gameplay/industrial_tools.gd")
+const SurveyRoute=preload("res://gameplay/survey_route.gd")
+var survey_route:=SurveyRoute.new()
+var direction_aim:=Vector3.ZERO
+var survey_mode:="signal"
 const FieldRecords=preload("res://gameplay/field_record_catalog.gd")
 const FieldRecord=preload("res://gameplay/field_record.gd")
 const BasinTerrain=preload("res://world/afterlight_design.gd")
@@ -153,9 +158,9 @@ const RADIO:=[
  ["LISTENER","The archive admits one voice. The reply was meant for many.","المستمع","يقبل الأرشيف صوتاً واحداً. الرد موجّه إلى الكثيرين.","Keep the channel open long enough to confront the ward.","أبقِ القناة مفتوحة حتى تواجه الحاجز."]
  ]
 const RESONANCE := [
- {"power":"pulse","en":"OBSERVATORY · PULSE","ar":"المرصد · نبضة","hint":"Send Pulse near the observatory","hint_ar":"أرسل نبضة قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
- {"power":"magnet","en":"CAUSEWAY · MAGNET","ar":"الجسر · مغناطيس","hint":"Use Magnet near the causeway","hint_ar":"استعمل المغناطيس قرب الجسر","clue":"The imprint contains two timelines. Both are real records of separate witnesses.","clue_ar":"يحوي الأثر خطين زمنيين، سجلين حقيقيين لشاهدين مختلفين."},
- {"power":"shield","en":"SEED · SHIELD","ar":"البذرة · درع","hint":"Raise Shield to withstand the verification wave","hint_ar":"ارفع الدرع لتحمل موجة التحقق","clue":"The third signature belongs to Saqr, before Asterion ever launched.","clue_ar":"البصمة الثالثة لصقر، قبل انطلاق أستيريون."}
+ {"power":"pulse","en":"OBSERVATORY · COMPRESS","ar":"المرصد · ضغط","hint":"Use COMPRESS near the observatory","hint_ar":"استعمل الضغط قرب المرصد","clue":"The instrument recorded a decision as a physical imprint, not a voice.","clue_ar":"سجل الجهاز القرار كأثر مادي لا كصوت."},
+ {"power":"magnet","en":"CAUSEWAY · SALVAGE","ar":"الجسر · خردة","hint":"Use SALVAGE near the causeway","hint_ar":"استعمل الخردة قرب الجسر","clue":"The imprint contains two timelines. Both are real records of separate witnesses.","clue_ar":"يحوي الأثر خطين زمنيين، سجلين حقيقيين لشاهدين مختلفين."},
+ {"power":"shield","en":"SEED · DEFLECT","ar":"البذرة · عزل","hint":"Use DEFLECT to withstand the verification wave","hint_ar":"استعمل العزل لتحمل موجة التحقق","clue":"The third signature belongs to Saqr, before Asterion ever launched.","clue_ar":"البصمة الثالثة لصقر، قبل انطلاق أستيريون."}
 ]
 const ECHOES:=[
  ["The ceiling records a century of repairs. Someone was keeping the stars hidden.","يسجل السقف مائة عام من الإصلاحات. كان أحدهم يخفي النجوم."],
@@ -267,7 +272,7 @@ func _menu()->void:
  _release_sector()
 
 func _release_sector()->void:
- _direction_waypoint=null
+ _direction_waypoint=null;survey_route.clear();direction_aim=Vector3.ZERO;survey_mode="signal"
  _stop_reply_audio(false)
  if counterpart!=null:counterpart.reset()
  counterpart=null;counterpart_visual=null;counterpart_resume_frames=0;orison_nav_guide=null
@@ -639,8 +644,8 @@ func _nearest_interaction()->Node3D:
  for marker:Node3D in mission_markers:
   if not is_instance_valid(marker) or marker.completed or marker.has_meta("boss_marker"):continue
   var dist:float=player.global_position.distance_to(marker.global_position)
-  if dist<d:best=marker;d=dist
- if is_instance_valid(exit_marker) and player.global_position.distance_to(exit_marker.global_position)<d:
+  if dist<d and _field_record_visible(marker):best=marker;d=dist
+ if is_instance_valid(exit_marker) and player.global_position.distance_to(exit_marker.global_position)<d and _field_record_visible(exit_marker):
   return exit_marker
  # The service-cell interaction owns its special dock, never a nearby
  # optional echo. Physical clearance and location are still verified.
@@ -651,16 +656,19 @@ func _nearest_interaction()->Node3D:
  for marker in bonus_markers:
   if is_instance_valid(marker) and not marker.completed:
    var dist:float=player.global_position.distance_to(marker.global_position)
-   if (marker.has_meta("field_record_id") or (campaign.mode=="expedition" and marker.has_meta("echo_id"))) and (dist>2.6 or not _field_record_visible(marker)):continue
-   if dist<d:best=marker;d=dist
- if is_instance_valid(nora) and not nora_spoken and player.global_position.distance_to(nora.global_position)<d:best=nora
+   if (marker.has_meta("field_record_id") or (campaign.mode=="expedition" and marker.has_meta("echo_id"))) and dist>2.6:continue
+   if dist<d and _field_record_visible(marker):best=marker;d=dist
+ if is_instance_valid(nora) and not nora_spoken and player.global_position.distance_to(nora.global_position)<d and _field_record_visible(nora):best=nora
  return best
 
 func _field_record_visible(marker:Node3D)->bool:
  if not is_instance_valid(player) or not is_instance_valid(marker):return false
- var q:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*.86,marker.global_position+Vector3.UP*.48,1,[player.get_rid()])
+ var reach_height:=.60 if player.foldframe!=null and player.foldframe.compact() else .86
+ var target_height:=1.26 if marker.has_meta("thread_attuned") else .48
+ var q:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*reach_height,marker.global_position+Vector3.UP*target_height,1,[player.get_rid()])
  q.collide_with_areas=false
- return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+ var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+ return hit.is_empty() or hit.get("collider")==marker or (is_instance_valid(hit.get("collider")) and marker.is_ancestor_of(hit.get("collider")))
 
 ## One-time recovery from a replayed sector. Combat loot and shop purchases in
 ## an expedition stay local to that run; only a verified discovery is merged
@@ -697,7 +705,7 @@ func _discover_record(kind:String,id:String,reward:int)->bool:
 func _interact()->void:
  var marker:=_nearest_interaction()
  if marker==null:
-  _notice("Move closer to an active relay","اقترب من مرحّل نشط");return
+  _notice("Approach an accessible terminal","اقترب من جهاز خدمة متاح");return
  if marker==exit_marker:
   _advance();return
  if marker==nora:
@@ -762,10 +770,10 @@ func _interact()->void:
  if bool(marker.get_meta("relay_locked",false)):
   if str(marker.get_meta("relay_mode"))=="resonance":
    var spec:Dictionary=RESONANCE[int(marker.get_meta("relay_index"))];_notice(spec.hint,spec.hint_ar);return
-  if str(marker.get_meta("relay_mode"))=="frozen":_notice("Use Pulse to thaw the conduit","استعمل النبضة لإذابة الجليد");return
+  if str(marker.get_meta("relay_mode"))=="frozen":_notice("Use COMPRESS to thaw the conduit","استعمل الضغط لإذابة الجليد");return
   _notice("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1));return
  if str(marker.get_meta("relay_mode",""))=="resonance" and not bool(marker.get_meta("thread_attuned",false)):
-  _notice("Aim at the orb and use Echo Thread","صوّب نحو الجرم واستعمل خيط الصدى");return
+  _notice("Aim at the receiver and use Echo Thread","صوّب نحو المستقبل واستعمل خيط الصدى");return
  marker.mark_done()
  if str(marker.get_meta("relay_mode",""))=="sequence" and campaign.progress+1<mission_markers.size():
   mission_markers[campaign.progress+1].set_relay_visual("sequence",false,campaign.progress+1)
@@ -1434,9 +1442,18 @@ func _ability(kind:String)->void:
  if kind=="arc" and is_instance_valid(held_debris):
   _launch_scrap();return
  if kind=="slow" and int(campaign.upgrades.get("chronometer",0))==0:
-  _notice("Unlock Chronometer in the workshop","افتح مقياس الزمن في الورشة");return
+  _notice("Install Servo Jammer in the workshop","ركّب معطّل المحركات في الورشة");return
  if kind=="meteor" and int(campaign.upgrades.get("meteor",0))==0:
-  _notice("Unlock Falling Star in the workshop","افتح النجمة الساقطة في الورشة");return
+  _notice("Install Relay Cascade in the workshop","ركّب دائرة التتابع في الورشة");return
+ # These two upgrades operate only on positively acquired physical targets.
+ # An empty or obstructed acquisition never spends charge or starts cooldown.
+ var jammed:Array=[];var cascade:Dictionary={}
+ if kind=="slow":
+  jammed=_servo_jam_targets()
+  if jammed.is_empty():_notice("Aim the jammer at a visible machine","وجّه المعطّل نحو آلة مرئية",.9);return
+ elif kind=="meteor":
+  cascade=_cascade_acquire()
+  if cascade.is_empty():_notice("Aim Cascade at a conductive target","صوّب دائرة التتابع نحو هدف موصل",.9);return
  if not player.pay_energy(float(COST[kind])):
   _notice("Recharge your spark","أعد شحن شرارتك",0.8);return
  cooldowns[kind]=BASE_CD[kind];player.animate_attack(kind)
@@ -1474,16 +1491,76 @@ func _ability(kind:String)->void:
   _show_shield();fx.signal_wave(player.global_position,2.4,COLORS.shield,"shield",0.45);fx.sound("shield",center)
  elif kind=="slow":
   slow_time=5.0
-  for e in get_tree().get_nodes_in_group("enemy"):
-   if live.is_ancestor_of(e) and e.has_method("apply_slow") and player.global_position.distance_to(e.global_position)<18:
-    e.apply_slow(5.0,0.45)
-  fx.signal_wave(player.global_position,10.0,COLORS.slow,"slow",0.88);fx.sound("slow",center)
+  for record in jammed:
+   var enemy:Node3D=record.node
+   if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():continue
+   enemy.apply_slow(5.0,0.45)
+   fx.arc(shot_origin,record.at,COLORS.slow);fx.pop(record.at,COLORS.slow,.48)
+   fx.sound("servo_jam",record.at)
+  _qa_event("servo_jam",{"targets":jammed.size(),"world_time_scale":Engine.time_scale})
  elif kind=="meteor":
-  var h:=_ray(origin,origin+forward*24.0);var end:Vector3=h.get("position",origin+forward*15)
-  if h.is_empty():end.y=0.25
-  fx.beam(end+Vector3.UP*12,end,0.18,COLORS.meteor,0.42);fx.signal_wave(end,7.0,COLORS.meteor,"meteor",0.78);fx.pop(end,COLORS.meteor,2.2);fx.sound("meteor",end);_radial_damage(end,7.0,85.0)
+  _discharge_cascade(cascade,shot_origin)
 
  if kind in ["pulse","magnet","shield"]:_try_resonance(kind,center)
+
+## Acquisition is performed against the actual camera and body-aligned contact
+## origin. This prevents third-person corner peeking from acquiring through cover.
+func _servo_jam_targets()->Array:
+ var records:Array=[]
+ var origin:Vector3=player.global_position+Vector3.UP*1.15
+ var f:Vector3=-player.camera.global_basis.z
+ for n in get_tree().get_nodes_in_group("enemy"):
+  if not is_instance_valid(n) or not n is Node3D or not live.is_ancestor_of(n) or n.is_queued_for_deletion() or not n.has_method("apply_slow"):continue
+  var at:Vector3=n.global_position+Vector3.UP*.95
+  var d:=at-origin
+  if d.length()>IndustrialTools.JAM_RANGE or IndustrialTools.flat_direction(d).dot(IndustrialTools.flat_direction(f))<IndustrialTools.JAM_DOT:continue
+  records.append({"id":n.get_instance_id(),"node":n,"at":at,"visible":_target_visible(n,origin,at)})
+ return IndustrialTools.jam_candidates(records,origin,f)
+
+func _conductive_target(n:Variant)->bool:
+ return is_instance_valid(n) and n is Node3D and live.is_ancestor_of(n) and not n.is_queued_for_deletion() and (n.is_in_group("enemy") or (n.is_in_group("destructible") and not bool(n.get_meta("broken",false))))
+
+func _cascade_acquire()->Dictionary:
+ var eye:Vector3=player.camera.global_position
+ var forward:Vector3=-player.camera.global_basis.z.normalized()
+ var shot:Vector3=player.global_position+Vector3.UP*1.28+player.global_basis.x*.36
+ var h:=_ray(eye,eye+forward*24.0)
+ var target:Variant=h.get("collider")
+ if not _conductive_target(target):return {}
+ var at:Vector3=h.position
+ var direct:=_ray(shot,at+shot.direction_to(at)*.15)
+ if not direct.is_empty() and direct.get("collider")!=target:return {}
+ return {"node":target,"id":target.get_instance_id(),"at":at}
+
+func _cascade_visible(from_node:Node3D,to_node:Node3D,a:Vector3,b:Vector3)->bool:
+ var exclusions:Array[RID]=[player.get_rid()]
+ if is_instance_valid(from_node) and from_node is CollisionObject3D:exclusions.append(from_node.get_rid())
+ var query:=PhysicsRayQueryParameters3D.create(a,b,1|4,exclusions)
+ query.collide_with_areas=false
+ var h:=live.get_world_3d().direct_space_state.intersect_ray(query)
+ return h.is_empty() or h.get("collider")==to_node
+
+func _discharge_cascade(first:Dictionary,shot_origin:Vector3)->void:
+ var visited:Dictionary={};var current:=first;var from:=shot_origin
+ var targets:=0
+ for index in IndustrialTools.CASCADE_DAMAGE.size():
+  if current.is_empty() or not _conductive_target(current.get("node")):break
+  var node:Node3D=current.node;var at:Vector3=node.global_position+Vector3.UP*.85
+  visited[int(current.id)]=true
+  fx.arc(from,current.at,COLORS.meteor);fx.pop(current.at,COLORS.meteor,.6 if index==0 else .38)
+  fx.sound("cascade_charge" if index==0 else "cascade_link",current.at,-2.0*index)
+  _damage_target(node,IndustrialTools.CASCADE_DAMAGE[index],current.at)
+  targets+=1;from=at
+  # Search the next valid conductor AFTER the actual damage. Never hit twice,
+  # never arc through a wall, never treat an empty spot as a target.
+  var records:Array=[]
+  for n in get_tree().get_nodes_in_group("enemy")+get_tree().get_nodes_in_group("destructible"):
+   if not _conductive_target(n) or visited.has(n.get_instance_id()):continue
+   var endpoint:Vector3=n.global_position+Vector3.UP*.85
+   if endpoint.distance_to(at)>IndustrialTools.CASCADE_RANGE:continue
+   records.append({"node":n,"id":n.get_instance_id(),"at":endpoint,"visible":_cascade_visible(node,n,at,endpoint)})
+  current=IndustrialTools.cascade_next(records,at,visited)
+ _qa_event("relay_cascade",{"targets":targets,"unique":visited.size()})
 
 func _try_resonance(kind:String,center:Vector3)->void:
  if campaign.mode!="story" or campaign.chapter!=Campaign.AFTERLIGHT_FIRST:return
@@ -1863,7 +1940,7 @@ func _radial_damage(center:Vector3,radius:float,damage:float)->void:
 
 func _show_shield()->void:
  if is_instance_valid(_shield_mesh):return
- var mesh:=SphereMesh.new();mesh.radius=1.25;mesh.height=2.5;mesh.radial_segments=24;mesh.rings=12
+ var mesh:=IndustrialTools.deflector_mesh()
  _shield_mesh=MeshInstance3D.new();_shield_mesh.mesh=mesh
  var m:=ShaderMaterial.new();m.shader=SHIELD_LATTICE
  _shield_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1926,6 +2003,7 @@ func _physics_process(dt:float)->void:
  if is_instance_valid(world) and world._sector in [6,8] and player.global_position.y<-1.25 and player.invincible_left<=0:
   player.take_damage(20.0,player.global_position);_notice("Tidal hazard · Stay on the deck","خطر المد · ابق على السطح")
  if player.global_position.y < -8.0:player.take_damage(player.health+1,player.global_position)
+ survey_route.age(dt)
  hud_timer-=dt
  if hud_timer<=0:
   hud_timer=0.075;_refresh_hud()
@@ -1958,7 +2036,7 @@ func _refresh_hud()->void:
   elif bool(interaction.get_meta("relay_locked",false)):
    if str(interaction.get_meta("relay_mode"))=="resonance":
     var spec:Dictionary=RESONANCE[int(interaction.get_meta("relay_index"))];prompt=local(spec.hint,spec.hint_ar)
-   else:prompt=local("Pulse to thaw","نبضة لإذابة الجليد") if str(interaction.get_meta("relay_mode"))=="frozen" else local("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1))
+   else:prompt=local("COMPRESS to thaw","ضغط لإذابة الجليد") if str(interaction.get_meta("relay_mode"))=="frozen" else local("Restore relay %02d first"%(campaign.progress+1),"فعّل المرحّل %02d أولاً"%(campaign.progress+1))
   elif interaction.has_meta("thread_attuned") and not bool(interaction.get_meta("thread_attuned",false)):prompt=local("Aim and use Echo Thread","صوّب واستعمل خيط الصدى")
   else:prompt=local("Activate relay","فعّل المرحّل")
  var active_title:=campaign.localized(mission,"title","ar")
@@ -2008,10 +2086,22 @@ func _refresh_hud()->void:
  var display_cd:Dictionary=cooldowns.duplicate();display_cd["attack"]=cooldowns.get("arc",0.0);display_cd["sprint"]=sprint_left
  var guidance:=_orison_guidance()
  if not mission_complete and not guidance.is_empty():objective=guidance.objective
- var waypoint:=_navigation_target(guidance);_direction_waypoint=waypoint;var bearing:=0.0;var waypoint_distance:=-1.0
+ var waypoint:=_navigation_target(guidance);_direction_waypoint=waypoint;var bearing:=0.0;var waypoint_distance:=-1.0;var nav_label:=""
+ survey_mode="signal"
  if waypoint!=null:
-  var offset:Vector3=player.global_basis.inverse()*(waypoint.global_position-player.global_position);bearing=atan2(offset.x,-offset.z);waypoint_distance=Vector2(offset.x,offset.z).length()
- hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":"" if waypoint==null else (local("EXTRACTION","بوابة العبور") if mission_complete else str(waypoint.get_meta("navigation_label",local("OBJECTIVE","الهدف")))),"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"counterpart_state":counterpart.state if counterpart!=null else "idle","counterpart_inside":counterpart._inside(player.global_position) if counterpart!=null else false,"counterpart_progress":(counterpart.elapsed/6.0 if counterpart.state=="recording" else counterpart.play_time/maxf(.05,float(counterpart.points.size()-1)*.05)) if counterpart!=null else 0.0,"unlocks":{"counterpart":_counterpart_available(),"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
+  var goal:Vector3=waypoint.global_position
+  var offset:Vector3=goal-player.global_position;waypoint_distance=Vector2(offset.x,offset.z).length()
+  direction_aim=goal
+  nav_label=local("EXTRACTION","بوابة العبور") if mission_complete else str(waypoint.get_meta("navigation_label",local("SIGNAL","إشارة")))
+  # Authored receiver/bridge/station guidance remains authoritative. In the
+  # five original sectors the suit checks local path clearance and support.
+  if guidance.is_empty() and (index<=4 or str(mission.get("task",""))=="relay") and waypoint!=active_boss:
+   direction_aim=survey_route.resolve(player.get_world_3d().direct_space_state,player.global_position,goal,waypoint.get_instance_id(),[player.get_rid()]);survey_mode=survey_route.mode
+   if survey_mode=="detour":nav_label=local("TRACE · BYPASS","مسار · التفاف")
+   elif survey_mode=="blocked":nav_label=local("SIGNAL · BLOCKED","إشارة · مسدود")
+  bearing=IndustrialTools.bearing(player.global_position,direction_aim,player.camera.global_basis)
+ else:survey_route.clear()
+ hud.update_hud({"target_name":target_name,"target_hp":target_hp,"target_max_hp":target_max,"held_scrap":is_instance_valid(held_debris),"lamp_available":lamp_available,"lamp_on":lamp_on,"radio_speaker":radio_speaker if radio_time>0 else "","radio_line":radio_line if radio_time>0 else "","radio_remaining":radio_time,"radio_total":radio_total,"lore_count":campaign.echoes.size()+campaign.field_records.size(),"waypoint_bearing":bearing,"waypoint_distance":waypoint_distance,"waypoint_label":nav_label,"hp":player.health,"max_hp":player.max_health,"energy":player.energy,"max_energy":player.max_energy,"scrap":campaign.scrap,"chapter":campaign.chapter+1,"chapter_title":active_title,"objective":objective,"objective_done":progress_done,"objective_total":progress_total,"prompt":prompt,"sector":Campaign.SECTORS_AR[index] if campaign.language=="ar" else Campaign.SECTORS[index],"cooldowns":display_cd,"cooldown_max":BASE_CD,"boss_hp":boss_hp,"boss_max_hp":boss_max,"boss_name":boss_name,"status":hp_notice if notice_time>0 else "","thread_progress":thread_elapsed/THREAD_DURATION,"inertia_pending":inertia_pending_left,"foldframe_compact":player.foldframe!=null and player.foldframe.compact(),"foldframe_transition":player.foldframe!=null and player.foldframe.transitioning(),"foldframe_remaining":player.foldframe.remaining if player.foldframe!=null else 0.0,"counterpart_state":counterpart.state if counterpart!=null else "idle","counterpart_inside":counterpart._inside(player.global_position) if counterpart!=null else false,"counterpart_progress":(counterpart.elapsed/6.0 if counterpart.state=="recording" else counterpart.play_time/maxf(.05,float(counterpart.points.size()-1)*.05)) if counterpart!=null else 0.0,"unlocks":{"counterpart":_counterpart_available(),"foldframe":player.foldframe!=null,"inertia":_inertia_unlocked(),"prism":_prism_unlocked(),"forge":_forge_unlocked(),"thread":_thread_unlocked(),"slow":int(campaign.upgrades.get("chronometer",0))>0,"meteor":int(campaign.upgrades.get("meteor",0))>0},"camera":player.camera_mode,"camera_yaw":player.yaw,"camera_transition":player.camera_transition,"shield":player.shield_left>0})
 
 func _enemy_label(enemy:Node3D)->String:
  if campaign.language!="ar":return str(enemy.display_name)
@@ -2115,6 +2205,9 @@ func _unhandled_input(event:InputEvent)->void:
     KEY_L:_action("lamp")
     KEY_TAB:_action("shop")
  if state!="play":return
+ # Godot can synthesize a mouse event for a touch. Handle the native touch
+ # once, not as an additional desktop aim/attack (hybrid panels and tests).
+ if event is InputEventMouse and event.device==InputEvent.DEVICE_ID_EMULATION:return
  if event is InputEventMouseMotion and not touch_enabled and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
   if ignore_first_mouse_delta:ignore_first_mouse_delta=false
   else:player.look(event.relative.limit_length(95.0))
@@ -2149,8 +2242,9 @@ func _process(dt:float)->void:
  if state=="play" and is_instance_valid(player) and is_instance_valid(hud):
   var current_bearing:=NAN
   if is_instance_valid(_direction_waypoint) and not _direction_waypoint.is_queued_for_deletion():
-   var offset:Vector3=player.global_basis.inverse()*(_direction_waypoint.global_position-player.global_position)
-   if Vector2(offset.x,offset.z).length_squared()>.000001:current_bearing=atan2(offset.x,-offset.z)
+   var aim:Vector3=direction_aim if survey_mode=="detour" else _direction_waypoint.global_position
+   var offset:Vector3=aim-player.global_position
+   if Vector2(offset.x,offset.z).length_squared()>.000001:current_bearing=IndustrialTools.bearing(player.global_position,aim,player.camera.global_basis)
   hud.update_directional_feedback(player.yaw,current_bearing)
  # An adaptive pixel budget is opt-in through Performance on Android. Do not
  # measure loading, menus, pauses or a camera transition. No resizing UI.

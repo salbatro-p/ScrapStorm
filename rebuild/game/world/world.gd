@@ -805,6 +805,17 @@ func set_graphics_profile(profile:String)->void:
 	if is_instance_valid(forge_system):forge_system.set_profile(next)
 	if is_instance_valid(inertia_system):inertia_system.set_profile(next)
 	REFORGE_ART.apply_profile(self,next)
+	if _sector==3:
+		_sector_environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+		_sector_environment.ambient_light_energy=.085 if low else .055
+		_sector_environment.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED
+		_sector_environment.background_mode=Environment.BG_COLOR
+		_sector_environment.background_color=Color("#03070b")
+		_sector_environment.fog_light_color=Color("#0b1720")
+		for light in _generated.find_children("*","DirectionalLight3D",true,false):light.light_energy=.045
+		for light in _generated.find_children("*","OmniLight3D",true,false):
+			light.visible=true
+			light.light_energy=minf(light.light_energy,.23)
 	_profile_applied=next
 
 func set_foundry_cradle_recovered(recovered:bool)->void:

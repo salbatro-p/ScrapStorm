@@ -15,8 +15,8 @@ var fx_count:int=0
 var rng:=RandomNumberGenerator.new()
 var mats:Dictionary={}
 const MAX_AUDIO_VOICES:=8
-const AUDIO_PRIORITY:={"enemy_step":-1,"enemy_warning":3,"core_collect":2,"meteor":4,"servo_jam":3,"cascade_charge":4,"cascade_link":3,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
-const AUDIO_GAIN:={"enemy_warning":-10.0,"core_collect":-9.0,"meteor":-8.0,"servo_jam":-10.0,"cascade_charge":-8.0,"cascade_link":-13.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"thread":-10.0,"forge":-9.0,"collect":-12.0,"radio":-13.0}
+const AUDIO_PRIORITY:={"plasma":4,"module_shift":2,"enemy_step":-1,"enemy_warning":3,"core_collect":2,"meteor":4,"servo_jam":3,"cascade_charge":4,"cascade_link":3,"warning":4,"shield":3,"arc":3,"pulse":3,"magnet":3,"slow":3,"guard":3,"thread":3,"forge":3,"shatter":3,"impact":2,"relay":2,"collect":1,"radio":1}
+const AUDIO_GAIN:={"plasma":-8.0,"module_shift":-13.0,"enemy_warning":-10.0,"core_collect":-9.0,"meteor":-8.0,"servo_jam":-10.0,"cascade_charge":-8.0,"cascade_link":-13.0,"warning":-8.0,"arc":-7.0,"pulse":-8.0,"shield":-9.0,"thread":-10.0,"forge":-9.0,"collect":-12.0,"radio":-13.0}
 var audio_voices:Array[Dictionary]=[]
 var audio_streams:Dictionary={}
 var audio_sequence:=0
@@ -182,7 +182,7 @@ func loot(at:Vector3,amount:int,guardian:bool=false)->void:
   piece(_scrap_band,n.global_position,Color("#69d4d5"),true,n)
  scraps.append(n)
 
-func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0)->int:
+func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0,pickup_radius:float=1.4)->int:
  var collected:=0
  last_collected_core_scrap=0
  for i in range(scraps.size()-1,-1,-1):
@@ -190,7 +190,7 @@ func move_loot(player:Node3D,dt:float,magnetic:bool,range_:float=18.0)->int:
   if not is_instance_valid(n) or n.is_queued_for_deletion():scraps.remove_at(i);continue
   var target:=player.global_position+Vector3.UP*0.8
   var distance:=n.global_position.distance_to(target)
-  if distance<1.4:
+  if distance<clampf(pickup_radius,1.4,2.3):
    var value:=int(n.get_meta("value",1));collected+=value
    if bool(n.get_meta("guardian_core",false)):last_collected_core_scrap+=value
    n.queue_free();scraps.remove_at(i)

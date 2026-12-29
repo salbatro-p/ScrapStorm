@@ -93,6 +93,7 @@ var _icon_cache: Dictionary = {}
 var _hud: Dictionary = {}
 var _abilities: Dictionary = {}
 var _last_unlocks: Dictionary = {}
+var _developer_page:=0
 var _harbor_available:=false
 var _last_lamp_available := false
 var _focus_first: Button
@@ -105,7 +106,7 @@ var _fallback_bold: FontVariation
 var _arabic_regular: FontVariation
 var _arabic_bold: FontVariation
 var _last_touch_msec := -10000
-const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "magnet": "R", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K","foldframe":"K","counterpart":"K"}
+const DESKTOP_KEYS := {"attack": "LMB", "pulse": "Q", "power_next":"R","flight":"SPACE", "shield": "F", "slow": "T", "meteor": "G", "sprint": "SHIFT", "interact": "E", "lamp": "L", "thread": "H", "forge": "J","prism":"K","inertia":"K","foldframe":"K","counterpart":"K"}
 
 ## Simple vector ornament for the gameplay view. Never receives input.
 class Reticle extends Control:
@@ -595,6 +596,10 @@ func _dispatch(event_name: String, event_value: Variant) -> void:
 			_settings_page = "display"
 			_rebuild()
 			return
+		"developer_menu":
+			screen="developer_stages";_developer_page=0;_rebuild();return
+		"developer_page":
+			_developer_page=clampi(int(event_value),0,2);_rebuild();return
 		"challenge_menu":
 			screen = "challenge"
 			_rebuild()
@@ -813,6 +818,8 @@ func _rebuild() -> void:
 			_build_synthesis()
 		"synthesis_trace":
 			_build_synthesis_trace()
+		"developer_stages":
+			_build_developer_stages()
 		"challenge":
 			_build_challenge()
 		"expeditions":
@@ -1154,7 +1161,7 @@ func _build_menu() -> void:
 		_button(_lead(menu_x, menu_y, menu_w, 86), tr_ui("CONTINUE", "متابعة القصة"), "continue", null, "continue", AMBER, true, true, false, 26)
 		menu_y += 94.0
 	_button(_lead(menu_x, menu_y, menu_w, 86), tr_ui("NEW STORY", "قصة جديدة"), "new_game_confirm" if has_save else "new_game", null, "new_game", AMBER, not has_save, true, false, 26)
-	_button(_lead(menu_x, menu_y + 94, 238, 86), tr_ui("CHALLENGE", "التحدي"), "challenge_menu", null, "challenge", TEAL, false, true, false, 20)
+	_button(_lead(menu_x, menu_y + 94, 238, 86), tr_ui("DEV STAGES", "مراحل المطور"), "developer_menu", null, "challenge", TEAL, false, true, false, 20)
 	_button(_lead(menu_x + 254, menu_y + 94, 238, 86), tr_ui("SETTINGS", "الإعدادات"), "settings", null, "settings", MUTED, false, true, false, 20)
 	if not has_save:
 		var catalog_counts:=[CampaignCatalog.CHAPTERS.size(),CampaignCatalog.SECTORS.size()]
@@ -1285,6 +1292,24 @@ func _build_archive()->void:
 		_label(_r(64+nav_w,footer_y+6,100,footer_h-16),"%d / %d"%[_archive_page+1,last_page+1],19,MUTED,false,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
 		_button(_r(170+nav_w,footer_y,nav_w,footer_h),tr_ui("NEXT","التالي"),"archive_next",null,"",EDGE,false,_archive_page<last_page,true,18)
 	_button(_r(_virtual.x-268,footer_y,210,footer_h),tr_ui("RETURN","رجوع"),"archive_back",null,"back",AMBER,false,true,true,22)
+
+func _build_developer_stages()->void:
+	_overlay_header(tr_ui("DEVELOPER STAGES","مراحل المطور"),tr_ui("QA only · chapter test runs do not modify story progress","اختبارات مؤقتة · لن تتغير القصة المحفوظة"),"QA")
+	var width:=(_virtual.x-128.0)/2.0
+	var start:=_developer_page*8
+	for i in range(start,mini(start+8,CampaignCatalog.CHAPTERS.size())):
+		var row:=CampaignCatalog.CHAPTERS[i] as Dictionary
+		var col:=(i-start)%2
+		if language=="ar":col=1-col
+		var line:=floori(float(i-start)/2.0)
+		var title:="%02d  ·  %s"%[i+1,str(row.ar if language=="ar" else row.title)]
+		_button(_r(56+col*(width+16),260+line*84,width,74),title,"developer_stage",i,"arrow",AMBER if i==start else TEAL,false,true,false,23)
+	_button(_r(56,_virtual.y-96,180,80),tr_ui("BACK","رجوع"),"menu_cancel",null,"back",MUTED,false,true,true,20)
+	_button(_r(_virtual.x/2-230,_virtual.y-96,130,80),tr_ui("PREV","السابق"),"developer_page",_developer_page-1,"back",TEAL,false,_developer_page>0,true,18)
+	_label(_r(_virtual.x/2-90,_virtual.y-96,180,80),"%d / 3"%(_developer_page+1),22,BRIGHT,true,HORIZONTAL_ALIGNMENT_CENTER,null,false,true)
+	_button(_r(_virtual.x/2+100,_virtual.y-96,130,80),tr_ui("NEXT","التالي"),"developer_page",_developer_page+1,"arrow",TEAL,false,_developer_page<2,true,18)
+	if has_save:
+		_button(_r(_virtual.x-290,_virtual.y-96,234,80),tr_ui("EXPEDITIONS","الاستكشاف"),"expeditions_menu",null,"interact",TEAL,false,true,true,18)
 
 func _build_challenge() -> void:
 	_overlay_header(tr_ui("BEYOND THE CAMPAIGN", "خارج القصة"), tr_ui("Choose a standalone run. Your story checkpoints remain intact.", "اختر تجربة مستقلة. تبقى نقاط حفظ قصتك كما هي."), "MODES")
@@ -2002,6 +2027,13 @@ func _bar(rect: Rect2, col: Color, parent: Control = null) -> ProgressBar:
 
 func _ability(rect: Rect2, name: String, label: String, icon_name: String, accent: Color, primary := false, small := false) -> void:
 	var b := _button(rect, "", name, null, "", accent, primary, true, true, 16, 24)
+	if touch_enabled:
+		for state_name in ["normal","hover","pressed","disabled"]:
+			var style:=b.get_theme_stylebox(state_name) as StyleBoxFlat
+			if style:
+				style.set_corner_radius_all(19 if primary else 24)
+				style.set_expand_margin_all(-5.0)
+
 	b.tooltip_text = label
 	b.accessibility_name = label
 	var dial := CooldownDial.new()
@@ -2016,14 +2048,14 @@ func _ability(rect: Rect2, name: String, label: String, icon_name: String, accen
 	var icon := _texture(_r((b.size.x - icon_s) * 0.5, 16.0 if small else 18.0, icon_s, icon_s), _icon(icon_name), INK if primary else accent, b)
 	var caption_size := 14 if language == "ar" and small else 16 if language == "ar" else 15 if small else 18
 	var caption_h := 19.0 if small else 22.0
-	var caption := _label(_r(4, b.size.y - caption_h - 21.0, b.size.x - 8, caption_h), label, caption_size, INK if primary else BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, b)
-	var status := _label(_r(3, b.size.y - 20, b.size.x - 6, 18), "", 11 if language == "ar" else 13, INK if primary else MUTED, true, HORIZONTAL_ALIGNMENT_CENTER, b)
+	var caption := _label(_r(4, b.size.y - caption_h - (26.0 if touch_enabled else 21.0), b.size.x - 8, caption_h), label, caption_size, INK if primary else BRIGHT, true, HORIZONTAL_ALIGNMENT_CENTER, b)
+	var status := _label(_r(3, b.size.y - (25.0 if touch_enabled else 20.0), b.size.x - 6, 18), "", 11 if language == "ar" else 13, INK if primary else MUTED, true, HORIZONTAL_ALIGNMENT_CENTER, b)
 	_abilities[name] = {"button": b, "dial": dial, "status": status, "label": label, "primary": primary, "caption": caption, "icon": icon, "accent": accent}
 
 func _is_unlocked(name: String) -> bool:
 	if name == "lamp":
 		return _last_lamp_available
-	if name in ["slow", "meteor", "thread", "forge", "prism","inertia","foldframe","counterpart"]:
+	if name in ["pulse","shield","plasma","slow", "meteor", "thread", "forge", "prism","inertia","foldframe","counterpart"]:
 		return bool(_last_unlocks.get(name, false))
 	return bool(_last_unlocks.get(name, true))
 
@@ -2140,13 +2172,10 @@ func _build_game() -> void:
 		# Utilities have one stable vertical stack; sector-specific powers do
 		# not duplicate each other or steal the joystick.
 		var uy:=h-130.0
-		_ability(_touch_rect(215,uy,110,110),"sprint",tr_ui("DASH","اندفاع"),"sprint",TEAL,false,true)
+		_ability(_touch_rect(w-256,h-134,110,110),"sprint",tr_ui("DASH","اندفاع"),"sprint",TEAL,false,true)
 		if _is_unlocked("lamp"):
 			uy-=120.0
 			_ability(_touch_rect(215,uy,110,110),"lamp",tr_ui("LAMP","مصباح"),"lamp",TEAL,false,true)
-		if _is_unlocked("thread"):
-			uy-=120.0
-			_ability(_touch_rect(215,uy,110,110),"thread",tr_ui("THREAD","الصدى"),"thread",Color("#c5abff"),false,true)
 		if _is_unlocked("forge"):
 			uy-=120.0
 			_ability(_touch_rect(215,uy,110,110),"forge",tr_ui("FORGE","نسج"),"forge",Color("#9ce0b1"),false,true)
@@ -2162,25 +2191,16 @@ func _build_game() -> void:
 		elif _is_unlocked("foldframe"):
 			uy-=120.0
 			_ability(_touch_rect(215,uy,110,110),"foldframe",tr_ui("FOLD","اطوِ"),"foldframe",Color("#7fd8b5"),false,true)
-		_ability(_touch_rect(w-140,h-154,120,130),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
-		_ability(_touch_rect(w-262,h-134,110,110),"magnet",tr_ui("SALVAGE","خردة"),"magnet",TEAL)
-		_ability(_touch_rect(w-135,h-274,110,110),"pulse",tr_ui("COMPRESS","ضغط"),"pulse",TEAL)
-		_ability(_touch_rect(w-262,h-274,110,110),"shield",tr_ui("DEFLECT","عزل"),"shield",TEAL)
-		if _is_unlocked("slow"):
-			_ability(_touch_rect(w-384,h-274,110,110),"slow",tr_ui("JAM","تعطيل"),"slow",TEAL,false,true)
-		if _is_unlocked("meteor"):
-			_ability(_touch_rect(w-384,h-134,110,110),"meteor",tr_ui("CASCADE","تتابع"),"meteor",AMBER,false,true)
+		_ability(_touch_rect(w-137,h-150,112,116),"attack",tr_ui("STRIKE","اضرب"),"attack",AMBER,true)
+		if _is_unlocked("pulse"):
+			_ability(_touch_rect(w-137,h-272,110,110),"power_next",tr_ui("MODULE","وحدة"),"switch",TEAL,false,true)
+		_ability(_touch_rect(w-256,h-257,110,110),"flight",tr_ui("FLIGHT","طيران"),"flight",Color("#ffce85"),false,true)
 	else:
 		# Mouse/keyboard mode does not leave oversized touch controls on the screen.
-		var desktop_names := ["attack", "magnet", "pulse", "shield"]
-		if _is_unlocked("slow"):
-			desktop_names.append("slow")
-		if _is_unlocked("meteor"):
-			desktop_names.append("meteor")
+		var desktop_names := ["attack", "flight"]
+		if _is_unlocked("pulse"):desktop_names.append("power_next")
 		if _is_unlocked("lamp"):
 			desktop_names.append("lamp")
-		if _is_unlocked("thread"):
-			desktop_names.append("thread")
 		if _is_unlocked("forge"):
 			desktop_names.append("forge")
 		if _is_unlocked("prism"):
@@ -2204,9 +2224,12 @@ func _ability_name(id: String) -> String:
 		"inertia": return tr_ui("ANCHOR","مرساة")
 		"foldframe":return tr_ui("FOLD","اطوِ")
 		"counterpart":return tr_ui("RECORD","سجّل")
+		"plasma": return tr_ui("PLASMA","بلازما")
+		"flight": return tr_ui("FLIGHT","طيران")
+		"power_next": return tr_ui("MODULE","وحدة")
+		"arc": return tr_ui("STRIKE","اضرب")
 		"thread": return tr_ui("THREAD", "الصدى")
 		"attack": return tr_ui("STRIKE", "اضرب")
-		"magnet": return tr_ui("SALVAGE", "خردة")
 		"pulse": return tr_ui("COMPRESS", "ضغط")
 		"shield": return tr_ui("DEFLECT", "عزل")
 		"slow": return tr_ui("JAM", "تعطيل")
@@ -2215,7 +2238,7 @@ func _ability_name(id: String) -> String:
 	return tr_ui("DASH", "اندفاع")
 
 func _ability_icon(id: String) -> String:
-	return id
+	return {"arc":"attack","power_next":"switch"}.get(id,id)
 
 func _set_label(key: String, value: String) -> void:
 	if _hud.has(key) and is_instance_valid(_hud[key]):
@@ -2368,11 +2391,12 @@ func _refresh_hud() -> void:
 	var cooldowns: Dictionary = _data.get("cooldowns", {}) if _data.get("cooldowns", {}) is Dictionary else {}
 	var max_cooldowns: Dictionary = _data.get("cooldown_max", {}) if _data.get("cooldown_max", {}) is Dictionary else {}
 	var hints: Dictionary = _data.get("control_hints", {}) if _data.get("control_hints", {}) is Dictionary else {}
-	for id: String in _abilities:
-		var detail: Dictionary = _abilities[id]
+	for slot: String in _abilities:
+		var id:=str(_data.get("selected_power","arc")) if slot=="attack" else slot
+		var detail: Dictionary = _abilities[slot]
 		var remaining := 0.0
 		var maximum := 1.0
-		var cd: Variant = cooldowns.get(id, cooldowns.get("arc", 0.0) if id == "attack" else 0.0)
+		var cd: Variant = cooldowns.get("attack",0.0) if slot=="attack" else cooldowns.get(id,0.0)
 		if cd is Dictionary:
 			remaining = float(cd.get("remaining", cd.get("time", 0.0)))
 			maximum = maxf(0.01, float(cd.get("max", 1.0)))
@@ -2387,9 +2411,11 @@ func _refresh_hud() -> void:
 					maximum = remaining
 					detail["previous_max"] = maximum
 		var allowed := _is_unlocked(id)
+		if id=="flight":allowed=bool(_data.get("flight_allowed",true))
+		if id=="power_next":allowed=int(_data.get("power_count",1))>1
 		var compact:bool=bool(_data.get("foldframe_compact",false))
 		var folding:bool=bool(_data.get("foldframe_transition",false))
-		if (compact or folding) and id in ["attack","pulse","magnet","shield","slow","meteor","thread","forge","prism","inertia","sprint"]:allowed=false
+		if (compact or folding) and id in ["arc","attack","pulse","shield","slow","meteor","thread","forge","prism","inertia","sprint","plasma","flight","power_next"]:allowed=false
 		var button: Button = detail["button"]
 		var disabled := not allowed or remaining > 0.04 or (id=="foldframe" and folding)
 		if button.disabled != disabled:
@@ -2403,14 +2429,20 @@ func _refresh_hud() -> void:
 		var accent: Color = detail.get("accent", TEAL)
 		var ability_caption: Label = detail["caption"]
 		var icon: TextureRect = detail["icon"]
-		if id == "attack":
-			var holding := bool(_data.get("held_scrap", false))
-			var desired := tr_ui("THROW", "ارمِ") if holding else tr_ui("STRIKE", "اضرب")
-			if ability_caption.text != desired:
-				_fit_label(ability_caption, desired)
-				button.tooltip_text = desired
-				button.accessibility_name = desired
-				icon.texture = _icon("throw" if holding else "attack")
+		if slot=="attack":
+			var desired:=_ability_name(id)
+			if ability_caption.text!=desired:
+				_fit_label(ability_caption,desired);button.tooltip_text=desired;button.accessibility_name=desired
+				icon.texture=_icon(_ability_icon(id))
+			accent={"arc":AMBER,"pulse":Color("#e1a24c"),"shield":Color("#5cbbff"),"slow":Color("#b9a9ff"),"plasma":Color("#ff739d"),"thread":Color("#c5abff"),"meteor":Color("#ff713b")}.get(id,AMBER)
+			if detail.get("selected_accent")!=accent:
+				detail["selected_accent"]=accent
+				button.add_theme_stylebox_override("normal",_box_style(Color(accent.r,accent.g,accent.b,.96),accent,19,1,20))
+				button.add_theme_stylebox_override("hover",_box_style(accent.lightened(.12),accent,19,2,19))
+				button.add_theme_stylebox_override("pressed",_box_style(accent.darkened(.12),accent,19,2,19))
+				if touch_enabled:
+					for state_name in ["normal","hover","pressed"]:
+						button.get_theme_stylebox(state_name).set_expand_margin_all(-5.0)
 		if id=="counterpart":
 			var stage:=str(_data.get("counterpart_state","idle"))
 			var text_:String=tr_ui("STOP","أوقف") if stage=="recording" else (tr_ui("REPLAY","أعد") if stage=="ready" else (tr_ui("CANCEL","ألغِ") if stage=="playing" else tr_ui("RECORD","سجّل")))
@@ -2456,6 +2488,8 @@ func _refresh_hud() -> void:
 			caption_state = tr_ui("LOCKED", "مغلق")
 		elif id=="foldframe" and compact:
 			caption_state=tr_ui("COMPACT","مطوي")
+		elif id=="flight" and bool(_data.get("flight_active",false)):
+			caption_state=tr_ui("LAND","هبوط")
 		elif id == "shield" and bool(_data.get("shield", false)):
 			caption_state = tr_ui("ACTIVE", "نشط")
 		elif remaining > 0.04:

@@ -40,7 +40,9 @@ func run()->void:
   w.set_graphics_profile("quality");await process_frame
   var high:=sky.sky_material as PanoramaSkyMaterial
   check(high==low and high.panorama!=null and high.panorama.get_width()>=1536,"higher-resolution HDR same material "+str(i))
-  check(w._sector_environment.ambient_light_source==Environment.AMBIENT_SOURCE_BG and is_equal_approx(w._sector_environment.ambient_light_sky_contribution,.20) and w._sector_environment.reflected_light_source==Environment.REFLECTION_SOURCE_BG,"quality HDR irradiance and reflection contribution "+str(i))
+  if i==3:
+   check(w._sector_environment.ambient_light_source==Environment.AMBIENT_SOURCE_COLOR and w._sector_environment.ambient_light_energy<.1 and w._sector_environment.reflected_light_source==Environment.REFLECTION_SOURCE_DISABLED,"Deep dark under all profiles")
+  else:check(w._sector_environment.ambient_light_source==Environment.AMBIENT_SOURCE_BG and is_equal_approx(w._sector_environment.ambient_light_sky_contribution,.20) and w._sector_environment.reflected_light_source==Environment.REFLECTION_SOURCE_BG,"quality HDR irradiance and reflection contribution "+str(i))
   w.set_graphics_profile("performance");await process_frame
  if "--signature-only" in OS.get_cmdline_user_args():quit(0);return
  w.build_sector(0,true);w.set_roof_open(true);await process_frame

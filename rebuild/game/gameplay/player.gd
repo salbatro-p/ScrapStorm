@@ -30,6 +30,49 @@ var look_multiplier:=1.0
 var reduced_motion:=false
 var touch_move:=Vector2.ZERO
 var touch_sprint:=false
+var flight_tier:=1
+var flight_allowed:=false
+var flight_left:=0.0
+var flight_cooldown:=0.0
+var flight_origin_y:=0.0
+var module_switch_left:=0.0
+var equipped_module:="arc"
+var pending_module:="arc"
+const MODULE_COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"shield":Color("#5cbbff"),"slow":Color("#b9a9ff"),"plasma":Color("#ff739d"),"thread":Color("#c5abff"),"meteor":Color("#ff713b")}
+const MODULE_SWITCH_SECONDS:=.48
+
+func begin_module_switch(kind:String)->void:
+ if not MODULE_COLORS.has(kind):return
+ pending_module=kind;module_switch_left=MODULE_SWITCH_SECONDS
+ if camera_mode=="tpp":_play_clip(["Attack","attack","Hit"])
+
+# Each model already has an independent authored emissive lens surface.
+# Swap the material per actor; never mutate a GLB Resource shared with NPCs.
+func apply_module_lens()->void:
+ for group in [gear_model,hero_actor]:
+  if not is_instance_valid(group):continue
+  for item in group.find_children("*","MeshInstance3D",true,false):
+   if group==hero_actor and not str(item.name).contains("Forearm"):continue
+   for surface in item.mesh.get_surface_count():
+    var m:=item.mesh.surface_get_material(surface) as BaseMaterial3D
+    if m==null or not m.resource_name.contains("Amber spark"):continue
+    if equipped_module=="arc":item.set_surface_override_material(surface,null);continue
+    var lens:=m.duplicate() as BaseMaterial3D
+    var color:Color=MODULE_COLORS[equipped_module]
+    lens.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;lens.albedo_color=color;lens.emission_enabled=false
+    item.set_surface_override_material(surface,lens)
+ 
+
+func begin_flight()->bool:
+ if not active or not flight_allowed or not is_on_floor() or flight_cooldown>0.0 or not pay_energy(14.0):return false
+ flight_origin_y=global_position.y
+ flight_left=.72+.16*mini(5,flight_tier-1)
+ return true
+
+func stop_flight()->void:
+ if flight_left>0:
+  flight_left=0.0;flight_cooldown=2.2
+
 var foldframe:RefCounted
 var fold_pose:RefCounted
 var fold_wrist:RefCounted
@@ -110,7 +153,7 @@ func _ready()->void:
  var shape:=SphereShape3D.new();shape.radius=0.17;spring.shape=shape;camera_pivot.add_child(spring)
  spring.add_excluded_object(get_rid())
  camera=Camera3D.new(); camera.fov=72;camera.near=0.08;camera.far=160;camera.current=true;spring.add_child(camera)
- lamp=SpotLight3D.new();lamp.name="WristSignalLamp";lamp.light_color=Color("#a6e1ee");lamp.light_energy=1.9;lamp.spot_range=14.0;lamp.spot_angle=22;lamp.spot_angle_attenuation=1.6;lamp.shadow_enabled=false;camera.add_child(lamp);lamp.position=Vector3(0.22,0.06,0);lamp.visible=false
+ lamp=SpotLight3D.new();lamp.name="WristSignalLamp";lamp.light_color=Color("#a6e1ee");lamp.light_energy=7.5;lamp.spot_range=23.0;lamp.spot_angle=36;lamp.spot_attenuation=.48;lamp.spot_angle_attenuation=.75;lamp.shadow_enabled=false;camera.add_child(lamp);lamp.position=Vector3(0.22,0.06,0);lamp.visible=false
  first_person_gear=Node3D.new(); first_person_gear.name="SparkGauntlet";camera.add_child(first_person_gear); first_person_gear.position=gear_base
  var gear_path:=GEAR_MOBILE if str(get_meta("graphics_preset","balanced"))=="performance" and ResourceLoader.exists(GEAR_MOBILE,"PackedScene") else GEAR_FULL
  if ResourceLoader.exists(gear_path,"PackedScene"):
@@ -396,9 +439,15 @@ func _play_clip(names:Array)->bool:
 
 func _physics_process(dt:float)->void:
  if not active:
+  stop_flight()
   if foldframe!=null:foldframe.tick(dt,false,is_on_floor())
   velocity=Vector3.ZERO;_step_travel=0.0;return
  if foldframe!=null:foldframe.tick(dt,not input_lock and health>0,is_on_floor())
+ var previous_switch:=module_switch_left
+ module_switch_left=maxf(0.0,module_switch_left-dt)
+ if previous_switch>MODULE_SWITCH_SECONDS*.5 and module_switch_left<=MODULE_SWITCH_SECONDS*.5:
+  equipped_module=pending_module;apply_module_lens()
+ flight_cooldown=maxf(0.0,flight_cooldown-dt)
  _support_hold_left=maxf(0.0,_support_hold_left-dt)
  var support_target:=1.0 if _support_hold_left>0.0 else 0.0
  _support_reveal=move_toward(_support_reveal,support_target,dt/(SUPPORT_RAISE_SECONDS if support_target>_support_reveal else SUPPORT_STOW_SECONDS))
@@ -422,6 +471,16 @@ func _physics_process(dt:float)->void:
  var rate:float=20.0 if input.length()>0.02 else 28.0
  velocity.x=move_toward(velocity.x,target.x,dt*rate);velocity.z=move_toward(velocity.z,target.z,dt*rate)
  velocity.y=0.0 if is_on_floor() else maxf(-25.0,velocity.y-22.0*dt)
+ if flight_left>0:
+  var probe:=global_position+Vector3(velocity.x,0,velocity.z)*.22
+  var floor_hit:=get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(probe+Vector3.UP*.20,Vector3(probe.x,flight_origin_y-.45,probe.z),1,[get_rid()]))
+  if floor_hit.is_empty() or absf(float(floor_hit.position.y)-flight_origin_y)>.45:
+   velocity.x=0.0;velocity.z=0.0;stop_flight()
+  else:
+   var max_lift:=.72+.10*mini(5,flight_tier-1)
+   velocity.y=clampf((flight_origin_y+max_lift-global_position.y)*8.0,-2.0,2.25)
+   flight_left=maxf(0.0,flight_left-dt)
+   if flight_left<=0:flight_cooldown=2.2
  if impulse.length_squared()>0.01:
   velocity.x+=impulse.x;velocity.z+=impulse.z;impulse=impulse.move_toward(Vector3.ZERO,dt*15)
  var pre_move:=global_position
@@ -490,7 +549,9 @@ func _physics_process(dt:float)->void:
    if not hit.is_empty():retract=maxf(retract,clampf(from.distance_to(to)-from.distance_to(hit.position),0.0,.22))
   var bob:=0.0 if reduced_motion else _step_bob
   first_person_gear.position=gear_base+Vector3(sin(footsteps)*.013*bob,-_viewmodel_lower-retract*.65+absf(cos(footsteps))*.010*bob,attack_motion*.18+retract)+right_pose*(1.0-retract/.22)
-  first_person_gear.rotation=Vector3((.17 if gear_authored else 0.0)-attack_motion*.65,-.08 if gear_authored else 0.0,-.06)+right_rot
+  var turn:=(.55 if reduced_motion else TAU)*smoothstep(0.0,1.0,1.0-module_switch_left/MODULE_SWITCH_SECONDS) if module_switch_left>0.0 else 0.0
+  if reduced_motion:turn=sin(turn/.55*PI)*.30
+  first_person_gear.rotation=Vector3((.17 if gear_authored else 0.0)-attack_motion*.65,-.08 if gear_authored else 0.0,-.06+turn)+right_rot
   if is_instance_valid(support_gear):
    var raised:=smoothstep(0.0,1.0,_support_reveal)
    support_gear.position=support_base+Vector3(-sin(footsteps)*.011*bob,-_viewmodel_lower-retract*.66+absf(sin(footsteps))*.012*bob,attack_motion*.11+retract)+left_pose*(1.0-retract/.22)+Vector3(0,-.56,.08)*(1.0-raised)

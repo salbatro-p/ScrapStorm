@@ -264,7 +264,6 @@ func fight(e:Node3D)->void:
  if d<24 and game.player.energy>10 and game.cooldowns.arc<0.05:action("attack")
  if d<5.4 and game.player.energy>29 and game.cooldowns.pulse<0.05:action("pulse")
  if d<9 and game.player.energy>27 and game.cooldowns.shield<0.05:action("shield")
- if game.player.energy>35 and game.cooldowns.magnet<0.05 and d<10:action("magnet")
 
 func near_goal(p:Vector3,distance_:float=.56)->bool:
  var at:Vector3=game.player.global_position
@@ -338,7 +337,6 @@ func foundry_fight(e:Node3D)->void:
  if game.cooldowns.arc<.05 and game.player.energy>10:action("attack")
  if d<5.4 and game.cooldowns.pulse<.05 and game.player.energy>30:action("pulse")
  if e.state==2 and game.cooldowns.shield<.05 and game.player.energy>28:action("shield")
- if d<10 and game.cooldowns.magnet<.05 and game.player.energy>35:action("magnet")
 func foundry_extraction()->void:
  if game.player.foldframe.compact() or game.player.foldframe.transitioning():change_fold(false);return
  var end:Vector3=game.exit_marker.global_position
@@ -533,7 +531,7 @@ func run()->void:
        if bool(target.get_meta("relay_locked",false)) and str(target.get_meta("relay_mode"))=="frozen":
         if game.cooldowns.pulse<0.05 and game.player.energy>25:action("pulse")
        elif bool(target.get_meta("relay_locked",false)) and str(target.get_meta("relay_mode"))=="resonance":
-        var power:String=["pulse","magnet","shield"][int(target.get_meta("relay_index"))]
+        var power:String=["pulse","arc","shield"][int(target.get_meta("relay_index"))]
         if float(game.cooldowns[power])<.05 and game.player.energy>32:action(power)
        elif target.has_meta("thread_attuned") and not bool(target.get_meta("thread_attuned")):
         aim(game._thread_center(target))

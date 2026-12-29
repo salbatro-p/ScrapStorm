@@ -41,6 +41,12 @@ func verify_case(label:String)->void:
     var touch:Rect2=actual_rect(ui._hud[name])
     var physical_size:=touch.size*ratio
     check(physical_size.x>=135 and physical_size.y>=135,label+" camera minimum 48dp")
+  if ui.physical==Vector2(2408,1080):
+   for ability in ["attack","sprint","flight","power_next"]:
+    if not ui._abilities.has(ability):continue
+    var touch:=actual_rect(ui._abilities[ability].button)
+    var physical_size:=touch.size*ratio
+    check(physical_size.x>=135 and physical_size.y>=135,label+" target 48dp "+ability)
   print("CAMERA_POINT ",label," ",px)
 func run()->void:
  vp=SubViewport.new();vp.size=Vector2i(1605,720);root.add_child(vp);ui=InsetHud.new();vp.add_child(ui)
@@ -64,14 +70,17 @@ func run()->void:
    ui.show_menu(true);verify_case(tag+"/continue")
    ui._dispatch("new_game_confirm",null);verify_case(tag+"/confirm")
    ui.show_challenge();verify_case(tag+"/challenge")
+   ui.show_menu(true);ui._dispatch("developer_menu",null);verify_case(tag+"/developer_page_1")
+   ui._dispatch("developer_page",1);verify_case(tag+"/developer_page_2")
+   ui._dispatch("developer_page",2);verify_case(tag+"/developer_page_3")
    ui.show_exit_confirm();verify_case(tag+"/exit")
    ui.show_settings();verify_case(tag+"/settings")
    ui._dispatch("settings_display",null);verify_case(tag+"/display")
    ui.show_chapter(1,"Signal 12","Discover the truth.");verify_case(tag+"/chapter")
-   ui.show_game();ui.update_hud({"unlock":{},"unlocks":{"slow":true,"meteor":true},"lamp_available":true,"prompt":"Interact","hp":100,"target_name":"Roof lock","target_hp":72});verify_case(tag+"/game")
-   ui.update_hud({"unlocks":{"slow":true,"meteor":true,"thread":true},"lamp_available":false});verify_case(tag+"/afterlight-thread")
-   ui.update_hud({"unlocks":{"slow":true,"meteor":true,"thread":true},"lamp_available":true});verify_case(tag+"/afterlight-lamp-thread")
-   ui.update_hud({"unlocks":{"slow":true,"meteor":true,"thread":true,"forge":true},"lamp_available":false});verify_case(tag+"/harbor-forge")
+   ui.show_game();ui.update_hud({"unlock":{},"unlocks":{"pulse":true,"slow":true,"meteor":true},"lamp_available":true,"prompt":"Interact","hp":100,"target_name":"Roof lock","target_hp":72});verify_case(tag+"/game")
+   ui.update_hud({"unlocks":{"pulse":true,"slow":true,"meteor":true,"thread":true},"lamp_available":false});verify_case(tag+"/afterlight-thread")
+   ui.update_hud({"unlocks":{"pulse":true,"slow":true,"meteor":true,"thread":true},"lamp_available":true});verify_case(tag+"/afterlight-lamp-thread")
+   ui.update_hud({"unlocks":{"pulse":true,"slow":true,"meteor":true,"thread":true,"forge":true},"lamp_available":false});verify_case(tag+"/harbor-forge")
    ui.show_pause();verify_case(tag+"/pause")
    var campaign=Campaign.new();campaign.language=lang;ui.show_shop(campaign.shop_items(),100);verify_case(tag+"/shop")
    ui._dispatch("shop_next",null);verify_case(tag+"/shop2")

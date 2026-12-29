@@ -55,7 +55,7 @@ const FIELD_TIPS := [
  ["Attack when the memory barrier is down.","هاجم حين ينخفض حاجز الذاكرة."],
  ["Vary your attack angle; Zero learns repeated strikes.","غيّر زاوية الهجوم؛ النسخة صفر تتعلم الضربات المتكررة."],
  ["Watch the Captain's attack tells, then choose the ark's fate.","انتبه لإشارات هجوم القبطان ثم قرر مصير السفينة."],
- ["Tune using COMPRESS, SALVAGE or DEFLECT. Aim Echo Thread to read, then activate.","اضبط الجهاز بالضغط أو الخردة أو العزل. صوّب خيط الصدى للقراءة ثم فعّل."],
+ ["Tune using COMPRESS, STRIKE or DEFLECT. Aim Echo Thread to read, then activate.","اضبط الجهاز بالضغط أو الضربة أو العزل. صوّب خيط الصدى للقراءة ثم فعّل."],
  ["Avoid the verification wave. Strike during the exposed recovery.","تفادَ موجة التحقق. اضرب في فترة التعافي المكشوفة."],
  ["Aim Forge at a socket. Wait for the rail to open; cross and verify.","صوّب النسج نحو المقبس. انتظر فتح الحاجز ثم اعبر وتحقق."],
  ["Forge cover at marked sockets; avoid the amber sweep.","انسج غطاءً عند المقابس المحددة؛ تجنب المسح الكهرماني."],
@@ -77,7 +77,7 @@ const UPGRADES := {
  "meteor":{"title":"Relay Cascade","ar":"دائرة التتابع","description":"Chain electric charge through three visible conductors","desc_ar":"ينقل الشحنة بين ثلاثة أهداف موصلة مرئية","cost":35,"limit":1},
  "battery":{"title":"Ion reservoir","ar":"خزان الأيونات","description":"+15 charge and faster recovery","desc_ar":"١٥ شحنة إضافية وتعاف أسرع","cost":19,"limit":3},
  "repair":{"title":"Recovery weave","ar":"نسيج الإصلاح","description":"Repair integrity at restored relays","desc_ar":"إصلاح الهيكل عند تنشيط المرحلات","cost":17,"limit":3},
- "collector":{"title":"Salvage field","ar":"مجال الخردة","description":"+3m magnetic collection radius","desc_ar":"٣ أمتار إضافية لجذب الخردة","cost":18,"limit":3}
+ "collector":{"title":"Recovery reach","ar":"مدى الاسترداد","description":"+0.3m contact pickup reach; no attraction","desc_ar":"زيادة مدى التقاط الموارد ٠٫٣م بلا جذب","cost":18,"limit":3}
 }
 const SAVE_VERSION := 1
 const SAVE := "user://scrapstorm-rebuild-v1.json"
@@ -263,13 +263,14 @@ func commit_story_step(kind:String,decision:String="",path:String=SAVE)->String:
   "orison_begin":changed=begin_orison()
   _:return STORY_INVALID
  if not changed:return STORY_INVALID
- if save_at(path):return STORY_COMMITTED
+ if path.is_empty() or save_at(path):return STORY_COMMITTED
  _rollback_story_transition(before)
  return STORY_STORAGE_ERROR
 
 func shop_items() -> Array:
  var result := []
  for key in UPGRADES:
+  if key in ["chronometer","meteor"]:continue
   var d:Dictionary=UPGRADES[key].duplicate()
   var level:int=int(upgrades.get(key,0))
   d.id = key
@@ -281,7 +282,7 @@ func shop_items() -> Array:
  return result
 
 func buy(key:String) -> bool:
- if not UPGRADES.has(key):
+ if not UPGRADES.has(key) or key in ["chronometer","meteor"]:
   return false
  var d:Dictionary = UPGRADES[key]
  var level:int = int(upgrades.get(key,0))
@@ -417,7 +418,7 @@ func archive_entries(echo_catalog:Array)->Array:
  if not ending.is_empty():
   rows.append({"category":"decision","title":"قرار السفينة" if language=="ar" else "THE ARK DECISION","body":("أيقظت الركاب." if ending=="awaken" else "حافظت على الحجر وبثثت الأدلة.") if language=="ar" else ("You awakened the sleepers." if ending=="awaken" else "You maintained quarantine and broadcast the evidence."),"subtitle":"القوس الأول" if language=="ar" else "ARC I"})
  if chapter>=AFTERLIGHT_FIRST:
-  rows.append({"category":"relic","title":"خيط الصدى" if language=="ar" else "ECHO THREAD","body":"ثبّت التصويب ٠٫٩٥ ثانية لنسج البصمة أو كشف الخصم. تكلفة ١٨ شحنة." if language=="ar" else "Hold aim for 0.95 seconds to weave a tuned signature or trace an enemy. 18 charge. Exposed hits +15% for six seconds.","subtitle":"أفترلايت" if language=="ar" else "AFTERLIGHT"})
+  rows.append({"category":"relic","title":"خيط الصدى" if language=="ar" else "ECHO THREAD","body":"ثبّت التصويب ٠٫٩٥ ثانية لنسج البصمة أو تعطيل آلة عادية وإبطائها ثلاث ثوانٍ. تكلفة ١٨ شحنة." if language=="ar" else "Hold aim for 0.95 seconds to weave a tuned signature or trace an enemy. 18 charge. Ordinary machines stagger and slow for three seconds; exposed unguarded hits +15% for six seconds.","subtitle":"أفترلايت" if language=="ar" else "AFTERLIGHT"})
  if not afterlight_decision.is_empty():
   rows.append({"category":"decision","title":"اختيار الشاهد" if language=="ar" else "THE WITNESS DECISION","body":("مكثف الإشارة: زيادة تجدد الشحنة ١٠٪." if afterlight_decision=="transmit" else "درع الأرشيف: زيادة مدة الدرع ١٫٢٥ ثانية.") if language=="ar" else ("Signal Capacitor: +10% charge regeneration." if afterlight_decision=="transmit" else "Archive Aegis: +1.25 seconds shield duration."),"subtitle":"القوس الثاني" if language=="ar" else "ARC II"})
  if chapter>=HARBOR_FIRST:

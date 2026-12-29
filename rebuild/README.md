@@ -1,3 +1,9 @@
+# ScrapStorm Reforge — v22.38 / code78 QA checkpoint
+
+Contextual hand framing and continuous FPP/TPP switching, perception-led enemy identity, bounded companion navigation and contextual bilingual guidance. [Hostile AI](game/docs/enemy_tactical_intelligence_v38.md) · [Companion & camera](game/docs/companion_and_camera_v38.md). Local QA candidate only; physical performance and subjective final art remain open. Original package and saves retained.
+
+---
+
 # ScrapStorm Reforge — v22.36 / code76 QA checkpoint
 
 Original industrial identity, revised Saqr pressure suit, bilateral FPP, TPP movement, physical targeting and HDR environments. [Engineering](docs/production/REFORGE_ENGINEERING.md) · [Environment production](docs/production/SCRAPSTORM_VISUAL_REFORGE.md) · [Player production](docs/player-presentation-reforge.md). This is a QA checkpoint, not a claim of AAA or Samsung performance acceptance. Android side-by-side package preserves earlier installed app and its saved data.

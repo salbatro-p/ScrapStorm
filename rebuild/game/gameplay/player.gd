@@ -67,6 +67,11 @@ var animation:AnimationPlayer
 var attack_motion:=0.0
 var _view_action:="Idle"
 var _view_action_time:=0.0
+var _support_reveal:=0.0
+var _support_hold_left:=0.0
+var _viewmodel_lower:=0.0
+const SUPPORT_RAISE_SECONDS:=.18
+const SUPPORT_STOW_SECONDS:=.26
 var impulse:=Vector3.ZERO
 var _moving:=false
 var footsteps:=0.0
@@ -127,7 +132,7 @@ func _ready()->void:
  if ResourceLoader.exists(SLEEVE_PATH,"PackedScene"):
   first_person_gear.add_child((load(SLEEVE_PATH) as PackedScene).instantiate())
  support_gear=Node3D.new();support_gear.name="SupportArm";camera.add_child(support_gear)
- support_gear.position=support_base;support_gear.rotation=Vector3(.23,.08,.055)
+ support_gear.position=support_base+Vector3(0,-.56,.08);support_gear.hide();support_gear.rotation=Vector3(.23,.08,.055)
  var support_path:=SUPPORT_MOBILE if str(get_meta("graphics_preset","balanced"))=="performance" and ResourceLoader.exists(SUPPORT_MOBILE,"PackedScene") else SUPPORT_PATH
  if ResourceLoader.exists(support_path,"PackedScene"):
   support_model=(load(support_path) as PackedScene).instantiate() as Node3D
@@ -276,25 +281,37 @@ func _camera_geometry()->void:
  camera_pivot.position=Vector3(0,lerpf(1.62,.87,stance),0).lerp(Vector3(lerpf(.38,.18,stance),lerpf(1.72,.94,stance),0),camera_blend)
  camera.fov=lerpf(78.0,68.0,camera_blend)
  _camera_model_visibility()
- if camera_blend<0.001:camera.position.y=0.045
- else:camera.position.y=0.0
+ camera.position.y=lerpf(.045,0.0,smoothstep(0.0,.30,camera_blend))
 
 # A compressed shoulder camera needs a coherent first-person fallback rather
 # than seeing through the head or losing both arms. Physical camera stays swept.
 func _camera_model_visibility()->void:
  var actual_distance:=spring.get_hit_length()
- var hero_clear:=actual_distance>.82 or (not active and camera_blend>.99)
- var hero_visible:=camera_blend>.32 and hero_clear
- var close_view:=active and camera_blend>.32 and not hero_clear
- var gear_visible:=camera_blend<.25 or close_view
- var gear_scale:=Vector3.ONE*VIEWMODEL_SCALE*(1.0 if close_view else clampf(1.0-smoothstep(0.0,.25,camera_blend),.05,1.0))
+ # One representation owns the frame at all times. Gate the body on
+ # physically cleared spring-arm distance; a small hysteresis prevents
+ # alternating visibility at the near-wall clearance boundary.
+ var clear_distance:=.84 if avatar.visible else .94
+ var hero_clear:=actual_distance>clear_distance or (not active and camera_blend>.99)
+ var hero_visible:=camera_blend>.30 and hero_clear
+ var close_view:=active and camera_blend>.30 and not hero_clear
+ var gear_visible:=not hero_visible
+ # Lower the actual viewmodel rather than shrinking it into a floating
+ # miniature hand during the camera pullback. In a fully compressed TPP
+ # position, smoothly restore the primary-hand framing.
+ var lower:=.16*smoothstep(.04,.30,camera_blend)
+ if close_view:lower*=1.0-smoothstep(.30,.75,camera_blend)
+ _viewmodel_lower=lower
+ var gear_scale:=Vector3.ONE*VIEWMODEL_SCALE
  if avatar.visible!=hero_visible:avatar.visible=hero_visible
  if first_person_gear.visible!=gear_visible:first_person_gear.visible=gear_visible
  if first_person_gear.scale!=gear_scale:first_person_gear.scale=gear_scale
  if is_instance_valid(viewmodel_fill) and viewmodel_fill.visible!=gear_visible:viewmodel_fill.visible=gear_visible
  if is_instance_valid(support_gear):
-  if support_gear.visible!=gear_visible:support_gear.visible=gear_visible
-  if support_animation and support_animation.active!=gear_visible:support_animation.active=gear_visible
+  # Secondary tool arm stays holstered during ordinary locomotion and strike.
+  # Hide only after completing its continuous below-screen stow.
+  var support_visible:=gear_visible and _support_reveal>.0001
+  if support_gear.visible!=support_visible:support_gear.visible=support_visible
+  if support_animation and support_animation.active!=support_visible:support_animation.active=support_visible
   if support_gear.scale!=gear_scale:support_gear.scale=gear_scale
 
 func _update_camera(dt:float)->void:
@@ -359,7 +376,14 @@ func animate_attack(kind:String="arc")->void:
  if camera_mode=="fpp" or first_person_gear.visible:
   var pose:String={"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike")
   _view_action=pose;_view_action_time=0.0
-  _play_gear(pose);_play_support(pose)
+  _play_gear(pose)
+  if pose!="Strike":
+   _support_hold_left=clampf({"Magnet":1.05,"Pulse":.85,"Shield":.85}.get(pose,.80),.55,1.20)
+   _play_support(pose)
+  else:
+   # Ordinary strike keeps the secondary arm out of the aiming view.
+   _support_hold_left=0.0
+
 
 func _play_clip(names:Array)->bool:
  if not animation:return false
@@ -375,6 +399,9 @@ func _physics_process(dt:float)->void:
   if foldframe!=null:foldframe.tick(dt,false,is_on_floor())
   velocity=Vector3.ZERO;_step_travel=0.0;return
  if foldframe!=null:foldframe.tick(dt,not input_lock and health>0,is_on_floor())
+ _support_hold_left=maxf(0.0,_support_hold_left-dt)
+ var support_target:=1.0 if _support_hold_left>0.0 else 0.0
+ _support_reveal=move_toward(_support_reveal,support_target,dt/(SUPPORT_RAISE_SECONDS if support_target>_support_reveal else SUPPORT_STOW_SECONDS))
  _update_camera(dt)
  energy=minf(max_energy,energy+energy_recovery*dt)
  shield_left=maxf(0.0,shield_left-dt); invincible_left=maxf(0.0,invincible_left-dt)
@@ -462,9 +489,10 @@ func _physics_process(dt:float)->void:
    var hit:=get_world_3d().direct_space_state.intersect_ray(query)
    if not hit.is_empty():retract=maxf(retract,clampf(from.distance_to(to)-from.distance_to(hit.position),0.0,.22))
   var bob:=0.0 if reduced_motion else _step_bob
-  first_person_gear.position=gear_base+Vector3(sin(footsteps)*.013*bob,-retract*.65+absf(cos(footsteps))*.010*bob,attack_motion*.18+retract)+right_pose*(1.0-retract/.22)
+  first_person_gear.position=gear_base+Vector3(sin(footsteps)*.013*bob,-_viewmodel_lower-retract*.65+absf(cos(footsteps))*.010*bob,attack_motion*.18+retract)+right_pose*(1.0-retract/.22)
   first_person_gear.rotation=Vector3((.17 if gear_authored else 0.0)-attack_motion*.65,-.08 if gear_authored else 0.0,-.06)+right_rot
   if is_instance_valid(support_gear):
-   support_gear.position=support_base+Vector3(-sin(footsteps)*.011*bob,-retract*.66+absf(sin(footsteps))*.012*bob,attack_motion*.11+retract)+left_pose*(1.0-retract/.22)
-   support_gear.rotation=Vector3(.23-attack_motion*.35,.08,.055)+left_rot
+   var raised:=smoothstep(0.0,1.0,_support_reveal)
+   support_gear.position=support_base+Vector3(-sin(footsteps)*.011*bob,-_viewmodel_lower-retract*.66+absf(sin(footsteps))*.012*bob,attack_motion*.11+retract)+left_pose*(1.0-retract/.22)+Vector3(0,-.56,.08)*(1.0-raised)
+   support_gear.rotation=Vector3(.23-attack_motion*.35,.08,.055)+left_rot+Vector3(-.16,0,0)*(1.0-raised)
  _moving=locomoting

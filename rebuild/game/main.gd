@@ -55,6 +55,9 @@ var demolition_markers:Dictionary={}
 var exit_marker:Node3D
 var active_boss:Node3D
 var companion:Node3D
+const CompanionBehavior=preload("res://gameplay/companion_behavior.gd")
+var companion_brain:RefCounted
+var nora_idle_yaw:=0.0
 var cooldowns:Dictionary={}
 var hp_notice:=""
 var notice_texts:=PackedStringArray()
@@ -281,7 +284,7 @@ func _release_sector()->void:
   if is_instance_valid(ambience):ambience.stop();ambience.stream=null
   remove_child(live);live.queue_free()
  live=null;world=null;player=null;fx=null;ambience=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null
- sector_data.clear();mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;companion=null;nora=null;_shield_mesh=null;held_debris=null
+ sector_data.clear();mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;companion=null;companion_brain=null;nora=null;_shield_mesh=null;held_debris=null
  has_loaded=false
 
 func _load_sector(index:int,preview:bool=false)->void:
@@ -290,7 +293,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  _release_sector()
  var after_release:=Time.get_ticks_usec()
  live=Node3D.new();live.name="SectorRuntime";add_child(live)
- mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_total=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
+ mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;companion_brain=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_total=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
  foundry_path=null;foundry_consoles.clear()
  mission_complete=false;end_pending=false;magnet_time=0;slow_time=0;wave_timer=0;challenge_time=0;challenge_score=0
  cooldowns.clear();for a:String in BASE_CD:cooldowns[a]=0.0
@@ -385,8 +388,15 @@ func _populate_mission(index:int)->void:
  # Actual side characters at the start, not just a radio name.
  if index==0 and campaign.chapter==1 and campaign.mode=="story":
   nora=_actor("nora",player.global_position+Vector3(-2.2,0,-2.8))
-  if nora:nora.look_at(Vector3(player.global_position.x,nora.global_position.y,player.global_position.z),Vector3.UP)
- if campaign.chapter>=3 or campaign.mode!="story":companion=_actor("zez",player.global_position+Vector3(2.2,1.9,-0.75))
+  if nora:
+   nora.look_at(Vector3(player.global_position.x,nora.global_position.y,player.global_position.z),Vector3.UP)
+   nora_idle_yaw=nora.rotation.y
+   var anims:=nora.find_children("*","AnimationPlayer",true,false)
+   if not anims.is_empty() and anims[0].has_animation("Idle"):anims[0].play("Idle")
+ if campaign.chapter>=3 or campaign.mode!="story":
+  companion=_actor("zez",player.global_position+Vector3(0,2.25,1.4))
+  if is_instance_valid(companion):
+   companion_brain=CompanionBehavior.new();companion_brain.bind(companion,player)
  if campaign.mode in ["story","expedition"]:
   var echo_id:=str(index)+":signal"
   if not campaign.echoes.has(echo_id):
@@ -1959,9 +1969,24 @@ func _physics_process(dt:float)->void:
    _shield_flash=maxf(_shield_flash-dt,0.0)
    _shield_mesh.material_override.set_shader_parameter("charge",clampf(player.shield_left/maxf(.01,_shield_vfx_duration),0.0,1.0))
    _shield_mesh.material_override.set_shader_parameter("hit_flash",_shield_flash/.20)
- if is_instance_valid(companion):
-  var desired:Vector3=player.global_position+player.global_transform.basis*Vector3(2.2,1.6,-0.9)+Vector3.UP*sin(Time.get_ticks_msec()*0.002)*0.12
-  companion.global_position=companion.global_position.lerp(desired,minf(1,dt*3.5));companion.rotation.y=lerp_angle(companion.rotation.y,player.rotation.y,dt*5)
+ if companion_brain!=null and is_instance_valid(companion):
+  var scan_markers:Array=mission_markers if campaign.mode=="story" and campaign.mission().task in ["relay","prism","anchor","counterpart"] else []
+  companion_brain.tick(dt,scan_markers,get_tree().get_nodes_in_group("enemy") if companion_brain._sample_time<=dt else [],radio_time<=0 and campaign.mode=="story")
+  var cue:String=companion_brain.consume_cue()
+  if radio_time<=0 and campaign.mode=="story":
+   if cue=="threat":_speak("ZEZ","زيز","Contact in sight. Keep an eye on the open approach.","هدف في مجال الرؤية. راقب الممر المفتوح.",3.0)
+   elif cue=="terminal":
+    match campaign.mission().task:
+     "prism":_speak("ZEZ","زيز","The receiver is close. Follow the physical light route before disturbing it.","المستقبل قريب. تتبع مسار الضوء الفعلي قبل تغييره.",3.5)
+     "anchor":_speak("ZEZ","زيز","An anchor is in view. Check the moving structure before you cross.","المرساة في مجال الرؤية. تحقق من البنية المتحركة قبل العبور.",3.5)
+     "counterpart":_speak("ZEZ","زيز","There is a receiver ahead. Leave room to retrace your movement.","يوجد مستقبل أمامنا. اترك مساحة لتتبّع حركتك مجدداً.",3.5)
+     _: _speak("ZEZ","زيز","A relay is in sight. Check its status before you move on.","مرحّل في مجال الرؤية. تحقق من حالته قبل المتابعة.",3.5)
+ if is_instance_valid(nora):
+  var desired_yaw:=nora_idle_yaw
+  if player.global_position.distance_to(nora.global_position)<4.2 and _field_record_visible(nora):
+   var offset:Vector3=player.global_position-nora.global_position
+   desired_yaw=atan2(-offset.x,-offset.z)
+  nora.rotation.y=lerp_angle(nora.rotation.y,desired_yaw,minf(1.0,dt*3.0))
  if attack_hold:_ability("arc")
  _update_held(dt);_update_lamp(dt);_update_thread(dt);_tick_inertia(dt)
  _tick_counterpart(dt)

@@ -11,5 +11,5 @@ func _camera_geometry()->void:
  var fov:=lerpf(78.0,68.0,camera_blend)
  if camera.fov!=fov:camera.fov=fov
  _camera_model_visibility()
- var cam_y:=.045 if camera_blend<.001 else 0.0
+ var cam_y:=lerpf(.045,0.0,smoothstep(0.0,.30,camera_blend))
  if not is_equal_approx(camera.position.y,cam_y):camera.position.y=cam_y

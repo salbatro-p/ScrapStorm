@@ -68,6 +68,25 @@ var _obstacle_clock: float = 0.0
 var _visibility_clock: float = 0.0
 var _cached_visibility: bool = true
 var _steer_bias: Vector3 = Vector3.ZERO
+# Normal-fighter perception and intent are independent of the attack state.
+# A sector spawn announces the initial disturbance once; ongoing pursuit
+# must be supported by a sight/motion stimulus or finite last-known memory.
+var tactical_intent: String = "watch"
+var perception_source: String = "none"
+var remembered_target := Vector3.ZERO
+var memory_remaining := 0.0
+var perception_samples := 0
+var _initial_disturbance := true
+var _home := Vector3.ZERO
+var _patrol_index := 0
+var _patrol_wait := 0.8
+var _patrol_blocked := 0.0
+var _post_attack_left := 0.0
+var _last_attack_hit := false
+var _tactical_goal := Vector3.ZERO
+var _perceived_visible := false
+var _patrol_safe := true
+
 var _orison_stall:=0.0
 var _orison_recovery_left:=0.0
 var _orison_recovery_dir:=Vector3.ZERO
@@ -260,6 +279,9 @@ func _setup() -> void:
 	_visibility_clock = 0.0
 	_cached_visibility = true
 	_steer_bias = Vector3.ZERO
+	tactical_intent="watch";perception_source="none";remembered_target=global_position;memory_remaining=0.0
+	perception_samples=0;_initial_disturbance=true;_home=global_position;_patrol_index=decision_seed%4
+	_patrol_wait=0.8;_patrol_blocked=0.0;_post_attack_left=0.0;_last_attack_hit=false;_tactical_goal=global_position;_perceived_visible=false;_patrol_safe=true
 	_reset_orison_recovery();orison_recoveries=0
 	_clear_corner();corner_searches=0;corner_sweeps=0
 	_attack.clear()
@@ -971,6 +993,7 @@ func _physics_process(delta: float) -> void:
 		# Game-over/minimized play: no stale attack lock survives an inactive player.
 		if state != State.SPAWNING:
 			_cancel_prediction()
+			memory_remaining=0.0;_perceived_visible=false;perception_source="none"
 			_enter_seek()
 			_cooldown = maxf(_cooldown,0.45)
 		_apply_movement(Vector3.ZERO,delta)
@@ -1043,6 +1066,8 @@ func _physics_process(delta: float) -> void:
 	_update_guard(delta)
 
 func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
+	if not is_boss:
+		return _normal_seek(direction,distance,delta)
 	if distance > float(_profile["range"]):
 		_clear_corner()
 		return Vector3.ZERO
@@ -1091,6 +1116,152 @@ func _seek(direction: Vector3, distance: float, delta: float) -> Vector3:
 			intended=_corner_recover(intended,visible,delta)
 	else:
 		if kind=="orisonwarden":_reset_orison_recovery()
+	return intended*speed
+
+# Sampling rate is staggered and uses the existing bounded LOS/ray budget.
+# Hearing is a coarse motion proxy (actual body velocity), not acoustic simulation.
+func _normal_perceive(distance:float,delta:float)->void:
+	memory_remaining=maxf(0.0,memory_remaining-delta)
+	_visibility_clock-=delta
+	if _visibility_clock>0.0:return
+	_visibility_clock=0.13+float(decision_seed%6)*.012
+	perception_samples+=1
+	var in_range:=distance<=float(_profile["range"]) and _same_floor(player.global_position)
+	_perceived_visible=in_range and _line_of_sight(player.global_position)
+	_cached_visibility=_perceived_visible
+	var audible:=false
+	if in_range and distance<=float(_profile["hearing"]) and player is CharacterBody3D:
+		audible=_horizontal(player.get_real_velocity()).length()>2.8
+	if _perceived_visible or audible:
+		remembered_target=player.global_position
+		if not _perceived_visible:
+			# Noise indicates a rough sector, never a precision target through cover.
+			remembered_target.x=snappedf(remembered_target.x,2.0)
+			remembered_target.z=snappedf(remembered_target.z,2.0)
+			memory_remaining=float(_profile["memory"])
+		perception_source="sight" if _perceived_visible else "movement"
+	elif _initial_disturbance and in_range:
+		# An initial sector alert is a single clue, not persistent wall vision.
+		remembered_target=player.global_position
+		memory_remaining=float(_profile["memory"])
+		perception_source="initial_alert"
+	elif memory_remaining<=0.0:
+		perception_source="none"
+	else:
+		perception_source="memory"
+	_initial_disturbance=false
+
+func _normal_patrol(delta:float)->Vector3:
+	# Discrete watch points around authored spawn, rather than always circling player.
+	var home_offset:=_horizontal(_home-global_position)
+	if home_offset.length()>float(_profile["patrol_radius"])+1.2:
+		tactical_intent="return"
+		_tactical_goal=_home
+		return home_offset.normalized()*.60
+	var angle:=float(_patrol_index%4)*PI*.5+float(decision_seed%9)*.21
+	_tactical_goal=_home+Vector3(cos(angle),0,sin(angle))*float(_profile["patrol_radius"])
+	var offset:=_horizontal(_tactical_goal-global_position)
+	if offset.length()<.55 or _patrol_wait>0.0:
+		tactical_intent="watch"
+		_patrol_wait-=delta
+		if _patrol_wait<=0.0 and offset.length()<.55:
+			_patrol_index+=1;_patrol_wait=.7
+		return Vector3.ZERO
+	if _horizontal(get_real_velocity()).length()<.10:
+		_patrol_blocked+=delta
+		if _patrol_blocked>.5:
+			_patrol_index+=1;_patrol_wait=.55;_patrol_blocked=0.0
+	else:_patrol_blocked=0.0
+	tactical_intent="patrol"
+	return offset.normalized()*float(_profile["patrol_speed"])
+
+func _normal_seek(direction:Vector3,distance:float,delta:float)->Vector3:
+	# Beyond the existing animation radius, idle enemies do not consume patrol
+	# probes or corner searches. An active clue is allowed its finite expiry.
+	if distance>42.0 and memory_remaining<=0.0:
+		tactical_intent="dormant";perception_source="none"
+		_perceived_visible=false;_cached_visibility=false;_initial_disturbance=false
+		return Vector3.ZERO
+	_normal_perceive(distance,delta)
+	var intended:=Vector3.ZERO
+	var speed:=float(_profile["speed"])
+	var candidate:Dictionary={}
+	var active_target:=_perceived_visible or memory_remaining>0.0
+	if not active_target:
+		_clear_corner()
+		intended=_normal_patrol(delta)
+	elif not _perceived_visible:
+		_tactical_goal=remembered_target
+		var offset:=_horizontal(remembered_target-global_position)
+		tactical_intent="investigate"
+		if offset.length()>.65:
+			var remembered_dir:=offset.normalized()
+			_face(remembered_dir,delta)
+			intended=remembered_dir
+			if kind=="erased" and offset.length()>3.1:
+				var flank:=Vector3(-remembered_dir.z,0,remembered_dir.x)*_orbit_sign
+				intended=(remembered_dir+flank*.35).normalized()
+		else:
+			tactical_intent="search"
+			_face((-global_transform.basis.z).rotated(Vector3.UP,_orbit_sign*.8),delta)
+	else:
+		_tactical_goal=player.global_position
+		_face(direction,delta)
+		candidate=_select_attack(distance)
+		var side:=Vector3(-direction.z,0,direction.x)*_orbit_sign
+		_post_attack_left=maxf(0.0,_post_attack_left-delta)
+		if _cooldown<=0.0 and _post_attack_left<=0.0 and not candidate.is_empty() and _same_floor(player.global_position) and _line_of_sight(player.global_position):
+			if _reserve_attack_slot():
+				tactical_intent="commit_%s"%str(candidate["style"])
+				_begin_attack(candidate,direction)
+				return Vector3.ZERO
+			_cooldown=.18+float(decision_seed%5)*.037
+		var preferred:=float(_profile["preferred"])
+		if _profile["role"]=="observer":
+			if distance<preferred-1.0 or (_post_attack_left>0.0 and distance<preferred+1.0):
+				tactical_intent="withdraw"
+				intended=(-direction+side*.65).normalized()*.84
+			elif distance>preferred+1.25:
+				tactical_intent="approach"
+				intended=direction*.83
+			else:
+				tactical_intent="screen"
+				intended=side*.50
+		elif _profile["role"]=="flanker":
+			if distance>3.1:
+				tactical_intent="flank"
+				intended=(direction+side*.57).normalized()
+			elif distance>preferred+.18:
+				tactical_intent="close"
+				intended=direction*.82
+			else:
+				tactical_intent="pressure"
+				intended=side*.50
+		else:
+			# Hound gives a missed lunge space to reset, rather than grinding the player capsule.
+			if _post_attack_left>0.0 and not _last_attack_hit and distance<preferred+1.4:
+				tactical_intent="reset_charge"
+				intended=(-direction+side*.75).normalized()*.75
+			elif distance>preferred+1.0:
+				tactical_intent="stalk"
+				intended=(direction+side*.22).normalized()
+			else:
+				tactical_intent="circle"
+				intended=(side+direction*clampf((distance-preferred)*.35,-.45,.45)).normalized()*.56
+	if intended.length_squared()>.01:
+		_obstacle_clock-=delta
+		if _obstacle_clock<=0.0:
+			_obstacle_clock=.19+float(decision_seed%7)*.012
+			_steer_bias=_wall_avoidance(intended.normalized())
+			if not active_target and not _cinder_edges:
+				var patrol_probe:=intended.normalized()
+				if _steer_bias.length_squared()>.01:patrol_probe=(patrol_probe+_steer_bias*.95).normalized()
+				_patrol_safe=_cinder_floor_support(global_position+patrol_probe*(float(_profile["radius"])+.45))
+		if not active_target and not _cinder_edges and not _patrol_safe:return Vector3.ZERO
+		if _steer_bias.length_squared()>.01:
+			intended=(intended.normalized()+_steer_bias*.95).normalized()*intended.length()
+		if active_target:intended=_corner_recover(intended,_perceived_visible,delta)
+		if not active_target:_face(intended.normalized(),delta)
 	return intended*speed
 
 # Concurrency gates count only active locks targeting the same player.
@@ -1280,7 +1451,7 @@ func _update_sweep()->void:
 	if not _hit_committed and is_instance_valid(player):
 		var offset:=_horizontal(player.global_position-_attack_origin)
 		var distance:=offset.length()
-		if distance<=span+.12 and absf(player.global_position.y-_attack_origin.y)<=1.45 and not _environment_ray(origin,player.global_position+Vector3.UP*.78):
+		if distance<=span+.12 and absf(player.global_position.y-_attack_origin.y)<=1.45 and not _environment_ray(origin,(player.global_position if is_boss else _corner_target)+Vector3.UP*.78):
 			var player_angle:=_attack_direction.signed_angle_to(offset.normalized(),Vector3.UP) if distance>.10 else angle
 			var tolerance:=asin(clampf(float(_attack["radius"])/maxf(distance,.10),0.0,1.0))
 			if player_angle>=minf(angle,_sweep_prev_angle)-tolerance and player_angle<=maxf(angle,_sweep_prev_angle)+tolerance and absf(player_angle)<=SWEEP_HALF+tolerance:
@@ -1380,6 +1551,8 @@ func _enter_recover() -> void:
 	if state != State.ACTIVE:
 		return
 	_release_attack_slot()
+	_last_attack_hit=_hit_committed
+	_post_attack_left=.75 if kind=="beast" else (.4 if kind=="patrol" else 0.0)
 	state = State.RECOVER
 	_remaining = float(_attack.get("recover",0.8))
 	_cooldown = float(_profile["cooldown"])*(0.82 if phase==3 else (0.88 if phase==2 else 1.0)) + _remaining
@@ -1528,7 +1701,7 @@ func _corner_point(key:Vector2i)->Vector3:
 
 func _corner_start()->void:
 	_corner_origin=global_position
-	_corner_target=player.global_position
+	_corner_target=player.global_position if is_boss else _tactical_goal
 	_corner_open.assign([Vector2i.ZERO])
 	_corner_parent.clear()
 	_corner_cost={Vector2i.ZERO:0.0}
@@ -1555,7 +1728,7 @@ func _corner_search()->void:
 	if _corner_closed.has(key):return
 	_corner_closed[key]=true
 	var pos:=_corner_point(key)
-	if key!=Vector2i.ZERO and not _environment_ray(pos+Vector3.UP*clampf(float(_profile["height"])*.63,.52,1.75),player.global_position+Vector3.UP*.78):
+	if key!=Vector2i.ZERO and not _environment_ray(pos+Vector3.UP*clampf(float(_profile["height"])*.63,.52,1.75),(player.global_position if is_boss else _corner_target)+Vector3.UP*.78):
 		var route:Array[Vector3]=[]
 		var at:=key
 		while at!=Vector2i.ZERO:
@@ -1613,7 +1786,7 @@ func _corner_recover(intended:Vector3,visible:bool,dt:float)->Vector3:
 		return offset.normalized()
 	if not _corner_open.is_empty():
 		# A moving target can make a stale plan counterproductive.
-		if _horizontal(player.global_position-_corner_target).length()>2.5:
+		if _horizontal((player.global_position if is_boss else _tactical_goal)-_corner_target).length()>2.5:
 			_clear_corner();return intended
 		_corner_search()
 		return Vector3.ZERO
@@ -1941,6 +2114,9 @@ func take_damage(amount: float, impulse: Vector3 = Vector3.ZERO) -> void:
 		_die()
 		return
 	_observe_zero_hit(impulse)
+	if not is_boss and impulse.is_finite() and _horizontal(impulse).length()>.10 and memory_remaining<=0.0:
+		remembered_target=global_position-_horizontal(impulse).normalized()*4.0
+		memory_remaining=3.0;perception_source="impact"
 	if impulse.is_finite():
 		var limit := 3.0 if is_boss else 6.0
 		_knockback = (_knockback + _horizontal(impulse)*scale_factor).limit_length(limit)

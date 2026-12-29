@@ -140,6 +140,19 @@ func go_toward(target:Vector3)->void:
   next=Vector3(p.x,pos.y,p.y)
   if Vector2(next.x-pos.x,next.z-pos.z).length()>0.70:break
   last_path.pop_front()
+ # QA path following: round-to-grid and full-speed drive can oscillate across
+ # a diagonal cell boundary. In Meridian only, skip a preceding waypoint if
+ # an actual capsule sweep proves the following short segment clear. This
+ # changes only synthetic input, not player/AI position or level collision.
+ if game.campaign.chapter==14 and last_path.size()>1:
+  for k in range(mini(last_path.size()-1,3),0,-1):
+   var q:Vector2i=last_path[k]
+   var candidate:=Vector3(q.x,pos.y,q.y)
+   var motion:=candidate-pos
+   if motion.length_squared()<.25 or motion.length()>3.6:continue
+   if not game.player.test_move(game.player.global_transform,motion,null,game.player.safe_margin):
+    for _j in k:last_path.pop_front()
+    next=candidate;break
  var v:=Vector3(next.x-pos.x,0,next.z-pos.z)
  if v.length()<0.22:drive(Vector2.ZERO);return
  var local:Vector3=game.player.global_basis.inverse()*v.normalized()

@@ -5,6 +5,7 @@ class_name ScrapEnemyCatalog
 
 const ACTORS: Dictionary = {
 	"patrol": {
+		"role":"observer","memory":7.0,"hearing":8.0,"patrol_radius":3.0,"patrol_speed":0.35,
 		"name": "Surveyor · 08", "health": 30.0, "scrap": 8, "speed": 3.5,
 		"radius": 0.44, "height": 1.15, "range": 22.0, "preferred": 5.6,
 		"turn": 7.0, "cooldown": 1.55, "boss": false,
@@ -14,6 +15,7 @@ const ACTORS: Dictionary = {
 		]
 	},
 	"erased": {
+		"role":"flanker","memory":9.0,"hearing":6.0,"patrol_radius":2.1,"patrol_speed":0.42,
 		"name": "The Erased", "health": 46.0, "scrap": 12, "speed": 4.1,
 		"radius": 0.35, "height": 1.86, "range": 21.0, "preferred": 1.3,
 		"turn": 10.0, "cooldown": 0.95, "boss": false,
@@ -23,6 +25,7 @@ const ACTORS: Dictionary = {
 		]
 	},
 	"beast": {
+		"role":"stalker","memory":10.0,"hearing":10.0,"patrol_radius":3.7,"patrol_speed":0.48,
 		"name": "Scrap Hound", "health": 76.0, "scrap": 19, "speed": 3.85,
 		"radius": 0.62, "height": 1.45, "range": 24.0, "preferred": 4.1,
 		"turn": 7.7, "cooldown": 1.8, "boss": false,

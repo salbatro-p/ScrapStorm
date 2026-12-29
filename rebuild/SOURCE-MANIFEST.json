@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 17697,
-    "sha256": "74df5ff047cd45e7ad7f0d2dd2a2eeef02f670b1f5112b0d51b5a44b11637246"
+    "bytes": 18156,
+    "sha256": "d34266395192480e839bed87ef206880079b871f30c621b4c37b196a398c8f9e"
   },
   "docs/AAA-ENGINEERING-REFERENCE-PLAYBOOK.md": {
     "bytes": 11959,
@@ -1736,8 +1736,8 @@
     "sha256": "e132eff46f8fe8fbc38516378a21a1f8ad7d7f17a4df82216d56ea1dd4da3d96"
   },
   "game/assets/characters/hero_gauntlet.glb": {
-    "bytes": 1196168,
-    "sha256": "59c52851266458dbdcdc5dbd2298dcda50a52b5f67ee24e90d5f03aac663c41a"
+    "bytes": 1196200,
+    "sha256": "81b11d80c0daadee9b7970e609625446f983a2f1f9c04de91e63ddd5a46955da"
   },
   "game/assets/characters/hero_gauntlet.glb.import": {
     "bytes": 1224,
@@ -1768,8 +1768,8 @@
     "sha256": "d4276ef1d70cc443f10641396bbd80874370230dfdcab908527f5333bff3401d"
   },
   "game/assets/characters/hero_gauntlet_mobile.glb": {
-    "bytes": 1207568,
-    "sha256": "efdc877c703f72ed2ab855e722f96bb4dfe8d19c0056362b748b61ece17624de"
+    "bytes": 1207600,
+    "sha256": "976ce3f155dfb0997aaf02f48fe257b6919239e670989feeae4b1a2f12252f9f"
   },
   "game/assets/characters/hero_gauntlet_mobile.glb.import": {
     "bytes": 1245,
@@ -1808,8 +1808,8 @@
     "sha256": "0ce08c167ac61863802b5a42e6fefbb66e2d1a43964fac4a37a9177b696bbdb7"
   },
   "game/assets/characters/hero_support_hand.glb": {
-    "bytes": 549460,
-    "sha256": "77e40f18931685ce95078fc719844a9c6e741acadbe3e47081ba48c354b3ed5b"
+    "bytes": 549492,
+    "sha256": "a8a775ab3bb69b243cb920c5e3c517c01b6fbc99ede6398341ed7450b45c7fb1"
   },
   "game/assets/characters/hero_support_hand.glb.import": {
     "bytes": 1235,
@@ -1840,8 +1840,8 @@
     "sha256": "523fd084f598b5a18f23d6e6ef1454e5226f1036629ba3e914cf7cb91485a79b"
   },
   "game/assets/characters/hero_support_hand_mobile.glb": {
-    "bytes": 592892,
-    "sha256": "311fed38817c7015af9a4f3f5b200eab9eade9b3b46ad088aa21553a7732f88a"
+    "bytes": 592924,
+    "sha256": "9c487ddb8c678a9d73529d154546e5664afd250f925e949343575f05a749b8e1"
   },
   "game/assets/characters/hero_support_hand_mobile.glb.import": {
     "bytes": 1257,
@@ -3919,9 +3919,21 @@
     "bytes": 775,
     "sha256": "37f04c6cbe6cc6741899509eb79313756a9c25929a40ab3a3652976665be0c89"
   },
+  "game/docs/companion_and_camera_v38.md": {
+    "bytes": 3247,
+    "sha256": "b0c25a36f5b2b78778f2992cda240ba9a0b44f9c95b772dbe999831fa06a20fd"
+  },
   "game/docs/enemy.md": {
     "bytes": 9623,
     "sha256": "00905bdab38282ed5bf8505d92deb3f8990859a2da91b9455210077cc9685798"
+  },
+  "game/docs/enemy_tactical_intelligence_v38.md": {
+    "bytes": 7516,
+    "sha256": "8c603ae332bedf21846d846422f516c838ed31d54443718500a0d837741abf07"
+  },
+  "game/docs/meridian_hard_diagnosis.md": {
+    "bytes": 4092,
+    "sha256": "e42268554d5a4cda63a6a7279dd697d3790637251f52e353bbff287fad5208f0"
   },
   "game/docs/ui.md": {
     "bytes": 10020,
@@ -3929,7 +3941,7 @@
   },
   "game/export_presets.cfg": {
     "bytes": 1810,
-    "sha256": "30770379b5e8c2a1197959a905b41a3d9bd532a7e0eb52b83bd8fe674f097417"
+    "sha256": "a49eb7e53e50a1e9898fbb54d986bd817848dcaf7330aa9bacf6f00bdda6ec25"
   },
   "game/fixtures/enemy_corner_visual.gd": {
     "bytes": 3828,
@@ -4123,6 +4135,14 @@
     "bytes": 19,
     "sha256": "b7d989db2b25d200e2d9ae169a43b8f7d71e3edd5d61d7e08562ac47540cde42"
   },
+  "game/gameplay/companion_behavior.gd": {
+    "bytes": 5667,
+    "sha256": "4dc184afd2b7414754fcfc0bf418ff6c202670c5597cb1fcda36a14f4fe19a08"
+  },
+  "game/gameplay/companion_behavior.gd.uid": {
+    "bytes": 20,
+    "sha256": "eb0342afcb911695e89135a14d72e2359b5bcc05f760659cd54e6ff510328413"
+  },
   "game/gameplay/counterpart.gd": {
     "bytes": 6166,
     "sha256": "b8f301d4f4406211d15a18f6a5ad80b7534391719474facc25b134a195bde978"
@@ -4164,16 +4184,16 @@
     "sha256": "02e4713d971f6e17a3be4452af4cca9597b7f37cc17b1d0f7bba420ce7efede7"
   },
   "game/gameplay/enemy.gd": {
-    "bytes": 87162,
-    "sha256": "1bbf7b783dbf608bb5967a2d3381b1eb3c1cc7d46fedd57a949ead341643eebb"
+    "bytes": 95233,
+    "sha256": "e8d9f90636cd824dbcc306dc8047d06d69a2432bfce0db7098a3ee139304cd69"
   },
   "game/gameplay/enemy.gd.uid": {
     "bytes": 20,
     "sha256": "75474a40b0a2de36fa01dcd0353208bc1f2af2fa78834c29d322a81803ac91d1"
   },
   "game/gameplay/enemy_catalog.gd": {
-    "bytes": 7585,
-    "sha256": "34c17009b42dff795177f48973074cffc16ce6c9fea7e51de7a259837af9b47f"
+    "bytes": 7849,
+    "sha256": "a08284e01588d71801ff4a4737391e3907c9bc156d2e452dc4d5c94a7c53d361"
   },
   "game/gameplay/enemy_catalog.gd.uid": {
     "bytes": 20,
@@ -4260,8 +4280,8 @@
     "sha256": "eb61ccad4a84919eb5584940054de3cfbd0645e24760ce61f1de06920c648b31"
   },
   "game/gameplay/player.gd": {
-    "bytes": 23700,
-    "sha256": "785912e0134b6e918555fb3edb3d5675d7dde75f8ccf4c485f9ff0756d57148b"
+    "bytes": 25229,
+    "sha256": "0b82b7827a3cbb1609b921b0eb5cba1521863777579ea8f7e97f943735da67f2"
   },
   "game/gameplay/player.gd.uid": {
     "bytes": 19,
@@ -4316,8 +4336,8 @@
     "sha256": "4e40ce6bddaef1acce5ab3bf25daaff0610337e6465bda4f8bcf03b37ce6056c"
   },
   "game/main.gd": {
-    "bytes": 170510,
-    "sha256": "8659a4455edee938f823a308b12beb4fc0bd9262b4d2ed27f48b1130041ba3c2"
+    "bytes": 172511,
+    "sha256": "d755a3d7ff634a71c8b4ff78e524e14df6939e5bb6deb1535ff113befe6c7794"
   },
   "game/main.gd.uid": {
     "bytes": 20,
@@ -4329,7 +4349,7 @@
   },
   "game/project.godot": {
     "bytes": 1010,
-    "sha256": "24bee2beafee2dc633eabbee8cc4597afc5dd11e613b5544f669e6edaa3aae14"
+    "sha256": "49f488a150df85455adcffd3f7a589e4d90c176eeaf312c3b1fd1732cbf37a2a"
   },
   "game/tests/actor_material_cache_gate.gd": {
     "bytes": 2382,
@@ -4453,7 +4473,7 @@
   },
   "game/tests/build_identity_gate.gd": {
     "bytes": 1412,
-    "sha256": "ac29a41ecf61019e0a953385b21b0353739a868629b542a65e36b6cdea1ee8e5"
+    "sha256": "207694e0dbcc394937b35e698479cfd7dc9cefdc6c159293db606d18b338ce50"
   },
   "game/tests/build_identity_gate.gd.uid": {
     "bytes": 20,
@@ -4474,6 +4494,14 @@
   "game/tests/camera_moving_gate.gd.uid": {
     "bytes": 19,
     "sha256": "144f954b00195561f0227a9a6ad25df0c13fcd6166bdd6f9a9ae6b34a2d92800"
+  },
+  "game/tests/camera_transition_continuity_gate.gd": {
+    "bytes": 2418,
+    "sha256": "a2a6678ccc4e7bc186fab8389fedfd0309e9f2614fc899325ee7ad306c71593a"
+  },
+  "game/tests/camera_transition_continuity_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "f6d52f907375bbcd7fd0fcfe7a789dc43e01c281efaecb3e8d4dbcbc2bff113e"
   },
   "game/tests/camera_write_trial_gate.gd": {
     "bytes": 1902,
@@ -4682,6 +4710,54 @@
   "game/tests/comfort_persistence_gate.gd.uid": {
     "bytes": 19,
     "sha256": "27468cff9e5c34ed58e3b52540cf486adbf5517e0e825da1a62197dc2a4e5388"
+  },
+  "game/tests/companion_behavior_gate.gd": {
+    "bytes": 2707,
+    "sha256": "98644d9034d06e1a80745137647a5f599f5c9b9ca699bd3df6530f98b9e81d82"
+  },
+  "game/tests/companion_behavior_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "d2fed72fa4d9a2dcbb72e8dfd0114ff7650caabdfdb12e694cc0f46dff08fab3"
+  },
+  "game/tests/companion_sector_gate.gd": {
+    "bytes": 1027,
+    "sha256": "74ec988f8a4ae6c3be62a4dc1c81e679d3fd8c516d5ce48a3588f705549885ab"
+  },
+  "game/tests/companion_sector_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "0f710b942f647eb8cebc3bfbccfe9c3725c6232ab86a4a4b44784362a8f1fcc7"
+  },
+  "game/tests/companion_world_gate.gd": {
+    "bytes": 1823,
+    "sha256": "de5b7f4248b6f0cd1169635ffce1591854140c8fa542ad34a10ad7ceb785c0b4"
+  },
+  "game/tests/companion_world_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "09930ee62df6340cbbe20aab10ecd422603bd98bc6bcaf36b2ddef7177c4891f"
+  },
+  "game/tests/companion_world_visual.gd": {
+    "bytes": 1053,
+    "sha256": "175708e5ba9ece52de24b17f3e11b622200f47400bf6d87b9ca921369c1fc165"
+  },
+  "game/tests/companion_world_visual.gd.uid": {
+    "bytes": 19,
+    "sha256": "2b74a184ca2eb5eb9d6f9887b68837b19b710419cda44e46518223600a6158a6"
+  },
+  "game/tests/context_camera_visual.gd": {
+    "bytes": 1659,
+    "sha256": "eedf21a76b63c0c4c0c109e2aa79b5282bb765340764026ef4d2174a994db7c6"
+  },
+  "game/tests/context_camera_visual.gd.uid": {
+    "bytes": 20,
+    "sha256": "42afdfacab026fa7d638eb9b92270d751ab21797193d882fe38532c1293b0896"
+  },
+  "game/tests/contextual_hand_input_gate.gd": {
+    "bytes": 2002,
+    "sha256": "7857d9f64f49f963cb059dc96700b0dcf28d1d476572f26a37c06c15abdd8a32"
+  },
+  "game/tests/contextual_hand_input_gate.gd.uid": {
+    "bytes": 19,
+    "sha256": "47c7c65971b4f4607f6b4f04db87b0725ae4e3ded6a4ab9515802cb517714b58"
   },
   "game/tests/counterpart_reference_v49.gd": {
     "bytes": 5986,
@@ -4958,6 +5034,14 @@
   "game/tests/enemy_seed_main_gate.gd.uid": {
     "bytes": 20,
     "sha256": "cbc10b90816bba81ca277d542810945347597e38f8564e083b11132c185b6436"
+  },
+  "game/tests/enemy_tactical_intent_gate.gd": {
+    "bytes": 6266,
+    "sha256": "50a275f091b5b8da7e54995e3f8c13edf6cedfed353ff765f3529c6727f6bbc4"
+  },
+  "game/tests/enemy_tactical_intent_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "39260fd917c99a09cc4db464f650f29adf19de77f2de89e289894d7a7e89f1dd"
   },
   "game/tests/enemy_world_integration.gd": {
     "bytes": 4721,
@@ -5295,6 +5379,10 @@
     "bytes": 2481,
     "sha256": "0bbaae9c7154c74e89e2a3ce5e53937e7f387fedce2632751f5a1c7190663601"
   },
+  "game/tests/hybrid_pointer_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "1df6463da4eafea14c3993694dc65e89c6847a83b9e9140ccd5086ff0c6f0eaf"
+  },
   "game/tests/incoming_feedback_gate.gd": {
     "bytes": 2286,
     "sha256": "abaa4193a13f6afce121893960f2ef2204dc6c90c63aa5f3790cde10f2b9b7f1"
@@ -5584,16 +5672,16 @@
     "sha256": "46393ebb52d574504f8e01e81d89416cb0fda42d5c32acad494b3c87d931edbc"
   },
   "game/tests/player_camera_trial.gd": {
-    "bytes": 834,
-    "sha256": "ff003aaf2f036b1aa3ccbf56ab99049b655d2de0849c8f70c1f91d1dad8a0490"
+    "bytes": 848,
+    "sha256": "a3ff6bea6d0f9b775592ef0487f08fe06fc24a1823a67fecaefa6b5d89aa65f9"
   },
   "game/tests/player_camera_trial.gd.uid": {
     "bytes": 20,
     "sha256": "760df14a7310917a6ff4b8fd881f79c1082fc259f110116f6ff41de0eb30e6dc"
   },
   "game/tests/player_reforge_gate.gd": {
-    "bytes": 5771,
-    "sha256": "7782c56de9cc0f847f9b626432bd761e8152857a40714d76beb62afa448b2686"
+    "bytes": 6315,
+    "sha256": "582dd7fb41008b0b1808efca1766de9f41c7e96ecd848ea1b46cb796662a11a2"
   },
   "game/tests/player_reforge_gate.gd.uid": {
     "bytes": 19,
@@ -5896,8 +5984,8 @@
     "sha256": "cb54a3197d261ef3c7d53330a1b930d290bed765ce47a3bde3df17ca4f6437fa"
   },
   "game/tests/twentytwo_chapter_playthrough.gd": {
-    "bytes": 40998,
-    "sha256": "4a2f43441323ffe033d240465634f3f34b38b2a0f075ec442ffb5123f1ea746e"
+    "bytes": 41736,
+    "sha256": "84332bd8eddabf54dc9cb0b0faae8fa8c1a5d6f7f41abca8aecd6183b56e0f07"
   },
   "game/tests/twentytwo_chapter_playthrough.gd.uid": {
     "bytes": 19,
@@ -6698,6 +6786,10 @@
   "tools/characters/verify_actor_palette.py": {
     "bytes": 2472,
     "sha256": "d112f3c3d082e8817e2745173187da97bbc627b192546ee58337f4e47ec084cb"
+  },
+  "tools/context_wrist_pose.py": {
+    "bytes": 2876,
+    "sha256": "ba3d92dd795a48e87353ed5d96c163419281ca69e4a32030bb8d6e34a01e0bdd"
   },
   "tools/environment/build_frost_detail.py": {
     "bytes": 1965,

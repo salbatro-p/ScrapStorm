@@ -46,9 +46,9 @@ func run()->void:
   await process_frame
  game._action("chapter_begin");await process_frame
  ck(game.state=="play" and game.campaign.chapter==5 and game.lamp_available,"real stage 6 entry")
- ck(game.lamp_on and game.player.lamp.visible,"lamp starts active")
- game._action("lamp");ck(not game.lamp_on and not game.player.lamp.visible,"real off action")
+ ck(not game.lamp_on and not game.player.lamp.visible,"chapter six starts optically dark")
  game._action("lamp");ck(game.lamp_on and game.player.lamp.visible,"real on action")
+ game._action("lamp");ck(not game.lamp_on and not game.player.lamp.visible,"real off action")
  game._action("menu");await process_frame
  ck(game.developer_story==null and game.state=="menu","return to ordinary story")
  game.queue_free();await process_frame

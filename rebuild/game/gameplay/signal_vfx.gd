@@ -64,6 +64,7 @@ func _take(priority:int)->Dictionary:
  if chosen.is_empty():return chosen
  sequence+=1
  chosen.sequence=sequence;chosen.priority=priority;chosen.elapsed=0.0
+ chosen.erase("follow");chosen.erase("follow_endpoint");chosen.erase("follow_reference")
  return chosen
 
 func _tube(st:SurfaceTool,a:Vector3,b:Vector3,r_a:float,r_b:float,c_a:Color,c_b:Color,sides:int=5)->void:
@@ -85,7 +86,7 @@ func _path(st:SurfaceTool,points:Array[Vector3],radius:float,col:Color,halo:bool
   var taper:=1.0-0.36*float(i)/float(points.size()-1)
   _tube(st,points[i],points[i+1],radius*taper,radius*(taper-0.04),col,col,4 if halo else 5)
 
-func _build_arc_mesh(delta:Vector3,color:Color)->ArrayMesh:
+func _build_arc_mesh(delta:Vector3,color:Color,cast_style:bool=false)->ArrayMesh:
  var length:=delta.length()
  var axis:=delta/length
  var side:=axis.cross(Vector3.UP).normalized() if absf(axis.dot(Vector3.UP))<0.95 else axis.cross(Vector3.RIGHT).normalized()
@@ -95,14 +96,14 @@ func _build_arc_mesh(delta:Vector3,color:Color)->ArrayMesh:
  var segments:=7
  for i in range(1,segments):
   var t:=float(i)/float(segments)
-  var width:=minf(0.22,length*0.075)*sin(t*PI)
+  var width:=minf(0.44 if cast_style else 0.22,length*0.075)*sin(t*PI)
   pts.append(delta*t+side*rng.randf_range(-width,width)+up*rng.randf_range(-width*.6,width*.6))
  pts.append(delta)
  # Colored corona, copper/electric spine, and a tapered ivory-hot needle.
  _path(st,pts,0.10,Color(color,0.14),true)
  _path(st,pts,0.040,Color(color,0.82))
  var main:Array[Vector3]=[Vector3.ZERO,delta]
- _path(st,main,0.026,Color(1.0,0.98,0.88,0.9))
+ _path(st,pts if cast_style else main,0.022 if cast_style else 0.026,Color(1.0,.89,.64,.85) if cast_style else Color(1.0,0.98,0.88,0.9))
  var branches:=1 if profile=="performance" else 2
  for branch in range(branches):
   var branch_path:Array[Vector3]=[Vector3.ZERO]
@@ -122,11 +123,11 @@ func _build_arc_mesh(delta:Vector3,color:Color)->ArrayMesh:
   _tube(st,start,end,0.019,0.003,Color(1.0,0.92,.68,.88),Color(color,.32),3)
  return st.commit()
 
-func _arc_cached(length:float,color:Color)->Dictionary:
+func _arc_cached(length:float,color:Color,cast_style:bool=false)->Dictionary:
  # Quantize only the longitudinal reference; the actual transform reaches b
  # exactly. Close-range arcs retain their original width and spark scale.
  var reference:float=maxf(2.0,roundf(length*.5)*2.0)
- var family:="%s:%d"%[str(color),int(reference)]
+ var family:="%s:%d%s"%[str(color),int(reference),":cast" if cast_style else ""]
  var variant:int=int(arc_variant_cursor.get(family,0))%ARC_VARIANTS
  # Bounded family history as well as mesh storage; no long-session growth.
  if not arc_variant_cursor.has(family) and arc_variant_cursor.size()>=ARC_CACHE_LIMIT:arc_variant_cursor.erase(arc_variant_cursor.keys()[0])
@@ -137,7 +138,7 @@ func _arc_cached(length:float,color:Color)->Dictionary:
   cache_hits+=1;arc_mesh_cache[key].used=cache_sequence
   return {"mesh":arc_mesh_cache[key].mesh,"reference":reference}
  cache_misses+=1
- var mesh:=_build_arc_mesh(Vector3(0,0,reference),color)
+ var mesh:=_build_arc_mesh(Vector3(0,0,reference),color,cast_style)
  if arc_mesh_cache.size()>=ARC_CACHE_LIMIT:
   var oldest:="";var age:=INF
   for existing in arc_mesh_cache:
@@ -167,6 +168,36 @@ func arc(a:Vector3,b:Vector3,color:Color)->void:
  node.material_override=slot.arc
  slot.arc.set_shader_parameter("intensity",1.0)
  slot.kind="arc";slot.duration=0.25;node.show()
+
+## A third-person electrical discharge follows the visible palm throughout its
+## short life. Same pooled mesh and contact endpoint; no additional damage ray.
+func follow_arc(origin:Callable,b:Vector3,color:Color)->void:
+ if not origin.is_valid():return
+ var a:Vector3=origin.call()
+ var length:=a.distance_to(b)
+ if length<.10:return
+ var slot:=_take(3)
+ if slot.is_empty():return
+ var ref:=length
+ if profile=="performance" and length>=1.5 and length<=34.0:
+  var entry:=_arc_cached(length,color,true);slot.node.mesh=entry.mesh;ref=float(entry.reference)
+ else:slot.node.mesh=_build_arc_mesh(Vector3(0,0,length),color,true)
+ slot.follow=origin;slot.follow_endpoint=b;slot.follow_reference=ref
+ slot.node.material_override=slot.arc
+ slot.arc.set_shader_parameter("intensity",1.0)
+ slot.kind="arc";slot.duration=.38
+ _update_follow_arc(slot);slot.node.show()
+
+func _update_follow_arc(slot:Dictionary)->void:
+ var origin:Callable=slot.follow
+ if not origin.is_valid():return
+ var a:Vector3=origin.call();var b:Vector3=slot.follow_endpoint
+ var delta:=b-a;var length:=delta.length()
+ if length<.10:return
+ var axis:=delta/length
+ var side:=axis.cross(Vector3.UP).normalized() if absf(axis.dot(Vector3.UP))<.95 else axis.cross(Vector3.RIGHT).normalized()
+ var up:=axis.cross(side).normalized()
+ slot.node.global_transform=Transform3D(Basis(-side*1.38,-up*1.38,axis*(length/float(slot.follow_reference))),a)
 
 func wave(at:Vector3,radius:float,color:Color,form:String,duration:float)->void:
  if radius<=0.0 or duration<=0.0 or not FORMS.has(form):return
@@ -215,8 +246,11 @@ func _process(dt:float)->void:
   var t:=clampf(float(slot.elapsed)/float(slot.duration),0.0,1.0)
   if t>=1.0:
    slot.duration=0.0;slot.kind="";slot.node.hide();slot.node.mesh=null;slot.node.material_override=null
+   slot.erase("follow");slot.erase("follow_endpoint");slot.erase("follow_reference")
    continue
-  if slot.kind=="arc":slot.arc.set_shader_parameter("intensity",pow(1.0-t,1.6))
+  if slot.kind=="arc":
+   if slot.has("follow"):_update_follow_arc(slot)
+   slot.arc.set_shader_parameter("intensity",1.0-smoothstep(.25,1.,t) if slot.has("follow") else pow(1.0-t,1.6))
   else:
    if bool(slot.get("wave_optimized",false)):_update_wave_support(slot,t)
    slot.wave.set_shader_parameter("phase",t)

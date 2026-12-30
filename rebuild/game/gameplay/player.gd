@@ -5,6 +5,8 @@ signal downed
 signal perspective_changed(mode:String)
 signal footfall(sprinting:bool)
 const FoldWrist=preload("res://gameplay/foldframe_wrist.gd")
+const TppCastPose=preload("res://gameplay/tpp_cast_pose.gd")
+var cast_pose:=TppCastPose.new()
 const FoldPose=preload("res://gameplay/foldframe_pose.gd")
 const Foldframe=preload("res://gameplay/foldframe.gd")
 const Budget=preload("res://gameplay/render_budget.gd")
@@ -160,6 +162,7 @@ func _ready()->void:
    if body is Node3D:hero_actor=body;Budget.mark_actor(hero_actor,"hero",actor_path)
    animation=_find_animation(body)
    if animation:
+    if cast_pose.bind(hero_actor):animation.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     for clip:String in animation.get_animation_list():
      var lower:=clip.to_lower()
      if lower.ends_with("walk") or lower.ends_with("idle") or lower.ends_with("run"):animation.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
@@ -434,9 +437,10 @@ func _play_support(wanted:String)->void:
 func animate_attack(kind:String="arc")->void:
  attack_motion=0.18
  if animation:animation.speed_scale=1.0
- if animation: _play_clip(["Attack","attack","Hit"])
+ if cast_pose.valid():cast_pose.begin(kind)
+ elif animation:_play_clip(["Attack","attack","Hit"])
  if camera_mode=="fpp" or first_person_gear.visible:
-  var pose:String={"arc":"Strike","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike")
+  var pose:String={"arc":"Strike","plasma":"Pulse","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike")
   _view_action=pose;_view_action_time=0.0
   _play_gear(pose)
   if pose!="Strike":
@@ -446,6 +450,14 @@ func animate_attack(kind:String="arc")->void:
    # Ordinary strike keeps the secondary arm out of the aiming view.
    _support_hold_left=0.0
 
+
+func cast_visual_origin()->Vector3:
+ if is_instance_valid(avatar) and avatar.visible:
+  var wrist:=cast_pose.palm(true)
+  if is_instance_valid(wrist):return wrist.to_global(Vector3(0,-.06,0))
+ if is_instance_valid(first_person_gear) and first_person_gear.visible:
+  return first_person_gear.to_global(Vector3(0,.025,-.54))
+ return global_position+Vector3.UP*1.28+global_basis.x*.36
 
 func _play_clip(names:Array)->bool:
  if not animation:return false
@@ -516,7 +528,7 @@ func _physics_process(dt:float)->void:
  # follows displacement without rotating aim or the collider.
  if camera_blend>.20:
   var desired_heading:=_avatar_world_yaw
-  if attack_motion>0:desired_heading=rotation.y
+  if attack_motion>0 or cast_pose.active():desired_heading=rotation.y
   elif locomoting:desired_heading=atan2(-displacement.x,-displacement.z)
   _avatar_world_yaw=lerp_angle(_avatar_world_yaw,desired_heading,1.0-exp(-14.0*dt))
  else:_avatar_world_yaw=rotation.y
@@ -528,17 +540,25 @@ func _physics_process(dt:float)->void:
    _step_travel=fmod(_step_travel,spacing)
    footfall.emit(sprint)
  elif not moving or not is_on_floor():_step_travel=0.0
+ cast_pose.restore_base()
  var folding_visual:=false
  if fold_pose!=null:folding_visual=fold_pose.apply(foldframe.visual_mix,dt,locomoting)
  if fold_wrist!=null:fold_wrist.apply(foldframe.visual_mix)
- if attack_motion>0:
-  attack_motion=maxf(0.0,attack_motion-dt)
- elif locomoting and not folding_visual:
-  if animation:animation.speed_scale=clampf(horizontal_speed/(.94/.50/.48),.15,2.3)
-  _play_clip(["StrideRun","Run","Walk","Idle"])
- elif not folding_visual:
-  if animation:animation.speed_scale=1.0
-  _play_clip(["Idle"])
+ if attack_motion>0:attack_motion=maxf(0.0,attack_motion-dt)
+ # The articulated cast layer no longer interrupts the feet or root motion.
+ # Normal locomotion stays active throughout a cast; fallback keeps old clip.
+ if cast_pose.valid() or attack_motion<=0.0:
+  if locomoting and not folding_visual:
+   if animation:animation.speed_scale=clampf(horizontal_speed/(.94/.50/.48),.15,2.3)
+   _play_clip(["StrideRun","Run","Walk","Idle"])
+  elif not folding_visual:
+   if animation:animation.speed_scale=1.0
+   _play_clip(["Idle"])
+ if cast_pose.valid():
+  if folding_visual:cast_pose.clear()
+  else:
+   if animation and animation.active:animation.advance(dt)
+   cast_pose.tick(dt,pitch)
  _view_action_time+=dt
  if first_person_gear.visible:
   # Separate visual-only staging from combat/aim and original finger

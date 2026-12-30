@@ -204,6 +204,11 @@ var _repeat_count: int = 0
 var _last_repeat_direction := Vector3.ZERO
 var _visual_base_height: float = 0.0
 var _mobile_budget := false
+# Only ordinary actors in the optical-blackout chapter reduce idle self glow.
+# The attack tells, hurt markers, sound and combat state stay untouched.
+var deep_dark_idle:=false
+var _dark_emit_cache:Dictionary={}
+
 
 # FNV-1a over content-derived identifiers, not runtime Object IDs. This
 # preserves staggered sensor schedules even if art resources are added/removed.
@@ -359,8 +364,29 @@ func set_render_budget(low:bool)->void:
 	if is_instance_valid(_asset_instance) and lod_level==0:
 		if RenderBudget.set_actor_profile(_asset_instance,low):
 			visual_source=str(_asset_instance.get_meta("actor_mesh_profile",visual_source))
+			_apply_dark_idle_materials()
 			return
 	if is_instance_valid(_model):RenderBudget.apply_actor(_model,low)
+	_apply_dark_idle_materials()
+
+func _apply_dark_idle_materials()->void:
+	if not deep_dark_idle or is_boss or not is_instance_valid(_model):return
+	var live_sources:Dictionary={}
+	for item:MeshInstance3D in _model.find_children("*","MeshInstance3D",true,false):
+		if item.mesh==null:continue
+		for surface in item.mesh.get_surface_count():
+			var active:=item.get_active_material(surface) as BaseMaterial3D
+			if active==null or not active.emission_enabled:continue
+			var id:=active.get_instance_id()
+			live_sources[id]=true
+			var dark:BaseMaterial3D=_dark_emit_cache.get(id)
+			if dark==null:
+				dark=active.duplicate() as BaseMaterial3D
+				dark.emission_energy_multiplier=minf(active.emission_energy_multiplier*.10,.12)
+				_dark_emit_cache[id]=dark
+			item.set_surface_override_material(surface,dark)
+	for id in _dark_emit_cache.keys():
+		if not live_sources.has(id):_dark_emit_cache.erase(id)
 
 func _update_lod(distance:float,delta:float)->void:
 	if _distance_pack==null or not is_instance_valid(_asset_instance) or state==State.DEAD:return
@@ -395,6 +421,7 @@ func _update_lod(distance:float,delta:float)->void:
 	_model.remove_child(old);old.queue_free()
 	_model.add_child(instance);_asset_instance=instance;_animation=next_animation
 	RenderBudget.apply_actor(instance,_mobile_budget)
+	_dark_emit_cache.clear();_apply_dark_idle_materials()
 	_clip_cache.clear()
 	if not clip.is_empty():
 		var animation_data:=_animation.get_animation(clip)
@@ -2134,6 +2161,16 @@ func apply_slow(seconds: float, factor: float = 0.45) -> void:
 	if is_instance_valid(_animation) and not _animation_locked:
 		_animation.speed_scale = _animation_rate * slow_factor
 	_update_chrono()
+
+## Local physical recoil from a fully accepted fictional plasma impact.
+## Guarded targets and bosses retain their existing rules; no damage added.
+func plasma_recoil(direction:Vector3)->bool:
+	if is_boss or guarded or state in [State.DEAD,State.PHASE_SHIFT,State.SPAWNING] or not _initialized or health<=0.0 or not direction.is_finite():return false
+	var d:=_horizontal(direction)
+	if d.length_squared()<.01:return false
+	_knockback=(_knockback+d.normalized()*1.4).limit_length(6.0)
+	stagger(.48)
+	return true
 
 func stagger(seconds: float) -> void:
 	if state == State.DEAD or state == State.SPAWNING or not _initialized or not is_finite(seconds) or seconds <= 0.0:

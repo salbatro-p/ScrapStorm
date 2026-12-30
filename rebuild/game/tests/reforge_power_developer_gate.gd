@@ -86,9 +86,10 @@ func run()->void:
    check(game.player.equipped_module=="pulse","wrist lens committed after transition")
    await tap("attack");check(float(game.cooldowns.pulse)>0,"dynamic action executes selected ability")
   if i==5:
-   check(game.lamp_available and game.player.lamp.visible,"chapter 6 lamp active")
+   check(game.lamp_available and not game.player.lamp.visible and game.deep_blackout.visible,"chapter 6 optically black at entry")
    check(game.world._sector_environment.ambient_light_energy<.10,"chapter 6 genuine low ambient")
-   await tap("lamp");check(not game.player.lamp.visible,"lamp toggles independently")
+   await tap("lamp");check(game.player.lamp.visible and not game.deep_blackout.visible,"lamp reveals actual scene")
+   await tap("lamp");check(not game.player.lamp.visible and game.deep_blackout.visible,"lamp toggles independently")
   if i==8:
    for n in 4:await tap("power_next");await frames(40)
    check(game.selected_power=="plasma","plasma granted after Deep")

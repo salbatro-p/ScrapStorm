@@ -123,6 +123,7 @@ var qa_recent_action_usec:=0
 
 var qa_measurement_key:=""
 var qa_measurement_epoch:=0
+var qa_cast_witness:=""
 
 
 var ambience:AudioStreamPlayer
@@ -139,6 +140,8 @@ var held_debris:RigidBody3D
 var lamp_available:=false
 var lamp_on:=false
 var lamp_tick:=0.0
+const DeepBlackout=preload("res://gameplay/deep_blackout.gd")
+var deep_blackout:CanvasLayer
 var held_time:=0.0
 var forge_markers:Dictionary={}
 var forge_spending:Dictionary={}
@@ -220,6 +223,7 @@ func _load_ui()->void:
  var ui_script:=load(ui_path) as Script
  if ui_script==null or not ui_script.can_instantiate():
   push_error("Production UI script failed to load.");return
+ deep_blackout=DeepBlackout.new();deep_blackout.name="DeepOpticalBlackout";add_child(deep_blackout)
  hud=ui_script.new()
  add_child(hud)
  hud.action.connect(_action)
@@ -237,6 +241,7 @@ func _set_state(s:String)->void:
  if s!=state:
   qa_intervals.clear();qa_hitch_witnesses.clear();qa_last_frame_usec=0;qa_measurement_key=""
  state=s
+ _sync_deep_blackout()
  var is_active:=s=="play"
  if not is_active:_cancel_inertia(false)
  if counterpart!=null:
@@ -291,6 +296,7 @@ func _menu()->void:
  _release_sector()
 
 func _release_sector()->void:
+ if is_instance_valid(deep_blackout):deep_blackout.set_blackout(false)
  _direction_waypoint=null;survey_route.clear();direction_aim=Vector3.ZERO;survey_mode="signal"
  _stop_reply_audio(false)
  if counterpart!=null:counterpart.reset()
@@ -309,7 +315,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  _release_sector()
  var after_release:=Time.get_ticks_usec()
  live=Node3D.new();live.name="SectorRuntime";add_child(live)
- mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;companion_brain=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_total=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available;held_time=0;lamp_tick=0
+ mission_markers.clear();bonus_markers.clear();demolition_markers.clear();exit_marker=null;active_boss=null;_shield_mesh=null;companion=null;companion_brain=null;nora=null;menu_camera=null;cinematic_camera=null;cinematic_fx=null;cinematic_kind="";nora_spoken=false;radio_time=0.0;radio_total=0.0;radio_texts.clear();notice_time=0.0;notice_texts.clear();last_radio_progress=-1;held_debris=null;lamp_available=index==3;lamp_on=lamp_available and not DeepBlackout.applies(index,campaign.chapter,campaign.mode);held_time=0;lamp_tick=0
  foundry_path=null;foundry_consoles.clear()
  mission_complete=false;end_pending=false;magnet_time=0;slow_time=0;wave_timer=0;challenge_time=0;challenge_score=0
  cooldowns.clear();for a:String in BASE_CD:cooldowns[a]=0.0
@@ -365,6 +371,7 @@ func _load_sector(index:int,preview:bool=false)->void:
  _create_ambience(index)
  var after_preferences:=Time.get_ticks_usec()
  if player.lamp:player.lamp.visible=lamp_on
+ _sync_deep_blackout()
  player.hurt.connect(_hurt)
  player.hurt_direction.connect(_hurt_direction)
  player.downed.connect(_downed)
@@ -572,6 +579,7 @@ func _spawn_enemy(kind:String,pos:Vector3)->Node3D:
  var seed_key:int=int(campaign.chapter)*100000+int(world._sector)*1000+enemy_spawn_serial
  enemy_spawn_serial+=1
  e.configure(kind,player,[0.78,1.0,1.23][campaign.difficulty],seed_key)
+ e.deep_dark_idle=_deep_blackout_chapter()
  if is_instance_valid(world) and world._sector==8 and is_instance_valid(world.inertia_system):
   var gaps:Array[Vector2]=[]
   for row:Dictionary in world.inertia_system.LAYOUT:gaps.append(Vector2(float(row.far_z),float(row.near_z)))
@@ -993,6 +1001,8 @@ func _show_briefing()->void:
   var tip:Array=Campaign.FIRST_TOUCH_TIP if campaign.chapter==0 and touch_enabled else (Campaign.FIRST_DESKTOP_TIP if campaign.chapter==0 else Campaign.FIELD_TIPS[campaign.chapter])
   var tip_text:=local(tip[0],tip[1])
   var new_power:Dictionary={2:["MODULE ACQUIRED: COMPRESS","وحدة مكتسبة: الضغط"],4:["MODULE ACQUIRED: DEFLECT","وحدة مكتسبة: العزل"],7:["MODULE ACQUIRED: JAM","وحدة مكتسبة: التعطيل"],8:["MODULE ACQUIRED: PLASMA","وحدة مكتسبة: البلازما"],10:["MODULE ACQUIRED: ECHO THREAD","وحدة مكتسبة: خيط الصدى"]}
+  if DeepBlackout.applies(int(d.sector),campaign.chapter,campaign.mode):
+   tip_text=local("Optical blackout · Activate LAMP to reveal the pressure tunnel. Listen for enemy warnings.","انطفاء بصري · فعّل المصباح لكشف الممر. استمع لتحذيرات الخصوم.")+"\n"+tip_text
   if new_power.has(campaign.chapter):
    var msg:Array=new_power[campaign.chapter]
    tip_text=local(msg[0],msg[1])+" · "+local("Switch with MODULE / R","بدّل بزر الوحدة")+"\n"+tip_text
@@ -1265,8 +1275,9 @@ func _action(name:String,value:Variant=null)->void:
    if state=="play":_interact()
   "lamp":
    if state=="play" and lamp_available and player:
-    lamp_on=not lamp_on;player.lamp.visible=lamp_on;fx.sound("relay",player.global_position)
+    lamp_on=not lamp_on;player.lamp.visible=lamp_on;_sync_deep_blackout();fx.sound("relay",player.global_position)
     _notice("Signal lamp active" if lamp_on else "Signal lamp off","مصباح الإشارة يعمل" if lamp_on else "مصباح الإشارة مطفأ")
+    _refresh_hud()
   "sprint":
    if player and state=="play" and sprint_left<=0 and not _foldframe_busy() and player.pay_energy(7.0):
     sprint_left=1.4;player.touch_sprint=true;fx.ring(player.global_position,1.8,COLORS.magnet,0.30)
@@ -1462,7 +1473,7 @@ func _target_visible(obj:Node3D,origin:Vector3,center:Vector3)->bool:
  var hit:=_ray(origin,center)
  return hit.is_empty() or hit.get("collider")==obj
 
-func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
+func _damage_target(target:Node3D,amount:float,impact:Vector3,impact_class:String="")->bool:
  if target==null or not is_instance_valid(target):return false
  if not is_finite(amount) or amount<=0.0:return false
  if target.is_in_group("enemy") and target.has_method("take_damage"):
@@ -1474,7 +1485,13 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
   if actual<=0.0001:return false
   var kind:="break" if remaining<=0.0 else ("guard" if actual+0.001<minf(previous,amount) else "hit")
   if hud:hud.confirm_damage(kind)
-  fx.pop(impact,Color("#ffd58a") if kind!="guard" else Color("#a8e8ff"),0.27);fx.sound("guard" if kind=="guard" else "impact",impact);return true
+  if impact_class=="plasma" and kind!="guard":
+   fx.plasma_contact(impact,COLORS.plasma)
+   if kind=="hit" and target.has_method("plasma_recoil"):
+    var recoiled:bool=target.plasma_recoil(target.global_position-player.global_position)
+    _qa_event("plasma_recoil",{"applied":recoiled,"enemy":str(target.kind),"actual_damage":actual})
+  else:fx.pop(impact,Color("#ffd58a") if kind!="guard" else Color("#a8e8ff"),0.27)
+  fx.sound("guard" if kind=="guard" else "impact",impact);return true
  if target.is_in_group("destructible"):
   if bool(target.get_meta("broken",false)):return false
   var hp:float=float(target.get_meta("hp",60))-amount
@@ -1484,7 +1501,9 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3)->bool:
   if is_instance_valid(indicator) and indicator.label!=null:
    var amount_text:="  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72)))
    _set_marker_caption(indicator,"LOCK"+amount_text,"قفل"+amount_text)
-  fx.pop(impact,Color("#ffab61"),0.42);fx.sound("impact",impact)
+  if impact_class=="plasma":fx.plasma_contact(impact,COLORS.plasma)
+  else:fx.pop(impact,Color("#ffab61"),0.42)
+  fx.sound("impact",impact)
   if hp<=0 and not bool(target.get_meta("broken",false)):
    target.set_meta("broken",true);target.remove_from_group("destructible")
    var pos:=target.global_position
@@ -1545,23 +1564,19 @@ func _ability(kind:String)->void:
   # Never shoot through cover between the hero and camera-aligned reticle.
   var direct:=_ray(shot_origin,end+shot_origin.direction_to(end)*0.15)
   if not direct.is_empty():h=direct;end=h.position
+  # Authoritative collision stays body-to-aim checked. Visual origins follow
+  # the actual palm during the cast and smoothly update with FPP/TPP handoff.
+  var muzzle:=Callable(player,"cast_visual_origin")
   if kind=="plasma":
-   # Rendering origin follows the real on-screen wrist, while authoritative
-   # body-to-aim collision stays unchanged. No attack can originate past cover.
-   var visual_origin:Vector3=shot_origin
-   if player.first_person_gear.visible:
-    visual_origin=player.first_person_gear.to_global(Vector3(0,.025,-.54))
-   elif is_instance_valid(player.hero_actor):
-    var wrist:=player.hero_actor.find_child("*Forearm.R*",true,false) as Node3D
-    if wrist!=null:visual_origin=wrist.global_position
-   fx.beam(visual_origin,end,.105,COLORS.plasma,.26)
-   fx.beam(visual_origin,end,.035,Color("#fff4fb"),.19)
-   fx.pop(visual_origin,COLORS.plasma,.26);fx.pop(end,COLORS.plasma,.72)
-   fx.ring(end,1.2,COLORS.plasma,.28);fx.sound("plasma",shot_origin)
+   fx.tracked_plasma(muzzle,end,COLORS.plasma,player.camera_mode=="tpp")
+   if not h.get("collider") is Node3D:fx.plasma_contact(end,COLORS.plasma)
+   fx.sound("plasma",shot_origin)
   else:
-   fx.arc(shot_origin,end,COLORS.arc);fx.sound("arc",shot_origin)
+   if player.camera_mode=="tpp":fx.tracked_arc(muzzle,end,COLORS.arc)
+   else:fx.arc(shot_origin,end,COLORS.arc)
+   fx.sound("arc",shot_origin)
   if h.get("collider") is Node3D:
-   _damage_target(h.collider,(74.0 if kind=="plasma" else 32.0)*(1.0+0.15*int(campaign.upgrades.get("conductor",0))),end)
+   _damage_target(h.collider,(74.0 if kind=="plasma" else 32.0)*(1.0+0.15*int(campaign.upgrades.get("conductor",0))),end,kind)
  elif kind=="pulse":
   var level:int=int(campaign.upgrades.get("cannon",0));var radius:=5.4+0.8*level
   fx.signal_wave(player.global_position,radius,COLORS.pulse,"pulse",0.68);fx.pop(center,COLORS.pulse,0.9);fx.sound("pulse",center)
@@ -1953,10 +1968,24 @@ func _update_thread(dt:float)->void:
  fx.sound("relay",target_pos)
  _cancel_thread(false)
 
+func _deep_blackout_chapter()->bool:
+ return is_instance_valid(world) and DeepBlackout.applies(int(world._sector),campaign.chapter,campaign.mode)
+
+func _sync_deep_blackout()->void:
+ if not is_instance_valid(deep_blackout):return
+ deep_blackout.set_blackout(_deep_blackout_chapter() and state not in ["menu","loading","cinematic"] and not lamp_on)
+
+# The target readout must not act as a free radar in optical darkness.
+# The aim ray already performs the physical occlusion query; this adds range.
+func _optical_target_readable(target:Node3D)->bool:
+ if not _deep_blackout_chapter():return true
+ if not lamp_on or not is_instance_valid(player):return false
+ return player.camera.global_position.distance_to(target.global_position+Vector3.UP*.8)<=player.lamp.spot_range
+
 func _update_lamp(dt:float)->void:
  if not lamp_available or not lamp_on:return
  if not player.pay_energy(dt*1.5):
-  lamp_on=false;player.lamp.visible=false;_notice("Lamp depleted","نفدت شحنة المصباح");return
+  lamp_on=false;player.lamp.visible=false;_sync_deep_blackout();_notice("Lamp depleted","نفدت شحنة المصباح");_refresh_hud();return
  lamp_tick-=dt
  if lamp_tick>0.0:return
  lamp_tick=0.2
@@ -1988,6 +2017,13 @@ func _show_shield()->void:
 
 func _physics_process(dt:float)->void:
  if state!="play" or not is_instance_valid(player):return
+ if qa_telemetry and player.camera_mode=="tpp" and player.cast_pose.valid() and player.cast_pose.weight>.94:
+  var witness:="%d:%d"%[player.get_instance_id(),player.cast_pose.serial]
+  if witness!=qa_cast_witness:
+   qa_cast_witness=witness
+   var right:Vector3=player.hero_actor.to_local(player.cast_pose.palm(true).global_position)
+   var left:Vector3=player.hero_actor.to_local(player.cast_pose.palm(false).global_position)
+   _qa_event("cast_peak",{"kind":player.cast_pose.kind,"camera":"tpp","right_y":right.y,"right_z":right.z,"left_y":left.y,"left_z":left.z,"separation":right.distance_to(left)})
  player.flight_allowed=_flight_permitted()
  if not player.flight_allowed:player.stop_flight()
  power_switch_left=maxf(0.0,power_switch_left-dt)
@@ -2133,7 +2169,7 @@ func _refresh_hud()->void:
  var target_name:="";var target_hp:=0.0;var target_max:=1.0
  var r:Dictionary=_ray(player.camera.global_position,player.camera.global_position-player.camera.global_basis.z*32)
  var aimed:Variant=r.get("collider")
- if is_instance_valid(aimed) and aimed is Node3D:
+ if is_instance_valid(aimed) and aimed is Node3D and _optical_target_readable(aimed):
   if aimed.is_in_group("enemy"):
    target_name=_enemy_label(aimed)+local(" · ECHO"," · صدى") if float(aimed.echo_exposed_left)>0 else _enemy_label(aimed)
    target_hp=float(aimed.health);target_max=float(aimed.max_health)
@@ -2639,4 +2675,4 @@ func _qa_tick(dt:float)->void:
    var at:Vector3=system.target_position(id)
    stations[id]={"phase":float(system.bridges[id].phase),"aligned":system.aligned(id),"target":[at.x,at.y,at.z],"crossed":system.crossed(id)}
   inertia_state={"held":system.held_id,"pending":inertia_pending_id,"pending_left":inertia_pending_left,"hold_left":system.hold_left,"stations":stations}
- _qa_event("frame",{"anchor_assist":campaign.anchor_assist,"inertia_state":inertia_state,"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"move_touch":move_touch,"look_touch":look_touch,"touch_move":[player.touch_move.x,player.touch_move.y] if has_player else [],"velocity":[player.velocity.x,player.velocity.y,player.velocity.z] if has_player else [],"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})
+ _qa_event("frame",{"lamp_on":lamp_on,"optical_blackout":is_instance_valid(deep_blackout) and deep_blackout.visible,"anchor_assist":campaign.anchor_assist,"inertia_state":inertia_state,"goal_forge":str(target.get_meta("forge_id","")) if target!=null else "","forge_survey":bool(target.get_meta("forge_survey",false)) if target!=null else false,"camera_pos":[camera_pos.x,camera_pos.y,camera_pos.z],"goal_center":goal_center,"nearest_threat":threat,"shield_left":player.shield_left if has_player else 0.0,"goal_mode":goal_mode,"goal_locked":bool(target.get_meta("relay_locked",false)) if target!=null else false,"goal_attuned":bool(target.get_meta("thread_attuned",false)) if target!=null else false,"thread_active":is_instance_valid(thread_target),"state":state,"screen":str(hud.get("screen")),"mode":campaign.mode,"lang":campaign.language,"viewport":[viewport.x,viewport.y],"safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"pos":[positions.x,positions.y,positions.z],"goal":goal,"yaw":player.yaw if has_player else 0.0,"pitch":player.pitch if has_player else 0.0,"camera":player.camera_mode if has_player else campaign.camera_mode,"blend":player.camera_blend if has_player else (0.0 if campaign.camera_mode=="fpp" else 1.0),"hp":player.health if has_player else 0.0,"energy":player.energy if has_player else 0.0,"move_touch":move_touch,"look_touch":look_touch,"touch_move":[player.touch_move.x,player.touch_move.y] if has_player else [],"velocity":[player.velocity.x,player.velocity.y,player.velocity.z] if has_player else [],"engine_frames_drawn":Engine.get_frames_drawn(),"world_loaded":has_loaded,"graphics":campaign.graphics,"scale_3d":get_viewport().scaling_3d_scale,"scrap":campaign.scrap,"progress":campaign.progress,"metrics":metrics,"buttons":buttons})

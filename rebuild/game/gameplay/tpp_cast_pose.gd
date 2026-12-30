@@ -20,12 +20,19 @@ func bind(actor:Node3D)->bool:
  return true
 func valid()->bool:return joints.size()==JOINTS.size()
 func active()->bool:return elapsed<duration
-func begin(id:String)->void:
+func begin(id:String,pitch:float=0.0)->void:
  if not valid():return
  kind=id;serial+=1
  # Repeated shots start from the current layer weight instead of snapping
  # back to rest. A single layer operates regardless of camera perspective.
  elapsed=0.0;duration=float(DURATIONS.get(id,.55))
+ # These two powers are instantaneous gameplay discharges. The contact
+ # pose must exist on the same tick as the ray, not 85 ms after the hit.
+ # No gameplay windup is added. A short settle and smooth recovery follow.
+ if kind in ["arc","plasma"]:
+  restore_base()
+  weight=maxf(weight,.92)
+  _apply(pitch)
 func restore_base()->void:
  for name in previous_base:
   if is_instance_valid(joints.get(name)):joints[name].quaternion=previous_base[name]
@@ -57,11 +64,13 @@ func tick(dt:float,pitch:float)->void:
  elapsed=minf(duration,elapsed+dt)
  var target_weight:=0.0
  if active():
-  var attack_envelope:=smoothstep(0.,.085,elapsed)
+  var attack_envelope:=lerpf(.92,1.,smoothstep(0.,.035,elapsed)) if kind in ["arc","plasma"] else smoothstep(0.,.085,elapsed)
   var release_envelope:=1.-smoothstep(duration-.17,duration,elapsed)
   target_weight=minf(attack_envelope,release_envelope)
  weight=move_toward(weight,target_weight,dt*(22.0 if target_weight>weight else 13.0))
  if weight<=.001:return
+ _apply(pitch)
+func _apply(pitch:float)->void:
  for name in JOINTS:
   var joint:Node3D=joints[name]
   previous_base[name]=joint.quaternion

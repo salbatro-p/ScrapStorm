@@ -437,7 +437,7 @@ func _play_support(wanted:String)->void:
 func animate_attack(kind:String="arc")->void:
  attack_motion=0.18
  if animation:animation.speed_scale=1.0
- if cast_pose.valid():cast_pose.begin(kind)
+ if cast_pose.valid():cast_pose.begin(kind,pitch)
  elif animation:_play_clip(["Attack","attack","Hit"])
  if camera_mode=="fpp" or first_person_gear.visible:
   var pose:String={"arc":"Strike","plasma":"Pulse","magnet":"Magnet","pulse":"Pulse","shield":"Shield","slow":"Magnet","meteor":"Pulse","thread":"Magnet","forge":"Pulse","prism":"Magnet","inertia":"Shield"}.get(kind,"Strike")

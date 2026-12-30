@@ -1491,7 +1491,10 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3,impact_class:Strin
     var recoiled:bool=target.plasma_recoil(target.global_position-player.global_position)
     _qa_event("plasma_recoil",{"applied":recoiled,"enemy":str(target.kind),"actual_damage":actual})
   else:fx.pop(impact,Color("#ffd58a") if kind!="guard" else Color("#a8e8ff"),0.27)
-  fx.sound("guard" if kind=="guard" else "impact",impact);return true
+  if qa_telemetry and impact_class in ["arc","plasma"]:_qa_cast_contact("reaction",impact_class,{"damage":actual,"response":kind,"remaining":remaining})
+  var impact_started:bool=fx.sound("guard" if kind=="guard" else "impact",impact)
+  if qa_telemetry and impact_class in ["arc","plasma"]:_qa_cast_contact("impact_sound",impact_class,{"started":impact_started})
+  return true
  if target.is_in_group("destructible"):
   if bool(target.get_meta("broken",false)):return false
   var hp:float=float(target.get_meta("hp",60))-amount
@@ -1550,7 +1553,9 @@ func _ability(kind:String)->void:
   if cascade.is_empty():_notice("Aim Cascade at a conductive target","صوّب دائرة التتابع نحو هدف موصل",.9);return
  if not player.pay_energy(float(COST[kind])):
   _notice("Recharge your spark","أعد شحن شرارتك",0.8);return
- cooldowns[kind]=BASE_CD[kind];player.animate_attack(kind)
+ cooldowns[kind]=BASE_CD[kind]
+ if qa_telemetry and kind in ["arc","plasma"]:_qa_cast_contact("input",kind,{})
+ player.animate_attack(kind)
  _qa_event("ability",{"kind":kind,"energy":player.energy})
  if campaign.haptics and OS.has_feature("mobile"):Input.vibrate_handheld(18 if kind=="arc" else 30)
  var origin:Vector3=player.camera.global_position
@@ -1567,16 +1572,23 @@ func _ability(kind:String)->void:
   # Authoritative collision stays body-to-aim checked. Visual origins follow
   # the actual palm during the cast and smoothly update with FPP/TPP handoff.
   var muzzle:=Callable(player,"cast_visual_origin")
-  if kind=="plasma":
-   fx.tracked_plasma(muzzle,end,COLORS.plasma,player.camera_mode=="tpp")
-   if not h.get("collider") is Node3D:fx.plasma_contact(end,COLORS.plasma)
-   fx.sound("plasma",shot_origin)
+  if qa_telemetry:_qa_cast_contact("pose",kind,{"weight":player.cast_pose.weight,"palm":str(muzzle.call()),"camera":player.camera_mode})
+  if kind=="plasma":fx.tracked_plasma(muzzle,end,COLORS.plasma,player.camera_mode=="tpp")
   else:
    if player.camera_mode=="tpp":fx.tracked_arc(muzzle,end,COLORS.arc)
    else:fx.arc(shot_origin,end,COLORS.arc)
-   fx.sound("arc",shot_origin)
+  if qa_telemetry:_qa_cast_contact("emission",kind,{"end":str(end),"target":str(h.get("collider")),"collision":not h.is_empty()})
+  var shot_started:bool=fx.sound(kind,muzzle.call())
+  if qa_telemetry:_qa_cast_contact("sound",kind,{"started":shot_started})
   if h.get("collider") is Node3D:
-   _damage_target(h.collider,(74.0 if kind=="plasma" else 32.0)*(1.0+0.15*int(campaign.upgrades.get("conductor",0))),end,kind)
+   var collider:Node3D=h.collider
+   var world_contact:=not collider.is_in_group("enemy") and not collider.is_in_group("destructible")
+   var damaged:=_damage_target(collider,(74.0 if kind=="plasma" else 32.0)*(1.0+0.15*int(campaign.upgrades.get("conductor",0))),end,kind)
+   # A miss in empty air does not fake a surface impact. A solid surface
+   # does get a plasma contact burst, distinct from shield resistance.
+   if kind=="plasma" and world_contact:fx.plasma_contact(end,COLORS.plasma)
+   if qa_telemetry:_qa_cast_contact("contact",kind,{"damage_applied":damaged,"end":str(end),"world_contact":world_contact})
+  elif qa_telemetry:_qa_cast_contact("contact",kind,{"damage_applied":false,"end":str(end),"world_contact":false})
  elif kind=="pulse":
   var level:int=int(campaign.upgrades.get("cannon",0));var radius:=5.4+0.8*level
   fx.signal_wave(player.global_position,radius,COLORS.pulse,"pulse",0.68);fx.pop(center,COLORS.pulse,0.9);fx.sound("pulse",center)
@@ -2581,6 +2593,12 @@ func _notification(what:int)->void:
   _system_back()
  elif what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT] and OS.has_feature("mobile") and state=="play":
   _action("pause")
+
+func _qa_cast_contact(phase:String,kind:String,data:Dictionary)->void:
+ if not qa_telemetry:return
+ var event:=data.duplicate()
+ event["phase"]=phase;event["kind"]=kind;event["time_usec"]=Time.get_ticks_usec();event["physics_frame"]=Engine.get_physics_frames()
+ _qa_event("cast_contact",event)
 
 var qa_message_sequence:=0
 func _qa_event(name:String,data:Dictionary)->void:

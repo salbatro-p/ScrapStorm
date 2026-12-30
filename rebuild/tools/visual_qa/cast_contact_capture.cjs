@@ -1,0 +1,11 @@
+const {chromium}=require(process.env.SCRAPSTORM_PLAYWRIGHT_MODULE||'playwright'),fs=require('fs'),path=require('path'),http=require('http');
+const dir=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html','.js':'application/javascript','.wasm':'application/wasm','.pck':'application/octet-stream','.png':'image/png'};
+const server=http.createServer((req,res)=>{let f=path.join(dir,req.url==='/'?'index.html':req.url.slice(1));if(!f.startsWith(dir+path.sep)||!fs.existsSync(f)){res.writeHead(404);res.end();return;}res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cross-Origin-Resource-Policy':'same-origin','Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp'});fs.createReadStream(f).pipe(res)});
+(async()=>{await new Promise((r,j)=>{server.on('error',j);server.listen(0,'127.0.0.1',r)});let b;try{
+ b=await chromium.launch({...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});let parts={},logs=[],done=false;
+ p.on('console',m=>{let line=m.text();if(line.startsWith('LAMP_PNG ')){let [,n,i,data]=line.split(' ');(parts[n]??=[])[Number(i)]=data;}else{logs.push(line);if(line.startsWith('LAMP_CAPTURE ')){let n=line.split(' ')[1];fs.writeFileSync(path.join(out,n+'.png'),Buffer.from(parts[n].join(''),'base64'));console.log(line);}if(line.startsWith('LAMP_VISUAL_DONE'))done=true;}});
+ p.on('pageerror',e=>{logs.push('PAGEERROR '+e.message);console.log('PAGEERROR '+e.message)});
+ await p.goto('http://127.0.0.1:'+server.address().port+'/');let start=Date.now();while(!done&&Date.now()-start<180000)await new Promise(r=>setTimeout(r,1000));
+ fs.writeFileSync(path.join(out,'logs.txt'),logs.join('\n'));if(!done)throw new Error('capture incomplete '+logs.slice(-12).join(' '));console.log('DONE',Object.keys(parts));}finally{if(b)await b.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

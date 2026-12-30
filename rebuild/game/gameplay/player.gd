@@ -558,7 +558,7 @@ func _physics_process(dt:float)->void:
   if folding_visual:cast_pose.clear()
   else:
    if animation and animation.active:animation.advance(dt)
-   cast_pose.tick(dt,pitch)
+   cast_pose.tick(dt,pitch,pending_module if module_switch_left>0.0 else equipped_module,locomoting,sprint,not input_lock and flight_left<=0.0,wrapf(rotation.y-_avatar_world_yaw,-PI,PI))
  _view_action_time+=dt
  if first_person_gear.visible:
   # Separate visual-only staging from combat/aim and original finger

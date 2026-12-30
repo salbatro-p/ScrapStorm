@@ -1486,7 +1486,7 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3,impact_class:Strin
   var kind:="break" if remaining<=0.0 else ("guard" if actual+0.001<minf(previous,amount) else "hit")
   if hud:hud.confirm_damage(kind)
   if impact_class=="plasma" and kind!="guard":
-   fx.plasma_contact(impact,COLORS.plasma)
+   fx.plasma_contact(impact,COLORS.plasma,impact.direction_to(player.global_position))
    if kind=="hit" and target.has_method("plasma_recoil"):
     var recoiled:bool=target.plasma_recoil(target.global_position-player.global_position)
     _qa_event("plasma_recoil",{"applied":recoiled,"enemy":str(target.kind),"actual_damage":actual})
@@ -1504,7 +1504,7 @@ func _damage_target(target:Node3D,amount:float,impact:Vector3,impact_class:Strin
   if is_instance_valid(indicator) and indicator.label!=null:
    var amount_text:="  "+str(maxi(0,ceili(hp)))+"/"+str(int(target.get_meta("max_hp",72)))
    _set_marker_caption(indicator,"LOCK"+amount_text,"قفل"+amount_text)
-  if impact_class=="plasma":fx.plasma_contact(impact,COLORS.plasma)
+  if impact_class=="plasma":fx.plasma_contact(impact,COLORS.plasma,impact.direction_to(player.global_position))
   else:fx.pop(impact,Color("#ffab61"),0.42)
   fx.sound("impact",impact)
   if hp<=0 and not bool(target.get_meta("broken",false)):
@@ -1586,7 +1586,7 @@ func _ability(kind:String)->void:
    var damaged:=_damage_target(collider,(74.0 if kind=="plasma" else 32.0)*(1.0+0.15*int(campaign.upgrades.get("conductor",0))),end,kind)
    # A miss in empty air does not fake a surface impact. A solid surface
    # does get a plasma contact burst, distinct from shield resistance.
-   if kind=="plasma" and world_contact:fx.plasma_contact(end,COLORS.plasma)
+   if kind=="plasma" and world_contact:fx.plasma_contact(end,COLORS.plasma,end.direction_to(shot_origin))
    if qa_telemetry:_qa_cast_contact("contact",kind,{"damage_applied":damaged,"end":str(end),"world_contact":world_contact})
   elif qa_telemetry:_qa_cast_contact("contact",kind,{"damage_applied":false,"end":str(end),"world_contact":false})
  elif kind=="pulse":

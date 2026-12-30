@@ -31,6 +31,12 @@ func _ready()->void:
  game.hud.visible=true
  get_tree().paused=true;await capture("tpp_idle");get_tree().paused=false
  for power in ["arc","plasma"]:
+  if power=="plasma":
+   game.player.begin_module_switch("plasma")
+   await frames(35)
+  get_tree().paused=true
+  await capture("prepared_"+power)
+  get_tree().paused=false
   e.health=200.;e.state=e.State.SEEK;e._remaining=0.;game.cooldowns[power]=0.;game.player.energy=100.;game.selected_power=power
   game.hud._dispatch("attack",null);game._refresh_hud()
   get_tree().paused=true
@@ -49,5 +55,15 @@ func _ready()->void:
   var cam:=Camera3D.new();add_child(cam);cam.global_position=game.player.global_position+Vector3(-3.9,2.2,0.7);cam.look_at(game.player.global_position+Vector3(0,1.0,-1.4));cam.fov=54.;cam.current=true;game.hud.visible=false
   await capture("side_"+power)
   cam.queue_free();game.player.camera.current=true;game.hud.visible=true;get_tree().paused=false;await frames(55)
- get_tree().paused=true;await capture("recovered")
- print("LAMP_VISUAL_DONE 10")
+ get_tree().paused=true;await capture("recovered");get_tree().paused=false
+ # Controlled moving TPP witness with the original physical aim/attack path.
+ game.player.touch_move=Vector2(.8,0)
+ for i in 20:
+  aim(e.global_position+Vector3.UP*.95);await frames(1)
+ get_tree().paused=true;await capture("moving_prepared");get_tree().paused=false
+ e.health=200.;e.state=e.State.SEEK;e._remaining=0.;game.cooldowns.plasma=0.;game.player.energy=100.
+ game.hud._dispatch("attack",null);game._refresh_hud()
+ get_tree().paused=true;await capture("moving_contact")
+ var inspect:=Camera3D.new();add_child(inspect);inspect.global_position=game.player.global_position+Vector3(-3.9,2.2,.7);inspect.look_at(game.player.global_position+Vector3(0,1.,-1.4));inspect.fov=54.;inspect.current=true;game.hud.visible=false
+ await capture("moving_side_contact")
+ print("LAMP_VISUAL_DONE 15")

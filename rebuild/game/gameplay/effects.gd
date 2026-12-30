@@ -66,7 +66,9 @@ func beam(a:Vector3,b:Vector3,radius:float,color:Color,duration:float=0.24)->voi
 var _plasma_tube:CylinderMesh
 var _plasma_annulus:TorusMesh
 var _plasma_halo_material:StandardMaterial3D
-var _plasma_envelope_material:StandardMaterial3D
+var _plasma_envelope_material:ShaderMaterial
+var _plasma_front_material:StandardMaterial3D
+const PLASMA_COMPRESSION=preload("res://assets/effects/plasma_compression.gdshader")
 ## Focused plasma visually differs from the electrical discharge: a dense
 ## pale filament, warm magenta envelope and traveling compression fronts.
 ## Follow the casting palm rather than leaving a disconnected world-space ray.
@@ -78,22 +80,28 @@ func tracked_plasma(origin:Callable,b:Vector3,color:Color,strong:bool)->void:
  var a:Vector3=origin.call()
  if a.distance_to(b)<.1:return
  if _plasma_tube==null:
-  _plasma_tube=CylinderMesh.new();_plasma_tube.top_radius=1.0;_plasma_tube.bottom_radius=.86;_plasma_tube.height=1.0;_plasma_tube.radial_segments=12;_plasma_tube.rings=0
+  _plasma_tube=CylinderMesh.new();_plasma_tube.top_radius=1.0;_plasma_tube.bottom_radius=.86;_plasma_tube.height=1.0;_plasma_tube.radial_segments=12;_plasma_tube.rings=6;_plasma_tube.cap_top=false;_plasma_tube.cap_bottom=false
  if _plasma_annulus==null:
-  _plasma_annulus=TorusMesh.new();_plasma_annulus.inner_radius=.83;_plasma_annulus.outer_radius=1.0;_plasma_annulus.rings=16;_plasma_annulus.ring_segments=5
+  _plasma_annulus=TorusMesh.new();_plasma_annulus.inner_radius=.92;_plasma_annulus.outer_radius=1.0;_plasma_annulus.rings=16;_plasma_annulus.ring_segments=5
  if _plasma_halo_material==null:
   _plasma_halo_material=StandardMaterial3D.new();_plasma_halo_material.albedo_color=Color(color,.15);_plasma_halo_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;_plasma_halo_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;_plasma_halo_material.no_depth_test=false
  if _plasma_envelope_material==null:
-  _plasma_envelope_material=StandardMaterial3D.new();_plasma_envelope_material.albedo_color=Color(color,.72);_plasma_envelope_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;_plasma_envelope_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+  _plasma_envelope_material=ShaderMaterial.new();_plasma_envelope_material.shader=PLASMA_COMPRESSION;_plasma_envelope_material.set_shader_parameter("tint",color)
+ if _plasma_front_material==null:
+  _plasma_front_material=StandardMaterial3D.new();_plasma_front_material.albedo_color=Color("#ffd0e6",.88);_plasma_front_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;_plasma_front_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
  var root:=Node3D.new();root.name="TrackedPlasmaCast";add_child(root)
  var outer:=piece(_plasma_tube,a,color,true,root);outer.material_override=_plasma_envelope_material;outer.rotation.x=PI*.5;outer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  var core:=piece(_plasma_tube,a,Color("#fff5eb"),true,root);core.rotation.x=PI*.5;core.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  var halo:=MeshInstance3D.new();halo.mesh=_plasma_tube;halo.material_override=_plasma_halo_material;halo.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  root.add_child(halo);halo.rotation.x=PI*.5
+ # A short, physically separate throat around the palm makes the focused
+ # discharge read at the real behind-the-shoulder camera, not only in profile.
+ var throat:=MeshInstance3D.new();throat.mesh=_plasma_tube;throat.material_override=_plasma_envelope_material
+ throat.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;root.add_child(throat);throat.rotation.x=PI*.5
  var fronts:Array[MeshInstance3D]=[]
  var count:=2 if graphics_profile=="performance" else 3
  for i in count:
-  var r:=piece(_plasma_annulus,a,Color("#ffb4d3"),true,root);r.rotation.x=PI*.5;r.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;fronts.append(r)
+  var r:=piece(_plasma_annulus,a,Color("#ffb4d3"),true,root);r.material_override=_plasma_front_material;r.rotation.x=PI*.5;r.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;fronts.append(r)
  var glow:OmniLight3D
  if strong:
   glow=OmniLight3D.new();glow.light_color=color;glow.light_energy=1.8;glow.omni_range=2.3;glow.shadow_enabled=false;root.add_child(glow)
@@ -106,23 +114,69 @@ func tracked_plasma(origin:Callable,b:Vector3,color:Color,strong:bool)->void:
   root.global_position=from;root.look_at(b,Vector3.FORWARD if absf(from.direction_to(b).dot(Vector3.UP))>.95 else Vector3.UP)
   var envelope:=lerpf(1.0,.10,smoothstep(.35,1.0,t))
   core.position=Vector3(0,0,-d*.5);outer.position=core.position;halo.position=core.position
-  core.scale=Vector3(radius*.52*envelope,d,radius*.52*envelope)
+  core.scale=Vector3(radius*.39*envelope,d,radius*.39*envelope)
   outer.scale=Vector3(radius*envelope,d,radius*envelope)
-  halo.scale=Vector3(radius*2.35*envelope,d,radius*2.35*envelope)
+  halo.scale=Vector3(radius*1.75*envelope,d,radius*1.75*envelope)
+  var throat_length:=minf(.42,d*.25)
+  throat.position=Vector3(0,0,-throat_length*.5)
+  var throat_radius:=radius*(1.14+.18*sin(t*TAU*2.0))*envelope
+  throat.scale=Vector3(throat_radius,throat_length,throat_radius)
   for i in fronts.size():
    var along:=fposmod(t*1.45+float(i)/fronts.size(),1.)
    fronts[i].position=Vector3(0,0,-d*along)
-   var r:=radius*(1.4+1.35*sin(PI*along))*envelope
+   var r:=radius*(1.12+.52*sin(PI*along))*envelope
    fronts[i].scale=Vector3(r,.07*envelope,r)
   if is_instance_valid(glow):glow.light_energy=2.6*envelope
  update.call(0.0)
  var t:=root.create_tween();t.tween_method(update,0.0,1.0,.46 if strong else .34)
  t.tween_callback(func():fx_count=maxi(0,fx_count-1);root.queue_free())
 
-func plasma_contact(at:Vector3,color:Color)->void:
- # Different visual signature from the electrical sparks; one expanding
- # shock rim and concentrated hot core, no gameplay blast radius.
- pop(at,Color("#fff0dd"),.48);pop(at,color,.85);ring(at,1.4,color,.44)
+var _plasma_spall_mesh:ArrayMesh
+var _plasma_spall_material:StandardMaterial3D
+func _ensure_plasma_spall()->void:
+ if _plasma_spall_mesh!=null:return
+ var st:=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in range(12):
+  var a:=TAU*float(i)/12.
+  var dir:=Vector3(cos(a)*.72,sin(a)*.72,.38+.20*sin(a*3.)).normalized()
+  var side:=dir.cross(Vector3.UP).normalized() if absf(dir.dot(Vector3.UP))<.93 else dir.cross(Vector3.RIGHT).normalized()
+  var up:=dir.cross(side).normalized()
+  var length:=.54+.19*cos(a*3.)
+  var v0:=dir*.08
+  var mid:=dir*(length*.43)
+  var v1:=mid+side*.028
+  var v2:=mid+up*.028
+  var v3:=mid-side*.028
+  var v4:=mid-up*.028
+  var tip:=dir*length
+  # Real tetrahedral/tapered hot fragments sharing one surface, not a
+  # recolored spherical pop. No physics objects or gameplay reach.
+  for triangle in [[v0,v1,v2],[v0,v2,v3],[v0,v3,v4],[v0,v4,v1],[tip,v2,v1],[tip,v3,v2],[tip,v4,v3],[tip,v1,v4]]:
+   for j in 3:
+    var p:Vector3=triangle[j]
+    st.set_color(Color(1.0,.95,.82,1.) if p==v0 else (Color(1.0,.35,.56,.15) if p==tip else Color(1.0,.72,.66,.85)))
+    st.add_vertex(p)
+ _plasma_spall_mesh=st.commit()
+ _plasma_spall_material=StandardMaterial3D.new();_plasma_spall_material.vertex_color_use_as_albedo=true
+ _plasma_spall_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;_plasma_spall_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+ _plasma_spall_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+func plasma_spall(at:Vector3,backward:Vector3)->void:
+ if fx_count>35:return
+ _ensure_plasma_spall()
+ var n:=MeshInstance3D.new();n.name="PlasmaHotSpall";n.mesh=_plasma_spall_mesh;n.material_override=_plasma_spall_material;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ add_child(n);n.global_position=at
+ var axis:=backward.normalized() if backward.length_squared()>.001 else Vector3.UP
+ n.look_at(at-axis,Vector3.RIGHT if absf(axis.dot(Vector3.UP))>.95 else Vector3.UP)
+ n.scale=Vector3.ONE*.16;fx_count+=1
+ var t:=n.create_tween()
+ t.tween_property(n,"scale",Vector3.ONE*1.2,.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+ t.tween_property(n,"scale",Vector3.ONE*.07,.13).set_trans(Tween.TRANS_QUAD)
+ t.tween_callback(func():fx_count=maxi(0,fx_count-1);n.queue_free())
+func plasma_contact(at:Vector3,color:Color,backward:Vector3=Vector3.UP)->void:
+ # Hot core, asymmetric expanding fragments and a slower shock rim.
+ # Purely visual; count and authoritative collision stay unchanged.
+ pop(at,Color("#fff0dd"),.48);plasma_spall(at,backward);ring(at,1.4,color,.44)
 
 func arc(a:Vector3,b:Vector3,color:Color)->void:
  if is_instance_valid(signal_vfx):signal_vfx.arc(a,b,color)

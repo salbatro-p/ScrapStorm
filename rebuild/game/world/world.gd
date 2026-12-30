@@ -10,6 +10,7 @@ extends Node3D
 
 const FLOOR_SHADER = preload("res://assets/environment/sector_floor.gdshader")
 const FLOOR_MOBILE = preload("res://assets/environment/sector_floor_mobile.gdshader")
+const DEEP_FLOOR_MOBILE_LIT = preload("res://assets/environment/deep_floor_mobile_lit.gdshader")
 const FROST_FLOOR_QUALITY=preload("res://assets/environment/frost_floor_quality.gdshader")
 const FROST_DETAIL_PATH="res://assets/environment/frost_detail_mask.png"
 const BATCH_MOBILE = preload("res://assets/environment/batch_mobile.gdshader")
@@ -825,6 +826,11 @@ func set_foundry_cradle_recovered(recovered:bool)->void:
 
 func _floor_shader_for(index:int,low:bool)->Shader:
 	if index==2 and not low:return FROST_FLOOR_QUALITY
+	# The 80m floor is one two-triangle quad. Vertex lighting samples only
+	# its corners, which are outside the short player light cone.
+	# Preserve the mobile material palette and fragment cost; evaluate light
+	# at the actual pixel only in the one dark sector that requires it.
+	if index==3 and low:return DEEP_FLOOR_MOBILE_LIT
 	return FLOOR_MOBILE if low else FLOOR_SHADER
 
 func _floor(index: int) -> void:
@@ -1263,7 +1269,7 @@ func _apply_deep_panel_profile(profile:String)->void:
 	if _deep_seal_material==null:return
 	var quality:=profile=="quality"
 	_deep_seal_material.albedo_texture=load("res://assets/environment/finishes/deep_seal_mobile.png" if profile=="performance" else "res://assets/environment/finishes/deep_seal_albedo.png")
-	_deep_seal_material.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX if profile=="performance" else BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	_deep_seal_material.shading_mode=BaseMaterial3D.SHADING_MODE_PER_PIXEL # The pressure seal is a sparse 7.2×8.4m quad; the signal lamp must illuminate its interior.
 	_deep_seal_material.specular_mode=BaseMaterial3D.SPECULAR_DISABLED if profile=="performance" else BaseMaterial3D.SPECULAR_SCHLICK_GGX
 	_deep_seal_material.normal_enabled=quality
 	_deep_seal_material.normal_texture=load("res://assets/environment/finishes/deep_seal_normal.png") if quality else null

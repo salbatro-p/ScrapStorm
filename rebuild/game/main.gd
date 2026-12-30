@@ -113,6 +113,14 @@ var qa_telemetry:=false
 var qa_clock:=0.0
 var qa_last_frame_usec:=0
 var qa_intervals:Array[float]=[]
+# Bounded, QA-only context for spikes. Wall-clock frame intervals and Godot
+# CPU monitors are independent observations, not GPU-exclusive attribution.
+var qa_hitch_witnesses:Array[Dictionary]=[]
+var qa_previous_emit_ms:=0.0
+var qa_previous_emit_event:=""
+var qa_recent_action:=""
+var qa_recent_action_usec:=0
+
 var qa_measurement_key:=""
 var qa_measurement_epoch:=0
 
@@ -227,7 +235,7 @@ func local(en:String,ar:String)->String:
 func _set_state(s:String)->void:
  var was_active:=state=="play"
  if s!=state:
-  qa_intervals.clear();qa_last_frame_usec=0;qa_measurement_key=""
+  qa_intervals.clear();qa_hitch_witnesses.clear();qa_last_frame_usec=0;qa_measurement_key=""
  state=s
  var is_active:=s=="play"
  if not is_active:_cancel_inertia(false)
@@ -2541,6 +2549,9 @@ func _notification(what:int)->void:
 var qa_message_sequence:=0
 func _qa_event(name:String,data:Dictionary)->void:
  if not qa_telemetry:return
+ var started:=Time.get_ticks_usec()
+ if name=="action":
+  qa_recent_action=str(data.get("action",""));qa_recent_action_usec=started
  var record:=data.duplicate();record["event"]=name;record["ms"]=Time.get_ticks_msec();record["chapter"]=campaign.chapter+1
  var encoded:=JSON.stringify(record)
  if OS.has_feature("android"):
@@ -2554,6 +2565,8 @@ func _qa_event(name:String,data:Dictionary)->void:
   for i in range(count):
    print("SCRAPSTORM_QA_PART %d %d %d "%[qa_message_sequence,i,count],encoded.substr(i*CHUNK_SIZE,CHUNK_SIZE))
  else:print("SCRAPSTORM_QA ",encoded)
+ qa_previous_emit_ms=float(Time.get_ticks_usec()-started)*.001
+ qa_previous_emit_event=name
 
 func _qa_tick(dt:float)->void:
  var now:=Time.get_ticks_usec()
@@ -2562,10 +2575,13 @@ func _qa_tick(dt:float)->void:
  var key:=""
  if stable:key="%d|%s|%s|%.3f"%[campaign.chapter,player.camera_mode,campaign.graphics,get_viewport().scaling_3d_scale]
  if key!=qa_measurement_key:
-  qa_intervals.clear();qa_last_frame_usec=0;qa_measurement_key=key;qa_measurement_epoch+=1
+  qa_intervals.clear();qa_hitch_witnesses.clear();qa_last_frame_usec=0;qa_measurement_key=key;qa_measurement_epoch+=1
  if qa_last_frame_usec>0 and stable:
   var interval:=float(now-qa_last_frame_usec)*0.001
   if interval>0:qa_intervals.append(interval)
+  if interval>100.0:
+   qa_hitch_witnesses.append({"interval_ms":snappedf(interval,.01),"measurement_key":key,"chapter":campaign.chapter+1,"ms":Time.get_ticks_msec(),"last_action":qa_recent_action,"action_age_ms":snappedf(float(now-qa_recent_action_usec)*.001,.01) if qa_recent_action_usec>0 else -1.0,"previous_log_event":qa_previous_emit_event,"previous_log_ms":snappedf(qa_previous_emit_ms,.01),"engine_process_ms":snappedf(1000.0*Performance.get_monitor(Performance.TIME_PROCESS),.01),"physics_process_ms":snappedf(1000.0*Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),.01)})
+   if qa_hitch_witnesses.size()>8:qa_hitch_witnesses.pop_front()
   if qa_intervals.size()>120:qa_intervals.pop_front()
  qa_last_frame_usec=now if stable else 0
  qa_clock-=dt
@@ -2583,6 +2599,7 @@ func _qa_tick(dt:float)->void:
  # Engine monitor values are separate from wall-clock intervals; neither is
  # a GPU-exclusive timer on OpenGL. Keep raw measurements, not inferred GPU FPS.
  if not sorted.is_empty():
+  metrics["recent_hitches"]=qa_hitch_witnesses.duplicate(true)
   metrics["measurement_epoch"]=qa_measurement_epoch
   metrics["measurement_key"]=qa_measurement_key
   metrics["engine_frame_ms"]=snappedf(1000.0*Performance.get_monitor(Performance.TIME_PROCESS),.01)

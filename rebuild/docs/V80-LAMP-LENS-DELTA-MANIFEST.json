@@ -1,0 +1,62 @@
+{
+  "game/main.gd": {
+    "bytes": 176307,
+    "sha256": "3fe42f0d354198f327a0707e6c32d3d9295a1ce76c427213d88e144f27fec036"
+  },
+  "game/gameplay/player.gd": {
+    "bytes": 29285,
+    "sha256": "6d7d83d7729705077883f96d85e414da6b043ca742c78e7abf42eaa42759b4bb"
+  },
+  "game/world/world.gd": {
+    "bytes": 106131,
+    "sha256": "d713016d869996c75fc46419c5a30bd9b7db56d3e63cb6c920097cc1bc0ad9a3"
+  },
+  "game/assets/environment/deep_floor_mobile_lit.gdshader": {
+    "bytes": 2574,
+    "sha256": "c673e3b36092198dfa3b6c9b1aeea115f47a91ce33aa6a2796d8d8bfb0bf9e42"
+  },
+  "game/assets/environment/deep_floor_mobile_lit.gdshader.uid": {
+    "bytes": 20,
+    "sha256": "858756c73807dc7b2d0cda9b0be1ef8f40acc61d5a33035375e5c61893f1ea08"
+  },
+  "game/fixtures/deep_signal_lamp_visual.gd": {
+    "bytes": 3457,
+    "sha256": "c8b8aeeec5caa5ff0197ad746d10b845020520f9844c87cbac29dcbeb37a3537"
+  },
+  "game/fixtures/deep_signal_lamp_visual.gd.uid": {
+    "bytes": 20,
+    "sha256": "c6a073bc8985b82f3c31a06fae2be9288d4b51ac48585cfeb2edec0f4f04e080"
+  },
+  "game/fixtures/deep_signal_lamp_visual.tscn": {
+    "bytes": 189,
+    "sha256": "9fc4f558bd588ed43c5436e3fb316e729748f805a090aa185193b1b32dfc5324"
+  },
+  "game/tests/deep_signal_lamp_gate.gd": {
+    "bytes": 3151,
+    "sha256": "bfbae68cb257ea8d45e81821faa952bdc9b480baa33e76afbd118e77f047182e"
+  },
+  "game/tests/deep_signal_lamp_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "64418340a78b31ca43be496a83a864e8e7a8c956b81892755d5499d4ef94d08d"
+  },
+  "game/tests/module_lens_cache_gate.gd": {
+    "bytes": 2845,
+    "sha256": "ae8e966679c4607976de5220c967b9cf8b75364577d16b217dbc2cea0a862e53"
+  },
+  "game/tests/module_lens_cache_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "fd06242b7c687a037e40284b1e9afc8623a14b9bb04f0c5107e3e46329f98429"
+  },
+  "game/tests/qa_hitch_witness_gate.gd": {
+    "bytes": 1632,
+    "sha256": "0672f4abc0dbd9df3e2bacdbcec1e94eebecb7e24a00512aa7cd2e1745014120"
+  },
+  "game/tests/qa_hitch_witness_gate.gd.uid": {
+    "bytes": 20,
+    "sha256": "acefd0667532ab70c376755cd7afa779fc46c5a78866b7afa7cb6be3225d85a6"
+  },
+  "docs/V80-LAMP-LENS-RESEARCH.md": {
+    "bytes": 4157,
+    "sha256": "cc993434432d440345c81814fe5bb9efa2f61e158c36569e608d3ca0c4bb0d27"
+  }
+}

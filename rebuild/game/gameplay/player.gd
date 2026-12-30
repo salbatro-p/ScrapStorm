@@ -40,6 +40,9 @@ var equipped_module:="arc"
 var pending_module:="arc"
 const MODULE_COLORS={"arc":Color("#ffd58a"),"pulse":Color("#e1a24c"),"shield":Color("#5cbbff"),"slow":Color("#b9a9ff"),"plasma":Color("#ff739d"),"thread":Color("#c5abff"),"meteor":Color("#ff713b")}
 const MODULE_SWITCH_SECONDS:=.48
+# Owned by this player only. The imported material remains untouched.
+var _module_lens_cache:Dictionary={}
+var module_lens_allocations:=0
 
 func begin_module_switch(kind:String)->void:
  if not MODULE_COLORS.has(kind):return
@@ -49,19 +52,35 @@ func begin_module_switch(kind:String)->void:
 # Each model already has an independent authored emissive lens surface.
 # Swap the material per actor; never mutate a GLB Resource shared with NPCs.
 func apply_module_lens()->void:
+ var live_sources:Dictionary={}
  for group in [gear_model,hero_actor]:
   if not is_instance_valid(group):continue
   for item in group.find_children("*","MeshInstance3D",true,false):
-   if group==hero_actor and not str(item.name).contains("Forearm"):continue
+   if item.mesh==null or (group==hero_actor and not str(item.name).contains("Forearm")):continue
    for surface in item.mesh.get_surface_count():
     var m:=item.mesh.surface_get_material(surface) as BaseMaterial3D
     if m==null or not m.resource_name.contains("Amber spark"):continue
-    if equipped_module=="arc":item.set_surface_override_material(surface,null);continue
-    var lens:=m.duplicate() as BaseMaterial3D
+    var id:=m.get_instance_id()
+    live_sources[id]=true
+    # Create one owned variant for each currently active imported lens during
+    # initial player setup (arc), then change just its color. No duplicate,
+    # material replacement or shader-feature mutation between non-arc powers.
+    var lens:BaseMaterial3D=_module_lens_cache.get(id)
+    if lens==null:
+     lens=m.duplicate() as BaseMaterial3D
+     lens.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;lens.emission_enabled=false
+     _module_lens_cache[id]=lens;module_lens_allocations+=1
+    if equipped_module=="arc":
+     if item.get_surface_override_material(surface)!=null:item.set_surface_override_material(surface,null)
+     continue
     var color:Color=MODULE_COLORS[equipped_module]
-    lens.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;lens.albedo_color=color;lens.emission_enabled=false
-    item.set_surface_override_material(surface,lens)
- 
+    if lens.albedo_color!=color:lens.albedo_color=color
+    if item.get_surface_override_material(surface)!=lens:item.set_surface_override_material(surface,lens)
+ # Profile replacement may point to a different immutable source. Retire old
+ # variants so repeated quality changes cannot grow the player-owned cache.
+ for id in _module_lens_cache.keys():
+  if not live_sources.has(id):_module_lens_cache.erase(id)
+
 
 func begin_flight()->bool:
  if not active or not flight_allowed or not is_on_floor() or flight_cooldown>0.0 or not pay_energy(14.0):return false

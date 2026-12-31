@@ -1,0 +1,78 @@
+[
+  {
+    "name": "D",
+    "authored_samples": 54,
+    "validation_samples": 102,
+    "holdout_samples": 48,
+    "old": {
+      "p99": 1.551076365341773,
+      "p999": 3.0867252490253843,
+      "max": 6.603941804240046,
+      "edges_over_2": 121
+    },
+    "new": {
+      "p99": 1.1969454670475603,
+      "p999": 1.489772018685709,
+      "max": 1.807070028716281,
+      "edges_over_2": 0
+    },
+    "holdout_old": {
+      "p99": 1.5478598319591033,
+      "p999": 3.0759329110633375,
+      "max": 6.324439796026759,
+      "edges_over_2": 118
+    },
+    "holdout_new": {
+      "p99": 1.1969454670475603,
+      "p999": 1.489772018685709,
+      "max": 1.807070028716281,
+      "edges_over_2": 0
+    },
+    "max_world_shift_m": 0.023125739695570514,
+    "export": {
+      "sha256": "e23b8e3ee418ae83bfc3bb8f8d013dcedd2afa20695e9111b3d0b900af2778db",
+      "morphs": 54,
+      "original_channels": 66,
+      "added_morph_channels": 6,
+      "bytes": 16757844
+    }
+  },
+  {
+    "name": "E",
+    "authored_samples": 78,
+    "validation_samples": 102,
+    "holdout_samples": 72,
+    "old": {
+      "p99": 1.551076365341773,
+      "p999": 3.0867252490253843,
+      "max": 6.603941804240046,
+      "edges_over_2": 121
+    },
+    "new": {
+      "p99": 1.181370733722385,
+      "p999": 1.477814852637894,
+      "max": 1.7272816252638274,
+      "edges_over_2": 0
+    },
+    "holdout_old": {
+      "p99": 1.5478598319591033,
+      "p999": 3.0759329110633375,
+      "max": 6.324439796026759,
+      "edges_over_2": 118
+    },
+    "holdout_new": {
+      "p99": 1.181370733722385,
+      "p999": 1.477814852637894,
+      "max": 1.7263466152050877,
+      "edges_over_2": 0
+    },
+    "max_world_shift_m": 0.023125739695570514,
+    "export": {
+      "sha256": "00db2485608bc44f4d0caec866ebc0b12c4df43e99d2d015312efe15aa90e821",
+      "morphs": 78,
+      "original_channels": 66,
+      "added_morph_channels": 6,
+      "bytes": 22311504
+    }
+  }
+]

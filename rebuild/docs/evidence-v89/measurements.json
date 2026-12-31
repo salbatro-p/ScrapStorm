@@ -1,0 +1,848 @@
+{
+  "scope": "isolated source research only; no production, APK or phone evidence",
+  "source_parent": "69dd64df243ca507d15c9ef18d882d471949eef4",
+  "source_parent_tree": "c48e4f2e3a69db8b5dd38dae9db97c943b2af209",
+  "native": {
+    "c": {
+      "cast_contact_gate-c.log": {
+        "gate": "CAST_CONTACT_GATE",
+        "passed": 22,
+        "total": 22
+      },
+      "deep_blackout_gate-c.log": {
+        "gate": "DEEP_BLACKOUT_GATE",
+        "passed": 53,
+        "total": 53
+      },
+      "deep_signal_lamp_gate-c.log": {
+        "gate": "DEEP_SIGNAL_LAMP_GATE",
+        "passed": 102,
+        "total": 102
+      },
+      "morph-gate-c.log": {
+        "checks": 2026,
+        "clips": [
+          {
+            "clip": "Attack",
+            "length": 1.0,
+            "morph_tracks": 54,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 0.999999992549419
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Death",
+            "length": 1.39999997615814,
+            "morph_tracks": 54,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 0.999999992549419
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Idle",
+            "length": 2.0,
+            "morph_tracks": 54,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 0.999999992549419
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Stagger",
+            "length": 0.733333349227905,
+            "morph_tracks": 54,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 0.999999992549419
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.00000002980232
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "StrideRun",
+            "length": 0.479999989271164,
+            "morph_tracks": 54,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 0.999999992549419
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Walk",
+            "length": 1.0,
+            "morph_tracks": 54,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 0.999999992549419
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 0.999999970197678
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          }
+        ],
+        "fails": [],
+        "morph_targets": 54
+      },
+      "player_reforge_gate-c.log": {
+        "gate": "PLAYER_REFORGE_GATE",
+        "passed": 67,
+        "total": 67
+      },
+      "ready_cast_gate-c.log": {
+        "gate": "READY_CAST_GATE",
+        "passed": 23,
+        "total": 23
+      },
+      "tpp_cast_gate-c.log": {
+        "gate": "TPP_CAST_GATE",
+        "passed": 26,
+        "total": 26
+      }
+    },
+    "e": {
+      "cast_contact_gate-e.log": {
+        "gate": "CAST_CONTACT_GATE",
+        "passed": 22,
+        "total": 22
+      },
+      "deep_blackout_gate-e.log": {
+        "gate": "DEEP_BLACKOUT_GATE",
+        "passed": 53,
+        "total": 53
+      },
+      "deep_signal_lamp_gate-e.log": {
+        "gate": "DEEP_SIGNAL_LAMP_GATE",
+        "passed": 102,
+        "total": 102
+      },
+      "morph-gate-e.log": {
+        "checks": 2890,
+        "clips": [
+          {
+            "clip": "Attack",
+            "length": 1.0,
+            "morph_tracks": 78,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Death",
+            "length": 1.39999997615814,
+            "morph_tracks": 78,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Idle",
+            "length": 2.0,
+            "morph_tracks": 78,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Stagger",
+            "length": 0.733333349227905,
+            "morph_tracks": 78,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "StrideRun",
+            "length": 0.479999989271164,
+            "morph_tracks": 78,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          },
+          {
+            "clip": "Walk",
+            "length": 1.0,
+            "morph_tracks": 78,
+            "samples": [
+              {
+                "active": 1,
+                "fraction": 0.0,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.14,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.33,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.56,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.81,
+                "sum": 1.0
+              },
+              {
+                "active": 2,
+                "fraction": 0.97,
+                "sum": 1.0
+              }
+            ]
+          }
+        ],
+        "fails": [],
+        "morph_targets": 78
+      },
+      "player_reforge_gate-e.log": {
+        "gate": "PLAYER_REFORGE_GATE",
+        "passed": 67,
+        "total": 67
+      },
+      "ready_cast_gate-e.log": {
+        "gate": "READY_CAST_GATE",
+        "passed": 23,
+        "total": 23
+      },
+      "tpp_cast_gate-e.log": {
+        "gate": "TPP_CAST_GATE",
+        "passed": 26,
+        "total": 26
+      }
+    },
+    "f": {
+      "cast_contact_gate-f.log": {
+        "gate": "CAST_CONTACT_GATE",
+        "passed": 22,
+        "total": 22
+      },
+      "deep_blackout_gate-f.log": {
+        "gate": "DEEP_BLACKOUT_GATE",
+        "passed": 53,
+        "total": 53
+      },
+      "deep_signal_lamp_gate-f.log": {
+        "gate": "DEEP_SIGNAL_LAMP_GATE",
+        "passed": 102,
+        "total": 102
+      },
+      "player_reforge_gate-f.log": {
+        "gate": "PLAYER_REFORGE_GATE",
+        "passed": 67,
+        "total": 67
+      },
+      "ready_cast_gate-f.log": {
+        "gate": "READY_CAST_GATE",
+        "passed": 23,
+        "total": 23
+      },
+      "tpp_cast_gate-f.log": {
+        "gate": "TPP_CAST_GATE",
+        "passed": 26,
+        "total": 26
+      }
+    },
+    "g": {
+      "cast_contact_gate-g.log": {
+        "gate": "CAST_CONTACT_GATE",
+        "passed": 22,
+        "total": 22
+      },
+      "deep_blackout_gate-g.log": {
+        "gate": "DEEP_BLACKOUT_GATE",
+        "passed": 53,
+        "total": 53
+      },
+      "deep_signal_lamp_gate-g.log": {
+        "gate": "DEEP_SIGNAL_LAMP_GATE",
+        "passed": 102,
+        "total": 102
+      },
+      "player_reforge_gate-g.log": {
+        "gate": "PLAYER_REFORGE_GATE",
+        "passed": 67,
+        "total": 67
+      },
+      "ready_cast_gate-g.log": {
+        "gate": "READY_CAST_GATE",
+        "passed": 23,
+        "total": 23
+      },
+      "tpp_cast_gate-g.log": {
+        "gate": "TPP_CAST_GATE",
+        "passed": 26,
+        "total": 26
+      }
+    },
+    "basis-gate.log": {
+      "blend_shape_mode": 0,
+      "checks": 1730,
+      "fails": [
+        "not relative mode",
+        "Attack 0.56000000238419 8",
+        "Stagger 0.24200001358986 19",
+        "Stagger 0.59400004148483 3",
+        "Stagger 0.59400004148483 25",
+        "Stagger 0.59400004148483 28",
+        "Walk 0.56000000238419 8",
+        "Walk 0.56000000238419 10",
+        "Walk 0.56000000238419 20",
+        "Walk 0.56000000238419 25",
+        "Walk 0.56000000238419 29",
+        "Walk 0.56000000238419 36",
+        "Walk 0.56000000238419 39"
+      ],
+      "max_absolute_weight_error": 0.00157862761989236
+    },
+    "normalized-gate.log": {
+      "actual_vertices": 9595,
+      "blend_shape_mode": 0,
+      "checks": 1839,
+      "fails": [
+        "not convex Idle",
+        "not convex Idle",
+        "not convex Attack",
+        "not convex Attack",
+        "not convex Attack",
+        "not convex Stagger",
+        "not convex Stagger",
+        "not convex Stagger",
+        "not convex Stagger",
+        "not convex Death",
+        "not convex Death",
+        "not convex Death",
+        "not convex Death",
+        "not convex Death",
+        "not convex Walk",
+        "not convex Walk",
+        "not convex Walk",
+        "not convex Walk",
+        "not convex StrideRun",
+        "not convex StrideRun",
+        "not convex StrideRun",
+        "not convex StrideRun"
+      ],
+      "max_absolute_weight_error": 0.00178047805093229,
+      "max_mesh_space_prediction_error_m": 0.000102292899100576
+    }
+  },
+  "images": {
+    "captures-witness": {
+      "full_idle.png": "cd967bc3b3cdc94092690f028c7cdbfc22e3c9dfb61bf577a8bca966f73032de",
+      "full_stagger.png": "d5be00a332c9f6b605948a97ada30f05a53bbe53aa06fefa6a303055dbe8c017",
+      "full_stride.png": "2426070752ebd4fd2b95ecbfa32d68413439568959b82f313a19c34b37d01e89",
+      "lining_death.png": "781fbcd9b02705c74478967292b3713f26b2c0df5c5c00be923e84a72659d042",
+      "lining_neck_close.png": "0e69220cfb20bd3f3b7cd1d92c1c09c92d5599d4ae8428130a0b1224c7cc19d1",
+      "lining_neck_rear.png": "82f55667806990206eb08d194a6a875171ecd0d5e799a1ae144072434172e3ab",
+      "lining_stagger.png": "d29669fb8ba04abd070d0fc50b69a65d1ebf9d17606493759423afb42a7bf3e6"
+    },
+    "captures-f": {
+      "full_idle.png": "3ab605d02a92694c135f9f3d1d28131ebdfd11e048097841f3318d49e65ce3b1",
+      "full_stagger.png": "9043d56efd582f28f3d63ffc632c508a139156355f03fd1bf6f3e68a7f8d56ae",
+      "full_stride.png": "4584a7ff472c62f25274220cadf717a6e267f09c7e189a9dc911a80009a06f61",
+      "lining_death.png": "d6eb87c7e08b54850eec7e719bfdbbbe0f33f6e7ed9c01c661eed4f6825b774b",
+      "lining_neck_close.png": "4f8aa6fc0885ca9e7f9734b5ac188726d076e0f3b9208c3c7c15cf42688c8e87",
+      "lining_neck_rear.png": "1f942b3a285d222ce9d19b2b5d2466ef026b1d4c4b3864461900a3be7a4c3809",
+      "lining_stagger.png": "58ea19a2580e03b2cc7fcbd48f7fdb10bb11501b448b43e0197028520c703486"
+    },
+    "captures-game-f": {
+      "fpp_contact.png": "0ae517a128dab7b3b888d287b5dcbd7bc0c1195cfe64a547785a0207b318a947",
+      "fpp_idle.png": "11155b97026ad0b216f6c5def021ebaac0cbce091cd91cc85b179e82fd605e66",
+      "inspection_front.png": "be0b4e77468a6338d081460e9b94f9e4bacd6819e346757cc18c78ae06f9f0cf",
+      "inspection_rear.png": "5cbca23608132ae6fb372cb3d40e627f1704d2fec4a85ec025516c0f02958b59",
+      "tpp_contact.png": "b4a1f24144c1b6598d9d2f8fd71c23e95ecfa9fa78638aed0df50f08a669900b",
+      "tpp_idle.png": "8cd25cfdc3cbf57384898f8234dcc70a124a22044598d8e457a5903afb2e1463",
+      "tpp_moving.png": "3cd2e8cd372ff566225636fafaea62498fa380112b0dd3af068c2beded71a38e"
+    },
+    "captures-game-g": {
+      "fpp_contact.png": "0d1773383f5303de5876795b5bf839f5098976bf7b257f39b3fda59e73c3ebe8",
+      "fpp_idle.png": "766b6a3b56b03f1fa29ae3ac3a73f30c149ea71788a26d4f55d2ba94890ffbce",
+      "inspection_front.png": "0099655a2c3b032914d0d2419f10043dd7d2bd95f24950ae7a6c374c5cdd5ebc",
+      "inspection_rear.png": "a452df7b234c98254d6b7ae8ceeb295bc322702354b67a54d58f021e4abeb8fa",
+      "tpp_contact.png": "081a0fca08ef2037f7f13a6854a6a8014a9dd3707f526b8a8ec2d911ead9ccd5",
+      "tpp_idle.png": "fa1dc5b77f3a26b8bcac5f6813ca5edc1874be1eb30d4dfc5c525413da73a02f",
+      "tpp_moving.png": "713ca200054524b8150bdfacb71785888261649908276d84ab79660bac749ecc"
+    }
+  },
+  "chassis": {
+    "f": {
+      "removed_old_objects": [
+        "Connected anatomical monocoque Root",
+        "Connected anatomical monocoque Torso",
+        "V88 falcon cranial monocoque",
+        "V88 recessed angular amber optical slit",
+        "V88 recessed angular amber optical slit.001",
+        "V88 integrated facial casing seam",
+        "V88 integrated facial casing seam.001",
+        "Embedded narrow energy indicator",
+        "Embedded narrow energy indicator.001",
+        "Low profile abdominal pressure seam",
+        "Low profile abdominal pressure seam.001",
+        "V87D low-poly sculpt-baked structural thorax",
+        "V88 continuous rear cowl with thermal spine",
+        "V88 sculpted status rail segment",
+        "V88 sculpted status rail segment.001",
+        "V88 sculpted status rail segment.002",
+        "V88 sculpted status rail segment.003",
+        "V88 sculpted status rail segment.004",
+        "V88 sculpted status rail segment.005",
+        "V88 sculpted status rail segment.006",
+        "V88 sculpted status rail segment.007",
+        "V88 sculpted status rail segment.008",
+        "V88 sculpted status rail segment.009",
+        "V88 embedded rear status indicator",
+        "V88 embedded rear status indicator.001",
+        "V88 embedded rear status indicator.002",
+        "V88 embedded rear status indicator.003",
+        "V88B overlapped flexible ventral casing 0",
+        "V88B overlapped flexible ventral casing 1",
+        "V88B overlapped flexible ventral casing 2"
+      ],
+      "thorax_hits": 6410,
+      "thorax_misses": 86,
+      "pelvis_hits": 2976,
+      "pelvis_misses": 0,
+      "thorax_min_sample_offset_m": 0.008,
+      "pelvis_min_sample_offset_m": 0.008,
+      "scope": "static envelope only; live shell clearance and artistic quality unverified"
+    },
+    "g": {
+      "removed_old_objects": [
+        "Connected anatomical monocoque Root",
+        "Connected anatomical monocoque Torso",
+        "V88 falcon cranial monocoque",
+        "V88 recessed angular amber optical slit",
+        "V88 recessed angular amber optical slit.001",
+        "V88 integrated facial casing seam",
+        "V88 integrated facial casing seam.001",
+        "Embedded narrow energy indicator",
+        "Embedded narrow energy indicator.001",
+        "Low profile abdominal pressure seam",
+        "Low profile abdominal pressure seam.001",
+        "V87D low-poly sculpt-baked structural thorax",
+        "V88 continuous rear cowl with thermal spine",
+        "V88 sculpted status rail segment",
+        "V88 sculpted status rail segment.001",
+        "V88 sculpted status rail segment.002",
+        "V88 sculpted status rail segment.003",
+        "V88 sculpted status rail segment.004",
+        "V88 sculpted status rail segment.005",
+        "V88 sculpted status rail segment.006",
+        "V88 sculpted status rail segment.007",
+        "V88 sculpted status rail segment.008",
+        "V88 sculpted status rail segment.009",
+        "V88 embedded rear status indicator",
+        "V88 embedded rear status indicator.001",
+        "V88 embedded rear status indicator.002",
+        "V88 embedded rear status indicator.003",
+        "V88B overlapped flexible ventral casing 0",
+        "V88B overlapped flexible ventral casing 1",
+        "V88B overlapped flexible ventral casing 2"
+      ],
+      "thorax_hits": 6410,
+      "thorax_misses": 86,
+      "pelvis_hits": 2976,
+      "pelvis_misses": 0,
+      "thorax_min_sample_offset_m": 0.008,
+      "pelvis_min_sample_offset_m": 0.008,
+      "scope": "static envelope only; live shell clearance and artistic quality unverified"
+    }
+  },
+  "files": {
+    "chassis-f/hero.glb": {
+      "sha256": "685622cb74bb16fc65fb93e1bb0519d0a62fb3f08369048f0b86c64f8a6a3a6a",
+      "bytes": 3201344
+    },
+    "chassis-f/rigged.glb": {
+      "sha256": "5cc70856ebce2bbc1134665263ddd2cc41bf71b93ac5a2b556d61a7a1f049388",
+      "bytes": 3248416
+    },
+    "chassis-f/mobile.glb": {
+      "sha256": "0cc2060a69d9da0aa686a2b59059e9df70927ebb150bcb6104935ac72fc626b5",
+      "bytes": 3153220
+    },
+    "chassis-f/underlay.glb": {
+      "sha256": "71e09fb63b05f141ec05d79e8440fad315a5f1b9fa73f61a7f8874da1394c2da",
+      "bytes": 3825888
+    },
+    "chassis-f/corrective-E.glb": {
+      "sha256": "51759c88b15e9a57bd6b0dc6b5f489dd9f95772cf60709167364f5bc2f908687",
+      "bytes": 21860144
+    },
+    "chassis-g/hero.glb": {
+      "sha256": "50f4fa2307be513ffcd51e26ca87335fbf16a8962efb0833c15377fd15563bf9",
+      "bytes": 3196584
+    },
+    "chassis-g/rigged.glb": {
+      "sha256": "ec8ab575207024d54035688ab42864ae585162c54d30e09bd448c875e6232f55",
+      "bytes": 3243656
+    },
+    "chassis-g/mobile.glb": {
+      "sha256": "f62ee5592ff7ee31876b4dfee515fe39d4258a244dcd585764c9ee85e1db8d1a",
+      "bytes": 3148460
+    },
+    "chassis-g/underlay.glb": {
+      "sha256": "7eb87e864cc3d34cf080007a29904fe24ff73e05dde129ea51904bdbb1b2dce5",
+      "bytes": 3821124
+    },
+    "chassis-g/corrective-E.glb": {
+      "sha256": "55ef68701ad9dadb2c4db72dbcc483f0a376b7f21113fd2c734dbeccc9fd43b2",
+      "bytes": 21855384
+    },
+    "pose/baseline.glb": {
+      "sha256": "1cb170cce7e46e72ca5ec49e15d7be0226bd52e8c11c68b2c8f080b612d86372",
+      "bytes": 4277244
+    },
+    "pose/corrective-A.glb": {
+      "sha256": "2dec87e5eb6aeabd9fe77f7f20488ef13c5be441ccac69f218d172076d94875a",
+      "bytes": 11208632
+    },
+    "pose/corrective-B.glb": {
+      "sha256": "28b8674a19b89a92c522b54061171f895063d288017c232c46fd0a2599f6c98a",
+      "bytes": 11208604
+    },
+    "pose/corrective-C.glb": {
+      "sha256": "d0e084353c5df9c851184664e7f2c5803ef659e8272132d2321d06b6a904ac2a",
+      "bytes": 16757888
+    },
+    "pose/corrective-D.glb": {
+      "sha256": "e23b8e3ee418ae83bfc3bb8f8d013dcedd2afa20695e9111b3d0b900af2778db",
+      "bytes": 16757844
+    },
+    "pose/corrective-E.glb": {
+      "sha256": "00db2485608bc44f4d0caec866ebc0b12c4df43e99d2d015312efe15aa90e821",
+      "bytes": 22311504
+    },
+    "pose/corrective-basis-24.glb": {
+      "sha256": "955642953a1f44fa1a5c6b1cad738dfb03ee38adcf8f159eaf16c330d756784b",
+      "bytes": 15457640
+    },
+    "pose/corrective-basis-normalized.glb": {
+      "sha256": "76958b2e3e2bf85c891217dfe677328ac57fdf9f34b3fbacd90bd38715a53d98",
+      "bytes": 15784000
+    },
+    "pose/diffusion40.glb": {
+      "sha256": "0cd883040d1374c1fdb6220cf5332348b84acecc47509ff25c2d5678ee8e6b73",
+      "bytes": 4277244
+    },
+    "pose/pose_optimized.glb": {
+      "sha256": "a8f252984e00816ae9f6002c66446dc6d8a69df5d3143f2cd1e01d8871cbbfd1",
+      "bytes": 4277244
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "trials": [
+    {
+      "rank": 4,
+      "positive_morphs": 8,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 3.352905094838873,
+        "p99": 1.197511352330894,
+        "p999": 1.490869436202932,
+        "edges_over_2": 6
+      },
+      "max_pose_error_m": 0.010380305121315396,
+      "energy_fraction": 0.9482471043893745
+    },
+    {
+      "rank": 8,
+      "positive_morphs": 16,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 3.017475621322937,
+        "p99": 1.1880080181695056,
+        "p999": 1.4889502572272248,
+        "edges_over_2": 4
+      },
+      "max_pose_error_m": 0.00427436244253896,
+      "energy_fraction": 0.985141663106808
+    },
+    {
+      "rank": 12,
+      "positive_morphs": 24,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 2.708076884325633,
+        "p99": 1.1835948769925495,
+        "p999": 1.489554260589073,
+        "edges_over_2": 2
+      },
+      "max_pose_error_m": 0.0019809700853610983,
+      "energy_fraction": 0.9951431981318
+    },
+    {
+      "rank": 16,
+      "positive_morphs": 32,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 2.6774099777530136,
+        "p99": 1.1836719963329274,
+        "p999": 1.4904802285653096,
+        "edges_over_2": 2
+      },
+      "max_pose_error_m": 0.0012179948778547759,
+      "energy_fraction": 0.9979056153753918
+    },
+    {
+      "rank": 20,
+      "positive_morphs": 40,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 2.240346305816661,
+        "p99": 1.183540318818947,
+        "p999": 1.4830636181882284,
+        "edges_over_2": 2
+      },
+      "max_pose_error_m": 0.0008006217165856774,
+      "energy_fraction": 0.9993201856353834
+    },
+    {
+      "rank": 24,
+      "positive_morphs": 48,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 1.9288191563779746,
+        "p99": 1.1837586066149366,
+        "p999": 1.4790219225052703,
+        "edges_over_2": 0
+      },
+      "max_pose_error_m": 0.0005520724577791485,
+      "energy_fraction": 0.9998207331421155
+    },
+    {
+      "rank": 30,
+      "positive_morphs": 60,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 1.728597455194148,
+        "p99": 1.1837160288269533,
+        "p999": 1.4817520620743727,
+        "edges_over_2": 0
+      },
+      "max_pose_error_m": 0.0003376717142263807,
+      "energy_fraction": 0.9999707874123431
+    },
+    {
+      "rank": 39,
+      "positive_morphs": 78,
+      "full_morphs": 78,
+      "validation_poses": 150,
+      "full": {
+        "max": 1.7299645666476016,
+        "p99": 1.183716609189659,
+        "p999": 1.4813903799844435,
+        "edges_over_2": 0
+      },
+      "compressed": {
+        "max": 1.7301097278290454,
+        "p99": 1.183716277735626,
+        "p999": 1.4814329464586684,
+        "edges_over_2": 0
+      },
+      "max_pose_error_m": 7.590503963812922e-05,
+      "energy_fraction": 0.9999973169010692
+    }
+  ],
+  "selected": {
+    "rank": 24,
+    "positive_morphs": 48,
+    "full_morphs": 78,
+    "validation_poses": 150,
+    "full": {
+      "max": 1.7299645666476016,
+      "p99": 1.183716609189659,
+      "p999": 1.4813903799844435,
+      "edges_over_2": 0
+    },
+    "compressed": {
+      "max": 1.9288191563779746,
+      "p99": 1.1837586066149366,
+      "p999": 1.4790219225052703,
+      "edges_over_2": 0
+    },
+    "max_pose_error_m": 0.0005520724577791485,
+    "energy_fraction": 0.9998207331421155,
+    "export_sha": "955642953a1f44fa1a5c6b1cad738dfb03ee38adcf8f159eaf16c330d756784b",
+    "export_bytes": 15457640
+  }
+}

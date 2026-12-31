@@ -1,0 +1,26 @@
+{
+  "roi_xyxy": [
+    608,
+    260,
+    670,
+    324
+  ],
+  "values": {
+    "front_f": {
+      "mean_srgb_luminance": 0.013656546884882983,
+      "fraction_below_0_1": 0.9929435483870968
+    },
+    "front_g": {
+      "mean_srgb_luminance": 0.11002226656388361,
+      "fraction_below_0_1": 0.04032258064516129
+    },
+    "rear_f": {
+      "mean_srgb_luminance": 0.07282795382669197,
+      "fraction_below_0_1": 0.8147681451612904
+    },
+    "rear_g": {
+      "mean_srgb_luminance": 0.2913437320129665,
+      "fraction_below_0_1": 0.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+--- a/rebuild/game/gameplay/player.gd
++++ b/rebuild/game/gameplay/player.gd
+@@ -216,7 +216,7 @@
+    part.layers=2
+  viewmodel_fill=OmniLight3D.new();viewmodel_fill.name="ViewmodelBounce";camera.add_child(viewmodel_fill)
+  viewmodel_fill.position=Vector3(0,.22,-.42);viewmodel_fill.light_color=Color("#d7e1e9")
+- viewmodel_fill.omni_range=1.6;viewmodel_fill.omni_attenuation=1.7;viewmodel_fill.light_energy=.56
++ viewmodel_fill.omni_range=1.6;viewmodel_fill.omni_attenuation=1.7;viewmodel_fill.light_energy=.16
+  viewmodel_fill.light_cull_mask=2;viewmodel_fill.shadow_enabled=false
+  _avatar_world_yaw=rotation.y
+  set_perspective(camera_mode)

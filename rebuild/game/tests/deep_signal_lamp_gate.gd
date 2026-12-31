@@ -37,7 +37,7 @@ func run()->void:
   for n in original_params:ck(fm.get_shader_parameter(n)==original_params[n],"parameter %s %s"%[n,profile])
  for i in range(0,5):
   if i==3:continue
-  ck(w._floor_shader_for(i,true)==World.FLOOR_MOBILE,"mobile shader unchanged in sector "+str(i))
+  ck(w._floor_shader_for(i,true)==(World.ORBITAL_DECK_LOW if i==4 else World.FLOOR_MOBILE),"expected independent mobile shader in sector "+str(i))
  w.queue_free();await process_frame
  var game=Main.instantiate();root.add_child(game);await process_frame
  game.campaign.graphics="performance";game._action("developer_stage",5)

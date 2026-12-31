@@ -9,6 +9,8 @@ extends Node3D
 ## NOT batched, so it can be removed individually without visual ghosts.
 
 const FLOOR_SHADER = preload("res://assets/environment/sector_floor.gdshader")
+const ORBITAL_DECK_LOW=preload("res://assets/environment/orbital_deck_mobile.gdshader")
+const ORBITAL_DECK_HIGH=preload("res://assets/environment/orbital_deck_quality.gdshader")
 const FLOOR_MOBILE = preload("res://assets/environment/sector_floor_mobile.gdshader")
 const DEEP_FLOOR_MOBILE_LIT = preload("res://assets/environment/deep_floor_mobile_lit.gdshader")
 const FROST_FLOOR_QUALITY=preload("res://assets/environment/frost_floor_quality.gdshader")
@@ -89,6 +91,7 @@ var _profile_applied := ""
 const FINISH_PREFIXES := ["iron_city","rust_desert","frost_garden","pressure_deep","edge_of_ship","echolight","folded_harbor","meridian_vault","cinder_gyre","iteration_foundry"]
 const FINISH_KEYS := ["dark","body","trim","inset","secondary","roof","oxide","burnished","light","solar","basalt","shale","obsidian","harbor_deck","harbor_trim","harbor_body","harbor_edge","meridian_porcelain","meridian_stone","cinder_steel","cinder_char","cinder_brass"]
 const REFORGE_ART := preload("res://world/reforge_sector_art.gd")
+const ORBITAL_HARDWARE:=preload("res://world/orbital_deck_art.gd")
 const REFORGE_FOREGROUND := preload("res://world/reforge_foreground_art.gd")
 var _suppress_replaced_visuals := false
 const FINISH_PATH := "res://assets/environment/finishes/"
@@ -192,6 +195,7 @@ func build_sector(index: int, roof_breached := false,harbor_restored:=false,meri
 		if cinder_restored:expansion["spawn"]=Vector3(0,.15,-34.0)
 	REFORGE_ART.install(self,index)
 	REFORGE_FOREGROUND.install(self,index)
+	if index==4:ORBITAL_HARDWARE.install(self)
 	set_graphics_profile(graphics_profile)
 	build_report = _counts.duplicate()
 	build_report["batches"] = _batches.size()
@@ -760,6 +764,7 @@ func set_graphics_profile(profile:String)->void:
 		return
 	_apply_surface_finish(next)
 	_apply_deep_panel_profile(next)
+	if _sector==4:ORBITAL_HARDWARE.apply_profile(self,next)
 	if _sector==6:
 		HARBOR.apply_deck_profile(self,next)
 	elif _sector==7:
@@ -825,6 +830,7 @@ func set_foundry_cradle_recovered(recovered:bool)->void:
 	if is_instance_valid(_foundry_cradle_signal):_foundry_cradle_signal.visible=recovered
 
 func _floor_shader_for(index:int,low:bool)->Shader:
+	if index==4:return ORBITAL_DECK_LOW if low else ORBITAL_DECK_HIGH
 	if index==2 and not low:return FROST_FLOOR_QUALITY
 	# The 80m floor is one two-triangle quad. Vertex lighting samples only
 	# its corners, which are outside the short player light cone.
@@ -1321,13 +1327,13 @@ func _edge_of_ship() -> void:
 	var globe = SphereMesh.new()
 	globe.radial_segments = 48
 	globe.rings = 24
-	globe.radius = 34.0
-	globe.height = 68.0
+	globe.radius = 39.0
+	globe.height = 78.0
 	planet.mesh = globe
 	var mat = ShaderMaterial.new()
 	mat.shader = ORBIT_PLANET
 	planet.material_override = mat
-	planet.position = Vector3(46,53,-132)
+	planet.position = Vector3(44,48,-145)
 	planet.rotation_degrees.z = 18.0
 	_generated.add_child(planet)
 	# Angular solar wings and telescope/service modules around the deck.
@@ -1345,6 +1351,7 @@ func _edge_of_ship() -> void:
 			_column(Vector3(side*30.5,12.6,z),.53,2.2,"trim")
 			_box(Vector3(side*30.5,13.9,z),Vector3(.65,.42,.65),"danger")
 	# Orbital observation helm; white ceramic and blue emissive rings.
+	_suppress_replaced_visuals=true
 	_gate_base("HELM / OBSERVATORY", "cool", 14.4, 12.9, -34.5)
 	_box(Vector3(0,3.5,-36.5),Vector3(10.0,7.0,4.4),"dark",true)
 	_ring(Vector3(0,6.65,-33.9),11.5,"light")
@@ -1354,9 +1361,11 @@ func _edge_of_ship() -> void:
 	for side in [-1,1]:
 		_beam(Vector3(side*6.9,1.6,-34.0),Vector3(side*10.0,9.0,-34.0),.82,"light")
 		_beam(Vector3(side*6.9,1.6,-34.0),Vector3(side*10.0,1.6,-34.0),.55,"trim")
+	_suppress_replaced_visuals=false
 	_label("NAV  05",Vector3(0,12.0,-32.8),.56,"symbol")
 
 func _solar_bank(base: Vector3, side: int) -> void:
+	_suppress_replaced_visuals=true
 	var x = base.x
 	var z = base.z
 	_box(Vector3(x,1.1,z),Vector3(10.4,2.2,8.4),"dark",true)
@@ -1383,6 +1392,7 @@ func _solar_bank(base: Vector3, side: int) -> void:
 			_box(center+basis*Vector3(0,.395,float(j)*1.27+.635),Vector3(7.1,.028,.042),"solarline",false,rot)
 	_box(Vector3(x,1.45,z+4.25),Vector3(3.4,1.0,.18),"inset")
 	_box(Vector3(x,1.68,z+4.38),Vector3(1.7,.20,.07),"cool")
+	_suppress_replaced_visuals=false
 	_label("SUN-6",Vector3(x,2.72,z+4.19),.43,"symbol")
 
 func _salvage_caches(index: int) -> void:

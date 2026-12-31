@@ -126,7 +126,8 @@ static func install(world:Node3D,index:int)->void:
 				for j in 5:
 					a.box(Vector3(x,8+j*4,-47),Vector3(14,.38,11),Color("#547589"),Vector3(.28,0,.24*signf(x)))
 					a.box(Vector3(x,8+j*4+.25,-47),Vector3(13.6,.12,10.4),Color("#1c344b"),Vector3(.28,0,.24*signf(x)))
-			a.beam(Vector3(-51,23,-38),Vector3(52,23,-38),1.4,2.1,Color("#9eafaf"))
+			# V84: the old crossbeam obstructed the new orbital collar and planet.
+			# Radiator masts remain as separate skyline structures.
 		5: # Echolight: asymmetric impact forest.
 			for i in 11:
 				var side:= -1.0 if i<6 else 1.0;var z:float=-55+float(i%6)*23

@@ -19,16 +19,28 @@ float noise31(vec3 p) {
 void vertex() {
     spherical_position=normalize(VERTEX);
 }
+// Original gas giant: turbulent zonal clouds, cold upper haze, fixed solar
+// direction and soft night-side terminator. No Earth photograph or borrowed art.
 void fragment() {
-    vec3 dir=normalize(spherical_position);
-    vec3 p=dir*vec3(9.6,7.1,9.6);
-    float continent=noise31(p*.56)*.64+noise31(p*1.5)*.22+noise31(p*4.1)*.14;
-    float cloud=noise31(p*.76+vec3(dir.y*.62,0.0,-dir.x*.35))*.65+noise31(p*2.4)*.35;
-    vec3 ocean=vec3(.06,.18,.30);
-    vec3 land=vec3(.20,.33,.25);
-    vec3 color=mix(ocean,land,smoothstep(.51,.62,continent));
-    color=mix(color,vec3(.72,.83,.88),smoothstep(.56,.85,cloud)*.71);
-    float light=max(.17,dot(normalize(NORMAL),normalize(vec3(-.65,.35,.72)))*.85+.14);
-    float rim=pow(1.0-abs(dot(normalize(NORMAL),normalize(VIEW))),3.7);
-    ALBEDO=color*light+vec3(.065,.24,.41)*rim*.86;
+    vec3 d=normalize(spherical_position);
+    float latitude=asin(clamp(d.y,-1.0,1.0));
+    float curl=noise31(d*5.8+vec3(3.1,1.7,0.0));
+    float fine=noise31(d*22.0+vec3(0.0,curl*4.0,0.0));
+    float broad=noise31(d*vec3(5.0,19.0,5.0));
+    float lat=latitude+.11*(curl-.5)+.035*(fine-.5);
+    float belts=.5+.5*sin(lat*29.0 + .75*sin(lat*9.0)+.45*broad);
+    float thread=.5+.5*sin(lat*75.0+fine*1.4);
+    vec3 deep=vec3(.29,.20,.16);
+    vec3 sand=vec3(.57,.41,.29);
+    vec3 ice=vec3(.65,.72,.75);
+    vec3 cloud=mix(deep,sand,smoothstep(.15,.85,belts));
+    cloud=mix(cloud,ice,smoothstep(.44,.84,broad)*.58);
+    cloud*=.84+.19*fine+.045*thread;
+    float polar=smoothstep(.78,1.37,abs(latitude));
+    cloud=mix(cloud,vec3(.19,.32,.40),polar*.75);
+    float solar=dot(d,normalize(vec3(-.71,.37,.59)));
+    float daylight=smoothstep(-.13,.30,solar)*(max(solar,0.)*.82+.18);
+    float rim=pow(1.0-abs(dot(normalize(NORMAL),normalize(VIEW))),3.4);
+    vec3 scatter=vec3(.075,.19,.30)*rim*(.20+.8*smoothstep(-.25,.40,solar));
+    ALBEDO=cloud*(.014+daylight)+scatter;
 }

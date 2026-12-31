@@ -1,0 +1,231 @@
+{
+  "parent": "04e5849f504110d2992a924bcc3a336e2971e15e",
+  "gates": {
+    "combat_feedback_gate": [
+      15,
+      15
+    ],
+    "reforge_power_developer_gate": [
+      360,
+      360
+    ],
+    "adaptive_resolution_gate": [
+      17,
+      17
+    ],
+    "build_identity_gate": [
+      7,
+      7
+    ],
+    "deep_signal_lamp_gate": [
+      102,
+      102
+    ],
+    "qa_hitch_witness_gate": [
+      7,
+      7
+    ],
+    "deep_blackout_gate": [
+      73,
+      73
+    ],
+    "module_lens_cache_gate": [
+      1251,
+      1251
+    ],
+    "player_reforge_gate": [
+      67,
+      67
+    ],
+    "camera_transition_continuity_gate": [
+      12,
+      12
+    ],
+    "camera_gate": [
+      11,
+      11
+    ],
+    "tpp_cast_gate": [
+      26,
+      26
+    ],
+    "cast_contact_gate": [
+      22,
+      22
+    ],
+    "ready_cast_gate": [
+      23,
+      23
+    ],
+    "orbital_deck_art_gate": [
+      21,
+      21
+    ],
+    "reforge_sector_identity_gate": [
+      100,
+      100
+    ]
+  },
+  "sum": [
+    2114,
+    2114
+  ],
+  "exact_sector_signatures": 11,
+  "signatures": [
+    {
+      "bounds": "[P: (-40.0, -40.0), S: (80.0, 80.0)]",
+      "colliders": "a81c630c702474eca324e36f391b95ee4c75292f2228790f7f154ed7a7995985",
+      "enemies": "[(-6.0, 0.15, 14.0), (7.5, 0.15, 11.0), (-13.5, 0.15, -1.5), (14.5, 0.15, -13.5), (-5.0, 0.15, -20.5), (5.0, 0.15, -23.0)]",
+      "index": 0,
+      "objectives": "[(0.0, 0.15, 19.0), (-14.0, 0.15, 10.0), (14.0, 0.15, -1.0), (-13.5, 0.15, -13.0), (0.0, 0.15, -25.5)]",
+      "spawn": "(0.0, 0.15, 32.0)"
+    },
+    {
+      "bounds": "[P: (-40.0, -40.0), S: (80.0, 80.0)]",
+      "colliders": "af7840354ca0e90f801b60c1e1939a574ed940bb0fc0fe97f4cd8838efa6de73",
+      "enemies": "[(-6.0, 0.15, 14.0), (7.5, 0.15, 11.0), (-13.5, 0.15, -1.5), (14.5, 0.15, -13.5), (-5.0, 0.15, -20.5), (5.0, 0.15, -23.0)]",
+      "index": 1,
+      "objectives": "[(-3.0, 0.15, 20.0), (15.0, 0.15, 12.0), (-16.0, 0.15, -2.0), (14.0, 0.15, -16.0), (0.0, 0.15, -24.0)]",
+      "spawn": "(0.0, 0.15, 32.0)"
+    },
+    {
+      "bounds": "[P: (-40.0, -40.0), S: (80.0, 80.0)]",
+      "colliders": "edd7c0bc6a05bdafdc817ed0f62ce952007a14d91cab37e7d63a9ff5bee5fa2d",
+      "enemies": "[(-6.0, 0.15, 14.0), (7.5, 0.15, 11.0), (-13.5, 0.15, -1.5), (14.5, 0.15, -13.5), (-5.0, 0.15, -20.5), (5.0, 0.15, -23.0)]",
+      "index": 2,
+      "objectives": "[(0.0, 0.15, 22.0), (15.0, 0.15, 14.0), (14.0, 0.15, -4.0), (-13.0, 0.15, -17.0), (0.0, 0.15, -23.5)]",
+      "spawn": "(0.0, 0.15, 32.0)"
+    },
+    {
+      "bounds": "[P: (-40.0, -40.0), S: (80.0, 80.0)]",
+      "colliders": "ecc7c8ac7d772c1f77b4520fd6b8fb4b91e3fdc20bbc75016e2bc1c18ac97461",
+      "enemies": "[(-6.0, 0.15, 14.0), (7.5, 0.15, 11.0), (-13.5, 0.15, -1.5), (14.5, 0.15, -13.5), (-5.0, 0.15, -20.5), (5.0, 0.15, -23.0)]",
+      "index": 3,
+      "objectives": "[(3.0, 0.15, 22.0), (-13.0, 0.15, 13.0), (13.0, 0.15, 1.0), (-13.0, 0.15, -13.0), (0.0, 0.15, -24.5)]",
+      "spawn": "(0.0, 0.15, 32.0)"
+    },
+    {
+      "bounds": "[P: (-40.0, -40.0), S: (80.0, 80.0)]",
+      "colliders": "534a8c64823bfb7c7ed5adfe61b3f0bc5c144fda098f44e690332f7794958c5d",
+      "enemies": "[(-6.0, 0.15, 14.0), (7.5, 0.15, 11.0), (-13.5, 0.15, -1.5), (14.5, 0.15, -13.5), (-5.0, 0.15, -20.5), (5.0, 0.15, -23.0)]",
+      "index": 4,
+      "objectives": "[(-4.0, 0.15, 20.0), (14.0, 0.15, 15.0), (-14.0, 0.15, -2.0), (12.0, 0.15, -16.0), (0.0, 0.15, -24.0)]",
+      "spawn": "(0.0, 0.15, 32.0)"
+    },
+    {
+      "bounds": "[P: (-55.0, -50.0), S: (110.0, 100.0)]",
+      "colliders": "927afe0eba82afe81257df87590994d03fbd36d20d78e03b7de968eb67d490e7",
+      "enemies": "[(-4.0, 0.43995, 29.0), (-9.0, 0.548228, 9.0), (12.0, 1.036873, 16.0), (9.0, 0.728437, -15.0), (-28.0, 1.049109, -36.0), (0.0, 0.11799, -37.0)]",
+      "index": 5,
+      "objectives": "[(-23.0, 0.279055, 22.0), (22.0, 0.147923, 3.0), (-19.0, -0.044682, -24.0), (29.0, -0.046752, -25.0), (0.0, -0.005631, -42.0)]",
+      "spawn": "(0.0, 0.395631, 42.0)"
+    },
+    {
+      "bounds": "[P: (-59.0, -55.0), S: (118.0, 110.0)]",
+      "colliders": "5d579ff5d6dea3326db019224508bdf4a2c25e00eda6811c03afe069b131d0cc",
+      "enemies": "[(21.0, 0.3, 32.0), (-31.0, 0.3, 2.0), (33.0, 0.3, -2.0), (29.0, 0.3, -37.0), (-28.0, 0.3, -34.0), (0.0, 0.3, -36.0)]",
+      "index": 6,
+      "objectives": "[(-17.0, 0.15, 23.4), (20.0, 0.15, -8.6), (0.0, 0.15, -36.0), (-38.0, 0.15, -28.0), (0.0, 0.15, -48.0)]",
+      "spawn": "(0.0, 0.3, 44.0)"
+    },
+    {
+      "bounds": "[P: (-62.5, -57.0), S: (125.0, 114.0)]",
+      "colliders": "b88fedc7a16df2d7225d1fefccbff4d86c73b07c4bcb6caad538e194062cd524",
+      "enemies": "[(-7.0, 0.15, 30.0), (26.0, 0.15, 17.0), (-26.0, 0.15, -5.0), (32.0, 0.15, -25.0), (-29.0, 0.15, -43.0), (0.0, 0.15, -43.0)]",
+      "index": 7,
+      "objectives": "[(-18.0, 0.15, 20.0), (18.0, 0.15, 4.0), (-17.0, 0.15, -17.0), (0.0, 0.15, -33.6), (0.0, 0.15, -50.0)]",
+      "spawn": "(0.0, 0.15, 47.0)"
+    },
+    {
+      "bounds": "[P: (-66.0, -58.0), S: (132.0, 116.0)]",
+      "colliders": "fa88d55ce037d65154bfd10d50ccbe1f7675af5a10434df4f8311a9ca202e886",
+      "enemies": "[(-14.0, 0.15, 31.0), (16.0, 0.15, 27.0), (-19.0, 0.15, -8.0), (18.0, 0.15, -4.0), (-22.0, 0.15, -40.0), (0.0, 0.15, -44.0)]",
+      "index": 8,
+      "objectives": "[(-4.25, 0.15, 18.2), (4.25, 0.15, -12.8), (0.0, 0.15, -31.6), (-18.0, 0.15, -42.0), (0.0, 0.15, -51.0)]",
+      "spawn": "(0.0, 0.15, 49.0)"
+    },
+    {
+      "bounds": "[P: (-72.0, -64.0), S: (144.0, 128.0)]",
+      "colliders": "81fd111ba8274b4e178db3c5dd6cba0aaa01bf0f8a17f3d298345074f21a7d12",
+      "enemies": "[(-28.0, 0.15, 37.0), (25.0, 0.15, 35.0), (-21.0, 0.15, -1.0), (25.0, 0.15, -3.0), (-27.0, 0.15, -49.0), (9.0, 0.15, -51.0)]",
+      "index": 9,
+      "objectives": "[(-15.0, 0.15, 14.5), (16.0, 0.15, -19.5), (-8.0, 0.15, -42.5), (13.0, 0.15, -53.0), (5.0, 0.15, -57.0)]",
+      "spawn": "(0.0, 0.15, 56.0)"
+    },
+    {
+      "bounds": "[P: (-14.0, -19.0), S: (28.0, 58.0)]",
+      "colliders": "d23caaa168aa2534299760ad327ebed413eb25c13d27ed3ff1d7bc0e00e59619",
+      "enemies": "[(-5.0, 0.015, 13.0), (5.0, 0.015, 13.0), (0.0, 0.015, -17.8)]",
+      "index": 10,
+      "objectives": "[(-2.4, 0.015, 10.0), (-3.4, 0.015, -3.2), (-3.1, 0.015, -13.1), (5.3, 0.015, 15.6), (0.0, 0.015, -17.5)]",
+      "spawn": "(0.0, 0.015, 34.0)"
+    }
+  ],
+  "before": {
+    "instances": 786,
+    "colliders": 44,
+    "render_batches": 11
+  },
+  "after": {
+    "instances": 237,
+    "colliders": 44,
+    "render_batches": 10,
+    "new_hardware_draws": 2,
+    "new_hardware_triangles": 8868,
+    "reforge_triangles": 336
+  },
+  "hdr": {
+    "quality_resolution": [
+      1536,
+      768
+    ],
+    "performance_resolution": [
+      1024,
+      512
+    ],
+    "source_max_radiance": 24.703125,
+    "fraction_above_one": 0.00010257297092013889,
+    "files": {
+      "edge_of_ship.hdr": "9519ee9ea4ec3ca3c55d173fa4afe9dd520211033ab3a4f87d6e95600b955621",
+      "edge_of_ship_performance.hdr": "1c93d219b0fecd481dde8ba94b0f539eea35588ae4036cbdf9c55aaaaade3f6c"
+    },
+    "scene": "Blender 4.3.2 Cycles 16 samples, original world nodes plus distant moon; no external images"
+  },
+  "render_witnesses": {
+    "baseline/current-captures/quality_-12.png": "924b90d68e060218976d0faa28b8d6250b9679282ebc1b956c53be564cd60d7d",
+    "baseline/current-captures/quality_7.png": "5a208fadd1d5e9c41af63b870422d06736c42a4b158e0b5c84dc927695151ab1",
+    "baseline/current-captures/quality_0.png": "f172089d6081dcf0a9b9aa2a3a85f1e11bd37373a2fdc653682ba54f7fafdbec",
+    "baseline/current-captures/performance_-12.png": "2b63c7c8e4fd9a03bc40ddb8a04eff222d6ef5e48c80f4713a1cf183543b9c55",
+    "baseline/current-captures/performance_7.png": "89ca7899ffa5edc46fcd983bf3e4cf7fbd777641fc002218732847b5ca372abd",
+    "baseline/current-captures/performance_0.png": "d8a044469d8bcd55351aefc89259f488547fc5001aabbb5b3f789e7af4119305",
+    "baseline/gameplay-captures/quality_tpp_0.png": "cbad35e571b9b8875d3715cc97e606ee951e9eaf4f9ce432f985a2f53c32127f",
+    "baseline/gameplay-captures/quality_fpp_0.png": "7c575e449f76dc9c581993a2e0ba7bb0de99042f089ac66e0ba73e1aa768b496",
+    "baseline/gameplay-captures/quality_tpp_25.png": "ea6e0a85ee58cb8057f16cc6455ea0997d355da2fd11790e51ad3fbec2e8f12c",
+    "baseline/gameplay-captures/quality_fpp_25.png": "cf5858dc46fc9e49e83a0bdbda7cbfd0e2df719ffabda2b198a4d9984082d00b",
+    "baseline/gameplay-captures/performance_tpp_0.png": "29aaf1442e14e13fdb9e2e9f515f4db25b44b144f08273feefe6b72673bdf9db",
+    "baseline/gameplay-captures/performance_fpp_0.png": "94d4054ac757d626ba369ae739f56a9730ea7b23b5f0f32e0fa2642c8d5d979f",
+    "baseline/gameplay-captures/performance_tpp_25.png": "532bded0441724e4f5fb1c434aefd8338cac523c25a443ed048378ca0ed63e9d",
+    "baseline/gameplay-captures/performance_fpp_25.png": "b58494a048c25014ea49b9f9d5861b8747652c9e7aec742a77e8d57d5c91401a",
+    "v3/captures/quality_-12.png": "7ef3abb480627a52fc358652450940cc339623905fce2b7166cfef5a0c94ed6c",
+    "v3/captures/quality_7.png": "73b67913f13b4932ac5b8df83f6466adb99f3447c2b27807e4a146da4847efae",
+    "v3/captures/quality_0.png": "26f83636f0ea29eaee2c4021992350dab17cc49577a89418b0266411239a2e72",
+    "v3/captures/performance_-12.png": "497cdb0125eee4c930c6d197ab5a2bac182679a183f07e27a5ca9ac7ab4b5a93",
+    "v3/captures/performance_7.png": "4a4137aa1da2c8072220d203ad55c6e261f5e4e38f26e5be925785b989907a78",
+    "v3/captures/performance_0.png": "b00a7278cf80b8a8b59c6fdb4b15b0d32f40db983db6f645a97c4a0977d6aeb3",
+    "v3/gameplay-captures/quality_tpp_0.png": "035a0db5e725932f999ca607c75fd8a95ec2a8b18479cf55c6c2b043f72a95eb",
+    "v3/gameplay-captures/quality_fpp_0.png": "35a059a30c9fdfd04a168051cec372e75aed33d5bb8762366f53757c67bcfbf2",
+    "v3/gameplay-captures/quality_tpp_25.png": "1abef7a9982fb3a9d20573f2f65337d8a60e6d2d562deaf2d18afd0708572aa5",
+    "v3/gameplay-captures/quality_fpp_25.png": "9f6da1866e0fd37ed53536bf8c346a7ec0f55a12513d135c9e4622438da87015",
+    "v3/gameplay-captures/performance_tpp_0.png": "d74c04ad07474467c4762fc2e073d5128699f64085497fb601a425f77e490acd",
+    "v3/gameplay-captures/performance_fpp_0.png": "18813f92e550d6e683fd86956b32a9659fd311b947e4d0a1fc6e6658492bb81b",
+    "v3/gameplay-captures/performance_tpp_25.png": "7e90e58a0d294c28a12224ea3846cefffee2a986fad83aad46da510cc329b739",
+    "v3/gameplay-captures/performance_fpp_25.png": "7d2fddfc997bdb7f07c769dba60dd648476f68e2bf0744eebf5dff725b9d6e03"
+  },
+  "contact_sheets": {
+    "gameplay-comparison.jpg": "6521ad305d397bd3bf29d77348f617ca8abd2e3089004548c5dcbd7a9d8034a3",
+    "world-comparison.jpg": "0ba615aee92f8a6d487d11fc13c64560480b4823ee15bfca3e554108e00c5ff1"
+  },
+  "visual_acceptance": "not accepted as final art; matched WebGL actual source renders, fixed QA camera locations, no route completion or FPS measurement",
+  "physical_phone": "not run",
+  "apk": "not exported"
+}

@@ -1,0 +1,28 @@
+--- a/rebuild/game/gameplay/player.gd
++++ b/rebuild/game/gameplay/player.gd
+@@ -245,7 +245,13 @@
+  var source:=pack.instantiate() as Node3D
+  if source==null:return false
+  var swaps:Array[Dictionary]=[]
+- for n in gear_model.find_children("*","MeshInstance3D",true,false):
++ var live_meshes:=gear_model.find_children("*","MeshInstance3D",true,false)
++ var reference_meshes:=source.find_children("*","MeshInstance3D",true,false)
++ # Validate the actual two profile node sets, not the obsolete three-finger
++ # rig count. Never accept a missing, extra, or differently named mesh.
++ if live_meshes.is_empty() or live_meshes.size()!=reference_meshes.size():
++  source.free();push_warning("Gauntlet profile mesh count mismatch");return false
++ for n in live_meshes:
+   var relative:=gear_model.get_path_to(n)
+   var reference:=source.get_node_or_null(relative) as MeshInstance3D
+   if reference==null or reference.mesh==null:
+@@ -255,8 +261,8 @@
+   if old_box.position.distance_to(new_box.position)>.0001 or old_box.size.distance_to(new_box.size)>.0001:
+    source.free();push_warning("Gauntlet atlas bounds mismatch: "+str(relative));return false
+   swaps.append({"node":n,"mesh":reference.mesh})
+- if swaps.size()!=11:
+-  source.free();push_warning("Gauntlet atlas expected 11 rigid nodes");return false
++ if swaps.size()!=live_meshes.size():
++  source.free();push_warning("Gauntlet incomplete mesh profile");return false
+  for entry in swaps:
+   var part:MeshInstance3D=entry.node
+   for index in part.mesh.get_surface_count():part.set_surface_override_material(index,null)

@@ -1,0 +1,3661 @@
+{
+  "parent": "ef1418681c11abebdfb4a6e4c0010df01ac0b02e",
+  "scope": "isolated source-only rejected art studies; no APK or physical phone validation",
+  "records": {
+    "maps-b-validation.json": {
+      "ceramic": {
+        "samples": 16384,
+        "maxPeriodError": 0,
+        "maxUnitNormalError": 0,
+        "albedoRange": [
+          0.48088888150502496,
+          0.759174968125127
+        ],
+        "roughnessRange": [
+          0.41682439236772617,
+          0.5182954039341685
+        ],
+        "meanRoughness": 0.4680819508171176,
+        "minNormalZ": 0.9997328381448638,
+        "repeatMismatches": 0
+      },
+      "titanium": {
+        "samples": 16384,
+        "maxPeriodError": 1.3270634591222574e-15,
+        "maxUnitNormalError": 1.1102230246251565e-16,
+        "albedoRange": [
+          0.3652956532145266,
+          0.6189030723083195
+        ],
+        "roughnessRange": [
+          0.4398051776937371,
+          0.5800437707953565
+        ],
+        "meanRoughness": 0.5100490334005082,
+        "minNormalZ": 0.9996437142061192,
+        "repeatMismatches": 0
+      },
+      "weave": {
+        "samples": 16384,
+        "maxPeriodError": 3.5388358909926865e-14,
+        "maxUnitNormalError": 2.220446049250313e-16,
+        "albedoRange": [
+          0.17396670203558856,
+          0.25146654710049837
+        ],
+        "roughnessRange": [
+          0.7366337119865536,
+          0.96
+        ],
+        "meanRoughness": 0.868612745211633,
+        "minNormalZ": 0.9382989032655844,
+        "repeatMismatches": 0
+      },
+      "bronze": {
+        "samples": 16384,
+        "maxPeriodError": 1.89605275924265e-15,
+        "maxUnitNormalError": 2.220446049250313e-16,
+        "albedoRange": [
+          0.2257011715998877,
+          0.6618238449869457
+        ],
+        "roughnessRange": [
+          0.4037279650470312,
+          0.56567012336981
+        ],
+        "meanRoughness": 0.4868600544736623,
+        "minNormalZ": 0.9991444705153701,
+        "repeatMismatches": 0
+      }
+    },
+    "maps-c-validation.json": {
+      "ceramic": {
+        "samples": 16384,
+        "maxPeriodError": 0,
+        "maxUnitNormalError": 0,
+        "albedoRange": [
+          0.48088888150502496,
+          0.759174968125127
+        ],
+        "roughnessRange": [
+          0.41682439236772617,
+          0.5182954039341685
+        ],
+        "meanRoughness": 0.4680819508171176,
+        "metalCoverage": 0,
+        "minNormalZ": 0.9997328381448638,
+        "repeatMismatches": 0
+      },
+      "titanium": {
+        "samples": 16384,
+        "maxPeriodError": 1.3270634591222574e-15,
+        "maxUnitNormalError": 1.1102230246251565e-16,
+        "albedoRange": [
+          0.3652956532145266,
+          0.6782192266724397
+        ],
+        "roughnessRange": [
+          0.3798051776937371,
+          0.5800437707953565
+        ],
+        "meanRoughness": 0.5054787209005093,
+        "metalCoverage": 0.076171875,
+        "minNormalZ": 0.9996437142061192,
+        "repeatMismatches": 0
+      },
+      "weave": {
+        "samples": 16384,
+        "maxPeriodError": 3.5388358909926865e-14,
+        "maxUnitNormalError": 2.220446049250313e-16,
+        "albedoRange": [
+          0.17396670203558856,
+          0.25146654710049837
+        ],
+        "roughnessRange": [
+          0.7366337119865536,
+          0.96
+        ],
+        "meanRoughness": 0.868612745211633,
+        "metalCoverage": 0,
+        "minNormalZ": 0.9382989032655844,
+        "repeatMismatches": 0
+      },
+      "bronze": {
+        "samples": 16384,
+        "maxPeriodError": 1.89605275924265e-15,
+        "maxUnitNormalError": 2.220446049250313e-16,
+        "albedoRange": [
+          0.2257011715998877,
+          0.6618238449869457
+        ],
+        "roughnessRange": [
+          0.4037279650470312,
+          0.56567012336981
+        ],
+        "meanRoughness": 0.4868600544736623,
+        "metalCoverage": 1,
+        "minNormalZ": 0.9991444705153701,
+        "repeatMismatches": 0
+      }
+    },
+    "maps-d-validation.json": {
+      "ceramic": {
+        "samples": 16384,
+        "maxPeriodError": 0,
+        "maxUnitNormalError": 0,
+        "albedoRange": [
+          0.48088888150502496,
+          0.759174968125127
+        ],
+        "roughnessRange": [
+          0.41682439236772617,
+          0.5182954039341685
+        ],
+        "meanRoughness": 0.4680819508171176,
+        "metalCoverage": 0,
+        "minNormalZ": 0.9997328381448638,
+        "repeatMismatches": 0
+      },
+      "titanium": {
+        "samples": 16384,
+        "maxPeriodError": 1.3270634591222574e-15,
+        "maxUnitNormalError": 1.1102230246251565e-16,
+        "albedoRange": [
+          0.3652956532145266,
+          0.6423288400086595
+        ],
+        "roughnessRange": [
+          0.4014860091338631,
+          0.5800437707953565
+        ],
+        "meanRoughness": 0.5088185063362767,
+        "metalCoverage": 0.03076317660581153,
+        "minNormalZ": 0.9996437142061192,
+        "repeatMismatches": 0
+      },
+      "weave": {
+        "samples": 16384,
+        "maxPeriodError": 3.5388358909926865e-14,
+        "maxUnitNormalError": 2.220446049250313e-16,
+        "albedoRange": [
+          0.17396670203558856,
+          0.25146654710049837
+        ],
+        "roughnessRange": [
+          0.7366337119865536,
+          0.96
+        ],
+        "meanRoughness": 0.868612745211633,
+        "metalCoverage": 0,
+        "minNormalZ": 0.9382989032655844,
+        "repeatMismatches": 0
+      },
+      "bronze": {
+        "samples": 16384,
+        "maxPeriodError": 1.89605275924265e-15,
+        "maxUnitNormalError": 2.220446049250313e-16,
+        "albedoRange": [
+          0.2257011715998877,
+          0.6618238449869457
+        ],
+        "roughnessRange": [
+          0.4037279650470312,
+          0.56567012336981
+        ],
+        "meanRoughness": 0.4868600544736623,
+        "metalCoverage": 1,
+        "minNormalZ": 0.9991444705153701,
+        "repeatMismatches": 0
+      }
+    },
+    "concept-b-transfer.json": {
+      "joint_nodes": 30,
+      "animation_clips": 6,
+      "exact_channels": 66,
+      "base": {
+        "surfaces": 45,
+        "triangles": 26896
+      },
+      "new": {
+        "surfaces": 47,
+        "triangles": 76668
+      },
+      "mobile": {
+        "source_sha256": "1488ade428d1dcdd01793324c61a5abd2c92ce8112b04612e78715624f7eea1c",
+        "mobile_sha256": "c85ecac3008df3c9e1dd090d253cab555ffc73aaff52d9e09aa0410b071b2293",
+        "source_bytes": 3373048,
+        "mobile_bytes": 3266788,
+        "triangles": 76668,
+        "vertices": 68247,
+        "source_surfaces": 47,
+        "mobile_surfaces": 20,
+        "animation_channels": 66
+      },
+      "mobile_validation": {
+        "checks": 358,
+        "passed": 358,
+        "failed": [],
+        "triangles": 76668
+      },
+      "scope": "local candidate only; no phone performance or art acceptance"
+    },
+    "concept-b-pbr.json": {
+      "materials": {
+        "Factory paint": {
+          "maps": [
+            "16fa96a8f954e6d7cc89d80e90cd6096e8090e2722188e817b7b36f81b2ceded",
+            "c135d3cb4b3b65bd389e0388ea0fb171bd50f6b15f7736e503d2a9df35c50a33",
+            "53e3884c8d10a558c8c3e32e91bff4b5f2384d6decaa540d0e443f8c011ea547"
+          ],
+          "tile_meters": 0.12,
+          "primitives": 13,
+          "scaled_uv_factors": [
+            10.773603962360532,
+            10.500300311728031,
+            10.439432741165092,
+            10.454857638311461,
+            10.454420477847027,
+            10.434343110612728,
+            10.454147013205937,
+            10.453539398530557,
+            10.528680275725161,
+            10.416776858764253,
+            10.500859634673887,
+            0.5,
+            10.535736947204587
+          ]
+        },
+        "Factory metal": {
+          "maps": [
+            "d923d63d589f87cad25590f4de3de9030ff67915e369c4554e9f3256b1532f76",
+            "a4ab02f254bb2247b27833082babac659d10c5509877edbd8d8ea091b8697917",
+            "3ceec5340f2635c738694d232a0d114c3bb803332d48c80c2a29d315db7e5dbd"
+          ],
+          "tile_meters": 0.1,
+          "primitives": 15,
+          "scaled_uv_factors": [
+            12.582116959586237,
+            12.500006745971746,
+            12.521433183122117,
+            12.500000137238802,
+            12.549009460002795,
+            12.522028026151911,
+            12.500000098119385,
+            12.552653566103608,
+            12.502967057687403,
+            12.560425563823758,
+            0.5,
+            12.544751377510778,
+            12.539465616909485,
+            0.5,
+            12.537238557165848
+          ]
+        },
+        "Factory textile": {
+          "maps": [
+            "ef818ec3d7d8b409477cdcc1275e2ebb7c726373b9334ce7b9cce27e1fdf77eb",
+            "6bd7ab04272178c1f14a37dcd77eb58fb653c86b150122e0be185d6c67380278",
+            "dbebe5d09d211ff56230c2a84ceb651d8d8a6654f0eafbc2357cb1e8d99fe0b5"
+          ],
+          "tile_meters": 0.06,
+          "primitives": 14,
+          "scaled_uv_factors": [
+            20.0,
+            20.0,
+            6.559712149195606,
+            7.470085633747655,
+            20.0,
+            6.559712926766374,
+            7.470085633747655,
+            20.0,
+            4.0495298344942565,
+            20.0,
+            20.0,
+            4.0495298344942565,
+            20.0,
+            20.0
+          ]
+        }
+      },
+      "exact_geometry_checks": 141,
+      "exact_node_and_animation_json": true,
+      "original_buffer_prefix_byte_exact": true,
+      "size_bytes": [
+        3373048,
+        5308064
+      ],
+      "scope": "isolated beauty lookdev, not a playable release"
+    },
+    "concept-c-pbr.json": {
+      "materials": {
+        "Factory paint": {
+          "maps": [
+            "16fa96a8f954e6d7cc89d80e90cd6096e8090e2722188e817b7b36f81b2ceded",
+            "c135d3cb4b3b65bd389e0388ea0fb171bd50f6b15f7736e503d2a9df35c50a33",
+            "53e3884c8d10a558c8c3e32e91bff4b5f2384d6decaa540d0e443f8c011ea547"
+          ],
+          "tile_meters": 0.12,
+          "primitives": 13,
+          "scaled_uv_factors": [
+            10.773603962360532,
+            10.500300311728031,
+            10.439432741165092,
+            10.454857638311461,
+            10.454420477847027,
+            10.434343110612728,
+            10.454147013205937,
+            10.453539398530557,
+            10.528680275725161,
+            10.416776858764253,
+            10.500859634673887,
+            0.5,
+            10.535736947204587
+          ]
+        },
+        "Factory metal": {
+          "maps": [
+            "7fcaa3c35d38183055724fd4741cf460d6f0bb4d3a495766fe14e5e5aea2f4ee",
+            "7294de0530e988abf5af35a828405620cc1d05ec6ade0b5982624a5e8ec447a2",
+            "3ceec5340f2635c738694d232a0d114c3bb803332d48c80c2a29d315db7e5dbd"
+          ],
+          "tile_meters": 0.1,
+          "primitives": 15,
+          "scaled_uv_factors": [
+            12.582116959586237,
+            12.500006745971746,
+            12.521433183122117,
+            12.500000137238802,
+            12.549009460002795,
+            12.522028026151911,
+            12.500000098119385,
+            12.552653566103608,
+            12.502967057687403,
+            12.560425563823758,
+            0.5,
+            12.544751377510778,
+            12.539465616909485,
+            0.5,
+            12.537238557165848
+          ]
+        },
+        "Factory textile": {
+          "maps": [
+            "ef818ec3d7d8b409477cdcc1275e2ebb7c726373b9334ce7b9cce27e1fdf77eb",
+            "6bd7ab04272178c1f14a37dcd77eb58fb653c86b150122e0be185d6c67380278",
+            "dbebe5d09d211ff56230c2a84ceb651d8d8a6654f0eafbc2357cb1e8d99fe0b5"
+          ],
+          "tile_meters": 0.06,
+          "primitives": 14,
+          "scaled_uv_factors": [
+            20.0,
+            20.0,
+            6.559712149195606,
+            7.470085633747655,
+            20.0,
+            6.559712926766374,
+            7.470085633747655,
+            20.0,
+            4.0495298344942565,
+            20.0,
+            20.0,
+            4.0495298344942565,
+            20.0,
+            20.0
+          ]
+        }
+      },
+      "exact_geometry_checks": 141,
+      "exact_node_and_animation_json": true,
+      "original_buffer_prefix_byte_exact": true,
+      "size_bytes": [
+        3373048,
+        5310684
+      ],
+      "scope": "isolated beauty lookdev, not a playable release"
+    },
+    "concept-d-pbr.json": {
+      "materials": {
+        "Factory paint": {
+          "maps": [
+            "16fa96a8f954e6d7cc89d80e90cd6096e8090e2722188e817b7b36f81b2ceded",
+            "c135d3cb4b3b65bd389e0388ea0fb171bd50f6b15f7736e503d2a9df35c50a33",
+            "53e3884c8d10a558c8c3e32e91bff4b5f2384d6decaa540d0e443f8c011ea547"
+          ],
+          "tile_meters": 0.12,
+          "primitives": 13,
+          "scaled_uv_factors": [
+            10.773603962360532,
+            10.500300311728031,
+            10.439432741165092,
+            10.454857638311461,
+            10.454420477847027,
+            10.434343110612728,
+            10.454147013205937,
+            10.453539398530557,
+            10.528680275725161,
+            10.416776858764253,
+            10.500859634673887,
+            0.5,
+            10.535736947204587
+          ]
+        },
+        "Factory metal": {
+          "maps": [
+            "d7a9295ad61335798b1a8ed839192465f94d5b571894db0c4646897964d5eaaf",
+            "19e6fe4167ba311fab37bf90f5e2b64677d8d851cb49707de0f4dc84255e9784",
+            "3ceec5340f2635c738694d232a0d114c3bb803332d48c80c2a29d315db7e5dbd"
+          ],
+          "tile_meters": 0.1,
+          "primitives": 15,
+          "scaled_uv_factors": [
+            12.582116959586237,
+            12.500006745971746,
+            12.521433183122117,
+            12.500000137238802,
+            12.549009460002795,
+            12.522028026151911,
+            12.500000098119385,
+            12.552653566103608,
+            12.502967057687403,
+            12.560425563823758,
+            0.5,
+            12.544751377510778,
+            12.539465616909485,
+            0.5,
+            12.537238557165848
+          ]
+        },
+        "Factory textile": {
+          "maps": [
+            "ef818ec3d7d8b409477cdcc1275e2ebb7c726373b9334ce7b9cce27e1fdf77eb",
+            "6bd7ab04272178c1f14a37dcd77eb58fb653c86b150122e0be185d6c67380278",
+            "dbebe5d09d211ff56230c2a84ceb651d8d8a6654f0eafbc2357cb1e8d99fe0b5"
+          ],
+          "tile_meters": 0.06,
+          "primitives": 14,
+          "scaled_uv_factors": [
+            20.0,
+            20.0,
+            6.559712149195606,
+            7.470085633747655,
+            20.0,
+            6.559712926766374,
+            7.470085633747655,
+            20.0,
+            4.0495298344942565,
+            20.0,
+            20.0,
+            4.0495298344942565,
+            20.0,
+            20.0
+          ]
+        }
+      },
+      "exact_geometry_checks": 141,
+      "exact_node_and_animation_json": true,
+      "original_buffer_prefix_byte_exact": true,
+      "size_bytes": [
+        3373048,
+        5321536
+      ],
+      "scope": "isolated beauty lookdev, not a playable release"
+    },
+    "hand-b-mobile.json": {
+      "source_sha256": "7e482caeb11109b03697bca44900dfa7c37a584a86e19a145a461ed8d7af30c2",
+      "mobile_sha256": "b9dbc413f26125f7f5abaaa5194d0b010306142b5822bb9a1a4e1eef4bb12f63",
+      "source_bytes": 1518748,
+      "mobile_bytes": 1519692,
+      "vertex_count": 29051,
+      "triangles": 33640,
+      "source_surfaces": 40,
+      "mobile_surfaces": 18,
+      "mobile_texture_count": 1,
+      "animation_channels": 74,
+      "max_uv_overflow": 0.1103999987244606,
+      "atlas_px": [
+        384,
+        384
+      ],
+      "periodic_padding_px": 32
+    },
+    "hand-b-pbr.json": {
+      "materials": {
+        "Factory metal": {
+          "maps": [
+            "d923d63d589f87cad25590f4de3de9030ff67915e369c4554e9f3256b1532f76",
+            "a4ab02f254bb2247b27833082babac659d10c5509877edbd8d8ea091b8697917",
+            "3ceec5340f2635c738694d232a0d114c3bb803332d48c80c2a29d315db7e5dbd"
+          ],
+          "tile_meters": 0.1,
+          "primitives": 17,
+          "scaled_uv_factors": [
+            10.707854713894864,
+            0.5481564543473927,
+            0.5,
+            9.475495701932358,
+            0.5732706447181851,
+            0.5,
+            9.420078565155096,
+            0.5607400794753811,
+            0.5,
+            9.433700543375378,
+            0.5386683786784556,
+            0.5,
+            9.459825452762198,
+            0.7573825672798079,
+            0.8460693006982408,
+            0.6491779103865999,
+            12.586758793186572
+          ]
+        },
+        "Factory textile": {
+          "maps": [
+            "ef818ec3d7d8b409477cdcc1275e2ebb7c726373b9334ce7b9cce27e1fdf77eb",
+            "6bd7ab04272178c1f14a37dcd77eb58fb653c86b150122e0be185d6c67380278",
+            "dbebe5d09d211ff56230c2a84ceb651d8d8a6654f0eafbc2357cb1e8d99fe0b5"
+          ],
+          "tile_meters": 0.06,
+          "primitives": 11,
+          "scaled_uv_factors": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            1.9913273676422332
+          ]
+        },
+        "Factory paint": {
+          "maps": [
+            "16fa96a8f954e6d7cc89d80e90cd6096e8090e2722188e817b7b36f81b2ceded",
+            "c135d3cb4b3b65bd389e0388ea0fb171bd50f6b15f7736e503d2a9df35c50a33",
+            "53e3884c8d10a558c8c3e32e91bff4b5f2384d6decaa540d0e443f8c011ea547"
+          ],
+          "tile_meters": 0.12,
+          "primitives": 11,
+          "scaled_uv_factors": [
+            10.421753141893284,
+            9.035737412872502,
+            9.411837332485623,
+            8.918354961445171,
+            9.331670980797968,
+            8.965670326433887,
+            9.37119197024302,
+            9.136806847180837,
+            9.445319376398217,
+            10.41084429434268,
+            10.291207235005379
+          ]
+        }
+      },
+      "exact_geometry_checks": 120,
+      "exact_node_and_animation_json": true,
+      "original_buffer_prefix_byte_exact": true,
+      "size_bytes": [
+        1518748,
+        2838368
+      ],
+      "scope": "isolated beauty lookdev, not a playable release"
+    },
+    "hand-d-pbr.json": {
+      "materials": {
+        "Factory metal": {
+          "maps": [
+            "d7a9295ad61335798b1a8ed839192465f94d5b571894db0c4646897964d5eaaf",
+            "19e6fe4167ba311fab37bf90f5e2b64677d8d851cb49707de0f4dc84255e9784",
+            "3ceec5340f2635c738694d232a0d114c3bb803332d48c80c2a29d315db7e5dbd"
+          ],
+          "tile_meters": 0.1,
+          "primitives": 17,
+          "scaled_uv_factors": [
+            10.707854713894864,
+            0.5481564543473927,
+            0.5,
+            9.475495701932358,
+            0.5732706447181851,
+            0.5,
+            9.420078565155096,
+            0.5607400794753811,
+            0.5,
+            9.433700543375378,
+            0.5386683786784556,
+            0.5,
+            9.459825452762198,
+            0.7573825672798079,
+            0.8460693006982408,
+            0.6491779103865999,
+            12.586758793186572
+          ]
+        },
+        "Factory textile": {
+          "maps": [
+            "ef818ec3d7d8b409477cdcc1275e2ebb7c726373b9334ce7b9cce27e1fdf77eb",
+            "6bd7ab04272178c1f14a37dcd77eb58fb653c86b150122e0be185d6c67380278",
+            "dbebe5d09d211ff56230c2a84ceb651d8d8a6654f0eafbc2357cb1e8d99fe0b5"
+          ],
+          "tile_meters": 0.06,
+          "primitives": 11,
+          "scaled_uv_factors": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            1.9913273676422332
+          ]
+        },
+        "Factory paint": {
+          "maps": [
+            "16fa96a8f954e6d7cc89d80e90cd6096e8090e2722188e817b7b36f81b2ceded",
+            "c135d3cb4b3b65bd389e0388ea0fb171bd50f6b15f7736e503d2a9df35c50a33",
+            "53e3884c8d10a558c8c3e32e91bff4b5f2384d6decaa540d0e443f8c011ea547"
+          ],
+          "tile_meters": 0.12,
+          "primitives": 11,
+          "scaled_uv_factors": [
+            10.421753141893284,
+            9.035737412872502,
+            9.411837332485623,
+            8.918354961445171,
+            9.331670980797968,
+            8.965670326433887,
+            9.37119197024302,
+            9.136806847180837,
+            9.445319376398217,
+            10.41084429434268,
+            10.291207235005379
+          ]
+        }
+      },
+      "exact_geometry_checks": 120,
+      "exact_node_and_animation_json": true,
+      "original_buffer_prefix_byte_exact": true,
+      "size_bytes": [
+        1518748,
+        2851840
+      ],
+      "scope": "isolated beauty lookdev, not a playable release"
+    },
+    "baseline-digits.json": {
+      "source": "hero_gauntlet.glb",
+      "node_count": 22,
+      "digit_groups": [
+        "finger1",
+        "finger2",
+        "finger3",
+        "thumb"
+      ],
+      "sampled_poses": 55,
+      "zero_interdigit_poses": 55,
+      "total_sampled_pairs": 0,
+      "max_pose_pairs": 0,
+      "rows": [
+        {
+          "clip": "Idle",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.2000000000000002,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.4000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.6,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 2.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.0800000011920929,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.1600000023841858,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.2400000035762787,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.3200000047683716,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.4000000059604645,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.4800000071525574,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.5600000083446502,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.6400000095367432,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.7200000107288361,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.800000011920929,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.12000000476837158,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.24000000953674316,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.36000001430511475,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.48000001907348633,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.6000000238418579,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.7200000286102295,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.8400000333786011,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.9600000381469727,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 1.0800000429153442,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 1.2000000476837158,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.1,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.30000000000000004,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.5,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.7000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.9,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.1,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.30000000000000004,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.5,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.7000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.9,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/thumb": 0,
+            "finger3/thumb": 0
+          },
+          "total": 0
+        }
+      ],
+      "scope": "actual exported GLB pose interpolation and selected distinct digit triangle pairs; same-digit articulated joins excluded"
+    },
+    "new-digits.json": {
+      "source": "hero_gauntlet.glb",
+      "node_count": 34,
+      "digit_groups": [
+        "finger1",
+        "finger2",
+        "finger3",
+        "finger4",
+        "thumb"
+      ],
+      "sampled_poses": 55,
+      "zero_interdigit_poses": 55,
+      "total_sampled_pairs": 0,
+      "max_pose_pairs": 0,
+      "rows": [
+        {
+          "clip": "Idle",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.2000000000000002,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.4000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.6,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 2.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.0800000011920929,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.1600000023841858,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.2400000035762787,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.3200000047683716,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.4000000059604645,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.4800000071525574,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.5600000083446502,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.6400000095367432,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.7200000107288361,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.800000011920929,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.12000000476837158,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.24000000953674316,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.36000001430511475,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.48000001907348633,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.6000000238418579,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.7200000286102295,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.8400000333786011,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.9600000381469727,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 1.0800000429153442,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 1.2000000476837158,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.1,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.30000000000000004,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.5,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.7000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.9,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.1,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.30000000000000004,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.5,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.7000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.9,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        }
+      ],
+      "scope": "actual exported GLB pose interpolation and selected distinct digit triangle pairs; same-digit articulated joins excluded"
+    },
+    "new-b-digits.json": {
+      "source": "hero_gauntlet.glb",
+      "node_count": 34,
+      "digit_groups": [
+        "finger1",
+        "finger2",
+        "finger3",
+        "finger4",
+        "thumb"
+      ],
+      "sampled_poses": 55,
+      "zero_interdigit_poses": 55,
+      "total_sampled_pairs": 0,
+      "max_pose_pairs": 0,
+      "rows": [
+        {
+          "clip": "Idle",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.2000000000000002,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.4000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.6,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 1.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Idle",
+          "time": 2.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.0800000011920929,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.1600000023841858,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.2400000035762787,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.3200000047683716,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.4000000059604645,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.4800000071525574,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.5600000083446502,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.6400000095367432,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.7200000107288361,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Strike",
+          "time": 0.800000011920929,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.12000000476837158,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.24000000953674316,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.36000001430511475,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.48000001907348633,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.6000000238418579,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.7200000286102295,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.8400000333786011,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 0.9600000381469727,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 1.0800000429153442,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Magnet",
+          "time": 1.2000000476837158,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.1,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.30000000000000004,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.5,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.7000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 0.9,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Pulse",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.1,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.2,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.30000000000000004,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.4,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.5,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.6000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.7000000000000001,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.8,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 0.9,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        },
+        {
+          "clip": "Shield",
+          "time": 1.0,
+          "pairs": {
+            "finger1/finger2": 0,
+            "finger1/finger3": 0,
+            "finger1/finger4": 0,
+            "finger1/thumb": 0,
+            "finger2/finger3": 0,
+            "finger2/finger4": 0,
+            "finger2/thumb": 0,
+            "finger3/finger4": 0,
+            "finger3/thumb": 0,
+            "finger4/thumb": 0
+          },
+          "total": 0
+        }
+      ],
+      "scope": "actual exported GLB pose interpolation and selected distinct digit triangle pairs; same-digit articulated joins excluded"
+    }
+  },
+  "gates": {
+    "player_reforge_gate": {
+      "result": "67/67",
+      "failed_assertions": [],
+      "log_sha256": "0e698954334ad7ed50c3c27ab830cd3e61cee0cb5993315192799e1d02ca2515"
+    },
+    "gauntlet_v86_profile_contract": {
+      "result": "36/36",
+      "failed_assertions": [],
+      "log_sha256": "2117657f35b69e68bdd8bcd28c3768d4a604154560b43722c3fe8f166c9a9c87"
+    },
+    "deep_blackout_gate": {
+      "result": "73/73",
+      "failed_assertions": [],
+      "log_sha256": "2ff7da44eca79a232b1f9e2af7bf62c879155047fe5e92df50258e61399e011a"
+    },
+    "deep_signal_lamp_gate": {
+      "result": "102/102",
+      "failed_assertions": [],
+      "log_sha256": "ed4550c97eb94e91e865e0cf13e9c777c0632b9896ac2777e984255a5b805f6f"
+    },
+    "tpp_cast_gate": {
+      "result": "26/26",
+      "failed_assertions": [],
+      "log_sha256": "79611a3e601e955451a5de62f86099d879f933ec3d61fe9080c41f2ccdfbdbce"
+    },
+    "cast_contact_gate": {
+      "result": "22/22",
+      "failed_assertions": [],
+      "log_sha256": "0e2979ddb7a9536bd60e96e5bdaeda93dc649944275320a8d9b30d05f445568f"
+    },
+    "ready_cast_gate": {
+      "result": "23/23",
+      "failed_assertions": [],
+      "log_sha256": "653be65fe2cca1a63bb5dadb4ba8fa2504bbcb9deb72d64d1a4933bd6faf8873"
+    }
+  },
+  "old_hand_patched_control": "67/67",
+  "frames": {
+    "captures-base/fpp_contact.png": {
+      "sha256": "5d503ad0c478d3a7e82ebf0557f878dff7b8469b133da746f2a5e8f8dbc95701",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-base/fpp_idle.png": {
+      "sha256": "b23308552af50cb83b881f09ad646a90e4ec45305c2e5f51be5324866a8b53b9",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-base/tpp_contact.png": {
+      "sha256": "4a12b774dbcd3f01fa69d651b52769e2197a29d63c369bf88ef626c8ac5e3397",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-base/tpp_moving.png": {
+      "sha256": "dc62139538e1574459221f60666981ff9685814361d8fadc3695ebdd2e60f793",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-base/inspection_rear.png": {
+      "sha256": "df07c3a7274e7810dfb8b72138ce159ffa6fde2188864ee5ccc78ea5b8dc0059",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-base/inspection_front.png": {
+      "sha256": "16b81a51da47a10cd64c276eb8499f8b17ed4716f016ea6d39b4aa96e9db1e02",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-base/tpp_idle.png": {
+      "sha256": "7ae9be669a47a9049737342ad743f49d9fc59852e82cc9f2c7ca3640fd2789b9",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/fpp_contact.png": {
+      "sha256": "66f865dd94a6883d6a06a4c9c6f3b3866417122e7268ca44ae1774a0484cd826",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/fpp_idle.png": {
+      "sha256": "4b5c7bc287f53622dc4f202663c41c17fdd67f7c63c6ef5fd5bf4de12f459402",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/tpp_contact.png": {
+      "sha256": "8ec8437587f7cf02baca1f2b67575fa7e1ec68d82f32f518ae38bfa77319a419",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/tpp_moving.png": {
+      "sha256": "beca52c708ba23abef74e2c13cf984ad18b202c610c90e9ecfacaa138a82e4f0",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/inspection_rear.png": {
+      "sha256": "436e82722ed24f4e5dd3b8cd0bf7772ab063966cb385a5e619fdbea395a824cc",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/inspection_front.png": {
+      "sha256": "af03d9631a7242b0c889c1717c8ea86d5f4b86e0a5d2ec58246743df35eca137",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-candidate/tpp_idle.png": {
+      "sha256": "85e507b7fee30057fb352f5543452f5bde562f8c795eb6f8b994bf6f51e190dd",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/fpp_contact.png": {
+      "sha256": "1550768d7bf3a691c68e10533a0df62f540980520e1ccc6b5b2b802f07a08204",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/fpp_idle.png": {
+      "sha256": "06b16ad6d3c9cefcc043b18ae200adffcae4487c76decdf934954be89a17d829",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/tpp_contact.png": {
+      "sha256": "d820faf0a3d5fc26072d55f72c1ba1974e4a3d0de15e3956d537c9fa9d601769",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/tpp_moving.png": {
+      "sha256": "646d32290bfc43bc9a2f422cf8e8187caff66a74f83b1cd0dbc5c9f6419df368",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/inspection_rear.png": {
+      "sha256": "66522a0c1634ac09596b36a51c56205fab54d1d1e568ba4566b49d485850307f",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/inspection_front.png": {
+      "sha256": "c0a8b9e5a56ab77deff06749ee80e88be21f6c09eca7e95e126cb1007196fa92",
+      "width": 1280,
+      "height": 720
+    },
+    "captures-d/tpp_idle.png": {
+      "sha256": "d164c07b03b417aa0977e710e5d4ca396f7338969b7547ed068edb7982f6cbe7",
+      "width": 1280,
+      "height": 720
+    },
+    "v85bound/helmet.png": {
+      "sha256": "38ce0f22e92550e8ef1e4815874c47e2742972437f8243373bf2c557b0ecaf9a",
+      "width": 700,
+      "height": 900
+    },
+    "v85bound/quarter.png": {
+      "sha256": "eca48ed1d6c831a5effa4c42c10dd6c09ef4522ba6924b02af9e0d0ffaad51b8",
+      "width": 700,
+      "height": 900
+    },
+    "v85bound/rear.png": {
+      "sha256": "e317e52a0245c4e19651b8a8723b7b9d918975d5b1aeecbad346bcca4c1d5821",
+      "width": 700,
+      "height": 900
+    },
+    "v85bound/front.png": {
+      "sha256": "e7eedb33d5c61d69397e1f9e7881afff05d874654869457d2cb237d63f3a8076",
+      "width": 700,
+      "height": 900
+    },
+    "concept-b-pbr/helmet.png": {
+      "sha256": "f4b34b32cbb52af251fb44f9eacc22a7795b5fa531d729794a488b22ae2d36c5",
+      "width": 700,
+      "height": 900
+    },
+    "concept-b-pbr/quarter.png": {
+      "sha256": "46922cec68429f11685c13bcab292fcf25d5f3f887868d7a4a3968550820bf2c",
+      "width": 700,
+      "height": 900
+    },
+    "concept-b-pbr/rear.png": {
+      "sha256": "0ddb359c70037b84026e0ad034f7c05e8405fbac56814c1399eef7f1de2094ad",
+      "width": 700,
+      "height": 900
+    },
+    "concept-b-pbr/front.png": {
+      "sha256": "08bde6f8241102dd0120400d792fa8f204408c45cb4fa87863c48b76f7892ba8",
+      "width": 700,
+      "height": 900
+    },
+    "concept-c-pbr/helmet.png": {
+      "sha256": "06bf055f288d94065558968ae59d06558bbaf442274f9e452975e0229c381021",
+      "width": 700,
+      "height": 900
+    },
+    "concept-c-pbr/quarter.png": {
+      "sha256": "c4e9ce6484343704a596ba9e7d0166189851211c69fa5d319683413e0e3e61ff",
+      "width": 700,
+      "height": 900
+    },
+    "concept-c-pbr/rear.png": {
+      "sha256": "b866628c63b3fd93e9c9aeac2ad5020b33b289a09f2c076127fb1399396305d2",
+      "width": 700,
+      "height": 900
+    },
+    "concept-c-pbr/front.png": {
+      "sha256": "f352950eea4cdf3e3f8f2f70edfb88f172bcc3b4a94d2230acdb700fa61523b9",
+      "width": 700,
+      "height": 900
+    },
+    "concept-d-pbr/helmet.png": {
+      "sha256": "5598a738ea68f6edc4948f133544a4a66962ac48707a6d7dd552222bb0399d98",
+      "width": 700,
+      "height": 900
+    },
+    "concept-d-pbr/quarter.png": {
+      "sha256": "82b159e547f66806196542200d42f9afcb09280c949e2df39d9ff059994f3e1f",
+      "width": 700,
+      "height": 900
+    },
+    "concept-d-pbr/rear.png": {
+      "sha256": "cecb269bbda1ce4aaeb0c764825ac08d4ef25837f4499929960ac7d6f1b2674d",
+      "width": 700,
+      "height": 900
+    },
+    "concept-d-pbr/front.png": {
+      "sha256": "c60c243cc3f8b89eb8ca2a6190b27479dc52307233907ddaa6413c4feb2b9e41",
+      "width": 700,
+      "height": 900
+    },
+    "hand-base/gauntlet-camera-frame.png": {
+      "sha256": "4c9ea94eef954eb506ab7f682a3730e133e7159689134b5dd1de75a708ecfdc4",
+      "width": 1280,
+      "height": 720
+    },
+    "hand-base/gauntlet-hand.png": {
+      "sha256": "c21383e2c6cc5b5af5072e99fc0bdd3a1bebae59c80be0d1346970f2fe09f7d1",
+      "width": 850,
+      "height": 850
+    },
+    "hand-base/gauntlet-studio.png": {
+      "sha256": "427e3981f5cca25ae7893760bf09938f123373a74cffeae958abba7e7ebaf709",
+      "width": 850,
+      "height": 850
+    },
+    "hand-pbr/gauntlet-camera-frame.png": {
+      "sha256": "5780ee81ba8e03c9fb96035f9bfc0b3e47bb30ad8724c07d9944ee5aae5ca2f9",
+      "width": 1280,
+      "height": 720
+    },
+    "hand-pbr/gauntlet-hand.png": {
+      "sha256": "c0ee20e6410c84c327736bc7c35083b5bc0627a93fc52b7038866f8950f9f09d",
+      "width": 850,
+      "height": 850
+    },
+    "hand-pbr/gauntlet-studio.png": {
+      "sha256": "578cc79bd2abb8369a20772d16a0e6bdfc5644aa3f739dd89d8406003db851f3",
+      "width": 850,
+      "height": 850
+    },
+    "hand-b-pbr/gauntlet-camera-frame.png": {
+      "sha256": "fd67f813cc70e47daa8dfb74f3ca5abe501628915c1fb79ff6d5defac7a8196c",
+      "width": 1280,
+      "height": 720
+    },
+    "hand-b-pbr/gauntlet-hand.png": {
+      "sha256": "0f843953ee1a274513b55dcdd74556fa8fed4a44733f63fb3b23f5b42511bf11",
+      "width": 850,
+      "height": 850
+    },
+    "hand-b-pbr/gauntlet-studio.png": {
+      "sha256": "fe43d6614b2b8090a505a29c9bb441705f104043bc6f05cfc45995270292fce5",
+      "width": 850,
+      "height": 850
+    }
+  },
+  "files": {
+    "base/hero.glb": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99",
+    "concept-b-bound/hero_mobile.glb": "c85ecac3008df3c9e1dd090d253cab555ffc73aaff52d9e09aa0410b071b2293",
+    "concept-b-bound/hero.glb": "1488ade428d1dcdd01793324c61a5abd2c92ce8112b04612e78715624f7eea1c",
+    "concept-b-pbr/hero.glb": "690842e7aa23679c4bb448757cf2ecdc54d46056d833343e7c5dd827abc3a0d5",
+    "concept-d-pbr/hero.glb": "0f1fb495ac875c80576aa503848f3367579b393a6e0dea3f1d0936cd861cfcd7",
+    "hand-base/hero_gauntlet.glb": "81b11d80c0daadee9b7970e609625446f983a2f1f9c04de91e63ddd5a46955da",
+    "hand/hero_gauntlet_mobile.glb": "cdc66194002a7787bbc36cd82470ac6dea339565f0034b224b42bf26afbbcee3",
+    "hand/hero_gauntlet.glb": "f2d85d964ed79160fd5e12cbfad956c81773697b91b8605ef91a14f784bb0db5",
+    "hand-b/hero_gauntlet_mobile.glb": "b9dbc413f26125f7f5abaaa5194d0b010306142b5822bb9a1a4e1eef4bb12f63",
+    "hand-b/hero_gauntlet.glb": "7e482caeb11109b03697bca44900dfa7c37a584a86e19a145a461ed8d7af30c2",
+    "hand-d-pbr/hero_gauntlet.glb": "2be859622d47e1e4a9c3f7ee6d1f3df6c8840175b0b58b507ec604ccbcd72b64"
+  },
+  "luma_roi_screen_pixels": {
+    "chest": {
+      "box": [
+        592,
+        240,
+        695,
+        350
+      ],
+      "type": "fixed screen crop, may contain minor background; not masked material measurement",
+      "captures-base": {
+        "mean": 0.1525798536593808,
+        "median": 0.06537019607843136,
+        "fraction_below_0.05": 0.4800529567519859
+      },
+      "captures-candidate": {
+        "mean": 0.1506270559853244,
+        "median": 0.22848941176470589,
+        "fraction_below_0.05": 0.39646954986760813
+      },
+      "captures-d": {
+        "mean": 0.17965668636104043,
+        "median": 0.22848941176470589,
+        "fraction_below_0.05": 0.15410414827890556
+      }
+    },
+    "legs": {
+      "box": [
+        609,
+        468,
+        695,
+        590
+      ],
+      "type": "fixed screen crop, may contain minor background; not masked material measurement",
+      "captures-base": {
+        "mean": 0.11669828485568838,
+        "median": 0.04745019607843137,
+        "fraction_below_0.05": 0.541650781547846
+      },
+      "captures-candidate": {
+        "mean": 0.08848052462006532,
+        "median": 0.0,
+        "fraction_below_0.05": 0.6384864658787648
+      },
+      "captures-d": {
+        "mean": 0.135014047603029,
+        "median": 0.09319215686274508,
+        "fraction_below_0.05": 0.15507052992756387
+      }
+    }
+  }
+}

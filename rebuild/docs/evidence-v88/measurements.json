@@ -1,0 +1,816 @@
+{
+  "parent": "fcdda9cd304088f1185050ecee32958151da7d3a",
+  "A_author": {
+    "native_source_vertices": 13380,
+    "native_source_faces": 13378,
+    "covered_body_faces": 9526,
+    "excluded_head_faces": 3852,
+    "distinct_patches": 12,
+    "normalized_weights_max_error": 2.220446049250313e-16,
+    "min_world_z": 0.004,
+    "joint_targets": {
+      "Root": [
+        0.0,
+        0.0,
+        0.9
+      ],
+      "Torso": [
+        0.0,
+        0.0,
+        0.93
+      ],
+      "Head": [
+        0.0,
+        0.0,
+        1.545
+      ],
+      "Arm.L": [
+        -0.249,
+        0.0,
+        1.38
+      ],
+      "Forearm.L": [
+        -0.31,
+        0.006,
+        1.145
+      ],
+      "Hand.L": [
+        -0.344,
+        0.015,
+        0.91
+      ],
+      "Leg.L": [
+        -0.108,
+        0.0,
+        0.86
+      ],
+      "Shin.L": [
+        -0.125,
+        0.006,
+        0.5
+      ],
+      "Foot.L": [
+        -0.133,
+        0.0,
+        0.125
+      ],
+      "Arm.R": [
+        0.249,
+        0.0,
+        1.38
+      ],
+      "Forearm.R": [
+        0.31,
+        0.006,
+        1.145
+      ],
+      "Hand.R": [
+        0.344,
+        0.015,
+        0.91
+      ],
+      "Leg.R": [
+        0.108,
+        0.0,
+        0.86
+      ],
+      "Shin.R": [
+        0.125,
+        0.006,
+        0.5
+      ],
+      "Foot.R": [
+        0.133,
+        0.0,
+        0.125
+      ]
+    },
+    "patches": [
+      {
+        "joint": "Root",
+        "faces": 28,
+        "vertices": 50
+      },
+      {
+        "joint": "Torso",
+        "faces": 1948,
+        "vertices": 2083
+      },
+      {
+        "joint": "Arm.L",
+        "faces": 285,
+        "vertices": 314
+      },
+      {
+        "joint": "Forearm.L",
+        "faces": 247,
+        "vertices": 271
+      },
+      {
+        "joint": "Hand.L",
+        "faces": 1597,
+        "vertices": 1610
+      },
+      {
+        "joint": "Leg.L",
+        "faces": 347,
+        "vertices": 375
+      },
+      {
+        "joint": "Shin.L",
+        "faces": 235,
+        "vertices": 258
+      },
+      {
+        "joint": "Arm.R",
+        "faces": 285,
+        "vertices": 314
+      },
+      {
+        "joint": "Forearm.R",
+        "faces": 247,
+        "vertices": 271
+      },
+      {
+        "joint": "Hand.R",
+        "faces": 1597,
+        "vertices": 1610
+      },
+      {
+        "joint": "Leg.R",
+        "faces": 347,
+        "vertices": 375
+      },
+      {
+        "joint": "Shin.R",
+        "faces": 235,
+        "vertices": 258
+      }
+    ],
+    "native_source_sha256": {
+      "hm08-base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+      "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+      "universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+      "universal-male-young-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    "scope": "isolated source study, rigid seam deformation, art and phone not accepted",
+    "structural_chest_fit": {
+      "ray_hits": 4808,
+      "ray_misses": 64,
+      "outer_surface_vertices": 4872,
+      "min_exterior_offset_to_ray_surface_m": 0.015000000000000003,
+      "max_exterior_offset_to_ray_surface_m": 0.13399148535728456
+    },
+    "high_to_low_bake": {
+      "actual_high_vertices": 49601,
+      "actual_high_triangles": 98304,
+      "low_vertices_including_interior": 2418,
+      "low_triangles": 4832,
+      "uv_texels": 262144,
+      "actual_high_triangle_ray_hits": 262144,
+      "ray_misses": 0,
+      "min_ray_depth_m": -0.002461542690070928,
+      "max_ray_depth_m": 0.002842349094862584,
+      "normal_max_unit_error": 2.220446049250313e-16,
+      "texture_sha256": {
+        "V87D_chest_normal_actual_raycast": "fb099bab62d32efdc537b29fe70e0105ef2cfa0fd84ca43e5453cc74be89e487",
+        "V87D_chest_ceramic_albedo": "7f431465488423bacaed3878c1ee39aa9ab65b8ee8d0f44890a57e3d53821ce2",
+        "V87D_chest_ORM": "d80e50a38a7e0a975c0b70c818a0b8dbd83b26cbc26dcc11e7180315cc94f087"
+      }
+    },
+    "v88_back_shell_fit": {
+      "ray_hits": 3360,
+      "nearest_surface_fallbacks": 0,
+      "size": [
+        48,
+        70
+      ],
+      "minimum_outward_delta_m": 0.011999999999999997,
+      "triangles": 13436,
+      "scope": "static native torso fit only; moving shell/body clearance unproven"
+    }
+  },
+  "B_author": {
+    "native_source_vertices": 13380,
+    "native_source_faces": 13378,
+    "covered_body_faces": 9526,
+    "excluded_head_faces": 3852,
+    "distinct_patches": 12,
+    "normalized_weights_max_error": 2.220446049250313e-16,
+    "min_world_z": 0.004,
+    "joint_targets": {
+      "Root": [
+        0.0,
+        0.0,
+        0.9
+      ],
+      "Torso": [
+        0.0,
+        0.0,
+        0.93
+      ],
+      "Head": [
+        0.0,
+        0.0,
+        1.545
+      ],
+      "Arm.L": [
+        -0.249,
+        0.0,
+        1.38
+      ],
+      "Forearm.L": [
+        -0.31,
+        0.006,
+        1.145
+      ],
+      "Hand.L": [
+        -0.344,
+        0.015,
+        0.91
+      ],
+      "Leg.L": [
+        -0.108,
+        0.0,
+        0.86
+      ],
+      "Shin.L": [
+        -0.125,
+        0.006,
+        0.5
+      ],
+      "Foot.L": [
+        -0.133,
+        0.0,
+        0.125
+      ],
+      "Arm.R": [
+        0.249,
+        0.0,
+        1.38
+      ],
+      "Forearm.R": [
+        0.31,
+        0.006,
+        1.145
+      ],
+      "Hand.R": [
+        0.344,
+        0.015,
+        0.91
+      ],
+      "Leg.R": [
+        0.108,
+        0.0,
+        0.86
+      ],
+      "Shin.R": [
+        0.125,
+        0.006,
+        0.5
+      ],
+      "Foot.R": [
+        0.133,
+        0.0,
+        0.125
+      ]
+    },
+    "patches": [
+      {
+        "joint": "Root",
+        "faces": 28,
+        "vertices": 50
+      },
+      {
+        "joint": "Torso",
+        "faces": 1948,
+        "vertices": 2083
+      },
+      {
+        "joint": "Arm.L",
+        "faces": 285,
+        "vertices": 314
+      },
+      {
+        "joint": "Forearm.L",
+        "faces": 247,
+        "vertices": 271
+      },
+      {
+        "joint": "Hand.L",
+        "faces": 1597,
+        "vertices": 1610
+      },
+      {
+        "joint": "Leg.L",
+        "faces": 347,
+        "vertices": 375
+      },
+      {
+        "joint": "Shin.L",
+        "faces": 235,
+        "vertices": 258
+      },
+      {
+        "joint": "Arm.R",
+        "faces": 285,
+        "vertices": 314
+      },
+      {
+        "joint": "Forearm.R",
+        "faces": 247,
+        "vertices": 271
+      },
+      {
+        "joint": "Hand.R",
+        "faces": 1597,
+        "vertices": 1610
+      },
+      {
+        "joint": "Leg.R",
+        "faces": 347,
+        "vertices": 375
+      },
+      {
+        "joint": "Shin.R",
+        "faces": 235,
+        "vertices": 258
+      }
+    ],
+    "native_source_sha256": {
+      "hm08-base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+      "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+      "universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+      "universal-male-young-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    "scope": "isolated source study, rigid seam deformation, art and phone not accepted",
+    "structural_chest_fit": {
+      "ray_hits": 4808,
+      "ray_misses": 64,
+      "outer_surface_vertices": 4872,
+      "min_exterior_offset_to_ray_surface_m": 0.015000000000000003,
+      "max_exterior_offset_to_ray_surface_m": 0.13399148535728456
+    },
+    "high_to_low_bake": {
+      "actual_high_vertices": 49601,
+      "actual_high_triangles": 98304,
+      "low_vertices_including_interior": 2418,
+      "low_triangles": 4832,
+      "uv_texels": 262144,
+      "actual_high_triangle_ray_hits": 262144,
+      "ray_misses": 0,
+      "min_ray_depth_m": -0.002461542690070928,
+      "max_ray_depth_m": 0.002842349094862584,
+      "normal_max_unit_error": 2.220446049250313e-16,
+      "texture_sha256": {
+        "V87D_chest_normal_actual_raycast": "fb099bab62d32efdc537b29fe70e0105ef2cfa0fd84ca43e5453cc74be89e487",
+        "V87D_chest_ceramic_albedo": "7f431465488423bacaed3878c1ee39aa9ab65b8ee8d0f44890a57e3d53821ce2",
+        "V87D_chest_ORM": "d80e50a38a7e0a975c0b70c818a0b8dbd83b26cbc26dcc11e7180315cc94f087"
+      }
+    },
+    "v88_back_shell_fit": {
+      "ray_hits": 1536,
+      "nearest_surface_fallbacks": 0,
+      "size": [
+        32,
+        48
+      ],
+      "minimum_outward_delta_m": 0.011999999999999997,
+      "triangles": 6140,
+      "scope": "static native torso fit only; moving shell/body clearance unproven"
+    },
+    "v88b_transition_shell_fit": {
+      "shoulder_L": {
+        "ray_hits": 1368,
+        "nearest": 0
+      },
+      "shoulder_R": {
+        "ray_hits": 1368,
+        "nearest": 0
+      },
+      "abdomen_0": {
+        "ray_hits": 1000,
+        "nearest": 0
+      },
+      "abdomen_1": {
+        "ray_hits": 1000,
+        "nearest": 0
+      },
+      "abdomen_2": {
+        "ray_hits": 1000,
+        "nearest": 0
+      }
+    }
+  },
+  "A_transfer": {
+    "joint_nodes": 30,
+    "animation_clips": 6,
+    "exact_channels": 66,
+    "base": {
+      "surfaces": 45,
+      "triangles": 26896
+    },
+    "new": {
+      "surfaces": 36,
+      "triangles": 87248
+    },
+    "mobile": {
+      "source_sha256": "1fbe6849e36cdc76d892e6729da507ddf5b1e6463b5ceb239ee20df6eb6d0277",
+      "mobile_sha256": "c2d85b2747b22c63c2422fdce9ca4e695b7bd356c5707beccf883c992d0e46cc",
+      "source_bytes": 3586520,
+      "mobile_bytes": 2733892,
+      "triangles": 87248,
+      "vertices": 53388,
+      "source_surfaces": 36,
+      "mobile_surfaces": 18,
+      "animation_channels": 66
+    },
+    "mobile_validation": {
+      "checks": 312,
+      "passed": 312,
+      "failed": [],
+      "triangles": 87248
+    },
+    "scope": "local candidate only; no phone performance or art acceptance"
+  },
+  "B_transfer": {
+    "joint_nodes": 30,
+    "animation_clips": 6,
+    "exact_channels": 66,
+    "base": {
+      "surfaces": 45,
+      "triangles": 26896
+    },
+    "new": {
+      "surfaces": 38,
+      "triangles": 89660
+    },
+    "mobile": {
+      "source_sha256": "aeb40a4844d8eb8f78994af0c44fb4c782d8a4e7c317a7763591a14209ec8cf1",
+      "mobile_sha256": "c10cd3f71e45aec4adde880a918c952927860796bbf94802773bd5c402247df8",
+      "source_bytes": 3699772,
+      "mobile_bytes": 2845320,
+      "triangles": 89660,
+      "vertices": 55812,
+      "source_surfaces": 38,
+      "mobile_surfaces": 18,
+      "animation_channels": 66
+    },
+    "mobile_validation": {
+      "checks": 320,
+      "passed": 320,
+      "failed": [],
+      "triangles": 89660
+    },
+    "scope": "local candidate only; no phone performance or art acceptance"
+  },
+  "C_skin": {
+    "original_exact_animation_clips": 6,
+    "original_exact_animation_channels": 66,
+    "skin_vertices": 9595,
+    "skin_triangles": 19052,
+    "skin_joints": 15,
+    "rest_reconstruction_max_m": 4.441027621704298e-16,
+    "top4_discard_weight_max": 0.0008827860001474619,
+    "top4_discard_weight_p99": 0.000279467559885233,
+    "shared_interior_edges": 28514,
+    "open_boundary_edges_head_and_native_openings": 128,
+    "nonmanifold_edges": 0,
+    "source_sha256": "aeb40a4844d8eb8f78994af0c44fb4c782d8a4e7c317a7763591a14209ec8cf1",
+    "candidate_sha256": "37c3473688bd9179d20958153f6a356bf5b49a9be318ef42da19acde33ba4725",
+    "scope": "isolated skinned underlay; runtime importer compatibility and visual skin behavior must be tested; rigid mobile pack unsupported"
+  },
+  "weight_trials": {
+    "diffusion40": {
+      "sampled_actual_poses": 54,
+      "worst_p99_ratio": 1.5696716723269,
+      "worst_p999_ratio": 3.1535971570473724,
+      "worst_max_edge_ratio": 6.871592861122658,
+      "rest_error_m": 6.011581508223706e-08
+    },
+    "pose_optimized": {
+      "sampled_actual_poses": 54,
+      "worst_p99_ratio": 1.5510763653417792,
+      "worst_p999_ratio": 3.0867252490254597,
+      "worst_max_edge_ratio": 6.60394180424011,
+      "rest_error_m": 6.603403912525008e-08
+    },
+    "loss_history": [
+      0.0011382566328300976,
+      0.00112929104459182,
+      0.0011279844793026913,
+      0.0011193418633348596,
+      0.0011163825647305763,
+      0.0011145236499778381,
+      0.0011135792834646226,
+      0.0011121014250372926,
+      0.0011111623728736356,
+      0.0011098756429816995,
+      0.0011088254474293751,
+      0.001107763497529961,
+      0.001106678972338996,
+      0.0011058050256213588,
+      0.0011048343837428117,
+      0.001104050605853973,
+      0.0011032198250223403,
+      0.0011025632194210176,
+      0.0011016626276312274,
+      0.0011010839999296778,
+      0.0011003909420543869,
+      0.0011000552529617687,
+      0.001099555081132892,
+      0.0010994520728235925,
+      0.0010990843168795367
+    ],
+    "optimization_frames": 18,
+    "native_transition_vertices": 5006,
+    "scope": "actual native clips and independent weight fit; not engine/visual signoff"
+  },
+  "gates": {
+    "ready_cast_gate_v88_quality_e.log": {
+      "pass": 23,
+      "fail": 0,
+      "failures": []
+    },
+    "cast_contact_gate_v88_quality_e.log": {
+      "pass": 22,
+      "fail": 0,
+      "failures": []
+    },
+    "tpp_cast_gate_v88_quality_e.log": {
+      "pass": 26,
+      "fail": 0,
+      "failures": []
+    },
+    "reforge_sector_identity_gate_e.log": {
+      "pass": 100,
+      "fail": 0,
+      "failures": []
+    },
+    "render_budget_gate_e.log": {
+      "pass": 34,
+      "fail": 1,
+      "failures": [
+        "CHECK FAIL sector 3 bounded mobile light passes"
+      ]
+    },
+    "deep_signal_lamp_gate_e.log": {
+      "pass": 102,
+      "fail": 0,
+      "failures": []
+    },
+    "deep_blackout_gate_e.log": {
+      "pass": 53,
+      "fail": 0,
+      "failures": []
+    },
+    "render_budget_gate_base.log": {
+      "pass": 34,
+      "fail": 1,
+      "failures": [
+        "CHECK FAIL sector 3 bounded mobile light passes"
+      ]
+    },
+    "reforge_sector_identity_gate_d.log": {
+      "pass": 100,
+      "fail": 0,
+      "failures": []
+    },
+    "render_budget_gate_d.log": {
+      "pass": 34,
+      "fail": 1,
+      "failures": [
+        "CHECK FAIL sector 3 bounded mobile light passes"
+      ]
+    },
+    "deep_signal_lamp_gate_d.log": {
+      "pass": 102,
+      "fail": 0,
+      "failures": []
+    },
+    "deep_blackout_gate_d.log": {
+      "pass": 53,
+      "fail": 0,
+      "failures": []
+    },
+    "ready_cast_gate_c.log": {
+      "pass": 23,
+      "fail": 0,
+      "failures": []
+    },
+    "cast_contact_gate_c.log": {
+      "pass": 22,
+      "fail": 0,
+      "failures": []
+    },
+    "tpp_cast_gate_c.log": {
+      "pass": 26,
+      "fail": 0,
+      "failures": []
+    },
+    "player_reforge_gate_b.log": {
+      "pass": 67,
+      "fail": 0,
+      "failures": []
+    },
+    "deep_signal_lamp_gate_b.log": {
+      "pass": 102,
+      "fail": 0,
+      "failures": []
+    },
+    "deep_blackout_gate_b.log": {
+      "pass": 53,
+      "fail": 0,
+      "failures": []
+    },
+    "ready_cast_gate_b.log": {
+      "pass": 23,
+      "fail": 0,
+      "failures": []
+    },
+    "cast_contact_gate_b.log": {
+      "pass": 22,
+      "fail": 0,
+      "failures": []
+    },
+    "tpp_cast_gate_b.log": {
+      "pass": 26,
+      "fail": 0,
+      "failures": []
+    },
+    "ready_cast_gate.log": {
+      "pass": 23,
+      "fail": 0,
+      "failures": []
+    },
+    "cast_contact_gate.log": {
+      "pass": 22,
+      "fail": 0,
+      "failures": []
+    },
+    "tpp_cast_gate.log": {
+      "pass": 26,
+      "fail": 0,
+      "failures": []
+    }
+  },
+  "render_hashes": {
+    "base/fpp_contact.png": "d06c853d6ac03e8a2a26a776a238d2af3bfd28a796e6c0d66e9f6772733ae498",
+    "base/fpp_idle.png": "d0af7aa866b7cbe3f7f3c917d4cef25eee8e1104abeddbe0185420920171470d",
+    "base/inspection_front.png": "18c166575908d26eb0f075b1bf9f56b8a3d24d16193856eef2379462ada4130c",
+    "base/inspection_rear.png": "ed7c64c98b163e3272d20fc9506dfd5a4a579270dca42b66d6f0240d91ea7089",
+    "base/tpp_contact.png": "d9b58b6e285a6add1dca40a97183f5480e29e50561d474bb0968d9c068e7a4cb",
+    "base/tpp_idle.png": "23720e896cceb62c675100127e7b22723a10c111643c9669e62dcb51836cc315",
+    "base/tpp_moving.png": "dc62139538e1574459221f60666981ff9685814361d8fadc3695ebdd2e60f793",
+    "game/fpp_contact.png": "c91a7c97414d0fc5fff88ec7ed74fbab20d25cbaa9285df7610f8caaa964955a",
+    "game/fpp_idle.png": "d5734ef3145f17ba705c50f5a2f62c9e1eae846c98288e49a7261c876e6f1a0e",
+    "game/inspection_front.png": "11ad40e7bb6d399831a02aaec1fc8901bbe87cf05f6e7b09eb4a55b56b02e45a",
+    "game/inspection_rear.png": "3cad6cc1d11cda34e600aa91f2f99a4b405f86e80b3a5755e1f4c8c155c08e57",
+    "game/tpp_contact.png": "03456f34aaf40d38995d84db190231bf23a54d3780ebc42a729a8305d22688d6",
+    "game/tpp_idle.png": "53597b9d84b196d56e6386b22cdcad8f2030a355a263749f1a7506fe97d75b77",
+    "game/tpp_moving.png": "2627bf8e994b8a3156436747560be1fac5b08090614f5d8bb4d27ef115de1f54",
+    "b/fpp_contact.png": "bf7683b483ef247160c150ccef2a24860adeaf5cbc8e4a9acc61f86f62fd6f42",
+    "b/fpp_idle.png": "6a923dacb66a5bddf82ae954da6b64cfac0f3381b4e217f25f9b29ca1400fb44",
+    "b/inspection_front.png": "473e83fb1ef50cc1a7223a38504e2753c76bd7fc51fcc9064bc8261626ceb6d3",
+    "b/inspection_rear.png": "f421d47575b30dbca40b498ca17b08df724238ef71156f88ba2071cda57eaca4",
+    "b/tpp_contact.png": "1e3a00b3b7a55b2d22f79519f3ce7aa50a1d7fca4c3f5f1427a73ca0866f7aee",
+    "b/tpp_idle.png": "798ff794f8d587ac6af542c580be3a3fd5edeb92bb40ec28e902e6ef24b78010",
+    "b/tpp_moving.png": "62f615b4a8dc63e37f2a47fe86f154ab39bb1f13d1b17276e6725cad17871264",
+    "c/fpp_contact.png": "59ed77493e0804855972270c8f4ee219b543129aa7a5f0467c7d14d5bfb146c8",
+    "c/fpp_idle.png": "8cb16d5e88ad190ff6623f0b18377e19ad5d5045a8587ba69e441623c33557d0",
+    "c/inspection_front.png": "cff753f38baa71e30092167a75442039297c0fc4f2f0de57942e838c8c98a470",
+    "c/inspection_rear.png": "3e09b061b1c121d2d2e28fe9fb04bcc27716e6f8aa42387812d19f3e803b1006",
+    "c/tpp_contact.png": "6a902fb8d2ba86e6ed41bf1539ea5616258ba1b0648b81cfdbca09789251583a",
+    "c/tpp_idle.png": "432aed329a071b88c7c320bdbadd20f6e5e72b863f5fbe39f16a58898d171fc5",
+    "c/tpp_moving.png": "a3b5e32d44257afae57b343536133a0fc0b0337636bd470523f8f52183c5ce19",
+    "d/fpp_contact.png": "11f88d0ea3e94a09a17f62dbb5710e3a2817bb9afa178bfc09b798694b54d45c",
+    "d/fpp_idle.png": "91f6cc0f5c68e765bbffeab16d47c6931f8d1b3347b51bf253dee321a9127972",
+    "d/inspection_front.png": "289c0736180c229de85460eb71ee2ccc85bf67c89039a7fbf4583ac9ae2e3ef0",
+    "d/inspection_rear.png": "6d4412f5c194d1a7e63a39ee4b9c2bc6423415c54353f2bc54187e6ede508ea1",
+    "d/tpp_contact.png": "194bd2fb9c5852ce608199ac72dffb6d5b59bfb32e1fb38a8301ad0fd868a513",
+    "d/tpp_idle.png": "61fafcd01004fb92d63d2fc1fc897c777921ad1d8736c04c3a31acee063ba0f9",
+    "d/tpp_moving.png": "42c1727670f9337da5032dda5a8ecfefeaccee4272725e19b7d8358ee07f63aa",
+    "e/fpp_contact.png": "d587d76ddbaf3921616fc3cb7222097501b387ef4d0ae65c12194dd3968e2e8d",
+    "e/fpp_idle.png": "6b26681ab5334730daf2522f5cc09e81d11cff2092bf5db90711baf2f6f33898",
+    "e/inspection_front.png": "d45f910fc9bd083d8a18397990007ad6206e93a7703ebda697f16523899d3afe",
+    "e/inspection_rear.png": "b4745a1df7cfb7368939b0d93324535d7d3e74f12105dcececd984ccb67b6f7b",
+    "e/tpp_contact.png": "928736f48d25ee2da6a639cda6ca34e443a8658c254f920be229f2aa68235693",
+    "e/tpp_idle.png": "d261991aac8d8241be8ac70d5555c3227fc0ec4953c7e1bef3ec7fed6b9de37b",
+    "e/tpp_moving.png": "bc16dbd4750ec2d77240883886d39852d6152244e2214b9508aa35fe6327041a"
+  },
+  "ROI": {
+    "c": {
+      "backpanel": {
+        "rect": [
+          600,
+          255,
+          668,
+          333
+        ],
+        "luminance_mean": 0.12331857939254132,
+        "dark_fraction_lt_0.10": 0.3980015082956259,
+        "clip_fraction_any_channel_gt_0.99": 0.004147812971342383
+      },
+      "right_deck": {
+        "rect": [
+          1000,
+          345,
+          1250,
+          392
+        ],
+        "luminance_mean": 0.33261301974134333,
+        "dark_fraction_lt_0.10": 0.0,
+        "clip_fraction_any_channel_gt_0.99": 0.036170212765957444
+      },
+      "helmet": {
+        "rect": [
+          610,
+          153,
+          660,
+          197
+        ],
+        "luminance_mean": 0.05097179073083779,
+        "dark_fraction_lt_0.10": 0.725,
+        "clip_fraction_any_channel_gt_0.99": 0.0
+      }
+    },
+    "d": {
+      "backpanel": {
+        "rect": [
+          600,
+          255,
+          668,
+          333
+        ],
+        "luminance_mean": 0.12440606704521928,
+        "dark_fraction_lt_0.10": 0.38782051282051283,
+        "clip_fraction_any_channel_gt_0.99": 0.003959276018099547
+      },
+      "right_deck": {
+        "rect": [
+          1000,
+          345,
+          1250,
+          392
+        ],
+        "luminance_mean": 0.757606674609929,
+        "dark_fraction_lt_0.10": 0.0,
+        "clip_fraction_any_channel_gt_0.99": 0.30008510638297875
+      },
+      "helmet": {
+        "rect": [
+          610,
+          153,
+          660,
+          197
+        ],
+        "luminance_mean": 0.05110380071301247,
+        "dark_fraction_lt_0.10": 0.725909090909091,
+        "clip_fraction_any_channel_gt_0.99": 0.0
+      }
+    },
+    "e": {
+      "backpanel": {
+        "rect": [
+          600,
+          255,
+          668,
+          333
+        ],
+        "luminance_mean": 0.13558369961257502,
+        "dark_fraction_lt_0.10": 0.27394419306184015,
+        "clip_fraction_any_channel_gt_0.99": 0.003959276018099547
+      },
+      "right_deck": {
+        "rect": [
+          1000,
+          345,
+          1250,
+          392
+        ],
+        "luminance_mean": 0.6315850064580726,
+        "dark_fraction_lt_0.10": 0.0,
+        "clip_fraction_any_channel_gt_0.99": 0.14340425531914894
+      },
+      "helmet": {
+        "rect": [
+          610,
+          153,
+          660,
+          197
+        ],
+        "luminance_mean": 0.05670983743315508,
+        "dark_fraction_lt_0.10": 0.6913636363636364,
+        "clip_fraction_any_channel_gt_0.99": 0.0
+      }
+    }
+  },
+  "scope": "Independent experimental art and local source QA. No release, APK or physical performance; art rejected.",
+  "comparison": {
+    "filename": "ScrapStorm-V88-actual.jpg",
+    "bytes": 261410,
+    "sha256": "0f517f373fbb6a34ed1b48b951ef09e5ce4f1335ad47a8f029fac471d5d9bfc5"
+  }
+}

@@ -1,0 +1,33 @@
+--- a/rebuild/game/world/world.gd
++++ b/rebuild/game/world/world.gd
+@@ -803,7 +803,12 @@
+ 		light.shadow_enabled=not low
+ 		# The bright exterior deck clipped too much white ceramic in the
+ 		# quality A/B frame. Keep mobile lighting unchanged for device parity.
+-		if _sector==4:light.light_energy=1.15 if low else .88
++		if _sector==4:
++			if light.name=="OrbitalPlanetBounce":
++				light.shadow_enabled=false
++				light.visible=not low
++				light.light_energy=.42 if not low else 0.0
++			else:light.light_energy=1.15 if low else .88
+ 	for light in _generated.find_children("*","OmniLight3D",true,false):
+ 		light.visible=not low
+ 	for shaft in _generated.find_children("AtmosphereShaft","MeshInstance3D",true,false):
+@@ -947,6 +952,16 @@
+ 	key.directional_shadow_max_distance = 65.0
+ 	key.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+ 	_generated.add_child(key)
++	# V88D experimental reflected illumination from the authored orbital planet.
++	# A single non-shadowed world-space bounce; never attached to the camera.
++	if index==4:
++		var planet_fill:=DirectionalLight3D.new()
++		planet_fill.name="OrbitalPlanetBounce"
++		planet_fill.light_color=Color("#f3c598")
++		planet_fill.light_energy=.42
++		planet_fill.shadow_enabled=false
++		_generated.add_child(planet_fill)
++		planet_fill.look_at_from_position(Vector3(44,48,-145),Vector3.ZERO)
+ 	# Two localized low-energy practicals, no shadow-map multiplication.
+ 	_practical(Vector3(-10,4,-15), "cool", 11.0, 1.0)
+ 	_practical(Vector3(8,4,16), "warm", 11.0, 1.1)

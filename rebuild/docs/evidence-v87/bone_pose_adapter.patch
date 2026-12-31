@@ -1,0 +1,86 @@
+--- a/rebuild/game/gameplay/tpp_cast_pose.gd
++++ b/rebuild/game/gameplay/tpp_cast_pose.gd
+@@ -18,6 +18,8 @@
+ var ready_kind:="arc"
+ var start_weight:=0.0
+ var torso:Node3D
++var skeleton:Skeleton3D
++var bone_indices:Dictionary={}
+ var aim_twist:=0.0
+ const READY_IDLE:=.68
+ const READY_MOVE:=.48
+@@ -31,6 +33,18 @@
+   var n:=actor.find_child(name,true,false) as Node3D
+   if n==null:joints.clear();return false
+   joints[name]=n
++ # Godot imports glTF skin joints as Skeleton3D bones and rigid casings as
++ # BoneAttachment3D. Attachments copy the skeleton pose on update. Never
++ # write attachment.quaternion expecting it to survive rendering.
++ var skels:=actor.find_children("*","Skeleton3D",true,false)
++ if skels.size()==1:
++  skeleton=skels[0] as Skeleton3D
++  if torso is BoneAttachment3D:bone_indices["__torso"]=skeleton.find_bone((torso as BoneAttachment3D).bone_name)
++  for name in JOINTS:
++   if joints[name] is BoneAttachment3D:
++    bone_indices[name]=skeleton.find_bone((joints[name] as BoneAttachment3D).bone_name)
++  if bone_indices.size()!=JOINTS.size()+1 or bone_indices.values().has(-1):
++   bone_indices.clear();skeleton=null
+  return true
+ func valid()->bool:return joints.size()==JOINTS.size()
+ func active()->bool:return elapsed<duration
+@@ -47,11 +61,28 @@
+   weight=start_weight
+   _apply(pitch)
+  else:start_weight=weight
++func _read_rotation(name:String)->Quaternion:
++ if is_instance_valid(skeleton) and bone_indices.has(name):return skeleton.get_bone_pose_rotation(int(bone_indices[name]))
++ var n:Node3D=torso if name=="__torso" else joints.get(name)
++ return n.quaternion if is_instance_valid(n) else Quaternion.IDENTITY
++func _write_rotation(name:String,q:Quaternion)->void:
++ if is_instance_valid(skeleton) and bone_indices.has(name):
++  skeleton.set_bone_pose_rotation(int(bone_indices[name]),q)
++  return
++ var n:Node3D=torso if name=="__torso" else joints.get(name)
++ if is_instance_valid(n):n.quaternion=q
++func _sync_skeleton()->void:
++ if not is_instance_valid(skeleton):return
++ skeleton.force_update_all_bone_transforms()
++ # Ensure all actual attachment world poses are available in the same tick
++ # before combat uses the palm position, not on a later rendered frame.
++ for n in [torso]+joints.values():
++  if n is BoneAttachment3D:n.on_skeleton_update()
+ func restore_base()->void:
+- for name in previous_base:
+-  if name=="__torso" and is_instance_valid(torso):torso.quaternion=previous_base[name]
+-  elif is_instance_valid(joints.get(name)):joints[name].quaternion=previous_base[name]
++ var changed:=not previous_base.is_empty()
++ for name in previous_base:_write_rotation(str(name),previous_base[name])
+  previous_base.clear()
++ if changed:_sync_skeleton()
+ func clear()->void:
+  restore_base();duration=0.0;elapsed=0.0;weight=0.0;ready_weight=0.0;ready_support=0.0;aim_twist=0.0
+ func _target(name:String,pitch:float,id:String)->Vector3:
+@@ -100,17 +131,18 @@
+  _apply(pitch)
+ func _apply(pitch:float)->void:
+  if is_instance_valid(torso):
+-  previous_base["__torso"]=torso.quaternion
+-  torso.quaternion=Quaternion(Vector3.UP,aim_twist)*torso.quaternion
++  previous_base["__torso"]=_read_rotation("__torso")
++  _write_rotation("__torso",Quaternion(Vector3.UP,aim_twist)*previous_base["__torso"])
+  for name in JOINTS:
+   var joint:Node3D=joints[name]
+-  previous_base[name]=joint.quaternion
++  previous_base[name]=_read_rotation(name)
+   var left:bool=str(name).ends_with("_L")
+   var prepared:=ready_support if left else ready_weight
+-  var base:=joint.quaternion
++  var base:=_read_rotation(name)
+   var ready_target:=Basis.from_euler(_target(name,pitch,"plasma" if left else "arc")).get_rotation_quaternion()
+   var staged:=base.slerp(ready_target,prepared)
+   var target:=Basis.from_euler(_target(name,pitch,kind)).get_rotation_quaternion()
+-  joint.quaternion=staged.slerp(target,weight)
++  _write_rotation(name,staged.slerp(target,weight))
++ _sync_skeleton()
+ func palm(right:bool=true)->Node3D:
+  return joints.get("Hand_R" if right else "Hand_L")

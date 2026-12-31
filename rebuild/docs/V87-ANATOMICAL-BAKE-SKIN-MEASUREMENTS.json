@@ -1,0 +1,6051 @@
+{
+  "base_commit": "82ae5da885a5e09b0e52f96062ffbb25c9b5dc0f",
+  "anatomy": {
+    "candidate": {
+      "native_source_vertices": 13380,
+      "native_source_faces": 13378,
+      "covered_body_faces": 9526,
+      "excluded_head_faces": 3852,
+      "distinct_patches": 33,
+      "normalized_weights_max_error": 2.220446049250313e-16,
+      "min_world_z": 0.004,
+      "joint_targets": {
+        "Root": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "Torso": [
+          0.0,
+          0.0,
+          0.93
+        ],
+        "Head": [
+          0.0,
+          0.0,
+          1.545
+        ],
+        "Arm.L": [
+          -0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.L": [
+          -0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.L": [
+          -0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.L": [
+          -0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.L": [
+          -0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.L": [
+          -0.133,
+          0.0,
+          0.125
+        ],
+        "Arm.R": [
+          0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.R": [
+          0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.R": [
+          0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.R": [
+          0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.R": [
+          0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.R": [
+          0.133,
+          0.0,
+          0.125
+        ]
+      },
+      "patches": [
+        {
+          "joint": "Root",
+          "material": "V87 flex elastomer",
+          "faces": 22,
+          "vertices": 40
+        },
+        {
+          "joint": "Root",
+          "material": "V87 petrol enamel",
+          "faces": 6,
+          "vertices": 16
+        },
+        {
+          "joint": "Torso",
+          "material": "V87 flex elastomer",
+          "faces": 1044,
+          "vertices": 1199
+        },
+        {
+          "joint": "Torso",
+          "material": "V87 rescue ivory ceramic",
+          "faces": 466,
+          "vertices": 544
+        },
+        {
+          "joint": "Torso",
+          "material": "V87 petrol enamel",
+          "faces": 438,
+          "vertices": 534
+        },
+        {
+          "joint": "Arm.L",
+          "material": "V87 flex elastomer",
+          "faces": 39,
+          "vertices": 74
+        },
+        {
+          "joint": "Arm.L",
+          "material": "V87 rescue ivory ceramic",
+          "faces": 120,
+          "vertices": 150
+        },
+        {
+          "joint": "Arm.L",
+          "material": "V87 petrol enamel",
+          "faces": 126,
+          "vertices": 154
+        },
+        {
+          "joint": "Forearm.L",
+          "material": "V87 flex elastomer",
+          "faces": 73,
+          "vertices": 119
+        },
+        {
+          "joint": "Forearm.L",
+          "material": "V87 petrol enamel",
+          "faces": 174,
+          "vertices": 197
+        },
+        {
+          "joint": "Hand.L",
+          "material": "V87 flex elastomer",
+          "faces": 1128,
+          "vertices": 1274
+        },
+        {
+          "joint": "Hand.L",
+          "material": "V87 petrol enamel",
+          "faces": 469,
+          "vertices": 613
+        },
+        {
+          "joint": "Leg.L",
+          "material": "V87 flex elastomer",
+          "faces": 101,
+          "vertices": 152
+        },
+        {
+          "joint": "Leg.L",
+          "material": "V87 rescue ivory ceramic",
+          "faces": 98,
+          "vertices": 121
+        },
+        {
+          "joint": "Leg.L",
+          "material": "V87 petrol enamel",
+          "faces": 148,
+          "vertices": 179
+        },
+        {
+          "joint": "Shin.L",
+          "material": "V87 flex elastomer",
+          "faces": 37,
+          "vertices": 71
+        },
+        {
+          "joint": "Shin.L",
+          "material": "V87 petrol enamel",
+          "faces": 198,
+          "vertices": 223
+        },
+        {
+          "joint": "Foot.L",
+          "material": "V87 flex elastomer",
+          "faces": 943,
+          "vertices": 975
+        },
+        {
+          "joint": "Foot.L",
+          "material": "V87 petrol enamel",
+          "faces": 121,
+          "vertices": 155
+        },
+        {
+          "joint": "Arm.R",
+          "material": "V87 flex elastomer",
+          "faces": 39,
+          "vertices": 74
+        },
+        {
+          "joint": "Arm.R",
+          "material": "V87 rescue ivory ceramic",
+          "faces": 120,
+          "vertices": 150
+        },
+        {
+          "joint": "Arm.R",
+          "material": "V87 petrol enamel",
+          "faces": 126,
+          "vertices": 154
+        },
+        {
+          "joint": "Forearm.R",
+          "material": "V87 flex elastomer",
+          "faces": 73,
+          "vertices": 119
+        },
+        {
+          "joint": "Forearm.R",
+          "material": "V87 petrol enamel",
+          "faces": 174,
+          "vertices": 197
+        },
+        {
+          "joint": "Hand.R",
+          "material": "V87 flex elastomer",
+          "faces": 1128,
+          "vertices": 1274
+        },
+        {
+          "joint": "Hand.R",
+          "material": "V87 petrol enamel",
+          "faces": 469,
+          "vertices": 613
+        },
+        {
+          "joint": "Leg.R",
+          "material": "V87 flex elastomer",
+          "faces": 101,
+          "vertices": 152
+        },
+        {
+          "joint": "Leg.R",
+          "material": "V87 rescue ivory ceramic",
+          "faces": 98,
+          "vertices": 121
+        },
+        {
+          "joint": "Leg.R",
+          "material": "V87 petrol enamel",
+          "faces": 148,
+          "vertices": 179
+        },
+        {
+          "joint": "Shin.R",
+          "material": "V87 flex elastomer",
+          "faces": 37,
+          "vertices": 71
+        },
+        {
+          "joint": "Shin.R",
+          "material": "V87 petrol enamel",
+          "faces": 198,
+          "vertices": 223
+        },
+        {
+          "joint": "Foot.R",
+          "material": "V87 flex elastomer",
+          "faces": 943,
+          "vertices": 975
+        },
+        {
+          "joint": "Foot.R",
+          "material": "V87 petrol enamel",
+          "faces": 121,
+          "vertices": 155
+        }
+      ],
+      "native_source_sha256": {
+        "hm08-base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+        "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+        "universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+        "universal-male-young-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+      },
+      "scope": "isolated source study, rigid seam deformation, art and phone not accepted"
+    },
+    "b-candidate": {
+      "native_source_vertices": 13380,
+      "native_source_faces": 13378,
+      "covered_body_faces": 9526,
+      "excluded_head_faces": 3852,
+      "distinct_patches": 12,
+      "normalized_weights_max_error": 2.220446049250313e-16,
+      "min_world_z": 0.004,
+      "joint_targets": {
+        "Root": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "Torso": [
+          0.0,
+          0.0,
+          0.93
+        ],
+        "Head": [
+          0.0,
+          0.0,
+          1.545
+        ],
+        "Arm.L": [
+          -0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.L": [
+          -0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.L": [
+          -0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.L": [
+          -0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.L": [
+          -0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.L": [
+          -0.133,
+          0.0,
+          0.125
+        ],
+        "Arm.R": [
+          0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.R": [
+          0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.R": [
+          0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.R": [
+          0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.R": [
+          0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.R": [
+          0.133,
+          0.0,
+          0.125
+        ]
+      },
+      "patches": [
+        {
+          "joint": "Root",
+          "faces": 28,
+          "vertices": 50
+        },
+        {
+          "joint": "Torso",
+          "faces": 1948,
+          "vertices": 2083
+        },
+        {
+          "joint": "Arm.L",
+          "faces": 285,
+          "vertices": 314
+        },
+        {
+          "joint": "Forearm.L",
+          "faces": 247,
+          "vertices": 271
+        },
+        {
+          "joint": "Hand.L",
+          "faces": 1597,
+          "vertices": 1610
+        },
+        {
+          "joint": "Leg.L",
+          "faces": 347,
+          "vertices": 375
+        },
+        {
+          "joint": "Shin.L",
+          "faces": 235,
+          "vertices": 258
+        },
+        {
+          "joint": "Arm.R",
+          "faces": 285,
+          "vertices": 314
+        },
+        {
+          "joint": "Forearm.R",
+          "faces": 247,
+          "vertices": 271
+        },
+        {
+          "joint": "Hand.R",
+          "faces": 1597,
+          "vertices": 1610
+        },
+        {
+          "joint": "Leg.R",
+          "faces": 347,
+          "vertices": 375
+        },
+        {
+          "joint": "Shin.R",
+          "faces": 235,
+          "vertices": 258
+        }
+      ],
+      "native_source_sha256": {
+        "hm08-base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+        "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+        "universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+        "universal-male-young-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+      },
+      "scope": "isolated source study, rigid seam deformation, art and phone not accepted"
+    },
+    "c-candidate": {
+      "native_source_vertices": 13380,
+      "native_source_faces": 13378,
+      "covered_body_faces": 9526,
+      "excluded_head_faces": 3852,
+      "distinct_patches": 12,
+      "normalized_weights_max_error": 2.220446049250313e-16,
+      "min_world_z": 0.004,
+      "joint_targets": {
+        "Root": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "Torso": [
+          0.0,
+          0.0,
+          0.93
+        ],
+        "Head": [
+          0.0,
+          0.0,
+          1.545
+        ],
+        "Arm.L": [
+          -0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.L": [
+          -0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.L": [
+          -0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.L": [
+          -0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.L": [
+          -0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.L": [
+          -0.133,
+          0.0,
+          0.125
+        ],
+        "Arm.R": [
+          0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.R": [
+          0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.R": [
+          0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.R": [
+          0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.R": [
+          0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.R": [
+          0.133,
+          0.0,
+          0.125
+        ]
+      },
+      "patches": [
+        {
+          "joint": "Root",
+          "faces": 28,
+          "vertices": 50
+        },
+        {
+          "joint": "Torso",
+          "faces": 1948,
+          "vertices": 2083
+        },
+        {
+          "joint": "Arm.L",
+          "faces": 285,
+          "vertices": 314
+        },
+        {
+          "joint": "Forearm.L",
+          "faces": 247,
+          "vertices": 271
+        },
+        {
+          "joint": "Hand.L",
+          "faces": 1597,
+          "vertices": 1610
+        },
+        {
+          "joint": "Leg.L",
+          "faces": 347,
+          "vertices": 375
+        },
+        {
+          "joint": "Shin.L",
+          "faces": 235,
+          "vertices": 258
+        },
+        {
+          "joint": "Arm.R",
+          "faces": 285,
+          "vertices": 314
+        },
+        {
+          "joint": "Forearm.R",
+          "faces": 247,
+          "vertices": 271
+        },
+        {
+          "joint": "Hand.R",
+          "faces": 1597,
+          "vertices": 1610
+        },
+        {
+          "joint": "Leg.R",
+          "faces": 347,
+          "vertices": 375
+        },
+        {
+          "joint": "Shin.R",
+          "faces": 235,
+          "vertices": 258
+        }
+      ],
+      "native_source_sha256": {
+        "hm08-base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+        "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+        "universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+        "universal-male-young-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+      },
+      "scope": "isolated source study, rigid seam deformation, art and phone not accepted",
+      "structural_chest_fit": {
+        "ray_hits": 4808,
+        "ray_misses": 64,
+        "outer_surface_vertices": 4872,
+        "min_exterior_offset_to_ray_surface_m": 0.015000000000000003,
+        "max_exterior_offset_to_ray_surface_m": 0.13399148535728456
+      }
+    },
+    "d-candidate": {
+      "native_source_vertices": 13380,
+      "native_source_faces": 13378,
+      "covered_body_faces": 9526,
+      "excluded_head_faces": 3852,
+      "distinct_patches": 12,
+      "normalized_weights_max_error": 2.220446049250313e-16,
+      "min_world_z": 0.004,
+      "joint_targets": {
+        "Root": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "Torso": [
+          0.0,
+          0.0,
+          0.93
+        ],
+        "Head": [
+          0.0,
+          0.0,
+          1.545
+        ],
+        "Arm.L": [
+          -0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.L": [
+          -0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.L": [
+          -0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.L": [
+          -0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.L": [
+          -0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.L": [
+          -0.133,
+          0.0,
+          0.125
+        ],
+        "Arm.R": [
+          0.249,
+          0.0,
+          1.38
+        ],
+        "Forearm.R": [
+          0.31,
+          0.006,
+          1.145
+        ],
+        "Hand.R": [
+          0.344,
+          0.015,
+          0.91
+        ],
+        "Leg.R": [
+          0.108,
+          0.0,
+          0.86
+        ],
+        "Shin.R": [
+          0.125,
+          0.006,
+          0.5
+        ],
+        "Foot.R": [
+          0.133,
+          0.0,
+          0.125
+        ]
+      },
+      "patches": [
+        {
+          "joint": "Root",
+          "faces": 28,
+          "vertices": 50
+        },
+        {
+          "joint": "Torso",
+          "faces": 1948,
+          "vertices": 2083
+        },
+        {
+          "joint": "Arm.L",
+          "faces": 285,
+          "vertices": 314
+        },
+        {
+          "joint": "Forearm.L",
+          "faces": 247,
+          "vertices": 271
+        },
+        {
+          "joint": "Hand.L",
+          "faces": 1597,
+          "vertices": 1610
+        },
+        {
+          "joint": "Leg.L",
+          "faces": 347,
+          "vertices": 375
+        },
+        {
+          "joint": "Shin.L",
+          "faces": 235,
+          "vertices": 258
+        },
+        {
+          "joint": "Arm.R",
+          "faces": 285,
+          "vertices": 314
+        },
+        {
+          "joint": "Forearm.R",
+          "faces": 247,
+          "vertices": 271
+        },
+        {
+          "joint": "Hand.R",
+          "faces": 1597,
+          "vertices": 1610
+        },
+        {
+          "joint": "Leg.R",
+          "faces": 347,
+          "vertices": 375
+        },
+        {
+          "joint": "Shin.R",
+          "faces": 235,
+          "vertices": 258
+        }
+      ],
+      "native_source_sha256": {
+        "hm08-base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+        "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+        "universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+        "universal-male-young-averagemuscle-averageweight.target": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+      },
+      "scope": "isolated source study, rigid seam deformation, art and phone not accepted",
+      "structural_chest_fit": {
+        "ray_hits": 4808,
+        "ray_misses": 64,
+        "outer_surface_vertices": 4872,
+        "min_exterior_offset_to_ray_surface_m": 0.015000000000000003,
+        "max_exterior_offset_to_ray_surface_m": 0.13399148535728456
+      },
+      "high_to_low_bake": {
+        "actual_high_vertices": 49601,
+        "actual_high_triangles": 98304,
+        "low_vertices_including_interior": 2418,
+        "low_triangles": 4832,
+        "uv_texels": 262144,
+        "actual_high_triangle_ray_hits": 262144,
+        "ray_misses": 0,
+        "min_ray_depth_m": -0.002461542690070928,
+        "max_ray_depth_m": 0.002842349094862584,
+        "normal_max_unit_error": 2.220446049250313e-16,
+        "texture_sha256": {
+          "V87D_chest_normal_actual_raycast": "fb099bab62d32efdc537b29fe70e0105ef2cfa0fd84ca43e5453cc74be89e487",
+          "V87D_chest_ceramic_albedo": "7f431465488423bacaed3878c1ee39aa9ab65b8ee8d0f44890a57e3d53821ce2",
+          "V87D_chest_ORM": "d80e50a38a7e0a975c0b70c818a0b8dbd83b26cbc26dcc11e7180315cc94f087"
+        }
+      }
+    }
+  },
+  "transfer": {
+    "": {
+      "joint_nodes": 30,
+      "animation_clips": 6,
+      "exact_channels": 66,
+      "base": {
+        "surfaces": 45,
+        "triangles": 26896
+      },
+      "new": {
+        "surfaces": 31,
+        "triangles": 66468
+      },
+      "mobile": {
+        "source_sha256": "680702b7b72850db4c8d4a984e1a2c1d3772a5ea34f3f8e704699cd68a38790c",
+        "mobile_sha256": "8aaf932ea08fc05df967bad93cd300a74c8648941ca5d0ddf1746289b7db0049",
+        "source_bytes": 2016876,
+        "mobile_bytes": 1940224,
+        "triangles": 66468,
+        "vertices": 36694,
+        "source_surfaces": 31,
+        "mobile_surfaces": 17,
+        "animation_channels": 66
+      },
+      "mobile_validation": {
+        "checks": 291,
+        "passed": 291,
+        "failed": [],
+        "triangles": 66468
+      },
+      "scope": "local candidate only; no phone performance or art acceptance"
+    },
+    "b-": {
+      "joint_nodes": 30,
+      "animation_clips": 6,
+      "exact_channels": 66,
+      "base": {
+        "surfaces": 45,
+        "triangles": 26896
+      },
+      "new": {
+        "surfaces": 31,
+        "triangles": 57180
+      },
+      "mobile": {
+        "source_sha256": "8cb834156b1293acd6561898b9df6b9235697bc4327c1f60a11657ed691b2201",
+        "mobile_sha256": "444f9e521ad44f2fe1f259b69403cb88bb8614a4797bad851836755810c0dcba",
+        "source_bytes": 1881964,
+        "mobile_bytes": 1805380,
+        "triangles": 57180,
+        "vertices": 34712,
+        "source_surfaces": 31,
+        "mobile_surfaces": 17,
+        "animation_channels": 66
+      },
+      "mobile_validation": {
+        "checks": 291,
+        "passed": 291,
+        "failed": [],
+        "triangles": 57180
+      },
+      "scope": "local candidate only; no phone performance or art acceptance"
+    },
+    "c-": {
+      "joint_nodes": 30,
+      "animation_clips": 6,
+      "exact_channels": 66,
+      "base": {
+        "surfaces": 45,
+        "triangles": 26896
+      },
+      "new": {
+        "surfaces": 33,
+        "triangles": 80576
+      },
+      "mobile": {
+        "source_sha256": "a455463ab17cd65aa972fbfb4857ac22bc10604bb7d1a43ff388e5585b2fe963",
+        "mobile_sha256": "7f17ab6108ba5221a3c5217f34ea0d42c1d8dd20bf0951cc211272ae6211f718",
+        "source_bytes": 2584644,
+        "mobile_bytes": 2488596,
+        "triangles": 80576,
+        "vertices": 48256,
+        "source_surfaces": 33,
+        "mobile_surfaces": 18,
+        "animation_channels": 66
+      },
+      "mobile_validation": {
+        "checks": 300,
+        "passed": 300,
+        "failed": [],
+        "triangles": 80576
+      },
+      "scope": "local candidate only; no phone performance or art acceptance"
+    },
+    "d-": {
+      "joint_nodes": 30,
+      "animation_clips": 6,
+      "exact_channels": 66,
+      "base": {
+        "surfaces": 45,
+        "triangles": 26896
+      },
+      "new": {
+        "surfaces": 34,
+        "triangles": 64492
+      },
+      "mobile": {
+        "source_sha256": "b11a23bb7f8db18b768cfff19a1c199b2b32b093e7a05cf3fcdc84bbb20ddf18",
+        "mobile_sha256": "f69bc62a577c5b7c9cd493e6cf80131f5ef301d2ff1c29a684209780f6e70072",
+        "source_bytes": 2880648,
+        "mobile_bytes": 2029896,
+        "triangles": 64492,
+        "vertices": 39202,
+        "source_surfaces": 34,
+        "mobile_surfaces": 18,
+        "animation_channels": 66
+      },
+      "mobile_validation": {
+        "checks": 304,
+        "passed": 304,
+        "failed": [],
+        "triangles": 64492
+      },
+      "scope": "local candidate only; no phone performance or art acceptance"
+    }
+  },
+  "rigid_seam_audit": {
+    "source": "hero.glb",
+    "neighbor_pairs": {
+      "Torso/Arm.L": 34,
+      "Arm.L/Forearm.L": 24,
+      "Forearm.L/Hand.L": 28,
+      "heroRig/Leg.L": 11,
+      "Leg.L/Shin.L": 24,
+      "Shin.L/Foot.L": 0,
+      "Torso/Arm.R": 34,
+      "Arm.R/Forearm.R": 24,
+      "Forearm.R/Hand.R": 28,
+      "heroRig/Leg.R": 11,
+      "Leg.R/Shin.R": 24,
+      "Shin.R/Foot.R": 0,
+      "heroRig/Torso": 30,
+      "Torso/Head": 0
+    },
+    "sampled_poses": 54,
+    "worst_matched_pair_mm": 123.87604995774626,
+    "rows": [
+      {
+        "clip": "Idle",
+        "time": 0.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 0.25,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 1.2180160300040035,
+            "max_mm": 1.3022201897933954
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.601265452112379,
+            "max_mm": 0.6613733004187536
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.6819218187994043,
+            "max_mm": 0.7446975905166793
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 1.2180241986442017,
+            "max_mm": 1.3023554392922123
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.6014239828081234,
+            "max_mm": 0.6615393569413426
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.343799734634858,
+            "max_mm": 0.3471305969922239
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.8937560558901663,
+            "max_mm": 0.9794328198077581
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 0.5,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 2.9985047504613767,
+            "max_mm": 3.2057331332990815
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 1.4804485531740879,
+            "max_mm": 1.6284644595984445
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 1.0509613588676243,
+            "max_mm": 1.1579089521436612
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 2.998519142101116,
+            "max_mm": 3.205660567302631
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 1.4805018121862035,
+            "max_mm": 1.6283697174705138
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.8464389456905638,
+            "max_mm": 0.8544630888909097
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 2.2025880000565614,
+            "max_mm": 2.281369656070557
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 0.75,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 2.3204433076456428,
+            "max_mm": 2.4806258109189403
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 1.1455300356346556,
+            "max_mm": 1.2599809347347262
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.9092746237483276,
+            "max_mm": 0.9975863097710456
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 2.320371448708484,
+            "max_mm": 2.480698138759002
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 1.1457003278170845,
+            "max_mm": 1.260164434763399
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.6550650470692029,
+            "max_mm": 0.6612335424800126
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.7036838376826369,
+            "max_mm": 1.7833533780628124
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.31307207422702704,
+            "max_mm": 0.334586330619912
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.15467309476568336,
+            "max_mm": 0.17011537638059587
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.5011599325384232,
+            "max_mm": 0.5525856072864425
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.31316754796747426,
+            "max_mm": 0.3346628822671358
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.15457405287008877,
+            "max_mm": 0.1700097982645658
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.3834163274362482,
+            "max_mm": 0.4384553539883349
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2967999257124672,
+            "max_mm": 0.38439821016988224
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.25,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 1.9411002649364664,
+            "max_mm": 2.0752971105476297
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.958288444592056,
+            "max_mm": 1.0541336573858586
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.5478762780572529,
+            "max_mm": 0.5531071264575531
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 1.9412113101059483,
+            "max_mm": 2.0753025355708106
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.9582362683121814,
+            "max_mm": 1.054092936802189
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.8304982733316362,
+            "max_mm": 0.9091659990073492
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.4472991717409265,
+            "max_mm": 1.4721693572694463
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.5,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 3.0371662071132177,
+            "max_mm": 3.247096360329252
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 1.4994899607722665,
+            "max_mm": 1.649477881407015
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.8573125898204483,
+            "max_mm": 0.865427240869174
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 3.037262992248105,
+            "max_mm": 3.2471488202331757
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 1.4994827767525118,
+            "max_mm": 1.6494801822464402
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 1.059039760172587,
+            "max_mm": 1.1670956047024805
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 2.221206103300721,
+            "max_mm": 2.2256506657424286
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.75,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 1.5186372341022176,
+            "max_mm": 1.6234649931013416
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.7498126056182464,
+            "max_mm": 0.8248782492912314
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4286989448755509,
+            "max_mm": 0.4327943903041145
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 1.5187132970586064,
+            "max_mm": 1.6236144573304312
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.7498408111163154,
+            "max_mm": 0.8246778954504295
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.743430489936355,
+            "max_mm": 0.8122912573708234
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.1484582099857152,
+            "max_mm": 1.2204363941773329
+          }
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 2.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.125,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 3.731505346651069,
+            "max_mm": 3.9893760164506196
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00012232779806181822,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4412265603350395,
+            "max_mm": 0.4927232588685482
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 12.538531876700853,
+            "max_mm": 13.260225146483155
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 4.052354565841385,
+            "max_mm": 4.457467167573997
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4410625368665146,
+            "max_mm": 0.49257861214261833
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 4.849526068229134,
+            "max_mm": 5.080098441739945
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.25,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 14.354376213285677,
+            "max_mm": 15.34630528998098
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00012232779806181822,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4412072343561712,
+            "max_mm": 0.49272309886042204
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 48.15921078616421,
+            "max_mm": 50.66396662992249
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 15.556290193718404,
+            "max_mm": 17.112327950323422
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44113541711460286,
+            "max_mm": 0.4927392223260256
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 18.774779822215024,
+            "max_mm": 19.31372872029295
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.375,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 21.93366463575541,
+            "max_mm": 23.449189924517984
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00012232779806181822,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44117168498343823,
+            "max_mm": 0.49267398075372815
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 73.20999059043542,
+            "max_mm": 76.74854145946112
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 23.698628345418182,
+            "max_mm": 26.068995333786653
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411117956751788,
+            "max_mm": 0.49269870694181256
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 28.713816749971073,
+            "max_mm": 29.482529972638762
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.5,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 24.258064409168426,
+            "max_mm": 25.93402557548938
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0002384185791015625,
+            "max_mm": 0.0002384185791015625
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411896451577284,
+            "max_mm": 0.4927656620633739
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 80.78775973648015,
+            "max_mm": 84.60529269662412
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 26.179336924562183,
+            "max_mm": 28.79783202421022
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44114711437247894,
+            "max_mm": 0.4926053408704936
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 31.7631002313337,
+            "max_mm": 32.603795562363224
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.625,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 22.744786092599924,
+            "max_mm": 24.316469317381152
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0001013278961181638,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44109629994128224,
+            "max_mm": 0.49265200268089426
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 75.86152768989832,
+            "max_mm": 79.49944012995722
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 24.56550546067724,
+            "max_mm": 27.022577275735582
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44111153779618373,
+            "max_mm": 0.49259949904356953
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 29.778058025330946,
+            "max_mm": 30.571813470744086
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.75,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 16.900858961575324,
+            "max_mm": 18.068637529638814
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 2.9802322387695312e-05,
+            "max_mm": 2.9802322387695312e-05
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44111492345624553,
+            "max_mm": 0.49265301948811113
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 56.62580539526358,
+            "max_mm": 59.499617535353345
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 18.300045096071344,
+            "max_mm": 20.13043889122763
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411392179815602,
+            "max_mm": 0.49271002043560896
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 22.113710975998448,
+            "max_mm": 22.72901311231959
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.875,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 6.375296319166586,
+            "max_mm": 6.815721441810062
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.441093594440616,
+            "max_mm": 0.4926787309702074
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 21.426714082865654,
+            "max_mm": 22.629772709241514
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 6.921391323583636,
+            "max_mm": 7.613605222816567
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44108101539233113,
+            "max_mm": 0.4926417966326324
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 8.314501272063605,
+            "max_mm": 8.619999642358927
+          }
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 1.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 5.873516784049567e-07,
+            "max_mm": 9.313225746154785e-07
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 3.725290298461914e-06,
+            "max_mm": 3.725290298461914e-06
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 5.873516784049567e-07,
+            "max_mm": 9.313225746154785e-07
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 3.725290298461914e-06,
+            "max_mm": 3.725290298461914e-06
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.09166666865348816,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 1.7764899419238023,
+            "max_mm": 1.9199924703405848
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 1.0513306366631865,
+            "max_mm": 1.1647507341004928
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.5592962867060762,
+            "max_mm": 0.592072138594197
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 1.7764986038321717,
+            "max_mm": 1.9199017549887947
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 1.051446318157518,
+            "max_mm": 1.1648871989046767
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.5592803055433488,
+            "max_mm": 0.5920736144980925
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 3.2462123299175794,
+            "max_mm": 3.318809435206956
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.18333333730697632,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 7.619682539325637,
+            "max_mm": 8.234914296645373
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 4.509280439338092,
+            "max_mm": 4.996249186393264
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 2.398795389700937,
+            "max_mm": 2.5394450133616404
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 7.619605294182949,
+            "max_mm": 8.234837150916379
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 4.509311157534666,
+            "max_mm": 4.996268627177617
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 2.3988067103723196,
+            "max_mm": 2.5394883914522364
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 13.712024182216023,
+            "max_mm": 14.046957876889635
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.2750000059604645,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 11.393508118234907,
+            "max_mm": 12.31339161266768
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 6.742713216819123,
+            "max_mm": 7.470755449471234
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 3.5869050375779885,
+            "max_mm": 3.797276415059122
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 11.393495980107254,
+            "max_mm": 12.31341771428656
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 6.742713434491252,
+            "max_mm": 7.470646479372298
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 3.586977349442104,
+            "max_mm": 3.7972753110565964
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 20.426400815713823,
+            "max_mm": 20.994582267349845
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.36666667461395264,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 12.23834286676028,
+            "max_mm": 13.226536702561766
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 7.242641826941009,
+            "max_mm": 8.024548596099862
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 3.8528668837752913,
+            "max_mm": 4.078784618349451
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 12.23833950564323,
+            "max_mm": 13.226504677707664
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 7.242644206261055,
+            "max_mm": 8.024545288015704
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 3.8528577380580447,
+            "max_mm": 4.078781402532658
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 21.935572607257928,
+            "max_mm": 22.547970313691277
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.4583333432674408,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 11.869661127426804,
+            "max_mm": 12.827962598970762
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 7.024387861066272,
+            "max_mm": 7.782979176331607
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 3.7367690267782305,
+            "max_mm": 3.9558684741604577
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 11.869608364968228,
+            "max_mm": 12.827975179053643
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 7.0243909798237505,
+            "max_mm": 7.782986724552356
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 3.736705269979755,
+            "max_mm": 3.955880918033056
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 21.27704951621931,
+            "max_mm": 21.870092257600252
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.550000011920929,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 9.411624707420271,
+            "max_mm": 10.171496567688749
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 5.5698222549068275,
+            "max_mm": 6.171119532721398
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 2.962970664928011,
+            "max_mm": 3.13666600613162
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 9.411677361958022,
+            "max_mm": 10.171569516728644
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 5.569955630464334,
+            "max_mm": 6.171197283974379
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 2.962876296831613,
+            "max_mm": 3.136704637982034
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 16.881972625840355,
+            "max_mm": 17.34746216764147
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.6416666805744171,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 3.7867941187274647,
+            "max_mm": 4.092513863847708
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 2.2411723775412113,
+            "max_mm": 2.4829963444871095
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 1.1922029010339874,
+            "max_mm": 1.2620398763523402
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 3.786860104662487,
+            "max_mm": 4.092588615753995
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 2.2410067415546266,
+            "max_mm": 2.4830548381059216
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 1.1921362352322753,
+            "max_mm": 1.2621042828519338
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 6.849077869946786,
+            "max_mm": 7.038245031944966
+          }
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.7333333492279053,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 1.1641532182693481e-07
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 1.1641532182693481e-07
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411433780282971,
+            "max_mm": 0.4926783793829304
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.2836503906005895,
+            "max_mm": 0.3489133316510605
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.17499999701976776,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.1822528866313691,
+            "max_mm": 0.197571450605293
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0001228781230931777,
+            "max_mm": 0.00012289223971371862
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44121048543359215,
+            "max_mm": 0.49275715021258265
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.4457233297983454,
+            "max_mm": 0.5759163143354118
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.19308583835342855,
+            "max_mm": 0.21634550509250974
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.1822528866313691,
+            "max_mm": 0.197571450605293
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0001228781230931777,
+            "max_mm": 0.00012289223971371862
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44121048543359215,
+            "max_mm": 0.49275715021258265
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.4457233297983454,
+            "max_mm": 0.5759163143354118
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.19308583835342855,
+            "max_mm": 0.21634550509250974
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 0.23296533947988082,
+            "max_mm": 0.253130037196315
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.3499999940395355,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 1.0225745686782166,
+            "max_mm": 1.1081825388017659
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411645816724682,
+            "max_mm": 0.49268955949199844
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.8064851275378773,
+            "max_mm": 0.8356837809254254
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 1.0836293069543352,
+            "max_mm": 1.2140719611317643
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 1.0225745686782166,
+            "max_mm": 1.1081825388017659
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411645816724682,
+            "max_mm": 0.49268955949199844
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.8064851275378773,
+            "max_mm": 0.8356837809254254
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 1.0836293069543352,
+            "max_mm": 1.2140719611317643
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.1267211309943113,
+            "max_mm": 1.16905345412855
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.5249999910593033,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 2.6355976056131003,
+            "max_mm": 2.857137211300942
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44112938541489116,
+            "max_mm": 0.49261959817577816
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 1.6176995431815786,
+            "max_mm": 1.6708249249268883
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 2.7935664363674295,
+            "max_mm": 3.1298777346956426
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 2.6355976056131003,
+            "max_mm": 2.857137211300942
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44112938541489116,
+            "max_mm": 0.49261959817577816
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 1.6176995431815786,
+            "max_mm": 1.6708249249268883
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 2.7935664363674295,
+            "max_mm": 3.1298777346956426
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 2.9048306937484885,
+            "max_mm": 3.0139546409496183
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.699999988079071,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 4.561527086887385,
+            "max_mm": 4.947528235502616
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 3.0719530773294425e-05,
+            "max_mm": 0.00011944189326376765
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411666339510676,
+            "max_mm": 0.49273094765404923
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 2.724448671870146,
+            "max_mm": 2.739934146879104
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 4.83660035324972,
+            "max_mm": 5.418802526567776
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 4.561527086887385,
+            "max_mm": 4.947528235502616
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 3.0719530773294425e-05,
+            "max_mm": 0.00011944189326376765
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411666339510676,
+            "max_mm": 0.49273094765404923
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 2.724448671870146,
+            "max_mm": 2.739934146879104
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 4.83660035324972,
+            "max_mm": 5.418802526567776
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 5.029175102244833,
+            "max_mm": 5.2180595025803145
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.8749999850988388,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 6.534008279237472,
+            "max_mm": 7.090693170007627
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00011944189326376765,
+            "max_mm": 0.00012310379476739692
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44117497275637285,
+            "max_mm": 0.4926711199272417
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 3.859034825322021,
+            "max_mm": 3.8819507417372634
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 6.93027075894395,
+            "max_mm": 7.764513848041105
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 6.534008279237472,
+            "max_mm": 7.090693170007627
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00011944189326376765,
+            "max_mm": 0.00012310379476739692
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44117497275637285,
+            "max_mm": 0.4926711199272417
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 3.859034825322021,
+            "max_mm": 3.8819507417372634
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 6.93027075894395,
+            "max_mm": 7.764513848041105
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 7.2064292537763714,
+            "max_mm": 7.477104901184121
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 1.0499999821186066,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 9.821861578614364,
+            "max_mm": 10.667495863424062
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 3.148302160547352e-05,
+            "max_mm": 3.332000937312528e-05
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44116372907981166,
+            "max_mm": 0.49274013778632475
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 5.802339363379405,
+            "max_mm": 5.839427484460262
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 10.422587793971186,
+            "max_mm": 11.677248976686615
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 9.821861578614364,
+            "max_mm": 10.667495863424062
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 3.148302160547352e-05,
+            "max_mm": 3.332000937312528e-05
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44116372907981166,
+            "max_mm": 0.49274013778632475
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 5.802339363379405,
+            "max_mm": 5.839427484460262
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 10.422587793971186,
+            "max_mm": 11.677248976686615
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 10.838554606794109,
+            "max_mm": 11.245650222595353
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 1.2249999791383743,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 15.102413720309425,
+            "max_mm": 16.424862934667885
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00012013700229374392
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411778575963109,
+            "max_mm": 0.49271532196910917
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 8.93229524621178,
+            "max_mm": 8.989356156216312
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 16.03656217927969,
+            "max_mm": 17.967063023316758
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 15.102413720309425,
+            "max_mm": 16.424862934667885
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00012013700229374392
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411778575963109,
+            "max_mm": 0.49271532196910917
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 8.93229524621178,
+            "max_mm": 8.989356156216312
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 16.03656217927969,
+            "max_mm": 17.967063023316758
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 16.67888328790282,
+            "max_mm": 17.305367733720743
+          }
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 1.399999976158142,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 18.17929979520464,
+            "max_mm": 19.78708621071732
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0001013278961181638,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44120006689154206,
+            "max_mm": 0.49274183103415553
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 10.759698840866223,
+            "max_mm": 10.828450740046431
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 19.309530281423232,
+            "max_mm": 21.634078220239317
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 18.17929979520464,
+            "max_mm": 19.78708621071732
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0001013278961181638,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44120006689154206,
+            "max_mm": 0.49274183103415553
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 10.759698840866223,
+            "max_mm": 10.828450740046431
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 19.309530281423232,
+            "max_mm": 21.634078220239317
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 20.0851633975181,
+            "max_mm": 20.839576644066085
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411233453731417,
+            "max_mm": 0.4926958909212724
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411233453731417,
+            "max_mm": 0.4926958909212724
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.508909910399768,
+            "max_mm": 1.5655799884323616
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.125,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 15.48682149928519,
+            "max_mm": 16.556815467299437
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0001228781230931777,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411217774074389,
+            "max_mm": 0.4926255898598161
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 10.55797220497546,
+            "max_mm": 10.625435637238025
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 2.9802322387695312e-05,
+            "max_mm": 5.9604644775390625e-05
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 15.486846720766781,
+            "max_mm": 16.556891042608054
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 4.754874943608217,
+            "max_mm": 5.230485651253469
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411955401436417,
+            "max_mm": 0.49272896288066975
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 10.557949492824214,
+            "max_mm": 10.625417349103662
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 6.971825149921638,
+            "max_mm": 7.811095788607629
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 2.117207213040851,
+            "max_mm": 2.271741967811618
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.25,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 43.47189204537355,
+            "max_mm": 46.475643501206186
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44116854588279253,
+            "max_mm": 0.4927075922745615
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 29.63631739075307,
+            "max_mm": 29.82572023867783
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 5.9604644775390625e-05,
+            "max_mm": 5.9604644775390625e-05
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 43.471737883800124,
+            "max_mm": 46.47560393746395
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 13.385606585007164,
+            "max_mm": 14.724439325609799
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44112227638520124,
+            "max_mm": 0.49262926459259126
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 29.636297525836774,
+            "max_mm": 29.825649622953147
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 19.626861856882954,
+            "max_mm": 21.989570835940242
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 6.062772239926265,
+            "max_mm": 6.121414313621567
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.375,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 31.994214356609678,
+            "max_mm": 34.204868187225834
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00012232779806181822,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411400125129073,
+            "max_mm": 0.4926049532205445
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 21.81159963103741,
+            "max_mm": 21.950943224597882
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 5.9604644775390625e-05,
+            "max_mm": 5.9604644775390625e-05
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 31.994366947607627,
+            "max_mm": 34.2049265099789
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 7.626593514859573,
+            "max_mm": 8.389378178835774
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44119234909271304,
+            "max_mm": 0.4926668218976347
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 21.81164244305635,
+            "max_mm": 21.951020287603527
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 11.182722672334883,
+            "max_mm": 12.528952581204965
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 4.3869921403760594,
+            "max_mm": 4.5511506208908425
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.5,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 1.5832483768463095e-06,
+            "max_mm": 0.00011922384057793959
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411233453731417,
+            "max_mm": 0.4926958909212724
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 1.5832483768463095e-06,
+            "max_mm": 0.00011922384057793959
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411233453731417,
+            "max_mm": 0.4926958909212724
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.508909910399768,
+            "max_mm": 1.5655799884323616
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.625,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 29.798196309463616,
+            "max_mm": 31.857082002505088
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 6.261808506044182,
+            "max_mm": 6.888217330220812
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44121492628321884,
+            "max_mm": 0.4926810277356031
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 20.314487883519543,
+            "max_mm": 20.444257379865057
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 9.181363828671461,
+            "max_mm": 10.286634180072008
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 29.798230725964277,
+            "max_mm": 31.857060887397886
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411488847623828,
+            "max_mm": 0.49267382391261655
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 20.314448339505176,
+            "max_mm": 20.44425507179875
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 3.332000937312528e-05,
+            "max_mm": 6.143906154658885e-05
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 4.072586423687011,
+            "max_mm": 4.2560771957998815
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.75,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 44.23449150148231,
+            "max_mm": 47.29074724064986
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 13.470726967950043,
+            "max_mm": 14.818172791570351
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44118364580873404,
+            "max_mm": 0.492703580464816
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 30.156220576727257,
+            "max_mm": 30.348907937086977
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 19.751747555637884,
+            "max_mm": 22.129513230020915
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 44.234412264418886,
+            "max_mm": 47.290792757841324
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00012232779806181822,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411852515801601,
+            "max_mm": 0.4927316525330085
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 30.15615458604735,
+            "max_mm": 30.34884340102766
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 6.664001874625056e-05,
+            "max_mm": 6.664001874625056e-05
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 6.170565661730568,
+            "max_mm": 6.228386239803697
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.875,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 24.82447257978174,
+            "max_mm": 26.539766012972258
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 7.626700143778066,
+            "max_mm": 8.389541144558581
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411231487755616,
+            "max_mm": 0.4926316823221573
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 16.923758808884724,
+            "max_mm": 17.03190316090811
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 11.18274512809588,
+            "max_mm": 12.528994974533841
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 24.82451201353868,
+            "max_mm": 26.539816965631807
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411003454218884,
+            "max_mm": 0.4926231544088326
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 16.92373999750342,
+            "max_mm": 17.031875598204003
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 6.116389903090911e-05,
+            "max_mm": 6.143906154658885e-05
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 3.39329866651483,
+            "max_mm": 3.547895036071789
+          }
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 1.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.00011922384057793959,
+            "max_mm": 0.00011944189326376765
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 3.725290298461914e-06,
+            "max_mm": 0.00011922384057793959
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411235640201486,
+            "max_mm": 0.4926959504100699
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.00011922384057793959,
+            "max_mm": 0.00011944189326376765
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 3.725290298461914e-06,
+            "max_mm": 0.00011920928955078125
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411235640201486,
+            "max_mm": 0.4926959504100699
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 0.37968430104209744,
+            "max_mm": 0.5414716891188341
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 1.508909910399768,
+            "max_mm": 1.5655799884323616
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.0,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411753521027125,
+            "max_mm": 0.4927304222842005
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 80.27155936203975,
+            "max_mm": 80.84723246040095
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 47.40341598293881,
+            "max_mm": 54.02877024009545
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411753521027125,
+            "max_mm": 0.4927304222842005
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 36.660527282494776,
+            "max_mm": 36.91055214824883
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 47.557410329961854,
+            "max_mm": 54.05971777857349
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 8.54786450202502,
+            "max_mm": 8.868933233536284
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.05999999865889549,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 15.486836415592634,
+            "max_mm": 16.556752824074735
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.00011920928955078125,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411402910841525,
+            "max_mm": 0.492611075701722
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 55.50384437814354,
+            "max_mm": 55.75458977303175
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 56.312684038615025,
+            "max_mm": 64.02216981598283
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 15.486837189163586,
+            "max_mm": 16.556832483684982
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 4.754787617178346,
+            "max_mm": 5.23043750400508
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.441108225075668,
+            "max_mm": 0.49266130260276364
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 30.00162013911154,
+            "max_mm": 30.29187985430967
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 42.21827523511103,
+            "max_mm": 48.12029135262167
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 6.7697341043513575,
+            "max_mm": 6.7852363791765535
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.11999999731779099,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 43.47189188526982,
+            "max_mm": 46.47560191617
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 2.9802322387695312e-05,
+            "max_mm": 2.9802322387695312e-05
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.441106766306675,
+            "max_mm": 0.49259792678696046
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 23.101643377245836,
+            "max_mm": 23.168527624593892
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 47.10894286866721,
+            "max_mm": 53.66622636884217
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 43.47191481518386,
+            "max_mm": 46.475501620985625
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 13.385741262950924,
+            "max_mm": 14.724512567439078
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44113790018632204,
+            "max_mm": 0.4926730297910493
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 56.34284821340735,
+            "max_mm": 56.695263038864084
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 110.00552486384831,
+            "max_mm": 123.87604995774626
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 9.544287769774225,
+            "max_mm": 9.571729714071587
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.17999999597668648,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 31.994331503589137,
+            "max_mm": 34.205006653053665
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 0.0001264405455326821,
+            "max_mm": 0.0001264405455326821
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44112504842458955,
+            "max_mm": 0.49265737971259543
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 1.3878903568020584,
+            "max_mm": 1.4059728187002771
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 56.37476416971661,
+            "max_mm": 64.0303094060218
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 31.994286498836253,
+            "max_mm": 34.204842101544976
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 7.626681618680781,
+            "max_mm": 8.3895588569931
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44117805362091284,
+            "max_mm": 0.49271039538442946
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 69.471917701382,
+            "max_mm": 69.9076911375875
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 42.22128601945321,
+            "max_mm": 48.0965834555164
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 11.216161772629974,
+            "max_mm": 11.920720112878598
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.23999999463558197,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 7.450580596923828e-06,
+            "max_mm": 7.450580596923828e-06
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411753521027125,
+            "max_mm": 0.49273068095215367
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 36.660527282494776,
+            "max_mm": 36.91055214824883
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 47.557410329961854,
+            "max_mm": 54.05971777857349
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 0.0,
+            "max_mm": 0.0
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 7.450580596923828e-06,
+            "max_mm": 7.450580596923828e-06
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411753521027125,
+            "max_mm": 0.49273068095215367
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 80.27155936203975,
+            "max_mm": 80.84723246040095
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 47.40341598293881,
+            "max_mm": 54.02877024009545
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 8.54786450202502,
+            "max_mm": 8.868933233536284
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.29999999329447746,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 29.798177574620333,
+            "max_mm": 31.857086275463672
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 6.261755183231333,
+            "max_mm": 6.887989573128788
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44111166321666856,
+            "max_mm": 0.4926536486815967
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 29.88770513668541,
+            "max_mm": 30.176670991878648
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 42.505367471387736,
+            "max_mm": 48.443000029129614
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 29.798199615602417,
+            "max_mm": 31.85696263840146
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.00012232779806181822,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4410437866566499,
+            "max_mm": 0.49263827107080155
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 55.63777756866745,
+            "max_mm": 55.88996146938744
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 56.56009785931446,
+            "max_mm": 64.29876815030423
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 6.7697313781950585,
+            "max_mm": 6.7852363791765535
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.35999999195337296,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 44.2344657875103,
+            "max_mm": 47.29093686826789
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 13.470943700112768,
+            "max_mm": 14.818221994249145
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44116087834422857,
+            "max_mm": 0.4926835912327868
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 56.33643689860876,
+            "max_mm": 56.68873691865592
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 109.99451608998717,
+            "max_mm": 123.86380882904592
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 44.23452849411195,
+            "max_mm": 47.29085698067913
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0001228781230931777,
+            "max_mm": 0.0001264405455326821
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44111222205036144,
+            "max_mm": 0.4926280926836102
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 23.086823674789994,
+            "max_mm": 23.153866962696327
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 47.07907144989103,
+            "max_mm": 53.63262673150639
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 9.54426086044644,
+            "max_mm": 9.571729197406604
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.41999999061226845,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 24.824450161498365,
+            "max_mm": 26.53976183555155
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 7.6266306666505415,
+            "max_mm": 8.389522937843923
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.44108158459115193,
+            "max_mm": 0.49269418399532994
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 69.62579624733876,
+            "max_mm": 70.06323052691754
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 42.50256478916317,
+            "max_mm": 48.41943334618182
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 24.824479000839087,
+            "max_mm": 26.53964227535435
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 0.0001228781230931777,
+            "max_mm": 0.0001228781230931777
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.44111071759288595,
+            "max_mm": 0.4926900761383239
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 1.2843229545948862,
+            "max_mm": 1.3023881346630786
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 56.622468933993254,
+            "max_mm": 64.30687210254642
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 11.216161772629974,
+            "max_mm": 11.920720112878598
+          }
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.47999998927116394,
+        "matched_boundary_displacement": {
+          "Torso/Arm.L": {
+            "samples": 34,
+            "p95_mm": 1.4901161193847656e-05,
+            "max_mm": 0.00011920928955078125
+          },
+          "Arm.L/Forearm.L": {
+            "samples": 24,
+            "p95_mm": 7.450580596923828e-06,
+            "max_mm": 5.9604644775390625e-05
+          },
+          "Forearm.L/Hand.L": {
+            "samples": 28,
+            "p95_mm": 0.4411753521027125,
+            "max_mm": 0.49273068095215367
+          },
+          "heroRig/Leg.L": {
+            "samples": 11,
+            "p95_mm": 80.27155936203975,
+            "max_mm": 80.84723246040095
+          },
+          "Leg.L/Shin.L": {
+            "samples": 24,
+            "p95_mm": 47.40341598293881,
+            "max_mm": 54.02877024009545
+          },
+          "Torso/Arm.R": {
+            "samples": 34,
+            "p95_mm": 1.4901161193847656e-05,
+            "max_mm": 0.00011920928955078125
+          },
+          "Arm.R/Forearm.R": {
+            "samples": 24,
+            "p95_mm": 7.450580596923828e-06,
+            "max_mm": 5.9604644775390625e-05
+          },
+          "Forearm.R/Hand.R": {
+            "samples": 28,
+            "p95_mm": 0.4411753521027125,
+            "max_mm": 0.49273068095215367
+          },
+          "heroRig/Leg.R": {
+            "samples": 11,
+            "p95_mm": 36.660527282494776,
+            "max_mm": 36.91055214824883
+          },
+          "Leg.R/Shin.R": {
+            "samples": 24,
+            "p95_mm": 47.557410329961854,
+            "max_mm": 54.05971777857349
+          },
+          "heroRig/Torso": {
+            "samples": 30,
+            "p95_mm": 8.54786450202502,
+            "max_mm": 8.868933233536284
+          }
+        }
+      }
+    ],
+    "scope": "actual GLB native animation interpolation, neutral close matched seam points only. A gap is distance between matched points, not actual visible air-gap width. No full collision/skin/art acceptance."
+  },
+  "skin_seed": {
+    "original_exact_animation_clips": 6,
+    "original_exact_animation_channels": 66,
+    "skin_vertices": 9595,
+    "skin_triangles": 19052,
+    "skin_joints": 15,
+    "rest_reconstruction_max_m": 2.2887833992611187e-16,
+    "top4_discard_weight_max": 3.3760443329811096e-08,
+    "top4_discard_weight_p99": 2.9802322387695312e-08,
+    "shared_interior_edges": 28514,
+    "open_boundary_edges_head_and_native_openings": 128,
+    "nonmanifold_edges": 0,
+    "source_sha256": "b11a23bb7f8db18b768cfff19a1c199b2b32b093e7a05cf3fcdc84bbb20ddf18",
+    "candidate_sha256": "609c6ffd2b77b0bcbd3de730c4840593df52569528a894a5f019099c14bf5b68",
+    "scope": "isolated skinned underlay; runtime importer compatibility and visual skin behavior must be tested; rigid mobile pack unsupported"
+  },
+  "skin_pose": {
+    "sampled_actual_poses": 54,
+    "finite_poses": 54,
+    "rest_error_m": 5.14066737351634e-08,
+    "edges": 28642,
+    "worst_p99_ratio": 2.3852742609692066,
+    "worst_p999_ratio": 6.128696175170848,
+    "worst_max_edge_ratio": 15.781259643025498,
+    "rows": [
+      {
+        "name": "Idle",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000025538572683,
+        "p999_edge_ratio": 1.0000138845051914,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Idle",
+        "time": 0.25,
+        "p99_edge_ratio": 1.0055455659933374,
+        "p999_edge_ratio": 1.0369836667589274,
+        "max_edge_ratio": 1.506393117266118,
+        "min_edge_ratio": 0.5896736945276324
+      },
+      {
+        "name": "Idle",
+        "time": 0.5,
+        "p99_edge_ratio": 1.0142669509633104,
+        "p999_edge_ratio": 1.0983931268906721,
+        "max_edge_ratio": 2.2910448268790957,
+        "min_edge_ratio": 0.4675895513880403
+      },
+      {
+        "name": "Idle",
+        "time": 0.75,
+        "p99_edge_ratio": 1.0109035235630244,
+        "p999_edge_ratio": 1.0753180220988197,
+        "max_edge_ratio": 1.989341113518745,
+        "min_edge_ratio": 0.47950474216051386
+      },
+      {
+        "name": "Idle",
+        "time": 1.0,
+        "p99_edge_ratio": 1.00139519330065,
+        "p999_edge_ratio": 1.0085940540515834,
+        "max_edge_ratio": 1.1252023735773085,
+        "min_edge_ratio": 0.8830225272165998
+      },
+      {
+        "name": "Idle",
+        "time": 1.25,
+        "p99_edge_ratio": 1.0464328298290355,
+        "p999_edge_ratio": 1.1641127147595685,
+        "max_edge_ratio": 1.7847756545049556,
+        "min_edge_ratio": 0.5360004038486087
+      },
+      {
+        "name": "Idle",
+        "time": 1.5,
+        "p99_edge_ratio": 1.075421369295146,
+        "p999_edge_ratio": 1.2809341150136555,
+        "max_edge_ratio": 2.2468979254514125,
+        "min_edge_ratio": 0.6482707146255283
+      },
+      {
+        "name": "Idle",
+        "time": 1.75,
+        "p99_edge_ratio": 1.0358735360004256,
+        "p999_edge_ratio": 1.1265112594726763,
+        "max_edge_ratio": 1.6090329753797399,
+        "min_edge_ratio": 0.5516704267002488
+      },
+      {
+        "name": "Idle",
+        "time": 2.0,
+        "p99_edge_ratio": 1.0000025538572683,
+        "p999_edge_ratio": 1.0000138845051914,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Attack",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000025538572683,
+        "p999_edge_ratio": 1.0000138845051914,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Attack",
+        "time": 0.125,
+        "p99_edge_ratio": 1.0207107684276107,
+        "p999_edge_ratio": 1.074307189468638,
+        "max_edge_ratio": 1.9256246896343812,
+        "min_edge_ratio": 0.536176975617833
+      },
+      {
+        "name": "Attack",
+        "time": 0.25,
+        "p99_edge_ratio": 1.092006183810608,
+        "p999_edge_ratio": 1.4324619690975187,
+        "max_edge_ratio": 4.634379044132061,
+        "min_edge_ratio": 0.3283770372128804
+      },
+      {
+        "name": "Attack",
+        "time": 0.375,
+        "p99_edge_ratio": 1.1520815091511314,
+        "p999_edge_ratio": 1.8801283284183525,
+        "max_edge_ratio": 6.518989521401088,
+        "min_edge_ratio": 0.2554941382328317
+      },
+      {
+        "name": "Attack",
+        "time": 0.5,
+        "p99_edge_ratio": 1.1719594434080494,
+        "p999_edge_ratio": 2.008662578987809,
+        "max_edge_ratio": 7.086231208651198,
+        "min_edge_ratio": 0.23672018850253276
+      },
+      {
+        "name": "Attack",
+        "time": 0.625,
+        "p99_edge_ratio": 1.1588374164753934,
+        "p999_edge_ratio": 1.9218266656152996,
+        "max_edge_ratio": 6.7175814888067915,
+        "min_edge_ratio": 0.25137068811286295
+      },
+      {
+        "name": "Attack",
+        "time": 0.75,
+        "p99_edge_ratio": 1.1114179398659179,
+        "p999_edge_ratio": 1.588375506213587,
+        "max_edge_ratio": 5.273336887965335,
+        "min_edge_ratio": 0.3301862901375089
+      },
+      {
+        "name": "Attack",
+        "time": 0.875,
+        "p99_edge_ratio": 1.0368724446442998,
+        "p999_edge_ratio": 1.1412826477128954,
+        "max_edge_ratio": 2.6024823496558698,
+        "min_edge_ratio": 0.364492079069382
+      },
+      {
+        "name": "Attack",
+        "time": 1.0,
+        "p99_edge_ratio": 1.0000025538572688,
+        "p999_edge_ratio": 1.0000138845051914,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Stagger",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000025538572683,
+        "p999_edge_ratio": 1.0000138845051914,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Stagger",
+        "time": 0.09166666865348816,
+        "p99_edge_ratio": 1.1508876437775173,
+        "p999_edge_ratio": 1.5405085801188838,
+        "max_edge_ratio": 3.0380981490839667,
+        "min_edge_ratio": 0.6108452569136081
+      },
+      {
+        "name": "Stagger",
+        "time": 0.18333333730697632,
+        "p99_edge_ratio": 1.7929248108320133,
+        "p999_edge_ratio": 4.076822253893574,
+        "max_edge_ratio": 9.895946250246505,
+        "min_edge_ratio": 0.3073910583661715
+      },
+      {
+        "name": "Stagger",
+        "time": 0.2750000059604645,
+        "p99_edge_ratio": 2.280950215604961,
+        "p999_edge_ratio": 5.7422336718153275,
+        "max_edge_ratio": 14.39076446884473,
+        "min_edge_ratio": 0.09386796324543649
+      },
+      {
+        "name": "Stagger",
+        "time": 0.36666667461395264,
+        "p99_edge_ratio": 2.3852742609692066,
+        "p999_edge_ratio": 6.128696175170848,
+        "max_edge_ratio": 15.40343405933087,
+        "min_edge_ratio": 0.09994811303184015
+      },
+      {
+        "name": "Stagger",
+        "time": 0.4583333432674408,
+        "p99_edge_ratio": 2.339485568822369,
+        "p999_edge_ratio": 5.959846648557412,
+        "max_edge_ratio": 14.961165826835668,
+        "min_edge_ratio": 0.09465291416335836
+      },
+      {
+        "name": "Stagger",
+        "time": 0.550000011920929,
+        "p99_edge_ratio": 2.0238193490715872,
+        "p999_edge_ratio": 4.858987430800756,
+        "max_edge_ratio": 12.024329233708933,
+        "min_edge_ratio": 0.15083057144629544
+      },
+      {
+        "name": "Stagger",
+        "time": 0.6416666805744171,
+        "p99_edge_ratio": 1.3506855038436159,
+        "p999_edge_ratio": 2.3877707772386234,
+        "max_edge_ratio": 5.381352308971501,
+        "min_edge_ratio": 0.3998377921656005
+      },
+      {
+        "name": "Stagger",
+        "time": 0.7333333492279053,
+        "p99_edge_ratio": 1.0000025534320283,
+        "p999_edge_ratio": 1.0000138845051911,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Death",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000025538572683,
+        "p999_edge_ratio": 1.0000138845051914,
+        "max_edge_ratio": 1.000058441904788,
+        "min_edge_ratio": 0.9999160527211636
+      },
+      {
+        "name": "Death",
+        "time": 0.17499999701976776,
+        "p99_edge_ratio": 1.002059981951802,
+        "p999_edge_ratio": 1.0108515627742192,
+        "max_edge_ratio": 1.146078489202585,
+        "min_edge_ratio": 0.869275103294681
+      },
+      {
+        "name": "Death",
+        "time": 0.3499999940395355,
+        "p99_edge_ratio": 1.0119751343617556,
+        "p999_edge_ratio": 1.062604255433381,
+        "max_edge_ratio": 1.827272610961986,
+        "min_edge_ratio": 0.3331377740448139
+      },
+      {
+        "name": "Death",
+        "time": 0.5249999910593033,
+        "p99_edge_ratio": 1.0326369993985203,
+        "p999_edge_ratio": 1.2271970045508553,
+        "max_edge_ratio": 3.1450889931157193,
+        "min_edge_ratio": 0.3689848876295936
+      },
+      {
+        "name": "Death",
+        "time": 0.699999988079071,
+        "p99_edge_ratio": 1.061118447646018,
+        "p999_edge_ratio": 1.5011997136398227,
+        "max_edge_ratio": 4.720546349745871,
+        "min_edge_ratio": 0.12617169932065975
+      },
+      {
+        "name": "Death",
+        "time": 0.8749999850988388,
+        "p99_edge_ratio": 1.1027118732536698,
+        "p999_edge_ratio": 1.877405861903741,
+        "max_edge_ratio": 6.332409074483081,
+        "min_edge_ratio": 0.1394675464797028
+      },
+      {
+        "name": "Death",
+        "time": 1.0499999821186066,
+        "p99_edge_ratio": 1.1874075766723018,
+        "p999_edge_ratio": 2.6289317923865356,
+        "max_edge_ratio": 9.01258422303424,
+        "min_edge_ratio": 0.04996964901421061
+      },
+      {
+        "name": "Death",
+        "time": 1.2249999791383743,
+        "p99_edge_ratio": 1.4359404529920057,
+        "p999_edge_ratio": 3.725981257554724,
+        "max_edge_ratio": 13.297056552144499,
+        "min_edge_ratio": 0.17498446116147834
+      },
+      {
+        "name": "Death",
+        "time": 1.399999976158142,
+        "p99_edge_ratio": 1.6326259966574197,
+        "p999_edge_ratio": 4.6087184156152565,
+        "max_edge_ratio": 15.781259643025498,
+        "min_edge_ratio": 0.20282605563871076
+      },
+      {
+        "name": "Walk",
+        "time": 0.0,
+        "p99_edge_ratio": 1.013761837457434,
+        "p999_edge_ratio": 1.1129522748467138,
+        "max_edge_ratio": 2.215466873857748,
+        "min_edge_ratio": 0.21508812216518952
+      },
+      {
+        "name": "Walk",
+        "time": 0.125,
+        "p99_edge_ratio": 1.0380820525492274,
+        "p999_edge_ratio": 1.1000966320658612,
+        "max_edge_ratio": 1.4588013796080863,
+        "min_edge_ratio": 0.6611067792187821
+      },
+      {
+        "name": "Walk",
+        "time": 0.25,
+        "p99_edge_ratio": 1.1533143801783203,
+        "p999_edge_ratio": 1.3983688574741926,
+        "max_edge_ratio": 2.2933884701056715,
+        "min_edge_ratio": 0.5618299950432515
+      },
+      {
+        "name": "Walk",
+        "time": 0.375,
+        "p99_edge_ratio": 1.077334850916231,
+        "p999_edge_ratio": 1.2203111633441197,
+        "max_edge_ratio": 1.7016395687651433,
+        "min_edge_ratio": 0.6014488970283618
+      },
+      {
+        "name": "Walk",
+        "time": 0.5,
+        "p99_edge_ratio": 1.013761837457434,
+        "p999_edge_ratio": 1.1129522748467138,
+        "max_edge_ratio": 2.215466873857748,
+        "min_edge_ratio": 0.21508812216518952
+      },
+      {
+        "name": "Walk",
+        "time": 0.625,
+        "p99_edge_ratio": 1.0698571211882333,
+        "p999_edge_ratio": 1.2017953334313092,
+        "max_edge_ratio": 1.6512581731780374,
+        "min_edge_ratio": 0.603310919782594
+      },
+      {
+        "name": "Walk",
+        "time": 0.75,
+        "p99_edge_ratio": 1.1556516739622713,
+        "p999_edge_ratio": 1.409087639399046,
+        "max_edge_ratio": 2.3128005185793024,
+        "min_edge_ratio": 0.5545489082719645
+      },
+      {
+        "name": "Walk",
+        "time": 0.875,
+        "p99_edge_ratio": 1.0613228036933624,
+        "p999_edge_ratio": 1.162388415167165,
+        "max_edge_ratio": 1.5378304934576865,
+        "min_edge_ratio": 0.6261171069441335
+      },
+      {
+        "name": "Walk",
+        "time": 1.0,
+        "p99_edge_ratio": 1.013761837457434,
+        "p999_edge_ratio": 1.112952274782815,
+        "max_edge_ratio": 2.215466873857748,
+        "min_edge_ratio": 0.21508812216518952
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.0,
+        "p99_edge_ratio": 1.6231159684420977,
+        "p999_edge_ratio": 3.3849706797329118,
+        "max_edge_ratio": 7.702388553734262,
+        "min_edge_ratio": 0.29714493414120624
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.05999999865889549,
+        "p99_edge_ratio": 1.4626490736533773,
+        "p999_edge_ratio": 2.7263413954430598,
+        "max_edge_ratio": 6.229271289108973,
+        "min_edge_ratio": 0.2605620080469645
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.11999999731779099,
+        "p99_edge_ratio": 1.6570795876262934,
+        "p999_edge_ratio": 3.392011362943742,
+        "max_edge_ratio": 7.839523535171643,
+        "min_edge_ratio": 0.2329222643106271
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.17999999597668648,
+        "p99_edge_ratio": 1.807030476375207,
+        "p999_edge_ratio": 3.9902789966944328,
+        "max_edge_ratio": 9.3662794556605,
+        "min_edge_ratio": 0.2628541401461958
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.23999999463558197,
+        "p99_edge_ratio": 1.6231159684420977,
+        "p999_edge_ratio": 3.3849706797329118,
+        "max_edge_ratio": 7.702388553734262,
+        "min_edge_ratio": 0.29714488203771044
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.29999999329447746,
+        "p99_edge_ratio": 1.4670083684122768,
+        "p999_edge_ratio": 2.726359498244252,
+        "max_edge_ratio": 6.229389979623357,
+        "min_edge_ratio": 0.25832625107612284
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.35999999195337296,
+        "p99_edge_ratio": 1.6570821381614371,
+        "p999_edge_ratio": 3.3920049982078844,
+        "max_edge_ratio": 7.839677600362379,
+        "min_edge_ratio": 0.23292123043366067
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.41999999061226845,
+        "p99_edge_ratio": 1.807025166242138,
+        "p999_edge_ratio": 3.990275120256261,
+        "max_edge_ratio": 9.366474363907738,
+        "min_edge_ratio": 0.26063925690807555
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.47999998927116394,
+        "p99_edge_ratio": 1.6231159684420977,
+        "p999_edge_ratio": 3.3849706797329118,
+        "max_edge_ratio": 7.702388553734262,
+        "min_edge_ratio": 0.29714488203771044
+      }
+    ],
+    "scope": "actual GLB skin weights and preserved clip sampler CPU interpolation. No split joint seams in underlay topology, but no full interpenetration/visible gap/engine art proof."
+  },
+  "skin_weight_trials": [
+    {
+      "iterations": 0,
+      "changed_vertex_weight_rows_gt_1e-5": 0,
+      "max_weight_diff": 0.0,
+      "sum_error": 4.272442311048508e-08,
+      "p99": 2.3852742609692066,
+      "p999": 6.128696175170848,
+      "max": 15.781259643025498,
+      "top4_discard_max": 3.3760443329811096e-08,
+      "poses": 54
+    },
+    {
+      "iterations": 2,
+      "changed_vertex_weight_rows_gt_1e-5": 4240,
+      "max_weight_diff": 0.24327350090976052,
+      "sum_error": 2.220446049250313e-16,
+      "p99": 2.0038020481799173,
+      "p999": 4.772084477944312,
+      "max": 15.811512215019944,
+      "top4_discard_max": 4.20550350099802e-08,
+      "poses": 54
+    },
+    {
+      "iterations": 5,
+      "changed_vertex_weight_rows_gt_1e-5": 4403,
+      "max_weight_diff": 0.37206769895292946,
+      "sum_error": 2.220446049250313e-16,
+      "p99": 1.8549580612288272,
+      "p999": 4.080031308426374,
+      "max": 13.00124385997364,
+      "top4_discard_max": 4.377216100692749e-08,
+      "poses": 54
+    },
+    {
+      "iterations": 10,
+      "changed_vertex_weight_rows_gt_1e-5": 4403,
+      "max_weight_diff": 0.441116235101112,
+      "sum_error": 4.440892098500626e-16,
+      "p99": 1.7116552910667813,
+      "p999": 3.5768301895218273,
+      "max": 10.004730118570906,
+      "top4_discard_max": 3.259917320974637e-06,
+      "poses": 54
+    },
+    {
+      "iterations": 20,
+      "changed_vertex_weight_rows_gt_1e-5": 4403,
+      "max_weight_diff": 0.472433340206343,
+      "sum_error": 3.3306690738754696e-16,
+      "p99": 1.611745501315863,
+      "p999": 3.349672796188433,
+      "max": 7.676775164441079,
+      "top4_discard_max": 9.621483332011849e-05,
+      "poses": 54
+    }
+  ],
+  "selected_skin_pose": {
+    "sampled_actual_poses": 54,
+    "finite_poses": 54,
+    "rest_error_m": 6.255850838777756e-08,
+    "edges": 28642,
+    "worst_p99_ratio": 1.611745501315863,
+    "worst_p999_ratio": 3.349672796188433,
+    "worst_max_edge_ratio": 7.676775164441079,
+    "rows": [
+      {
+        "name": "Idle",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000026796233252,
+        "p999_edge_ratio": 1.0000135794891662,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Idle",
+        "time": 0.25,
+        "p99_edge_ratio": 1.0039218792277398,
+        "p999_edge_ratio": 1.0257835373910755,
+        "max_edge_ratio": 1.2228776006051036,
+        "min_edge_ratio": 0.8058836251106138
+      },
+      {
+        "name": "Idle",
+        "time": 0.5,
+        "p99_edge_ratio": 1.009766645665828,
+        "p999_edge_ratio": 1.0675073374377626,
+        "max_edge_ratio": 1.5644047901769094,
+        "min_edge_ratio": 0.570473126468047
+      },
+      {
+        "name": "Idle",
+        "time": 0.75,
+        "p99_edge_ratio": 1.0075168426377885,
+        "p999_edge_ratio": 1.0521547347747184,
+        "max_edge_ratio": 1.4328580798330894,
+        "min_edge_ratio": 0.6501104120996313
+      },
+      {
+        "name": "Idle",
+        "time": 1.0,
+        "p99_edge_ratio": 1.001000055239136,
+        "p999_edge_ratio": 1.00639956266473,
+        "max_edge_ratio": 1.0560039519702142,
+        "min_edge_ratio": 0.9485974427190006
+      },
+      {
+        "name": "Idle",
+        "time": 1.25,
+        "p99_edge_ratio": 1.021535685065971,
+        "p999_edge_ratio": 1.0830463668234411,
+        "max_edge_ratio": 1.3333547816982712,
+        "min_edge_ratio": 0.6898731415401553
+      },
+      {
+        "name": "Idle",
+        "time": 1.5,
+        "p99_edge_ratio": 1.034256951201811,
+        "p999_edge_ratio": 1.1320112751322509,
+        "max_edge_ratio": 1.528832648146628,
+        "min_edge_ratio": 0.5708275278975007
+      },
+      {
+        "name": "Idle",
+        "time": 1.75,
+        "p99_edge_ratio": 1.0167516045765073,
+        "p999_edge_ratio": 1.0645550482942008,
+        "max_edge_ratio": 1.2591433309461393,
+        "min_edge_ratio": 0.749668575357106
+      },
+      {
+        "name": "Idle",
+        "time": 2.0,
+        "p99_edge_ratio": 1.0000026796233252,
+        "p999_edge_ratio": 1.0000135794891662,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Attack",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000026796233252,
+        "p999_edge_ratio": 1.0000135794891662,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Attack",
+        "time": 0.125,
+        "p99_edge_ratio": 1.0141960833962058,
+        "p999_edge_ratio": 1.0544041315042403,
+        "max_edge_ratio": 1.4077608522142673,
+        "min_edge_ratio": 0.6501114333821462
+      },
+      {
+        "name": "Attack",
+        "time": 0.25,
+        "p99_edge_ratio": 1.054904677577025,
+        "p999_edge_ratio": 1.2372647766453533,
+        "max_edge_ratio": 2.6080802350401666,
+        "min_edge_ratio": 0.35146844375684844
+      },
+      {
+        "name": "Attack",
+        "time": 0.375,
+        "p99_edge_ratio": 1.0862852490287314,
+        "p999_edge_ratio": 1.4343714340173104,
+        "max_edge_ratio": 3.4520182454493433,
+        "min_edge_ratio": 0.36501134903288307
+      },
+      {
+        "name": "Attack",
+        "time": 0.5,
+        "p99_edge_ratio": 1.0957241802250899,
+        "p999_edge_ratio": 1.5234153562202806,
+        "max_edge_ratio": 3.7066739152630195,
+        "min_edge_ratio": 0.3553740222655399
+      },
+      {
+        "name": "Attack",
+        "time": 0.625,
+        "p99_edge_ratio": 1.0897112581225434,
+        "p999_edge_ratio": 1.4556518809386405,
+        "max_edge_ratio": 3.541147958501451,
+        "min_edge_ratio": 0.35936023608009887
+      },
+      {
+        "name": "Attack",
+        "time": 0.75,
+        "p99_edge_ratio": 1.0650207554924682,
+        "p999_edge_ratio": 1.2875347153885675,
+        "max_edge_ratio": 2.893744062632425,
+        "min_edge_ratio": 0.346819459903923
+      },
+      {
+        "name": "Attack",
+        "time": 0.875,
+        "p99_edge_ratio": 1.0241538295465522,
+        "p999_edge_ratio": 1.0935394064094526,
+        "max_edge_ratio": 1.705389176861586,
+        "min_edge_ratio": 0.45039506500511384
+      },
+      {
+        "name": "Attack",
+        "time": 1.0,
+        "p99_edge_ratio": 1.0000026796233281,
+        "p999_edge_ratio": 1.0000135776742423,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Stagger",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000026796233252,
+        "p999_edge_ratio": 1.0000135794891662,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Stagger",
+        "time": 0.09166666865348816,
+        "p99_edge_ratio": 1.0687498996084586,
+        "p999_edge_ratio": 1.2418770410908255,
+        "max_edge_ratio": 1.8795670251435475,
+        "min_edge_ratio": 0.35380635294108465
+      },
+      {
+        "name": "Stagger",
+        "time": 0.18333333730697632,
+        "p99_edge_ratio": 1.3458689450282175,
+        "p999_edge_ratio": 2.3502158618916886,
+        "max_edge_ratio": 4.8535501284157485,
+        "min_edge_ratio": 0.17957791999699682
+      },
+      {
+        "name": "Stagger",
+        "time": 0.2750000059604645,
+        "p99_edge_ratio": 1.5656858621929677,
+        "p999_edge_ratio": 3.1569703036526593,
+        "max_edge_ratio": 6.8058352637719475,
+        "min_edge_ratio": 0.280616912950357
+      },
+      {
+        "name": "Stagger",
+        "time": 0.36666667461395264,
+        "p99_edge_ratio": 1.611745501315863,
+        "p999_edge_ratio": 3.349672796188433,
+        "max_edge_ratio": 7.245706078998154,
+        "min_edge_ratio": 0.2977800702234943
+      },
+      {
+        "name": "Stagger",
+        "time": 0.4583333432674408,
+        "p99_edge_ratio": 1.5916778961281939,
+        "p999_edge_ratio": 3.2653927628176564,
+        "max_edge_ratio": 7.053599601010183,
+        "min_edge_ratio": 0.31603046289901116
+      },
+      {
+        "name": "Stagger",
+        "time": 0.550000011920929,
+        "p99_edge_ratio": 1.4584550787807344,
+        "p999_edge_ratio": 2.7311582825711276,
+        "max_edge_ratio": 5.777942899903044,
+        "min_edge_ratio": 0.09678019194699138
+      },
+      {
+        "name": "Stagger",
+        "time": 0.6416666805744171,
+        "p99_edge_ratio": 1.1568513271286698,
+        "p999_edge_ratio": 1.5596969062384791,
+        "max_edge_ratio": 2.894141603138068,
+        "min_edge_ratio": 0.40472129977910765
+      },
+      {
+        "name": "Stagger",
+        "time": 0.7333333492279053,
+        "p99_edge_ratio": 1.00000267974148,
+        "p999_edge_ratio": 1.0000135794981753,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Death",
+        "time": 0.0,
+        "p99_edge_ratio": 1.0000026796233252,
+        "p999_edge_ratio": 1.0000135794891662,
+        "max_edge_ratio": 1.0000629398306753,
+        "min_edge_ratio": 0.9999160303694218
+      },
+      {
+        "name": "Death",
+        "time": 0.17499999701976776,
+        "p99_edge_ratio": 1.0015651095328333,
+        "p999_edge_ratio": 1.0051155440857742,
+        "max_edge_ratio": 1.0659412041794996,
+        "min_edge_ratio": 0.9429842604642641
+      },
+      {
+        "name": "Death",
+        "time": 0.3499999940395355,
+        "p99_edge_ratio": 1.0089116354554595,
+        "p999_edge_ratio": 1.0287058950350823,
+        "max_edge_ratio": 1.3722681245647987,
+        "min_edge_ratio": 0.6849451550659997
+      },
+      {
+        "name": "Death",
+        "time": 0.5249999910593033,
+        "p99_edge_ratio": 1.0243457569167513,
+        "p999_edge_ratio": 1.0809575919282886,
+        "max_edge_ratio": 1.9653049975167733,
+        "min_edge_ratio": 0.2815651375722036
+      },
+      {
+        "name": "Death",
+        "time": 0.699999988079071,
+        "p99_edge_ratio": 1.0428990182142615,
+        "p999_edge_ratio": 1.1630968700368136,
+        "max_edge_ratio": 2.675963554235958,
+        "min_edge_ratio": 0.37717961736075173
+      },
+      {
+        "name": "Death",
+        "time": 0.8749999850988388,
+        "p99_edge_ratio": 1.0648165336930904,
+        "p999_edge_ratio": 1.288096487494773,
+        "max_edge_ratio": 3.4040395365681775,
+        "min_edge_ratio": 0.3781353573429346
+      },
+      {
+        "name": "Death",
+        "time": 1.0499999821186066,
+        "p99_edge_ratio": 1.103538758910983,
+        "p999_edge_ratio": 1.6579757168817104,
+        "max_edge_ratio": 4.615633559074474,
+        "min_edge_ratio": 0.13440364963427984
+      },
+      {
+        "name": "Death",
+        "time": 1.2249999791383743,
+        "p99_edge_ratio": 1.1735552543833918,
+        "p999_edge_ratio": 2.491051541664457,
+        "max_edge_ratio": 6.553260871819588,
+        "min_edge_ratio": 0.05109993387993384
+      },
+      {
+        "name": "Death",
+        "time": 1.399999976158142,
+        "p99_edge_ratio": 1.2171032411194238,
+        "p999_edge_ratio": 2.798814365660508,
+        "max_edge_ratio": 7.676775164441079,
+        "min_edge_ratio": 0.09925476609568828
+      },
+      {
+        "name": "Walk",
+        "time": 0.0,
+        "p99_edge_ratio": 1.009828308086364,
+        "p999_edge_ratio": 1.0559601039928104,
+        "max_edge_ratio": 1.5440184671334165,
+        "min_edge_ratio": 0.5174417884049505
+      },
+      {
+        "name": "Walk",
+        "time": 0.125,
+        "p99_edge_ratio": 1.0305843107708665,
+        "p999_edge_ratio": 1.0750559014399768,
+        "max_edge_ratio": 1.2040318920631372,
+        "min_edge_ratio": 0.8354392069933712
+      },
+      {
+        "name": "Walk",
+        "time": 0.25,
+        "p99_edge_ratio": 1.0936171393913463,
+        "p999_edge_ratio": 1.2457973362573314,
+        "max_edge_ratio": 1.5446341349918682,
+        "min_edge_ratio": 0.48441424651568576
+      },
+      {
+        "name": "Walk",
+        "time": 0.375,
+        "p99_edge_ratio": 1.0602779244099603,
+        "p999_edge_ratio": 1.1609544034781938,
+        "max_edge_ratio": 1.2671954917739119,
+        "min_edge_ratio": 0.7436573108189591
+      },
+      {
+        "name": "Walk",
+        "time": 0.5,
+        "p99_edge_ratio": 1.009828308086364,
+        "p999_edge_ratio": 1.0559601039928102,
+        "max_edge_ratio": 1.5440184671334165,
+        "min_edge_ratio": 0.5174417884049505
+      },
+      {
+        "name": "Walk",
+        "time": 0.625,
+        "p99_edge_ratio": 1.0556933249495069,
+        "p999_edge_ratio": 1.1438476032143863,
+        "max_edge_ratio": 1.247324378376334,
+        "min_edge_ratio": 0.7676726151650471
+      },
+      {
+        "name": "Walk",
+        "time": 0.75,
+        "p99_edge_ratio": 1.0946384862468883,
+        "p999_edge_ratio": 1.2497880112312705,
+        "max_edge_ratio": 1.5526666083896208,
+        "min_edge_ratio": 0.48052496392272964
+      },
+      {
+        "name": "Walk",
+        "time": 0.875,
+        "p99_edge_ratio": 1.0479545988008145,
+        "p999_edge_ratio": 1.118679146747151,
+        "max_edge_ratio": 1.202964840161775,
+        "min_edge_ratio": 0.7993945650326819
+      },
+      {
+        "name": "Walk",
+        "time": 1.0,
+        "p99_edge_ratio": 1.009828308109968,
+        "p999_edge_ratio": 1.0559601039928104,
+        "max_edge_ratio": 1.5440184671334165,
+        "min_edge_ratio": 0.5174417884049505
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.0,
+        "p99_edge_ratio": 1.3008344216794583,
+        "p999_edge_ratio": 2.0034493059064027,
+        "max_edge_ratio": 3.905378204763417,
+        "min_edge_ratio": 0.20229849532592978
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.05999999865889549,
+        "p99_edge_ratio": 1.2265978198349516,
+        "p999_edge_ratio": 1.7415455848988775,
+        "max_edge_ratio": 3.254397947831785,
+        "min_edge_ratio": 0.3513712559327381
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.11999999731779099,
+        "p99_edge_ratio": 1.2933256249855614,
+        "p999_edge_ratio": 2.0127718615900743,
+        "max_edge_ratio": 3.962811850964594,
+        "min_edge_ratio": 0.13391895409502433
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.17999999597668648,
+        "p99_edge_ratio": 1.3554582393651684,
+        "p999_edge_ratio": 2.3168180505956055,
+        "max_edge_ratio": 4.633115202930685,
+        "min_edge_ratio": 0.13397320913483643
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.23999999463558197,
+        "p99_edge_ratio": 1.3008344216794583,
+        "p999_edge_ratio": 2.0034493059064027,
+        "max_edge_ratio": 3.905378204763417,
+        "min_edge_ratio": 0.20229849532592978
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.29999999329447746,
+        "p99_edge_ratio": 1.2281487820319472,
+        "p999_edge_ratio": 1.7415336040922302,
+        "max_edge_ratio": 3.254447221744473,
+        "min_edge_ratio": 0.3513527268908956
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.35999999195337296,
+        "p99_edge_ratio": 1.2933081461518914,
+        "p999_edge_ratio": 2.012785726383159,
+        "max_edge_ratio": 3.9628759036877006,
+        "min_edge_ratio": 0.13387817679322625
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.41999999061226845,
+        "p99_edge_ratio": 1.3554554187491856,
+        "p999_edge_ratio": 2.316873468575919,
+        "max_edge_ratio": 4.633198853261623,
+        "min_edge_ratio": 0.13397136655862596
+      },
+      {
+        "name": "StrideRun",
+        "time": 0.47999998927116394,
+        "p99_edge_ratio": 1.3008344216794583,
+        "p999_edge_ratio": 2.0034493059064027,
+        "max_edge_ratio": 3.905378204763417,
+        "min_edge_ratio": 0.20229849532592978
+      }
+    ],
+    "scope": "actual GLB skin weights and preserved clip sampler CPU interpolation. No split joint seams in underlay topology, but no full interpenetration/visible gap/engine art proof."
+  },
+  "import_actual": {
+    "game-f-adapter-import-audit": {
+      "legacy": {
+        "Arm.L": "BoneAttachment3D",
+        "Foot.L": "BoneAttachment3D",
+        "Forearm.L": "BoneAttachment3D",
+        "Hand.L": "BoneAttachment3D",
+        "Head": "BoneAttachment3D",
+        "Leg.L": "BoneAttachment3D",
+        "Shin.L": "BoneAttachment3D",
+        "Torso": "BoneAttachment3D"
+      },
+      "meshes": [
+        {
+          "has_skin": false,
+          "name": "Head \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "heroRig \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Leg_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Foot_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Shin_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Leg_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Foot_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Shin_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Arm_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Forearm_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Hand_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Arm_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Forearm_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Hand_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Torso \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": true,
+          "name": "V87E continuous flexible lining",
+          "skeleton": ".."
+        }
+      ],
+      "players": [
+        {
+          "clips": [
+            {
+              "name": "Attack",
+              "tracks": 15
+            },
+            {
+              "name": "Death",
+              "tracks": 15
+            },
+            {
+              "name": "Idle",
+              "tracks": 15
+            },
+            {
+              "name": "Stagger",
+              "tracks": 15
+            },
+            {
+              "name": "StrideRun",
+              "tracks": 15
+            },
+            {
+              "name": "Walk",
+              "tracks": 15
+            }
+          ],
+          "name": "AnimationPlayer"
+        }
+      ],
+      "skeletons": [
+        {
+          "bone_count": 15,
+          "bones": [
+            "heroRig",
+            "Head",
+            "Leg.L",
+            "Shin.L",
+            "Foot.L",
+            "Leg.R",
+            "Shin.R",
+            "Foot.R",
+            "Torso",
+            "Arm.L",
+            "Forearm.L",
+            "Hand.L",
+            "Arm.R",
+            "Forearm.R",
+            "Hand.R"
+          ],
+          "name": "Skeleton3D"
+        }
+      ]
+    },
+    "game-e-skin-import-audit": {
+      "legacy": {
+        "Arm.L": "BoneAttachment3D",
+        "Foot.L": "BoneAttachment3D",
+        "Forearm.L": "BoneAttachment3D",
+        "Hand.L": "BoneAttachment3D",
+        "Head": "BoneAttachment3D",
+        "Leg.L": "BoneAttachment3D",
+        "Shin.L": "BoneAttachment3D",
+        "Torso": "BoneAttachment3D"
+      },
+      "meshes": [
+        {
+          "has_skin": false,
+          "name": "Head \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "heroRig \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Leg_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Foot_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Shin_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Leg_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Foot_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Shin_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Arm_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Forearm_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Hand_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Arm_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Forearm_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Hand_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Torso \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": true,
+          "name": "V87E continuous flexible lining",
+          "skeleton": ".."
+        }
+      ],
+      "players": [
+        {
+          "clips": [
+            {
+              "name": "Attack",
+              "tracks": 15
+            },
+            {
+              "name": "Death",
+              "tracks": 15
+            },
+            {
+              "name": "Idle",
+              "tracks": 15
+            },
+            {
+              "name": "Stagger",
+              "tracks": 15
+            },
+            {
+              "name": "StrideRun",
+              "tracks": 15
+            },
+            {
+              "name": "Walk",
+              "tracks": 15
+            }
+          ],
+          "name": "AnimationPlayer"
+        }
+      ],
+      "skeletons": [
+        {
+          "bone_count": 15,
+          "bones": [
+            "heroRig",
+            "Head",
+            "Leg.L",
+            "Shin.L",
+            "Foot.L",
+            "Leg.R",
+            "Shin.R",
+            "Foot.R",
+            "Torso",
+            "Arm.L",
+            "Forearm.L",
+            "Hand.L",
+            "Arm.R",
+            "Forearm.R",
+            "Hand.R"
+          ],
+          "name": "Skeleton3D"
+        }
+      ]
+    },
+    "game-candidate-import-audit": {
+      "legacy": {
+        "Arm.L": "Node3D",
+        "Foot.L": "Node3D",
+        "Forearm.L": "Node3D",
+        "Hand.L": "Node3D",
+        "Head": "Node3D",
+        "Leg.L": "Node3D",
+        "Shin.L": "Node3D",
+        "Torso": "Node3D"
+      },
+      "meshes": [
+        {
+          "has_skin": false,
+          "name": "Head \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "heroRig \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Leg_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Foot_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Shin_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Leg_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Foot_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Shin_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Arm_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Forearm_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Hand_L \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Arm_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Forearm_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Hand_R \u00b7 authored shell",
+          "skeleton": ""
+        },
+        {
+          "has_skin": false,
+          "name": "Torso \u00b7 authored shell",
+          "skeleton": ""
+        }
+      ],
+      "players": [
+        {
+          "clips": [
+            {
+              "name": "Attack",
+              "tracks": 15
+            },
+            {
+              "name": "Death",
+              "tracks": 15
+            },
+            {
+              "name": "Idle",
+              "tracks": 15
+            },
+            {
+              "name": "Stagger",
+              "tracks": 15
+            },
+            {
+              "name": "StrideRun",
+              "tracks": 15
+            },
+            {
+              "name": "Walk",
+              "tracks": 15
+            }
+          ],
+          "name": "AnimationPlayer"
+        }
+      ],
+      "skeletons": []
+    }
+  },
+  "actual_gates": {
+    "c-cast_contact_gate.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "c-deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE 73/73"
+    ],
+    "c-deep_signal_lamp_gate.log": [
+      "DEEP_SIGNAL_LAMP_GATE 102/102"
+    ],
+    "c-player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE 67/67"
+    ],
+    "c-ready_cast_gate.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "c-tpp_cast_gate.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "cast_contact_gate.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "d-cast_contact_gate.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "d-deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE 73/73"
+    ],
+    "d-deep_signal_lamp_gate.log": [
+      "DEEP_SIGNAL_LAMP_GATE 102/102"
+    ],
+    "d-player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE 67/67"
+    ],
+    "d-ready_cast_gate.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "d-tpp_cast_gate.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE 53/53"
+    ],
+    "deep_signal_lamp_gate.log": [
+      "DEEP_SIGNAL_LAMP_GATE 102/102"
+    ],
+    "e-cast_contact_gate.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "e-deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE 73/73"
+    ],
+    "e-player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE 67/67"
+    ],
+    "e-ready_cast_gate.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "e-tpp_cast_gate.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "f-cast_contact_gate.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "f-deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE 53/53"
+    ],
+    "f-deep_signal_lamp_gate.log": [
+      "DEEP_SIGNAL_LAMP_GATE 102/102"
+    ],
+    "f-player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE 67/67"
+    ],
+    "f-ready_cast_gate.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "f-tpp_cast_gate.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "game-candidate-quality-gate.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "game-e-skin-cast_contact-quality.log": [
+      "CHECK FAIL contact moves from prepared stance without discontinuous wrist jump",
+      "CHECK FAIL plasma two-arm contact on input return",
+      "CAST_CONTACT_GATE 20/22"
+    ],
+    "game-e-skin-quality-gate.log": [
+      "ARC HANDS (0.34403, 0.909834, -0.009302) (-0.343938, 0.910115, -0.020561) hp=168.0 stagger=1.0",
+      "CHECK FAIL strike primary hand raises toward target",
+      "CHECK FAIL ordinary discharge retains asymmetric support",
+      "PLASMA HANDS (0.344031, 0.909834, -0.009293) (-0.343938, 0.910114, -0.020571) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "CHECK FAIL plasma main arm forward/up",
+      "CHECK FAIL support arm braces plasma",
+      "TPP_CAST_GATE 22/26"
+    ],
+    "game-e-skin-ready_cast-quality.log": [
+      "CHECK FAIL arc stance asymmetric",
+      "CHECK FAIL Strike still reaches asymmetric forward pose",
+      "CHECK FAIL support starts preparing before plasma input",
+      "CHECK FAIL Plasma still distinct braced shape",
+      "READY_CAST_GATE 19/23"
+    ],
+    "game-f-adapter-cast_contact-quality.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "game-f-adapter-quality-gate.log": [
+      "ARC HANDS (0.315435, 1.311371, -0.465849) (-0.298767, 0.947153, -0.195675) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "game-f-adapter-ready_cast-quality.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "legacy-cast_contact-quality.log": [
+      "CAST_CONTACT_GATE 22/22"
+    ],
+    "legacy-ready_cast-quality.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "legacy-tpp_cast-quality.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ],
+    "player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE 67/67"
+    ],
+    "ready_cast_gate.log": [
+      "READY_CAST_GATE 23/23"
+    ],
+    "tpp_cast_gate.log": [
+      "ARC HANDS (0.315435, 1.311372, -0.465849) (-0.298767, 0.947153, -0.195677) hp=168.0 stagger=1.0",
+      "PLASMA HANDS (0.316446, 1.311366, -0.465168) (-0.313514, 1.277734, -0.453167) hp=126.0 stagger=0.48 knockback=(0.0, 0.0, -2.899988)",
+      "TPP_CAST_GATE 26/26"
+    ]
+  },
+  "render_hashes": {
+    "base/front.png": {
+      "sha256": "986830a40be3c78267fd714e384794efa81bf0d2b8958f051d94aa45ed85bae5",
+      "bytes": 966042
+    },
+    "base/helmet.png": {
+      "sha256": "09277019e1242e2c0290a9e36d24188744beb18c6c6f94e5d4512c363951c23a",
+      "bytes": 974055
+    },
+    "base/quarter.png": {
+      "sha256": "e49a06d16a8c8ab9bb86d525c3cd56274a9223fe33da39b72a8c668fd9c80a8c",
+      "bytes": 1007470
+    },
+    "base/rear.png": {
+      "sha256": "b8012cf21854d49b03f4692dd76e6c6cf93e21e18ce5b3e9e203e6afdf3c781a",
+      "bytes": 932766
+    },
+    "bound/front.png": {
+      "sha256": "50faa5cc73c401628b98485dd4c9d8674ed5aec6da7a2b2bf31cf59cb012c758",
+      "bytes": 931359
+    },
+    "bound/helmet.png": {
+      "sha256": "4bf7d9792217db4f1c5a6e9afbbd103ccbfc60428e132dd4883ada201dbc3825",
+      "bytes": 971686
+    },
+    "bound/quarter.png": {
+      "sha256": "59b43f8e72e7c94179edaec25e7b5970da3125990fe67e34e7261fe55f669600",
+      "bytes": 971035
+    },
+    "bound/rear.png": {
+      "sha256": "8502885d08728c977abb586caa0f012eda287304f6fafbc7556e21b6e35b17da",
+      "bytes": 906348
+    },
+    "b-bound/front.png": {
+      "sha256": "b6cc7921267b4273cbcc0c0fdd29434f43bfb27243ff63dd2a82122b796ab34e",
+      "bytes": 919042
+    },
+    "b-bound/helmet.png": {
+      "sha256": "c512d72730d830584909b2c2bc740643c5cd0bd851ee019e277a04b29f774439",
+      "bytes": 965170
+    },
+    "b-bound/quarter.png": {
+      "sha256": "594dab3b297c2d6b01517ab33d59f2a2c1f085e8110a01a4ca68447eb3462a9a",
+      "bytes": 963454
+    },
+    "b-bound/rear.png": {
+      "sha256": "ddee2d39c435199df788d6d9fd2909d2cea6a9b4c9db093a009b2a99e709d61a",
+      "bytes": 893487
+    },
+    "c-bound/front.png": {
+      "sha256": "30be7495f7f890d576dd954ba0f2690dbac80d7d8fbe2064f2461a1e7f0f73ff",
+      "bytes": 924896
+    },
+    "c-bound/helmet.png": {
+      "sha256": "7c74f938a3c193b2c7b6779bb9ef5cf691670b3d2b266dc4f237615de8db3749",
+      "bytes": 970288
+    },
+    "c-bound/quarter.png": {
+      "sha256": "876bb0de861d5912e2b53eb52e31cd835aa6da24db4f6390178153c4a730e589",
+      "bytes": 970065
+    },
+    "c-bound/rear.png": {
+      "sha256": "a759aa18398cf9d9f6d5fe2e8bd24b519d859821af9ee14cf74c0336f397334f",
+      "bytes": 893749
+    },
+    "d-bound/front.png": {
+      "sha256": "152ed2ffbb071e2bf4cbefd2103839f92442f6e94264e6df01432718f360c5c5",
+      "bytes": 936489
+    },
+    "d-bound/helmet.png": {
+      "sha256": "658d5a75a39adde448b4ad4ad4aebfbd65b51fdefa6dae3d111f7e9377eb1829",
+      "bytes": 984073
+    },
+    "d-bound/quarter.png": {
+      "sha256": "f88540c1e25f1542310ae5421680f69e076693e4c32ffe3df5f751e41e62c422",
+      "bytes": 980656
+    },
+    "d-bound/rear.png": {
+      "sha256": "8d3c4cfabc8aa7c9b5776a6472d932aea50a266818a4961aaaef02a7066ad1e5",
+      "bytes": 893475
+    },
+    "captures-base/fpp_contact.png": {
+      "sha256": "84bb1962632eae69a9d241e6a4d615fd50b9c27e34ccd8da5f12417ef6472815",
+      "bytes": 536864
+    },
+    "captures-base/fpp_idle.png": {
+      "sha256": "8a25d4a93917f1378bd781f9708550122db37b40ff5ae889f5be1b4be681b4c8",
+      "bytes": 512179
+    },
+    "captures-base/inspection_front.png": {
+      "sha256": "8b2ce54f518595fd6eb84e25f61da9616c977fb9346af324c968b8b53c43f3d3",
+      "bytes": 349223
+    },
+    "captures-base/inspection_rear.png": {
+      "sha256": "b028968f9458534ab2e363219c8f857eaf195aa74519c3f29c0e054cf94dba94",
+      "bytes": 577658
+    },
+    "captures-base/tpp_contact.png": {
+      "sha256": "4a12b774dbcd3f01fa69d651b52769e2197a29d63c369bf88ef626c8ac5e3397",
+      "bytes": 523730
+    },
+    "captures-base/tpp_idle.png": {
+      "sha256": "953a3506fb219eb8b3907acb77699214fec882282264e0fa415b22dbb457199d",
+      "bytes": 510051
+    },
+    "captures-base/tpp_moving.png": {
+      "sha256": "dc62139538e1574459221f60666981ff9685814361d8fadc3695ebdd2e60f793",
+      "bytes": 531704
+    },
+    "captures-d/fpp_contact.png": {
+      "sha256": "370294c5f9cc9af13212e5e1dcc19eed868549f8055f38cac2426b2a304c9509",
+      "bytes": 533888
+    },
+    "captures-d/fpp_idle.png": {
+      "sha256": "d36688f99680960d3f57f5ba565b9201b9f7450f4095da178d2b8ed9782cd3d4",
+      "bytes": 512277
+    },
+    "captures-d/inspection_front.png": {
+      "sha256": "52a15f8e97128cd4537e477f43d5dfe2ddfeab196a7b1b2fd4d74dc34de2c072",
+      "bytes": 338124
+    },
+    "captures-d/inspection_rear.png": {
+      "sha256": "9c22aedbceb9d20a938bc7c5831729f4c8ad3200a11a29b3b254292ddf5b0360",
+      "bytes": 562912
+    },
+    "captures-d/tpp_contact.png": {
+      "sha256": "e39a29627f2ed578e188dc3bbe2340e4de2e7a14b7fd3f490091e01a99703a38",
+      "bytes": 512826
+    },
+    "captures-d/tpp_idle.png": {
+      "sha256": "cdc055c846cf6dad550f40d4031c85470e4bd0ad3893fd6ea529b9c398e2fdc4",
+      "bytes": 503859
+    },
+    "captures-d/tpp_moving.png": {
+      "sha256": "6c44a6aab08370fbd6cfd1f1b5f2c5e64dd07d0778bbc244449742d451f23076",
+      "bytes": 521621
+    },
+    "captures-e/fpp_contact.png": {
+      "sha256": "f0a56c85e480ed05d899a05fceed03f0f5f2d443e80285694883c732b3c3342a",
+      "bytes": 534864
+    },
+    "captures-e/fpp_idle.png": {
+      "sha256": "45bcbadf94e01c361ff70d526738b9b685fa27e48ff43abe1fefc0f9a8b30290",
+      "bytes": 512435
+    },
+    "captures-e/inspection_front.png": {
+      "sha256": "35eda3ce8b8adb141fc94a6dac953183a802803c315cadc704d4aa753c4310a5",
+      "bytes": 338230
+    },
+    "captures-e/inspection_rear.png": {
+      "sha256": "65ca2cdf651226c04c63077791ea57e0f14243fc19fd8b6975b287defd30f341",
+      "bytes": 567747
+    },
+    "captures-e/tpp_contact.png": {
+      "sha256": "31e5e7be752e729724e47c7e115fa8e93a7c8c8eb38a50e033fcba43822da0dc",
+      "bytes": 518633
+    },
+    "captures-e/tpp_idle.png": {
+      "sha256": "6ebbcd07e8af7f8382b3cd6e0595006175a2c01c005c56387072da827e1ddaca",
+      "bytes": 506276
+    },
+    "captures-e/tpp_moving.png": {
+      "sha256": "1f48da77e4635408367690268438d1cc08af047a86536a26059ef1c400eee93f",
+      "bytes": 522137
+    },
+    "captures-f/fpp_contact.png": {
+      "sha256": "2e554a4303795c91ca733ab1c4d4159f287a8e8187e8fae1ccd257862db15837",
+      "bytes": 534159
+    },
+    "captures-f/fpp_idle.png": {
+      "sha256": "743fb406a26da244de726b05fcdb640a24e2c6f9d6246925ca73284ba7c8711e",
+      "bytes": 512155
+    },
+    "captures-f/inspection_front.png": {
+      "sha256": "5837513c4ec4807ee4bc72b3b6c7ed2b5060283826241eb45a5d00b7e4b6f5a3",
+      "bytes": 339218
+    },
+    "captures-f/inspection_rear.png": {
+      "sha256": "d71fcf2b201ed81e3ad852ece64f79327ca7350603a6c7e713e90d66406cc533",
+      "bytes": 564090
+    },
+    "captures-f/tpp_contact.png": {
+      "sha256": "5dd5b4b17c8e552b8825f3889c9b192a1a68fea8924cd487371043436f731a72",
+      "bytes": 514752
+    },
+    "captures-f/tpp_idle.png": {
+      "sha256": "c26db54a8759913573f0aca30d0d822a0644558c5e04bab134d254ca1bfc3372",
+      "bytes": 503713
+    },
+    "captures-f/tpp_moving.png": {
+      "sha256": "3a0dec1ea85e1ebd31ff0d59adda5093d87bf7018c17fc922c931c9612284873",
+      "bytes": 521749
+    }
+  },
+  "actual_generated_assets": {
+    "base/hero.glb": {
+      "sha256": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99",
+      "bytes": 1272556
+    },
+    "bound/hero_mobile.glb": {
+      "sha256": "8aaf932ea08fc05df967bad93cd300a74c8648941ca5d0ddf1746289b7db0049",
+      "bytes": 1940224
+    },
+    "bound/hero.glb": {
+      "sha256": "680702b7b72850db4c8d4a984e1a2c1d3772a5ea34f3f8e704699cd68a38790c",
+      "bytes": 2016876
+    },
+    "b-bound/hero_mobile.glb": {
+      "sha256": "444f9e521ad44f2fe1f259b69403cb88bb8614a4797bad851836755810c0dcba",
+      "bytes": 1805380
+    },
+    "b-bound/hero.glb": {
+      "sha256": "8cb834156b1293acd6561898b9df6b9235697bc4327c1f60a11657ed691b2201",
+      "bytes": 1881964
+    },
+    "c-bound/hero_mobile.glb": {
+      "sha256": "7f17ab6108ba5221a3c5217f34ea0d42c1d8dd20bf0951cc211272ae6211f718",
+      "bytes": 2488596
+    },
+    "c-bound/hero.glb": {
+      "sha256": "a455463ab17cd65aa972fbfb4857ac22bc10604bb7d1a43ff388e5585b2fe963",
+      "bytes": 2584644
+    },
+    "d-bound/hero_mobile.glb": {
+      "sha256": "f69bc62a577c5b7c9cd493e6cf80131f5ef301d2ff1c29a684209780f6e70072",
+      "bytes": 2029896
+    },
+    "d-bound/hero.glb": {
+      "sha256": "b11a23bb7f8db18b768cfff19a1c199b2b32b093e7a05cf3fcdc84bbb20ddf18",
+      "bytes": 2880648
+    },
+    "e-skin/hero.glb": {
+      "sha256": "609c6ffd2b77b0bcbd3de730c4840593df52569528a894a5f019099c14bf5b68",
+      "bytes": 3458120
+    },
+    "f-skin/trial-20.glb": {
+      "sha256": "fbe977b026f7077a34a595541a424cd215145b6d3dae56c891f5ca5dba236448",
+      "bytes": 3458120
+    },
+    "f-skin/trial-10.glb": {
+      "sha256": "58b2a4bab1712b44411c70c1f1daf8dada7150bc8101060a4e7aa353dca81676",
+      "bytes": 3458120
+    },
+    "f-skin/trial-5.glb": {
+      "sha256": "13bea932a4f63368315c7e401f3f17a276978667d7891c7ec66a12c08226f850",
+      "bytes": 3458120
+    },
+    "f-skin/trial-2.glb": {
+      "sha256": "80b312946683452c1fc8be42150c5d1c7943d379ebc4af2652f8aa8a77a365ec",
+      "bytes": 3458120
+    },
+    "f-skin/trial-0.glb": {
+      "sha256": "609c6ffd2b77b0bcbd3de730c4840593df52569528a894a5f019099c14bf5b68",
+      "bytes": 3458120
+    },
+    "d-candidate/hero.glb": {
+      "sha256": "2cdba079cbdcd993300a91ee82117ff800890ddcda4524c83f04ac0b0c186000",
+      "bytes": 2833576
+    },
+    "d-candidate/V87D_chest_ORM.png": {
+      "sha256": "d80e50a38a7e0a975c0b70c818a0b8dbd83b26cbc26dcc11e7180315cc94f087",
+      "bytes": 166141
+    },
+    "d-candidate/V87D_chest_ceramic_albedo.png": {
+      "sha256": "7f431465488423bacaed3878c1ee39aa9ab65b8ee8d0f44890a57e3d53821ce2",
+      "bytes": 190259
+    },
+    "d-candidate/V87D_chest_normal_actual_raycast.png": {
+      "sha256": "fb099bab62d32efdc537b29fe70e0105ef2cfa0fd84ca43e5453cc74be89e487",
+      "bytes": 396636
+    },
+    "d-candidate/V87D_chest_high_sculpt.npz": {
+      "sha256": "a63c5b290b08b7f9468d8e13ae6f64b5e9a91cbf9a807db5b201d223c0af7aa7",
+      "bytes": 576618
+    }
+  },
+  "delivery_jpg": {
+    "quality-cast-comparison.jpg": "9d1318071691889624df94889cf6fc8ce2d43073d46f08d90b49cb9b4e37c37b",
+    "studio-comparison.jpg": "7f95d069732fdca2f089cb059768718647f9dab0a82764662e8d70c49a29d093",
+    "engine-comparison.jpg": "afa117c767796fc7de656f00a47980300a6f79f3c93105e58c33e24365da9be7"
+  },
+  "scope": "isolated research only. No main, runtime asset, APK, physical phone performance or final visual claim."
+}

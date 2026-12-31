@@ -1,0 +1,5821 @@
+{
+  "chassis-f/hero_gauntlet.json": {
+    "source_sha": "40460453bd38e4742740836be226dc9a93859208c9e19ccaca584ada1638d30b",
+    "output_sha": "69b4cbf67c3c3ee92ae674c14635ed07371521bce9583ea7b2dba83dc9b434a4",
+    "root_primitives": 5,
+    "root_triangles": 65088,
+    "all_other_nodes_and_meshes_preserved": true,
+    "texture_px": 512,
+    "single_surface_topology_edges": 97632,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "scope": "fictional casing art only; exact animation, skin, wrist and gameplay emitter untouched"
+  },
+  "profile/hero_gauntlet_mobile.json": {
+    "exact_serialized_checks": 281,
+    "full_bytes": 4795088,
+    "compact_mobile_bytes": 2302756,
+    "original_sha256": "69b4cbf67c3c3ee92ae674c14635ed07371521bce9583ea7b2dba83dc9b434a4",
+    "mobile_sha256": "a1d31d18165a73269f90325e59edf94e844b91f13a7afd802740145cb130d723",
+    "mesh_count": 17,
+    "skin_joint_count": 16,
+    "texture_count": 2,
+    "scope": "actual unchanged native skin/geometry and clip data; no mobile frame rate or art acceptance"
+  },
+  "left-shell/hero_gauntlet.json": {
+    "source_sha": "40460453bd38e4742740836be226dc9a93859208c9e19ccaca584ada1638d30b",
+    "output_sha": "dccab43a2fa1945ee49f4970dc053d6e1ecef539f2278a688b1cc09b7df93c53",
+    "root_primitives": 5,
+    "root_triangles": 65088,
+    "all_other_nodes_and_meshes_preserved": true,
+    "texture_px": 512,
+    "single_surface_topology_edges": 97632,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "scope": "fictional casing art only; exact animation, skin, wrist and gameplay emitter untouched"
+  },
+  "mirrored/hero_support_hand.json": {
+    "mirrored_accessors": {
+      "POSITION": 52072,
+      "NORMAL": 52072,
+      "INDICES": 310860,
+      "rotation": 2610
+    },
+    "skin_joints": 16,
+    "animations": [
+      "Idle",
+      "Strike",
+      "Magnet",
+      "Pulse",
+      "Shield"
+    ],
+    "output_sha256": "95e4f44b05a3deb270787a086808fec65a26c5b5c718cc937bdfc024c27064e7",
+    "scope": "exact reflected geometry/rig/clips, no negative node scale, visual-only support asset"
+  },
+  "relaxed-right/hero_gauntlet.json": {
+    "side": "right",
+    "factor": 1.0,
+    "changed_channels": 68,
+    "added_formerly_missing_channels": 2,
+    "peak_unchanged_channel_checks": 56,
+    "offsets_degrees": {
+      "Finger.1.Base": -7.5,
+      "Finger.1.Tip": -10.5,
+      "Finger.1.Distal": -5.25,
+      "Finger.2.Base": -9.1,
+      "Finger.2.Tip": -12.74,
+      "Finger.2.Distal": -6.37,
+      "Finger.3.Base": -10.3,
+      "Finger.3.Tip": -14.42,
+      "Finger.3.Distal": -7.21,
+      "Finger.4.Base": -11.399999999999999,
+      "Finger.4.Tip": -15.959999999999999,
+      "Finger.4.Distal": -7.9799999999999995,
+      "Thumb.Base": -5.0,
+      "Thumb.Tip": -3.0
+    },
+    "sha256": "a33888cd7099caf8d938cfd59adabc0bd0a390f682927a0b1c9691db89765261",
+    "scope": "visual fingers only, original action timing and other transforms unchanged; no gameplay latency changes"
+  },
+  "relaxed-left/hero_support_hand.json": {
+    "side": "left",
+    "factor": 1.0,
+    "changed_channels": 68,
+    "added_formerly_missing_channels": 2,
+    "peak_unchanged_channel_checks": 56,
+    "offsets_degrees": {
+      "Finger.1.Base": -6.75,
+      "Finger.1.Tip": -9.450000000000001,
+      "Finger.1.Distal": -4.7250000000000005,
+      "Finger.2.Base": -8.19,
+      "Finger.2.Tip": -11.466000000000001,
+      "Finger.2.Distal": -5.7330000000000005,
+      "Finger.3.Base": -9.270000000000001,
+      "Finger.3.Tip": -12.978,
+      "Finger.3.Distal": -6.489,
+      "Finger.4.Base": -10.26,
+      "Finger.4.Tip": -14.363999999999999,
+      "Finger.4.Distal": -7.1819999999999995,
+      "Thumb.Base": -5.0,
+      "Thumb.Tip": -3.0
+    },
+    "sha256": "7d4cfd41b18a25a0e88a8edd0f24c76acf74c1541828321dda57ac43aa122416",
+    "scope": "visual fingers only, original action timing and other transforms unchanged; no gameplay latency changes"
+  },
+  "relaxed-right/hero_gauntlet_mobile.json": {
+    "exact_serialized_checks": 285,
+    "full_bytes": 4844544,
+    "compact_mobile_bytes": 2306024,
+    "original_sha256": "a33888cd7099caf8d938cfd59adabc0bd0a390f682927a0b1c9691db89765261",
+    "mobile_sha256": "b5e939e56380e0b473d2b98b0614310ce2d134993188c3d86255eea61246de2c",
+    "mesh_count": 17,
+    "skin_joint_count": 16,
+    "texture_count": 2,
+    "scope": "actual unchanged native skin/geometry and clip data; no mobile frame rate or art acceptance"
+  },
+  "relaxed-left/hero_support_hand_mobile.json": {
+    "exact_serialized_checks": 285,
+    "full_bytes": 6777940,
+    "compact_mobile_bytes": 2303920,
+    "original_sha256": "7d4cfd41b18a25a0e88a8edd0f24c76acf74c1541828321dda57ac43aa122416",
+    "mobile_sha256": "9b2f6166439962d5a31aa13cf7258830f6122b2e975acfc2db913670be9326c7",
+    "mesh_count": 17,
+    "skin_joint_count": 16,
+    "texture_count": 2,
+    "scope": "actual unchanged native skin/geometry and clip data; no mobile frame rate or art acceptance"
+  },
+  "right-audit.json": {
+    "poses": 116,
+    "skin_self_zero": 116,
+    "skin_armor_zero": 116,
+    "armor_armor_zero": 116,
+    "max_self_pairs": 0,
+    "max_armor_skin_pairs": 0,
+    "max_armor_armor_pairs": 0,
+    "rows": [
+      {
+        "clip": "rest",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.000018547512895,
+        "p99_edge": 1.000006053230085,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449954448941,
+        "p99_edge": 1.0927699412608516,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.09090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499477393034,
+        "p99_edge": 1.092148591120457,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.18181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499293186016,
+        "p99_edge": 1.089490753872978,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.26244993625202,
+        "p99_edge": 1.0859915426912732,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.36363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499302382184,
+        "p99_edge": 1.0831112128059996,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499869900658,
+        "p99_edge": 1.0822758341323946,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499472518498,
+        "p99_edge": 1.0826884913565018,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.6363636363636364,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499333436752,
+        "p99_edge": 1.0836236238206698,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449938706533,
+        "p99_edge": 1.0850477629550457,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.8181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499656103796,
+        "p99_edge": 1.086908270730302,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499262861728,
+        "p99_edge": 1.0891546237285188,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449985516756,
+        "p99_edge": 1.091742368927562,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.0909090909090908,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499665714175,
+        "p99_edge": 1.0944486664271154,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.1818181818181819,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.26244996371158,
+        "p99_edge": 1.0976950257791607,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499328649306,
+        "p99_edge": 1.1002334048819336,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.3636363636363638,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499501071853,
+        "p99_edge": 1.1019201849769518,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499875389394,
+        "p99_edge": 1.1028811903154507,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449996943475,
+        "p99_edge": 1.1027769300523242,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.6363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.26244997247949,
+        "p99_edge": 1.1014617725951443,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499812541516,
+        "p99_edge": 1.0990570391890837,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.8181818181818183,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499389131523,
+        "p99_edge": 1.0960332368594865,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499337213075,
+        "p99_edge": 1.093743372776857,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 2.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449954448941,
+        "p99_edge": 1.0927699412608516,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.245056030813249,
+        "p99_edge": 1.087339501103298,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.03636363690549677,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2419875146598947,
+        "p99_edge": 1.086398278646854,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.07272727381099355,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2058718433889015,
+        "p99_edge": 1.0753063387064414,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.10909091071649032,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.1767523586673363,
+        "p99_edge": 1.0681337965757751,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.1454545476219871,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.1692335129758809,
+        "p99_edge": 1.0648961807613946,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.18181818452748386,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2025892948586396,
+        "p99_edge": 1.0722130815510904,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.21818182143298065,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2969147586129262,
+        "p99_edge": 1.0921763159759994,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.2545454583384774,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4434630402162396,
+        "p99_edge": 1.1193296460828006,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.2909090952439742,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6074307014486076,
+        "p99_edge": 1.1481367104102815,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.32727273214947095,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.764842974320742,
+        "p99_edge": 1.1730094770080435,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.3636363690549677,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8970737790965977,
+        "p99_edge": 1.1927849612676165,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.4000000059604645,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.9868935612603347,
+        "p99_edge": 1.2055515008952264,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.4363636428659613,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.0122321972176045,
+        "p99_edge": 1.2092498834345116,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.47272727977145806,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.9567487259651857,
+        "p99_edge": 1.2012943199011838,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.5090909166769548,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8293242278524973,
+        "p99_edge": 1.1827795067168763,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.5454545535824515,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6584176864895366,
+        "p99_edge": 1.1563813100330564,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.5818181904879484,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4796947699001903,
+        "p99_edge": 1.1264032541323763,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.6181818273934452,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.342564060309264,
+        "p99_edge": 1.1024590010867215,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.6545454642989419,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2684556198879584,
+        "p99_edge": 1.090329522997364,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.6909091012044387,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2418702090018967,
+        "p99_edge": 1.0871284453140526,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.7272727381099354,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.243429401183562,
+        "p99_edge": 1.0880734394013245,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.7636363750154322,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.25527864847143,
+        "p99_edge": 1.0907743903167024,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.800000011920929,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499330730574,
+        "p99_edge": 1.092769941828184,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.254414246106713,
+        "p99_edge": 1.0902700010157573,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.05454545671289617,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.250915066065043,
+        "p99_edge": 1.0843618310460443,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.10909091342579234,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2795362435598574,
+        "p99_edge": 1.06413521419678,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.1636363701386885,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3908582310243855,
+        "p99_edge": 1.0399866067866796,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.2181818268515847,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5813032070040318,
+        "p99_edge": 1.0462824899820204,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.27272728356448084,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8006632521363732,
+        "p99_edge": 1.0902013037517342,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.327272740277377,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.995824924136671,
+        "p99_edge": 1.1234598785538235,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.3818181969902732,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.1496374461004417,
+        "p99_edge": 1.1415192295717975,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.4363636537031694,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.2606998811552104,
+        "p99_edge": 1.1546929964198087,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.49090911041606555,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.330955113464043,
+        "p99_edge": 1.1628835022101032,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.5454545671289617,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.370979876439083,
+        "p99_edge": 1.167288524873333,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.6000000238418579,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.3886405998117493,
+        "p99_edge": 1.16929151902455,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.654545480554754,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.3875677677810545,
+        "p99_edge": 1.1691699062439578,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.7090909372676503,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.3609917402617073,
+        "p99_edge": 1.1661555330369968,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.7636363939805464,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.2991556975268495,
+        "p99_edge": 1.1594878474753922,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.8181818506934426,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.1920147351492045,
+        "p99_edge": 1.1460727564439503,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.8727273074063387,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.03875233200225,
+        "p99_edge": 1.1283217765594449,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.9272727641192349,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8422785586414698,
+        "p99_edge": 1.0950753774863071,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.9818182208321311,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6317055216372884,
+        "p99_edge": 1.0505514910694367,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.0363636775450273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4501896979615256,
+        "p99_edge": 1.0407282836921734,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.0909091342579234,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3311331752390123,
+        "p99_edge": 1.0613708576699816,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.1454545909708196,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2765551807277322,
+        "p99_edge": 1.0818607593105782,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.2000000476837158,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449954448941,
+        "p99_edge": 1.0927699412608516,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2510531851696745,
+        "p99_edge": 1.0892199069799753,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.045454545454545456,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.243226365925854,
+        "p99_edge": 1.0845867887617682,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.09090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2178348943942763,
+        "p99_edge": 1.0613576883559348,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.13636363636363635,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2098715007177405,
+        "p99_edge": 1.0397780419754605,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.18181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2312318113353333,
+        "p99_edge": 1.0254052024605385,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.2272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2779475868711057,
+        "p99_edge": 1.0498111062973523,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3379256722632535,
+        "p99_edge": 1.0746070195871085,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.3181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3969047312555527,
+        "p99_edge": 1.087053957814882,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.36363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4422463683262243,
+        "p99_edge": 1.0958722447897604,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.4090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4718139167046338,
+        "p99_edge": 1.1015567204641994,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4885041471941944,
+        "p99_edge": 1.1047443175112674,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.5,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4944073038887435,
+        "p99_edge": 1.1058683045524011,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.492884221044233,
+        "p99_edge": 1.1055784900486476,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.5909090909090909,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4862800271868213,
+        "p99_edge": 1.1043204638257518,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.6363636363636364,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4703363542963188,
+        "p99_edge": 1.1012738548107703,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.6818181818181819,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4394899986059098,
+        "p99_edge": 1.0953398649077772,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3929918271454773,
+        "p99_edge": 1.0852880454213027,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.7727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.339703610266343,
+        "p99_edge": 1.062024321380187,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.8181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2908950876247287,
+        "p99_edge": 1.0363393475758127,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.8636363636363636,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.259380605249931,
+        "p99_edge": 1.038039728964855,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2507687115069464,
+        "p99_edge": 1.0586898036706613,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.9545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2566631042581988,
+        "p99_edge": 1.0798363904332853,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 1.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499544489411,
+        "p99_edge": 1.0927699412608514,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2510531851696745,
+        "p99_edge": 1.0892199069799753,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.045454545454545456,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.246126122845068,
+        "p99_edge": 1.0868829922925074,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.09090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2385032038569816,
+        "p99_edge": 1.079375029172516,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.13636363636363635,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2554732871517005,
+        "p99_edge": 1.07517770130691,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.18181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2947191110390395,
+        "p99_edge": 1.0757955777995298,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.2272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3493275364917232,
+        "p99_edge": 1.0803915769547514,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4183055927597683,
+        "p99_edge": 1.0903963253103601,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.3181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4934134792763711,
+        "p99_edge": 1.1047776725877727,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.36363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.551814235251723,
+        "p99_edge": 1.1150473150990394,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.4090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5899634721374991,
+        "p99_edge": 1.121628755749828,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6115165845230064,
+        "p99_edge": 1.1252834094620066,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.5,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6191424150379519,
+        "p99_edge": 1.126568155938369,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6171742716056532,
+        "p99_edge": 1.1262368651295613,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.5909090909090909,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6086437340623339,
+        "p99_edge": 1.124798488299237,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.6363636363636364,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5880563330484652,
+        "p99_edge": 1.121301997335904,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.6818181818181819,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5482601075777782,
+        "p99_edge": 1.1144292656419392,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4890741561015546,
+        "p99_edge": 1.1043140182250264,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.7727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.430155794219689,
+        "p99_edge": 1.0952221102917485,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.8181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3772983279790492,
+        "p99_edge": 1.0917095136973252,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.8636363636363636,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.330853661625041,
+        "p99_edge": 1.0895155737183917,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2950870853491596,
+        "p99_edge": 1.0900619951733568,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.9545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2717897125340445,
+        "p99_edge": 1.091661238338666,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 1.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499544489416,
+        "p99_edge": 1.0927699412608516,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      }
+    ],
+    "scope": "actual serialized poses, overlap candidates; no runtime acceptance"
+  },
+  "left-audit.json": {
+    "poses": 116,
+    "skin_self_zero": 116,
+    "skin_armor_zero": 116,
+    "armor_armor_zero": 116,
+    "max_self_pairs": 0,
+    "max_armor_skin_pairs": 0,
+    "max_armor_armor_pairs": 0,
+    "rows": [
+      {
+        "clip": "rest",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.000018547512895,
+        "p99_edge": 1.000006053230085,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449954448941,
+        "p99_edge": 1.0836855785325612,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.09090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499477393034,
+        "p99_edge": 1.0830609483698588,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.18181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499293186016,
+        "p99_edge": 1.081176165175389,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.26244993625202,
+        "p99_edge": 1.0779902436177067,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.36363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499302382184,
+        "p99_edge": 1.0763422986562612,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499869900658,
+        "p99_edge": 1.0754942371353033,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499472518498,
+        "p99_edge": 1.0759132041927528,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.6363636363636364,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499333436752,
+        "p99_edge": 1.0768199083092314,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449938706533,
+        "p99_edge": 1.077722024767312,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.8181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499656103796,
+        "p99_edge": 1.0792642628818307,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 0.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499262861728,
+        "p99_edge": 1.081136799872244,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449985516756,
+        "p99_edge": 1.082652559162611,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.0909090909090908,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499665714175,
+        "p99_edge": 1.0854118887150264,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.1818181818181819,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.26244996371158,
+        "p99_edge": 1.088800783617549,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499328649306,
+        "p99_edge": 1.091415239920993,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.3636363636363638,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499501071853,
+        "p99_edge": 1.093561394285301,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499875389394,
+        "p99_edge": 1.094776165027499,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449996943475,
+        "p99_edge": 1.0946782984431238,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.6363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.26244997247949,
+        "p99_edge": 1.0929317075040705,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499812541516,
+        "p99_edge": 1.0902194695293208,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.8181818181818183,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499389131523,
+        "p99_edge": 1.0869575934217326,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 1.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499337213075,
+        "p99_edge": 1.0846529267670755,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Idle",
+        "t": 2.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449954448941,
+        "p99_edge": 1.0836855785325612,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.245056030813249,
+        "p99_edge": 1.0787729385346152,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.03636363690549677,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2419875146598947,
+        "p99_edge": 1.077954274558768,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.07272727381099355,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2058718433889015,
+        "p99_edge": 1.0686353792619414,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.10909091071649032,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.1767523586673363,
+        "p99_edge": 1.0634597235112326,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.1454545476219871,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.1692335129758809,
+        "p99_edge": 1.062410743054763,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.18181818452748386,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2025892948586396,
+        "p99_edge": 1.071229138003767,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.21818182143298065,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2969147586129262,
+        "p99_edge": 1.0920322740563941,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.2545454583384774,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4434630402162396,
+        "p99_edge": 1.1193296460828006,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.2909090952439742,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6074307014486076,
+        "p99_edge": 1.1481367104102815,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.32727273214947095,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.764842974320742,
+        "p99_edge": 1.1730094770080435,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.3636363690549677,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8970737790965977,
+        "p99_edge": 1.1927849612676165,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.4000000059604645,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.9868935612603347,
+        "p99_edge": 1.2055515008952264,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.4363636428659613,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.0122321972176045,
+        "p99_edge": 1.2092498834345116,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.47272727977145806,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.9567487259651857,
+        "p99_edge": 1.2012943199011838,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.5090909166769548,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8293242278524973,
+        "p99_edge": 1.1827795067168763,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.5454545535824515,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6584176864895366,
+        "p99_edge": 1.1563813100330564,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.5818181904879484,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4796947699001903,
+        "p99_edge": 1.1263745992169107,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.6181818273934452,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.342564060309264,
+        "p99_edge": 1.1019221677185431,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.6545454642989419,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2684556198879584,
+        "p99_edge": 1.088096714391029,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.6909091012044387,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2418702090018967,
+        "p99_edge": 1.0827120846572176,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.7272727381099354,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.243429401183562,
+        "p99_edge": 1.0814563523419138,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.7636363750154322,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.25527864847143,
+        "p99_edge": 1.082325234587868,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Strike",
+        "t": 0.800000011920929,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499330730574,
+        "p99_edge": 1.083685584887502,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.254414246106713,
+        "p99_edge": 1.0814237414145762,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.05454545671289617,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.250915066065043,
+        "p99_edge": 1.0765776870914658,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.10909091342579234,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2795362435598574,
+        "p99_edge": 1.0577867575137396,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.1636363701386885,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3908582310243855,
+        "p99_edge": 1.0356741437206487,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.2181818268515847,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5813032070040318,
+        "p99_edge": 1.0466954942911548,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.27272728356448084,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8006632521363732,
+        "p99_edge": 1.0905629470991622,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.327272740277377,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.995824924136671,
+        "p99_edge": 1.1235536847337053,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.3818181969902732,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.1496374461004417,
+        "p99_edge": 1.1415192295717975,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.4363636537031694,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.2606998811552104,
+        "p99_edge": 1.1546929964198087,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.49090911041606555,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.330955113464043,
+        "p99_edge": 1.1628835022101032,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.5454545671289617,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.370979876439083,
+        "p99_edge": 1.167288524873333,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.6000000238418579,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.3886405998117493,
+        "p99_edge": 1.16929151902455,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.654545480554754,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.3875677677810545,
+        "p99_edge": 1.1691699062439578,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.7090909372676503,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.3609917402617073,
+        "p99_edge": 1.1661555330369968,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.7636363939805464,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.2991556975268495,
+        "p99_edge": 1.1594878474753922,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.8181818506934426,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.1920147351492045,
+        "p99_edge": 1.1460727564439503,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.8727273074063387,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 2.03875233200225,
+        "p99_edge": 1.1284157731365163,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.9272727641192349,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.8422785586414698,
+        "p99_edge": 1.0957557403658191,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 0.9818182208321311,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6317055216372884,
+        "p99_edge": 1.0535817728439436,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.0363636775450273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4501896979615256,
+        "p99_edge": 1.0354742535180885,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.0909091342579234,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3311331752390123,
+        "p99_edge": 1.0566030478238413,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.1454545909708196,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2765551807277322,
+        "p99_edge": 1.0745369149002912,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Magnet",
+        "t": 1.2000000476837158,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.262449954448941,
+        "p99_edge": 1.0836855785325612,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2510531851696745,
+        "p99_edge": 1.0804737872285235,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.045454545454545456,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.243226365925854,
+        "p99_edge": 1.0765529205106779,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.09090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2178348943942763,
+        "p99_edge": 1.0577493161476077,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.13636363636363635,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2098715007177405,
+        "p99_edge": 1.0370363357939991,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.18181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2312318113353333,
+        "p99_edge": 1.0258291064617613,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.2272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2779475868711057,
+        "p99_edge": 1.0506314452688168,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3379256722632535,
+        "p99_edge": 1.07468021735115,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.3181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3969047312555527,
+        "p99_edge": 1.087053957814882,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.36363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4422463683262243,
+        "p99_edge": 1.0958722447897604,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.4090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4718139167046338,
+        "p99_edge": 1.1015567204641994,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4885041471941944,
+        "p99_edge": 1.1047443175112674,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.5,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4944073038887435,
+        "p99_edge": 1.1058683045524011,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.492884221044233,
+        "p99_edge": 1.1055784900486476,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.5909090909090909,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4862800271868213,
+        "p99_edge": 1.1043204638257518,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.6363636363636364,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4703363542963188,
+        "p99_edge": 1.1012738548107703,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.6818181818181819,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4394899986059098,
+        "p99_edge": 1.0953398649077772,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3929918271454773,
+        "p99_edge": 1.0853302567827139,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.7727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.339703610266343,
+        "p99_edge": 1.064204897871903,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.8181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2908950876247287,
+        "p99_edge": 1.038227442158391,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.8636363636363636,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.259380605249931,
+        "p99_edge": 1.0337275221608795,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2507687115069464,
+        "p99_edge": 1.0561828223323286,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 0.9545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2566631042581988,
+        "p99_edge": 1.0723687260359627,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Pulse",
+        "t": 1.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499544489411,
+        "p99_edge": 1.0836855785325612,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2510531851696745,
+        "p99_edge": 1.0804737872285235,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.045454545454545456,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.246126122845068,
+        "p99_edge": 1.0784668541597129,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.09090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2385032038569816,
+        "p99_edge": 1.0735268551417756,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.13636363636363635,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2554732871517005,
+        "p99_edge": 1.0706996832958653,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.18181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2947191110390395,
+        "p99_edge": 1.0734303859333398,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.2272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3493275364917232,
+        "p99_edge": 1.0795588031506167,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.2727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4183055927597683,
+        "p99_edge": 1.0903963253103601,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.3181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4934134792763711,
+        "p99_edge": 1.1047776725877727,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.36363636363636365,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.551814235251723,
+        "p99_edge": 1.1150473150990394,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.4090909090909091,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5899634721374991,
+        "p99_edge": 1.121628755749828,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.4545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6115165845230064,
+        "p99_edge": 1.1252834094620066,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.5,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6191424150379519,
+        "p99_edge": 1.126568155938369,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.5454545454545454,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6171742716056532,
+        "p99_edge": 1.1262368651295613,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.5909090909090909,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.6086437340623339,
+        "p99_edge": 1.124798488299237,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.6363636363636364,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5880563330484652,
+        "p99_edge": 1.121301997335904,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.6818181818181819,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.5482601075777782,
+        "p99_edge": 1.1144292656419392,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.7272727272727273,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.4890741561015546,
+        "p99_edge": 1.1042516662528687,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.7727272727272727,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.430155794219689,
+        "p99_edge": 1.0943989762032758,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.8181818181818182,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.3772983279790492,
+        "p99_edge": 1.08908352499418,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.8636363636363636,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.330853661625041,
+        "p99_edge": 1.086103386413679,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.9090909090909092,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2950870853491596,
+        "p99_edge": 1.083749558393051,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 0.9545454545454546,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2717897125340445,
+        "p99_edge": 1.083714582827436,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      },
+      {
+        "clip": "Shield",
+        "t": 1.0,
+        "self_nonadjacent_pairs": 0,
+        "max_edge": 1.2624499544489416,
+        "p99_edge": 1.0836855785325612,
+        "armor_skin_total": 0,
+        "armor_armor_total": 0
+      }
+    ],
+    "scope": "actual serialized poses, overlap candidates; no runtime acceptance"
+  },
+  "v90-transition.json": {
+    "cases": 20,
+    "all_zero_cases": 20,
+    "total_samples": 180,
+    "zero_samples": 180,
+    "endpoint_max_by_kind_m": {
+      "entry": 0.00736540653198937,
+      "recovery": 1.2576444039620954e-09,
+      "interrupted": 0.12008212639892084
+    },
+    "rows": [
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Strike",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.00736540653198937,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.800000011920929,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.2576444039620954e-09,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Magnet",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.00736540653198937,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 1.2000000476837158,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.1102230246251565e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Pulse",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.00736540653198937,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 1.0,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.1102230246251565e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Shield",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.00736540653198937,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 1.0,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.1188630228279524e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11945684115893578,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.12008212639892084,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11702362014337518,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.07343047760361252,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.06982541121300322,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.07318170804102833,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08933708297725497,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08649941626550414,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08908654465173896,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.07379804943862654,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.07648855914837235,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.07712706300630737,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      }
+    ],
+    "scope": "actual serialized clip-local TRS quaternion cross blend and linear translation, no runtime claim"
+  },
+  "right-transition.json": {
+    "cases": 20,
+    "all_zero_cases": 20,
+    "total_samples": 180,
+    "zero_samples": 180,
+    "endpoint_max_by_kind_m": {
+      "entry": 0.006123794247683644,
+      "recovery": 5.014263397986325e-09,
+      "interrupted": 0.11922614662685245
+    },
+    "rows": [
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Strike",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.004930597864795084,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.800000011920929,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 5.014263397986325e-09,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Magnet",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.006123794247683644,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 1.2000000476837158,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 2.7755575615628914e-17,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Pulse",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.005695354178199968,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 1.0,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 2.220446049250313e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Shield",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.005695354178199968,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 1.0,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.1188630228279524e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08646330232747768,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08838433603634345,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08520926972573271,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.10218099254915135,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.10113183495066258,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.10431609692899342,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.1175105518740462,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11797095083970903,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11922614662685245,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.041435533180664036,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.04044192759606531,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.04234446577475234,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      }
+    ],
+    "scope": "actual serialized clip-local TRS quaternion cross blend and linear translation, no runtime claim"
+  },
+  "left-transition.json": {
+    "cases": 20,
+    "all_zero_cases": 20,
+    "total_samples": 180,
+    "zero_samples": 180,
+    "endpoint_max_by_kind_m": {
+      "entry": 0.006256751297873508,
+      "recovery": 1.6089831382028261e-09,
+      "interrupted": 0.11636316616285877
+    },
+    "rows": [
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Strike",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.005178130055989902,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.800000011920929,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.6089831382028261e-09,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Magnet",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.006256751297873508,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 1.2000000476837158,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.1188630228279524e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Pulse",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.0058696386603176755,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 1.0,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 2.220446049250313e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Idle",
+        "time": 0.4,
+        "to": "Shield",
+        "to_time": 0.0,
+        "kind": "entry",
+        "endpoint_max_skin_motion_m": 0.0058696386603176755,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 1.0,
+        "to": "Idle",
+        "to_time": 0.0,
+        "kind": "recovery",
+        "endpoint_max_skin_motion_m": 1.1188630228279524e-16,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08985206676528125,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.09163935548606773,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Strike",
+        "time": 0.4000000059604645,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.08847053270479406,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.09941895768509876,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.09791634171422414,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Magnet",
+        "time": 0.6000000238418579,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.10113162095991562,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11482227300520495,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11498408396042682,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Pulse",
+        "time": 0.5,
+        "to": "Shield",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.11636316616285877,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Strike",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.044554359151230676,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Magnet",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.043862057827596515,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      },
+      {
+        "from": "Shield",
+        "time": 0.5,
+        "to": "Pulse",
+        "to_time": 0.06,
+        "kind": "interrupted",
+        "endpoint_max_skin_motion_m": 0.04568925311627034,
+        "all_zero": true,
+        "samples": 9,
+        "zero_samples": 9
+      }
+    ],
+    "scope": "actual serialized clip-local TRS quaternion cross blend and linear translation, no runtime claim"
+  },
+  "body-v92/hero.json": {
+    "parts_rebuilt": {
+      "Head": {
+        "tris": 26208,
+        "vertices": 13106,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Torso": {
+        "tris": 31968,
+        "vertices": 15986,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "heroRig": {
+        "tris": 12744,
+        "vertices": 6374,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Hand.R": {
+        "actual_pose_parts": 15,
+        "vertices": 18859,
+        "tris": 37640,
+        "scope": "five-digit baked relaxed native geometry, original TPP rigid joint"
+      },
+      "Hand.L": {
+        "actual_pose_parts": 15,
+        "vertices": 18859,
+        "tris": 37640,
+        "scope": "five-digit baked relaxed native geometry, original TPP rigid joint"
+      }
+    },
+    "original_nodes_exact": true,
+    "original_animation_channels_exact": 66,
+    "sha256": "0c0ccce1a8a03220211b52d8a6f67974d94955335cedb2a9f2a2410f004abed5",
+    "scope": "isolated TPP visual art, rigid original joints preserved; no game/phone acceptance"
+  },
+  "body-v94/hero.json": {
+    "parts_rebuilt": {
+      "Head": {
+        "tris": 26208,
+        "vertices": 13106,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Torso": {
+        "tris": 31968,
+        "vertices": 15986,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "heroRig": {
+        "tris": 12744,
+        "vertices": 6374,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Shin.L": {
+        "tris": 13608,
+        "vertices": 6806,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Forearm.L": {
+        "tris": 13608,
+        "vertices": 6806,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Shin.R": {
+        "tris": 13608,
+        "vertices": 6806,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Forearm.R": {
+        "tris": 13608,
+        "vertices": 6806,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Hand.R": {
+        "actual_pose_parts": 15,
+        "vertices": 18859,
+        "tris": 37640,
+        "scope": "five-digit baked relaxed native geometry, original TPP rigid joint"
+      },
+      "Hand.L": {
+        "actual_pose_parts": 15,
+        "vertices": 18859,
+        "tris": 37640,
+        "scope": "five-digit baked relaxed native geometry, original TPP rigid joint"
+      }
+    },
+    "original_nodes_exact": true,
+    "original_animation_channels_exact": 66,
+    "sha256": "ce1e5fc673cfcc71bd77957f49aec3d0fd474c1591cfcd212e6da5204a5543a0",
+    "scope": "isolated TPP visual art, rigid original joints preserved; no game/phone acceptance"
+  },
+  "body-base-audit.json": {
+    "poses": 19,
+    "mesh_parts": {
+      "Head": {
+        "vertices": 2767,
+        "triangles": 3372
+      },
+      "heroRig": {
+        "vertices": 1238,
+        "triangles": 1080
+      },
+      "Leg.L": {
+        "vertices": 581,
+        "triangles": 650
+      },
+      "Foot.L": {
+        "vertices": 941,
+        "triangles": 1184
+      },
+      "Shin.L": {
+        "vertices": 1266,
+        "triangles": 1550
+      },
+      "Leg.R": {
+        "vertices": 581,
+        "triangles": 650
+      },
+      "Foot.R": {
+        "vertices": 941,
+        "triangles": 1184
+      },
+      "Shin.R": {
+        "vertices": 1266,
+        "triangles": 1550
+      },
+      "Arm.L": {
+        "vertices": 426,
+        "triangles": 470
+      },
+      "Forearm.L": {
+        "vertices": 2553,
+        "triangles": 3056
+      },
+      "Hand.L": {
+        "vertices": 1932,
+        "triangles": 2028
+      },
+      "Arm.R": {
+        "vertices": 424,
+        "triangles": 470
+      },
+      "Forearm.R": {
+        "vertices": 1208,
+        "triangles": 1512
+      },
+      "Hand.R": {
+        "vertices": 1932,
+        "triangles": 2028
+      },
+      "Torso": {
+        "vertices": 5963,
+        "triangles": 6112
+      }
+    },
+    "max_pairs": {
+      "Head/Torso": 245,
+      "Torso/heroRig": 138,
+      "Torso/Arm.L": 97,
+      "Torso/Arm.R": 98,
+      "Forearm.L/Hand.L": 50,
+      "Forearm.R/Hand.R": 50,
+      "Hand.L/Torso": 0,
+      "Hand.R/Torso": 0,
+      "heroRig/Leg.L": 553,
+      "heroRig/Leg.R": 484
+    },
+    "rows": [
+      {
+        "clip": "rest",
+        "time": 0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 150,
+          "Torso/heroRig": 136,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 2.0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.5,
+        "pairs": {
+          "Head/Torso": 130,
+          "Torso/heroRig": 121,
+          "Torso/Arm.L": 97,
+          "Torso/Arm.R": 80,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.36666667461395264,
+        "pairs": {
+          "Head/Torso": 153,
+          "Torso/heroRig": 135,
+          "Torso/Arm.L": 94,
+          "Torso/Arm.R": 92,
+          "Forearm.L/Hand.L": 50,
+          "Forearm.R/Hand.R": 50,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.7333333492279053,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 141,
+          "Torso/heroRig": 134,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.699999988079071,
+        "pairs": {
+          "Head/Torso": 140,
+          "Torso/heroRig": 122,
+          "Torso/Arm.L": 97,
+          "Torso/Arm.R": 98,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 366,
+          "heroRig/Leg.R": 307
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 1.399999976158142,
+        "pairs": {
+          "Head/Torso": 223,
+          "Torso/heroRig": 127,
+          "Torso/Arm.L": 97,
+          "Torso/Arm.R": 94,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 373,
+          "heroRig/Leg.R": 318
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 155,
+          "Torso/heroRig": 138,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.5,
+        "pairs": {
+          "Head/Torso": 155,
+          "Torso/heroRig": 138,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 155,
+          "Torso/heroRig": 138,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 372,
+          "heroRig/Leg.R": 299
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 245,
+          "Torso/heroRig": 127,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 553,
+          "heroRig/Leg.R": 403
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.23999999463558197,
+        "pairs": {
+          "Head/Torso": 245,
+          "Torso/heroRig": 127,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 415,
+          "heroRig/Leg.R": 484
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.47999998927116394,
+        "pairs": {
+          "Head/Torso": 245,
+          "Torso/heroRig": 127,
+          "Torso/Arm.L": 95,
+          "Torso/Arm.R": 96,
+          "Forearm.L/Hand.L": 46,
+          "Forearm.R/Hand.R": 46,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 553,
+          "heroRig/Leg.R": 403
+        }
+      }
+    ],
+    "scope": "actual exported animation sample triangle overlap diagnostics, not metric depth or gameplay collision. Internal adjacent mechanical overlap may be intentional."
+  },
+  "body-v92-audit.json": {
+    "poses": 19,
+    "mesh_parts": {
+      "Head": {
+        "vertices": 13106,
+        "triangles": 26208
+      },
+      "heroRig": {
+        "vertices": 6374,
+        "triangles": 12744
+      },
+      "Leg.L": {
+        "vertices": 581,
+        "triangles": 650
+      },
+      "Foot.L": {
+        "vertices": 941,
+        "triangles": 1184
+      },
+      "Shin.L": {
+        "vertices": 1266,
+        "triangles": 1550
+      },
+      "Leg.R": {
+        "vertices": 581,
+        "triangles": 650
+      },
+      "Foot.R": {
+        "vertices": 941,
+        "triangles": 1184
+      },
+      "Shin.R": {
+        "vertices": 1266,
+        "triangles": 1550
+      },
+      "Arm.L": {
+        "vertices": 426,
+        "triangles": 470
+      },
+      "Forearm.L": {
+        "vertices": 2553,
+        "triangles": 3056
+      },
+      "Hand.L": {
+        "vertices": 18859,
+        "triangles": 37640
+      },
+      "Arm.R": {
+        "vertices": 424,
+        "triangles": 470
+      },
+      "Forearm.R": {
+        "vertices": 1208,
+        "triangles": 1512
+      },
+      "Hand.R": {
+        "vertices": 18859,
+        "triangles": 37640
+      },
+      "Torso": {
+        "vertices": 15986,
+        "triangles": 31968
+      }
+    },
+    "max_pairs": {
+      "Head/Torso": 455,
+      "Torso/heroRig": 552,
+      "Torso/Arm.L": 219,
+      "Torso/Arm.R": 224,
+      "Forearm.L/Hand.L": 44,
+      "Forearm.R/Hand.R": 44,
+      "Hand.L/Torso": 0,
+      "Hand.R/Torso": 0,
+      "heroRig/Leg.L": 581,
+      "heroRig/Leg.R": 526
+    },
+    "rows": [
+      {
+        "clip": "rest",
+        "time": 0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 450,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 2.0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.5,
+        "pairs": {
+          "Head/Torso": 430,
+          "Torso/heroRig": 552,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 224,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.36666667461395264,
+        "pairs": {
+          "Head/Torso": 233,
+          "Torso/heroRig": 540,
+          "Torso/Arm.L": 219,
+          "Torso/Arm.R": 224,
+          "Forearm.L/Hand.L": 35,
+          "Forearm.R/Hand.R": 36,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.7333333492279053,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 455,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.699999988079071,
+        "pairs": {
+          "Head/Torso": 427,
+          "Torso/heroRig": 508,
+          "Torso/Arm.L": 197,
+          "Torso/Arm.R": 206,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 469,
+          "heroRig/Leg.R": 433
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 1.399999976158142,
+        "pairs": {
+          "Head/Torso": 252,
+          "Torso/heroRig": 526,
+          "Torso/Arm.L": 211,
+          "Torso/Arm.R": 220,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 510,
+          "heroRig/Leg.R": 474
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 443,
+          "Torso/heroRig": 520,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.5,
+        "pairs": {
+          "Head/Torso": 443,
+          "Torso/heroRig": 520,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 443,
+          "Torso/heroRig": 520,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 410,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 508,
+          "heroRig/Leg.R": 460
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.23999999463558197,
+        "pairs": {
+          "Head/Torso": 410,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 581,
+          "heroRig/Leg.R": 526
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.47999998927116394,
+        "pairs": {
+          "Head/Torso": 410,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 189,
+          "Torso/Arm.R": 198,
+          "Forearm.L/Hand.L": 44,
+          "Forearm.R/Hand.R": 44,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 508,
+          "heroRig/Leg.R": 460
+        }
+      }
+    ],
+    "scope": "actual exported animation sample triangle overlap diagnostics, not metric depth or gameplay collision. Internal adjacent mechanical overlap may be intentional."
+  },
+  "body-v94-audit.json": {
+    "poses": 19,
+    "mesh_parts": {
+      "Head": {
+        "vertices": 13106,
+        "triangles": 26208
+      },
+      "heroRig": {
+        "vertices": 6374,
+        "triangles": 12744
+      },
+      "Leg.L": {
+        "vertices": 581,
+        "triangles": 650
+      },
+      "Foot.L": {
+        "vertices": 941,
+        "triangles": 1184
+      },
+      "Shin.L": {
+        "vertices": 6806,
+        "triangles": 13608
+      },
+      "Leg.R": {
+        "vertices": 581,
+        "triangles": 650
+      },
+      "Foot.R": {
+        "vertices": 941,
+        "triangles": 1184
+      },
+      "Shin.R": {
+        "vertices": 6806,
+        "triangles": 13608
+      },
+      "Arm.L": {
+        "vertices": 426,
+        "triangles": 470
+      },
+      "Forearm.L": {
+        "vertices": 6806,
+        "triangles": 13608
+      },
+      "Hand.L": {
+        "vertices": 18859,
+        "triangles": 37640
+      },
+      "Arm.R": {
+        "vertices": 424,
+        "triangles": 470
+      },
+      "Forearm.R": {
+        "vertices": 6806,
+        "triangles": 13608
+      },
+      "Hand.R": {
+        "vertices": 18859,
+        "triangles": 37640
+      },
+      "Torso": {
+        "vertices": 15986,
+        "triangles": 31968
+      }
+    },
+    "max_pairs": {
+      "Head/Torso": 478,
+      "Torso/heroRig": 552,
+      "Torso/Arm.L": 219,
+      "Torso/Arm.R": 226,
+      "Forearm.L/Hand.L": 76,
+      "Forearm.R/Hand.R": 76,
+      "Hand.L/Torso": 0,
+      "Hand.R/Torso": 0,
+      "heroRig/Leg.L": 581,
+      "heroRig/Leg.R": 526
+    },
+    "rows": [
+      {
+        "clip": "rest",
+        "time": 0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 454,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Idle",
+        "time": 2.0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 0.5,
+        "pairs": {
+          "Head/Torso": 427,
+          "Torso/heroRig": 552,
+          "Torso/Arm.L": 193,
+          "Torso/Arm.R": 224,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Attack",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.36666667461395264,
+        "pairs": {
+          "Head/Torso": 252,
+          "Torso/heroRig": 540,
+          "Torso/Arm.L": 219,
+          "Torso/Arm.R": 226,
+          "Forearm.L/Hand.L": 67,
+          "Forearm.R/Hand.R": 66,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Stagger",
+        "time": 0.7333333492279053,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 478,
+          "Torso/heroRig": 515,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 0.699999988079071,
+        "pairs": {
+          "Head/Torso": 421,
+          "Torso/heroRig": 508,
+          "Torso/Arm.L": 197,
+          "Torso/Arm.R": 206,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 469,
+          "heroRig/Leg.R": 433
+        }
+      },
+      {
+        "clip": "Death",
+        "time": 1.399999976158142,
+        "pairs": {
+          "Head/Torso": 288,
+          "Torso/heroRig": 526,
+          "Torso/Arm.L": 215,
+          "Torso/Arm.R": 222,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 510,
+          "heroRig/Leg.R": 474
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 441,
+          "Torso/heroRig": 520,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 0.5,
+        "pairs": {
+          "Head/Torso": 441,
+          "Torso/heroRig": 520,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "Walk",
+        "time": 1.0,
+        "pairs": {
+          "Head/Torso": 441,
+          "Torso/heroRig": 520,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 467,
+          "heroRig/Leg.R": 427
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.0,
+        "pairs": {
+          "Head/Torso": 402,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 508,
+          "heroRig/Leg.R": 460
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.23999999463558197,
+        "pairs": {
+          "Head/Torso": 402,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 581,
+          "heroRig/Leg.R": 526
+        }
+      },
+      {
+        "clip": "StrideRun",
+        "time": 0.47999998927116394,
+        "pairs": {
+          "Head/Torso": 402,
+          "Torso/heroRig": 516,
+          "Torso/Arm.L": 191,
+          "Torso/Arm.R": 200,
+          "Forearm.L/Hand.L": 76,
+          "Forearm.R/Hand.R": 76,
+          "Hand.L/Torso": 0,
+          "Hand.R/Torso": 0,
+          "heroRig/Leg.L": 508,
+          "heroRig/Leg.R": 460
+        }
+      }
+    ],
+    "scope": "actual exported animation sample triangle overlap diagnostics, not metric depth or gameplay collision. Internal adjacent mechanical overlap may be intentional."
+  },
+  "v93-right-preserved.json": {
+    "exact_checks": 375,
+    "sha_a": "a33888cd7099caf8d938cfd59adabc0bd0a390f682927a0b1c9691db89765261",
+    "sha_b": "c9e4ca56d7906417c822a42cfefe909bca06f0c59f844905c89e34058a650cdc",
+    "scope": "original non-casing mesh geometry, binds, all authored clip data preserved exactly"
+  },
+  "v93-left-preserved.json": {
+    "exact_checks": 375,
+    "sha_a": "7d4cfd41b18a25a0e88a8edd0f24c76acf74c1541828321dda57ac43aa122416",
+    "sha_b": "731bdba87b02d0cac127c5e4fae27a9f66e9df3a8afaf5ecb16f154acbee44ab",
+    "scope": "original non-casing mesh geometry, binds, all authored clip data preserved exactly"
+  },
+  "v93-right/hero_gauntlet_mobile.json": {
+    "exact_serialized_checks": 285,
+    "full_bytes": 4844544,
+    "compact_mobile_bytes": 2306024,
+    "original_sha256": "c9e4ca56d7906417c822a42cfefe909bca06f0c59f844905c89e34058a650cdc",
+    "mobile_sha256": "71ae7b76b4cd32ebee4e52fc7b0163ab1addb6491a3ad09134bbe3403ea471f7",
+    "mesh_count": 17,
+    "skin_joint_count": 16,
+    "texture_count": 2,
+    "scope": "actual unchanged native skin/geometry and clip data; no mobile frame rate or art acceptance"
+  },
+  "v93-left/hero_support_hand_mobile.json": {
+    "exact_serialized_checks": 285,
+    "full_bytes": 6777936,
+    "compact_mobile_bytes": 2303920,
+    "original_sha256": "731bdba87b02d0cac127c5e4fae27a9f66e9df3a8afaf5ecb16f154acbee44ab",
+    "mobile_sha256": "16aabc49d0ffa1d4f6da871b134a1675e8c7eefd599371d092663cca0f09a21f",
+    "mesh_count": 17,
+    "skin_joint_count": 16,
+    "texture_count": 2,
+    "scope": "actual unchanged native skin/geometry and clip data; no mobile frame rate or art acceptance"
+  },
+  "blend-old": {
+    "cases": [
+      {
+        "from": "Strike",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0582096911966801,
+        "steps_m": [
+          0.000814537226688117,
+          0.0582096911966801,
+          0.00124600355047733,
+          0.00124705908820033,
+          0.00244431267492473,
+          0.00245181634090841,
+          0.00334201799705625,
+          0.00335414754226804,
+          0.00393119500949979,
+          0.00394476065412164,
+          0.00420044036582112,
+          0.00421214057132602,
+          0.00413920404389501,
+          0.00414700759574771,
+          0.00374135235324502,
+          0.00374508090317249,
+          0.00304528349079192,
+          0.00304629886522889
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Strike",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0584473237395287,
+        "steps_m": [
+          0.000814537226688117,
+          0.0584473237395287,
+          0.00191293947864324,
+          0.00191698188427836,
+          0.0038229578640312,
+          0.00383977685123682,
+          0.0051493807695806,
+          0.00517392018809915,
+          0.00586846936494112,
+          0.00589251006022096,
+          0.00595223298296332,
+          0.00596942519769073,
+          0.00538105657324195,
+          0.00538965500891209,
+          0.00422828365117311,
+          0.00423077493906021,
+          0.00298368278890848,
+          0.00298372516408563
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Strike",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0584473237395287,
+        "steps_m": [
+          0.000814537226688117,
+          0.0584473237395287,
+          0.000518432527314872,
+          0.000516888801939785,
+          0.000731019943486899,
+          0.000731021398678422,
+          0.00112947798334062,
+          0.00112921663094312,
+          0.00143527588807046,
+          0.00143370544537902,
+          0.00166180275846273,
+          0.00166152801830322,
+          0.00175856566056609,
+          0.00175848789513111,
+          0.00184298062231392,
+          0.00184125045780092,
+          0.00202290178276598,
+          0.00201834389008582
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Magnet",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.06649499386549,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.06649499386549,
+          0.00100726273376495,
+          0.00100802094675601,
+          0.000507192104123533,
+          0.000500059453770518,
+          0.00109362893272191,
+          0.00109367549885064,
+          0.0020348138641566,
+          0.00203191721811891,
+          0.00327789061702788,
+          0.00326896249316633,
+          0.00473419530317187,
+          0.00470676086843014,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Magnet",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0668826028704643,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0668826028704643,
+          0.00191064178943634,
+          0.00191698188427836,
+          0.0038229578640312,
+          0.00383977685123682,
+          0.0051493807695806,
+          0.00517392018809915,
+          0.00586846936494112,
+          0.00589251006022096,
+          0.00595223298296332,
+          0.00596942519769073,
+          0.00538105657324195,
+          0.00538965500891209,
+          0.00422828365117311,
+          0.00423077493906021,
+          0.00298368278890848,
+          0.00298372516408563
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Magnet",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0668826028704643,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0668826028704643,
+          0.000516256666742265,
+          0.000516888801939785,
+          0.000731019943486899,
+          0.000731021398678422,
+          0.00112947798334062,
+          0.00112921663094312,
+          0.00143527588807046,
+          0.00143370544537902,
+          0.00166180275846273,
+          0.00166152801830322,
+          0.00175856566056609,
+          0.00175848789513111,
+          0.00184298062231392,
+          0.00184125045780092,
+          0.00202290178276598,
+          0.00201834389008582
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Pulse",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0826280638575554,
+        "steps_m": [
+          0.000133517212816514,
+          0.0826280638575554,
+          0.00100707495585084,
+          0.00100802094675601,
+          0.000507192104123533,
+          0.000500059453770518,
+          0.00109362893272191,
+          0.00109367549885064,
+          0.0020348138641566,
+          0.00203191721811891,
+          0.00327789061702788,
+          0.00326896249316633,
+          0.00473419530317187,
+          0.00470676086843014,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Pulse",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0832062363624573,
+        "steps_m": [
+          0.000133517212816514,
+          0.0832062363624573,
+          0.00124344346113503,
+          0.00124705908820033,
+          0.00244431267492473,
+          0.00245181634090841,
+          0.00334201799705625,
+          0.00335414754226804,
+          0.00393119500949979,
+          0.00394476065412164,
+          0.00420044036582112,
+          0.00421214057132602,
+          0.00413920404389501,
+          0.00414700759574771,
+          0.00374135235324502,
+          0.00374508090317249,
+          0.00304528349079192,
+          0.00304629886522889
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Pulse",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0829992070794106,
+        "steps_m": [
+          0.000133517212816514,
+          0.0829992070794106,
+          0.000516004685778171,
+          0.000516888801939785,
+          0.000731019943486899,
+          0.000731021398678422,
+          0.00112947798334062,
+          0.00112921663094312,
+          0.00143527588807046,
+          0.00143370544537902,
+          0.00166180275846273,
+          0.00166152801830322,
+          0.00175856566056609,
+          0.00175848789513111,
+          0.00184298062231392,
+          0.00184125045780092,
+          0.00202290178276598,
+          0.00201834389008582
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Shield",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0283975396305323,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.0283975396305323,
+          0.00100879545789212,
+          0.00100802094675601,
+          0.000507192104123533,
+          0.000500059453770518,
+          0.00109362893272191,
+          0.00109367549885064,
+          0.0020348138641566,
+          0.00203191721811891,
+          0.00327789061702788,
+          0.00326896249316633,
+          0.00473419530317187,
+          0.00470676086843014,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Shield",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0280005019158125,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.0280005019158125,
+          0.00124525569844991,
+          0.00124705908820033,
+          0.00244431267492473,
+          0.00245181634090841,
+          0.00334201799705625,
+          0.00335414754226804,
+          0.00393119500949979,
+          0.00394476065412164,
+          0.00420044036582112,
+          0.00421214057132602,
+          0.00413920404389501,
+          0.00414700759574771,
+          0.00374135235324502,
+          0.00374508090317249,
+          0.00304528349079192,
+          0.00304629886522889
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Shield",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0281421169638634,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.0281421169638634,
+          0.00191221095155925,
+          0.00191698188427836,
+          0.0038229578640312,
+          0.00383977685123682,
+          0.0051493807695806,
+          0.00517392018809915,
+          0.00586846936494112,
+          0.00589251006022096,
+          0.00595223298296332,
+          0.00596942519769073,
+          0.00538105657324195,
+          0.00538965500891209,
+          0.00422828365117311,
+          0.00423077493906021,
+          0.00298368278890848,
+          0.00298372516408563
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Strike",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0545226745307446,
+        "steps_m": [
+          0.000814537226688117,
+          0.0545226745307446,
+          0.0069846729747951,
+          0.00117458496242762,
+          0.00233837496489286,
+          0.00234482600353658,
+          0.00321164471097291,
+          0.00322214793413877,
+          0.00378604885190725,
+          0.00379785569384694,
+          0.0040517644956708,
+          0.00406198669224977,
+          0.0039995270781219,
+          0.00400636857375503,
+          0.00362394494004548,
+          0.00362722342833877,
+          0.0029634558595717,
+          0.00296434829942882
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Strike",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.054717019200325,
+        "steps_m": [
+          0.000814537226688117,
+          0.054717019200325,
+          0.00764986639842391,
+          0.00181794469244778,
+          0.00368428486399353,
+          0.00369876786135137,
+          0.00498461024835706,
+          0.00500593287870288,
+          0.00569455558434129,
+          0.00571562256664038,
+          0.00578979169949889,
+          0.00580496806651354,
+          0.00525298994034529,
+          0.0052606612443924,
+          0.00415793061256409,
+          0.00416017603129148,
+          0.00297678215429187,
+          0.00297684129327536
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Strike",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.054717019200325,
+        "steps_m": [
+          0.000814537226688117,
+          0.054717019200325,
+          0.00622594961896539,
+          0.000411517539760098,
+          0.000741405470762402,
+          0.000741133175324649,
+          0.00117594597395509,
+          0.0011758542386815,
+          0.00153835164383054,
+          0.00153788563329726,
+          0.00176270317751914,
+          0.00176269828807563,
+          0.0018405478913337,
+          0.00184017326682806,
+          0.00191166903823614,
+          0.0019095039460808,
+          0.00202972977422178,
+          0.00202510016970336
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Magnet",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.059094462543726,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.059094462543726,
+          0.00513415364548564,
+          0.000844476337078959,
+          0.000529762764927,
+          0.000529787910636514,
+          0.00124733569100499,
+          0.00124705338384956,
+          0.00217563426122069,
+          0.00217182445339859,
+          0.00341300456784666,
+          0.00340287107974291,
+          0.00476723769679666,
+          0.00473938044160604,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Magnet",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0594210587441921,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0594210587441921,
+          0.0040624956600368,
+          0.00181660428643227,
+          0.00368428486399353,
+          0.00369876786135137,
+          0.00498461024835706,
+          0.00500593287870288,
+          0.00569455558434129,
+          0.00571562256664038,
+          0.00578979169949889,
+          0.00580496806651354,
+          0.00525298994034529,
+          0.0052606612443924,
+          0.00415793061256409,
+          0.00416017603129148,
+          0.00297678215429187,
+          0.00297684129327536
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Magnet",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0594210587441921,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0594210587441921,
+          0.0054908967576921,
+          0.000410266569815576,
+          0.000741405470762402,
+          0.000741133175324649,
+          0.00117594597395509,
+          0.0011758542386815,
+          0.00153835164383054,
+          0.00153788563329726,
+          0.00176270317751914,
+          0.00176269828807563,
+          0.0018405478913337,
+          0.00184017326682806,
+          0.00191166903823614,
+          0.0019095039460808,
+          0.00202972977422178,
+          0.00202510016970336
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Pulse",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0739365816116333,
+        "steps_m": [
+          0.000133517212816514,
+          0.0739365816116333,
+          0.00659395102411509,
+          0.000844313181005418,
+          0.000529762764927,
+          0.000529787910636514,
+          0.00124733569100499,
+          0.00124705338384956,
+          0.00217563426122069,
+          0.00217182445339859,
+          0.00341300456784666,
+          0.00340287107974291,
+          0.00476723769679666,
+          0.00473938044160604,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Pulse",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0744279101490974,
+        "steps_m": [
+          0.000133517212816514,
+          0.0744279101490974,
+          0.00617311522364616,
+          0.00117308623157442,
+          0.00233837496489286,
+          0.00234482600353658,
+          0.00321164471097291,
+          0.00322214793413877,
+          0.00378604885190725,
+          0.00379785569384694,
+          0.0040517644956708,
+          0.00406198669224977,
+          0.0039995270781219,
+          0.00400636857375503,
+          0.00362394494004548,
+          0.00362722342833877,
+          0.0029634558595717,
+          0.00296434829942882
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Pulse",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0742519199848175,
+        "steps_m": [
+          0.000133517212816514,
+          0.0742519199848175,
+          0.00693844771012664,
+          0.000410117412684485,
+          0.000741405470762402,
+          0.000741133175324649,
+          0.00117594597395509,
+          0.0011758542386815,
+          0.00153835164383054,
+          0.00153788563329726,
+          0.00176270317751914,
+          0.00176269828807563,
+          0.0018405478913337,
+          0.00184017326682806,
+          0.00191166903823614,
+          0.0019095039460808,
+          0.00202972977422178,
+          0.00202510016970336
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Shield",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0269020292907953,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.0269020292907953,
+          0.0034579208586365,
+          0.000845385016873479,
+          0.000529762764927,
+          0.000529787910636514,
+          0.00124733569100499,
+          0.00124705338384956,
+          0.00217563426122069,
+          0.00217182445339859,
+          0.00341300456784666,
+          0.00340287107974291,
+          0.00476723769679666,
+          0.00473938044160604,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Shield",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0265639405697584,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.0265639405697584,
+          0.00373567477799952,
+          0.00117417261935771,
+          0.00233837496489286,
+          0.00234482600353658,
+          0.00321164471097291,
+          0.00322214793413877,
+          0.00378604885190725,
+          0.00379785569384694,
+          0.0040517644956708,
+          0.00406198669224977,
+          0.0039995270781219,
+          0.00400636857375503,
+          0.00362394494004548,
+          0.00362722342833877,
+          0.0029634558595717,
+          0.00296434829942882
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Shield",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.026684707030654,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.026684707030654,
+          0.00436709495261312,
+          0.00181754841469228,
+          0.00368428486399353,
+          0.00369876786135137,
+          0.00498461024835706,
+          0.00500593287870288,
+          0.00569455558434129,
+          0.00571562256664038,
+          0.00578979169949889,
+          0.00580496806651354,
+          0.00525298994034529,
+          0.0052606612443924,
+          0.00415793061256409,
+          0.00416017603129148,
+          0.00297678215429187,
+          0.00297684129327536
+        ],
+        "to": "Pulse"
+      }
+    ],
+    "scope": "real Godot native skeleton frame advances, visual clip interruption, not attack timing"
+  },
+  "blend-new": {
+    "cases": [
+      {
+        "from": "Strike",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0131557192653418,
+        "steps_m": [
+          0.000814537226688117,
+          0.00838915444910526,
+          0.0105272717773914,
+          0.0107374601066113,
+          0.0123951742425561,
+          0.0123460981994867,
+          0.0131557192653418,
+          0.00528160389512777,
+          0.00393180921673775,
+          0.00394476065412164,
+          0.00420044036582112,
+          0.00421214057132602,
+          0.00413920404389501,
+          0.00414700759574771,
+          0.00374135235324502,
+          0.00374508090317249,
+          0.00304528349079192,
+          0.00304629886522889
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Strike",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0156269110739231,
+        "steps_m": [
+          0.000814537226688117,
+          0.00842468906193972,
+          0.0107684964314103,
+          0.0111955543980002,
+          0.0135200303047895,
+          0.0139420190826058,
+          0.0156269110739231,
+          0.00730838160961866,
+          0.00586916087195277,
+          0.00589251006022096,
+          0.00595223298296332,
+          0.00596942519769073,
+          0.00538105657324195,
+          0.00538965500891209,
+          0.00422828365117311,
+          0.00423077493906021,
+          0.00298368278890848,
+          0.00298372516408563
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Strike",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0106529984623194,
+        "steps_m": [
+          0.000814537226688117,
+          0.00842468906193972,
+          0.0103363981470466,
+          0.0103084528818727,
+          0.0106529984623194,
+          0.00977778527885675,
+          0.0084831016138196,
+          0.00150106311775744,
+          0.0014350472483784,
+          0.00143370544537902,
+          0.00166180275846273,
+          0.00166152801830322,
+          0.00175856566056609,
+          0.00175848789513111,
+          0.00184298062231392,
+          0.00184125045780092,
+          0.00202290178276598,
+          0.00201834389008582
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Magnet",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0111541263759136,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0109920557588339,
+          0.0107023986056447,
+          0.0103892739862204,
+          0.0105808135122061,
+          0.0104186199605465,
+          0.0111541263759136,
+          0.00286400108598173,
+          0.00203537126071751,
+          0.00203191721811891,
+          0.00327789061702788,
+          0.00326896249316633,
+          0.00473419530317187,
+          0.00470676086843014,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Magnet",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0110620390623808,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0110620390623808,
+          0.0104184914380312,
+          0.00975409056991339,
+          0.00787203852087259,
+          0.00653246091678739,
+          0.00397120369598269,
+          0.00357808312401175,
+          0.00586801860481501,
+          0.00589251006022096,
+          0.00595223298296332,
+          0.00596942519769073,
+          0.00538105657324195,
+          0.00538965500891209,
+          0.00422828365117311,
+          0.00423077493906021,
+          0.00298368278890848,
+          0.00298372516408563
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Magnet",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0110620390623808,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0110620390623808,
+          0.0108964815735817,
+          0.0107045890763402,
+          0.0108720334246755,
+          0.01075129956007,
+          0.0110447378829122,
+          0.0027028932236135,
+          0.00143568054772913,
+          0.00143370544537902,
+          0.00166180275846273,
+          0.00166152801830322,
+          0.00175856566056609,
+          0.00175848789513111,
+          0.00184298062231392,
+          0.00184125045780092,
+          0.00202290178276598,
+          0.00201834389008582
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Pulse",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0138251278549433,
+        "steps_m": [
+          0.000133517212816514,
+          0.0138251278549433,
+          0.0134741012006998,
+          0.0131002301350236,
+          0.0132197821512818,
+          0.0130111239850521,
+          0.0137047870084643,
+          0.00337017420679331,
+          0.00203550676815212,
+          0.00203191721811891,
+          0.00327789061702788,
+          0.00326896249316633,
+          0.00473419530317187,
+          0.00470676086843014,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Pulse",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.013933870010078,
+        "steps_m": [
+          0.000133517212816514,
+          0.013933870010078,
+          0.0134556898847222,
+          0.0129519132897258,
+          0.0116889318451285,
+          0.0107437521219254,
+          0.00897234305739403,
+          0.00113179360050708,
+          0.00393051374703646,
+          0.00394476065412164,
+          0.00420044036582112,
+          0.00421214057132602,
+          0.00413920404389501,
+          0.00414700759574771,
+          0.00374135235324502,
+          0.00374508090317249,
+          0.00304528349079192,
+          0.00304629886522889
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Pulse",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0138948801904917,
+        "steps_m": [
+          0.000133517212816514,
+          0.0138948801904917,
+          0.0136657692492008,
+          0.0134090343490243,
+          0.0134949134662747,
+          0.013317403383553,
+          0.0135550629347563,
+          0.00316471210680902,
+          0.00143580930307508,
+          0.00143370544537902,
+          0.00166180275846273,
+          0.00166152801830322,
+          0.00175856566056609,
+          0.00175848789513111,
+          0.00184298062231392,
+          0.00184125045780092,
+          0.00202290178276598,
+          0.00201834389008582
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Shield",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.00509567651897669,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.0045892964117229,
+          0.00476311380043626,
+          0.00502532394602895,
+          0.00505909090861678,
+          0.00509567651897669,
+          0.00441580871120095,
+          0.000937803357373923,
+          0.00203471817076206,
+          0.00203191721811891,
+          0.00327789061702788,
+          0.00326896249316633,
+          0.00473419530317187,
+          0.00470676086843014,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Shield",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.00845655705779791,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.00452678930014372,
+          0.00476483115926385,
+          0.00508127873763442,
+          0.00626227492466569,
+          0.00694394111633301,
+          0.00845655705779791,
+          0.00438870163634419,
+          0.00393154751509428,
+          0.00394476065412164,
+          0.00420044036582112,
+          0.00421214057132602,
+          0.00413920404389501,
+          0.00414700759574771,
+          0.00374135235324502,
+          0.00374508090317249,
+          0.00304528349079192,
+          0.00304629886522889
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Shield",
+        "hand": "primary",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0107834208756685,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.00454912474378943,
+          0.00494468538090587,
+          0.00552005367353559,
+          0.00733505887910724,
+          0.00845545530319214,
+          0.0107834208756685,
+          0.00639316253364086,
+          0.00586890568956733,
+          0.00589251006022096,
+          0.00595223298296332,
+          0.00596942519769073,
+          0.00538105657324195,
+          0.00538965500891209,
+          0.00422828365117311,
+          0.00423077493906021,
+          0.00298368278890848,
+          0.00298372516408563
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Strike",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0133170494809747,
+        "steps_m": [
+          0.000814537226688117,
+          0.00868865940719843,
+          0.010823062621057,
+          0.0110229225829244,
+          0.0126471193507314,
+          0.0125658558681607,
+          0.0133170494809747,
+          0.00520236464217305,
+          0.00378667679615319,
+          0.00379785569384694,
+          0.0040517644956708,
+          0.00406198669224977,
+          0.0039995270781219,
+          0.00400636857375503,
+          0.00362394494004548,
+          0.00362722342833877,
+          0.0029634558595717,
+          0.00296434829942882
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Strike",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0157255809754133,
+        "steps_m": [
+          0.000814537226688117,
+          0.00872080121189356,
+          0.0110518131405115,
+          0.0114591876044869,
+          0.0137354088947177,
+          0.0141122546046972,
+          0.0157255809754133,
+          0.00718567939475179,
+          0.00569525035098195,
+          0.00571562256664038,
+          0.00578979169949889,
+          0.00580496806651354,
+          0.00525298994034529,
+          0.0052606612443924,
+          0.00415793061256409,
+          0.00416017603129148,
+          0.00297678215429187,
+          0.00297684129327536
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Strike",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0108610251918435,
+        "steps_m": [
+          0.000814537226688117,
+          0.00872080121189356,
+          0.0106190722435713,
+          0.0105700520798564,
+          0.0108610251918435,
+          0.00993801932781935,
+          0.0085668507963419,
+          0.00141233077738434,
+          0.00153811101336032,
+          0.00153788563329726,
+          0.00176270317751914,
+          0.00176269828807563,
+          0.0018405478913337,
+          0.00184017326682806,
+          0.00191166903823614,
+          0.0019095039460808,
+          0.00202972977422178,
+          0.00202510016970336
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Magnet",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0111987506970763,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0106741786003113,
+          0.010437629185617,
+          0.0101795792579651,
+          0.010463590733707,
+          0.0103752724826336,
+          0.0111987506970763,
+          0.0030616344884038,
+          0.00217620842158794,
+          0.00217182445339859,
+          0.00341300456784666,
+          0.00340287107974291,
+          0.00476723769679666,
+          0.00473938044160604,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Magnet",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0107371779158711,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0107371779158711,
+          0.0101301204413176,
+          0.0095041086897254,
+          0.00768959242850542,
+          0.00640163756906986,
+          0.00391180953010917,
+          0.00344891916029155,
+          0.00569410948082805,
+          0.00571562256664038,
+          0.00578979169949889,
+          0.00580496806651354,
+          0.00525298994034529,
+          0.0052606612443924,
+          0.00415793061256409,
+          0.00416017603129148,
+          0.00297678215429187,
+          0.00297684129327536
+        ],
+        "to": "Pulse"
+      },
+      {
+        "from": "Magnet",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0110034681856632,
+        "steps_m": [
+          1.42482849696535e-05,
+          0.0107371779158711,
+          0.0106082204729319,
+          0.0104553829878569,
+          0.0106936758384109,
+          0.0106293009594083,
+          0.0110034681856632,
+          0.00284601049497724,
+          0.00153877015691251,
+          0.00153788563329726,
+          0.00176270317751914,
+          0.00176269828807563,
+          0.0018405478913337,
+          0.00184017326682806,
+          0.00191166903823614,
+          0.0019095039460808,
+          0.00202972977422178,
+          0.00202510016970336
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Pulse",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0137557154521346,
+        "steps_m": [
+          0.000133517212816514,
+          0.0135082509368658,
+          0.0132124563679099,
+          0.0128955487161875,
+          0.0131087070330977,
+          0.0129743777215481,
+          0.0137557154521346,
+          0.00356723205186427,
+          0.00217633903957903,
+          0.00217182445339859,
+          0.00341300456784666,
+          0.00340287107974291,
+          0.00476723769679666,
+          0.00473938044160604,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Pulse",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0136061515659094,
+        "steps_m": [
+          0.000133517212816514,
+          0.0136061515659094,
+          0.0131572159007192,
+          0.0126851378008723,
+          0.0114780217409134,
+          0.0105761997401714,
+          0.00886816624552011,
+          0.00103713385760784,
+          0.00378537876531482,
+          0.00379785569384694,
+          0.0040517644956708,
+          0.00406198669224977,
+          0.0039995270781219,
+          0.00400636857375503,
+          0.00362394494004548,
+          0.00362722342833877,
+          0.0029634558595717,
+          0.00296434829942882
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Pulse",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0135710565373302,
+        "steps_m": [
+          0.000133517212816514,
+          0.0135710565373302,
+          0.0133809028193355,
+          0.0131655903533101,
+          0.0133243622258306,
+          0.0132048241794109,
+          0.0135241579264402,
+          0.00330714858137071,
+          0.00153889774810523,
+          0.00153788563329726,
+          0.00176270317751914,
+          0.00176269828807563,
+          0.0018405478913337,
+          0.00184017326682806,
+          0.00191166903823614,
+          0.0019095039460808,
+          0.00202972977422178,
+          0.00202510016970336
+        ],
+        "to": "Shield"
+      },
+      {
+        "from": "Shield",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.00523230852559209,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.00477479863911867,
+          0.00498009566217661,
+          0.00523230852559209,
+          0.00518674682825804,
+          0.00515827443450689,
+          0.00440619932487607,
+          0.000980116543360054,
+          0.00217554648406804,
+          0.00217182445339859,
+          0.00341300456784666,
+          0.00340287107974291,
+          0.00476723769679666,
+          0.00473938044160604,
+          0.00515385903418064,
+          0.00511411763727665,
+          0.00489422166720033,
+          0.00485222693532705
+        ],
+        "to": "Strike"
+      },
+      {
+        "from": "Shield",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.00861077010631561,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.00471698539331555,
+          0.00499184569343925,
+          0.00534724537283182,
+          0.00649578170850873,
+          0.00714954966679215,
+          0.00861077010631561,
+          0.00430724723264575,
+          0.00378642953000963,
+          0.00379785569384694,
+          0.0040517644956708,
+          0.00406198669224977,
+          0.0039995270781219,
+          0.00400636857375503,
+          0.00362394494004548,
+          0.00362722342833877,
+          0.0029634558595717,
+          0.00296434829942882
+        ],
+        "to": "Magnet"
+      },
+      {
+        "from": "Shield",
+        "hand": "support",
+        "immediate_clip": true,
+        "max_first_8_frame_joint_step_m": 0.0108764618635178,
+        "steps_m": [
+          7.30299461793038e-06,
+          0.00473766773939133,
+          0.00521464133635163,
+          0.00576725881546736,
+          0.00753458123654127,
+          0.008614138700068,
+          0.0108764618635178,
+          0.00626855855807662,
+          0.00569500401616096,
+          0.00571562256664038,
+          0.00578979169949889,
+          0.00580496806651354,
+          0.00525298994034529,
+          0.0052606612443924,
+          0.00415793061256409,
+          0.00416017603129148,
+          0.00297678215429187,
+          0.00297684129327536
+        ],
+        "to": "Pulse"
+      }
+    ],
+    "scope": "real Godot native skeleton frame advances, visual clip interruption, not attack timing"
+  },
+  "native_gates": {
+    "v93-saqr_v91_bilateral_gate.log": {
+      "checks": 42,
+      "fails": [],
+      "native_bones": [
+        "Wrist",
+        "Palm",
+        "Finger.1.Base",
+        "Finger.1.Tip",
+        "Finger.1.Distal",
+        "Finger.2.Base",
+        "Finger.2.Tip",
+        "Finger.2.Distal",
+        "Finger.3.Base",
+        "Finger.3.Tip",
+        "Finger.3.Distal",
+        "Finger.4.Base",
+        "Finger.4.Tip",
+        "Finger.4.Distal",
+        "Thumb.Base",
+        "Thumb.Tip"
+      ],
+      "primary_mesh_count": 17,
+      "support_mesh_count": 17
+    },
+    "v93-deep_signal_lamp_gate.log": [
+      "DEEP_SIGNAL_LAMP_GATE",
+      "102",
+      "102"
+    ],
+    "v93-deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE",
+      "53",
+      "53"
+    ],
+    "v93-ready_cast_gate.log": [
+      "READY_CAST_GATE",
+      "23",
+      "23"
+    ],
+    "v93-cast_contact_gate.log": [
+      "CAST_CONTACT_GATE",
+      "22",
+      "22"
+    ],
+    "v93-tpp_cast_gate.log": [
+      "TPP_CAST_GATE",
+      "26",
+      "26"
+    ],
+    "v93-player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE",
+      "67",
+      "67"
+    ],
+    "saqr_v90_profile_gate.log": {
+      "actual_rig_bones": 16,
+      "bind_names": [
+        "Wrist",
+        "Palm",
+        "Finger.1.Base",
+        "Finger.1.Tip",
+        "Finger.1.Distal",
+        "Finger.2.Base",
+        "Finger.2.Tip",
+        "Finger.2.Distal",
+        "Finger.3.Base",
+        "Finger.3.Tip",
+        "Finger.3.Distal",
+        "Finger.4.Base",
+        "Finger.4.Tip",
+        "Finger.4.Distal",
+        "Thumb.Base",
+        "Thumb.Tip"
+      ],
+      "checks": 22,
+      "fails": [],
+      "mesh_paths": [
+        "hero_gauntletRig/hero_gauntletRig \u00b7 authored shell",
+        "hero_gauntletRig/Skeleton3D/Finger_1_Base/V90 dorsal shield Finger_1_Base",
+        "hero_gauntletRig/Skeleton3D/Finger_1_Distal/V90 dorsal shield Finger_1_Distal",
+        "hero_gauntletRig/Skeleton3D/Finger_1_Tip/V90 dorsal shield Finger_1_Tip",
+        "hero_gauntletRig/Skeleton3D/Finger_2_Base/V90 dorsal shield Finger_2_Base",
+        "hero_gauntletRig/Skeleton3D/Finger_2_Distal/V90 dorsal shield Finger_2_Distal",
+        "hero_gauntletRig/Skeleton3D/Finger_2_Tip/V90 dorsal shield Finger_2_Tip",
+        "hero_gauntletRig/Skeleton3D/Finger_3_Base/V90 dorsal shield Finger_3_Base",
+        "hero_gauntletRig/Skeleton3D/Finger_3_Distal/V90 dorsal shield Finger_3_Distal",
+        "hero_gauntletRig/Skeleton3D/Finger_3_Tip/V90 dorsal shield Finger_3_Tip",
+        "hero_gauntletRig/Skeleton3D/Finger_4_Base/V90 dorsal shield Finger_4_Base",
+        "hero_gauntletRig/Skeleton3D/Finger_4_Distal/V90 dorsal shield Finger_4_Distal",
+        "hero_gauntletRig/Skeleton3D/Finger_4_Tip/V90 dorsal shield Finger_4_Tip",
+        "hero_gauntletRig/Skeleton3D/Palm/V90 dorsal shield Palm",
+        "hero_gauntletRig/Skeleton3D/Thumb_Tip/V90 dorsal shield Thumb_Tip",
+        "hero_gauntletRig/Skeleton3D/Wrist/Wrist \u00b7 authored shell",
+        "hero_gauntletRig/Skeleton3D/V90 continuous five-digit lining"
+      ]
+    },
+    "saqr_v91_bilateral_gate.log": {
+      "checks": 42,
+      "fails": [],
+      "native_bones": [
+        "Wrist",
+        "Palm",
+        "Finger.1.Base",
+        "Finger.1.Tip",
+        "Finger.1.Distal",
+        "Finger.2.Base",
+        "Finger.2.Tip",
+        "Finger.2.Distal",
+        "Finger.3.Base",
+        "Finger.3.Tip",
+        "Finger.3.Distal",
+        "Finger.4.Base",
+        "Finger.4.Tip",
+        "Finger.4.Distal",
+        "Thumb.Base",
+        "Thumb.Tip"
+      ],
+      "primary_mesh_count": 17,
+      "support_mesh_count": 17
+    },
+    "deep_signal_lamp_gate.log": [
+      "DEEP_SIGNAL_LAMP_GATE",
+      "102",
+      "102"
+    ],
+    "deep_blackout_gate.log": [
+      "DEEP_BLACKOUT_GATE",
+      "53",
+      "53"
+    ],
+    "ready_cast_gate.log": [
+      "READY_CAST_GATE",
+      "23",
+      "23"
+    ],
+    "cast_contact_gate.log": [
+      "CAST_CONTACT_GATE",
+      "22",
+      "22"
+    ],
+    "tpp_cast_gate.log": [
+      "TPP_CAST_GATE",
+      "26",
+      "26"
+    ],
+    "player_reforge_gate.log": [
+      "PLAYER_REFORGE_GATE",
+      "67",
+      "67"
+    ]
+  },
+  "images": {
+    "body-base": {
+      "front.png": {
+        "bytes": 1043493,
+        "sha256": "8a0754f3ca18412762ffe37915b60e0fc7226baaacf70e0332653c1c5d9302c5"
+      },
+      "helmet.png": {
+        "bytes": 1053968,
+        "sha256": "974756850d47833eebb22ce30f131d74fede121eaf45ea3041d63bdef9a11421"
+      },
+      "quarter.png": {
+        "bytes": 1102250,
+        "sha256": "e02dd80d1dc175952099024199287b84fa9ce0a723cdce7b20d61a93626a2038"
+      },
+      "rear.png": {
+        "bytes": 1010098,
+        "sha256": "cdf63806c176c10f1b789f73824783ac449a4e99432e2ff242ea9a0570f77cca"
+      }
+    },
+    "body-v92": {
+      "front.png": {
+        "bytes": 1029964,
+        "sha256": "5d448a4582d56036302b43af726610a1ef00303da8caefc27ad7a4b0a6b4d95d"
+      },
+      "helmet.png": {
+        "bytes": 1079278,
+        "sha256": "78b615f638a344b7f9caa3f3f180cd72d0168aa49317cd8afca44987cb85da39"
+      },
+      "quarter.png": {
+        "bytes": 1090124,
+        "sha256": "00df2bef82009c1bcea9143aa1a05073889fe36a4678c3e21515486bf1b9ac3f"
+      },
+      "rear.png": {
+        "bytes": 998963,
+        "sha256": "d636fc895cf0a876626280ea9f87ddc6c78ab6114e7652fbe15154a7d0ab0a79"
+      }
+    },
+    "body-v94": {
+      "front.png": {
+        "bytes": 1030087,
+        "sha256": "ff908dfe0c9e5945da2cb967f1f4c9df2d3ecf7fee21a98b49667b500b3ff4bd"
+      },
+      "helmet.png": {
+        "bytes": 1062414,
+        "sha256": "c7099a0ee27c298871b24e8f9c1490c36e806d576655ae7e2efac2a94573a104"
+      }
+    },
+    "captures-v90": {
+      "fpp_after.png": {
+        "bytes": 586284,
+        "sha256": "01911a2058a5f57d685c5b356c0f0eca2cb618eb2ff1a1e8c6ce1ed62cf4cfef"
+      },
+      "fpp_arc.png": {
+        "bytes": 510213,
+        "sha256": "5802e8af8d158c35bc77281d3a4b72994dbaa9198871da44166021e510a12f62"
+      },
+      "fpp_idle.png": {
+        "bytes": 503861,
+        "sha256": "f3abf07cae7a799804bcf1791173e1d2dbe8d475a082acadf424cbf66b47fe50"
+      },
+      "fpp_plasma.png": {
+        "bytes": 552259,
+        "sha256": "18e691e941dc44a1706cdb46aeabaebba36d6b5221c08b01ddd68cea7f141253"
+      },
+      "fpp_return.png": {
+        "bytes": 585610,
+        "sha256": "7a96b53b8bc3182e738990c13432cc94708606fa36a31f34dbbfcf23d4d9853c"
+      },
+      "fpp_shield.png": {
+        "bytes": 609228,
+        "sha256": "026cd34bbba2a59f52c9b6de651121030633a131910ed1f27e48a57dad9e4127"
+      },
+      "tpp_idle.png": {
+        "bytes": 566289,
+        "sha256": "f97e576a6630cbbc480aca4fa07d6cf01ef23d40f18f27aacd883aa28e5dab76"
+      }
+    },
+    "captures-v91": {
+      "fpp_after.png": {
+        "bytes": 585772,
+        "sha256": "1ac93685bf07e1ae9234c8a6584ca2be89f85ac24ff28e2b1f22bbf30629fc59"
+      },
+      "fpp_arc.png": {
+        "bytes": 509937,
+        "sha256": "e2b35bd5328cbef1b8cd5741296745fa8cdaeca00483188e3539f47ca1ecc8b6"
+      },
+      "fpp_idle.png": {
+        "bytes": 502512,
+        "sha256": "007d2b6a9fea73b46528df76599e4c75ccc5afd75fe7cf8c3cf254f156883083"
+      },
+      "fpp_plasma.png": {
+        "bytes": 555320,
+        "sha256": "803e50617ba53df999cfd2309eb27631daaa196f6d2fbaf38b02e37f55b60b41"
+      },
+      "fpp_return.png": {
+        "bytes": 585368,
+        "sha256": "43c4d8f85e7b9a9aee4d6155245f99882891df59a2dc8e07c4117190717e55a6"
+      },
+      "fpp_shield.png": {
+        "bytes": 617615,
+        "sha256": "3cd9b14747079c3ef1316034b3a9d2c3462bc1f2f52c3152734f77ba074a0caf"
+      },
+      "tpp_idle.png": {
+        "bytes": 565558,
+        "sha256": "e50539e651c7c3a4e3e5218df16a86cd3ffa9f9f443416c79822d46cfd66c327"
+      }
+    },
+    "captures-v93": {
+      "fpp_idle.png": {
+        "bytes": 498622,
+        "sha256": "cdbb8d0f8e868b69953ee71935e39c908258827b4de92965339b30d4d04130ee"
+      },
+      "fpp_plasma.png": {
+        "bytes": 554908,
+        "sha256": "7fd8da5dcfdeb2f48134d34fa92eaa5c6c1ce335db27196b19886e9da7119ce4"
+      },
+      "tpp_arc.png": {
+        "bytes": 509734,
+        "sha256": "46a7a5d3d2cab2633bfe847647810add173ddbcfab76b968c07313906ba94bdb"
+      },
+      "tpp_front_inspection.png": {
+        "bytes": 508682,
+        "sha256": "f554eadef24887138750ffcc78d525d632d33d108a9c90c8575fcab94cb967f9"
+      },
+      "tpp_idle.png": {
+        "bytes": 509219,
+        "sha256": "43df975b8bfcc65ef21c8ac466a8ddac42808c759b8bbad5dd3c653bf22e6524"
+      }
+    }
+  },
+  "scope": "research candidate only; no production asset modification or APK; source-only checkpoint",
+  "comparison": {
+    "bytes": 237205,
+    "sha256": "70836a09e9e87053518fb71ef7dfc7edfc43090964ef22af66dcde4482c8a217",
+    "scope": "actual WebGL and studio renders; Plasma snapshots differ by 4 physics ticks; no image publication pending Library"
+  }
+}

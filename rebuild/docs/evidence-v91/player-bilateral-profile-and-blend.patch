@@ -1,0 +1,134 @@
+--- a/rebuild/game/gameplay/player.gd
++++ b/rebuild/game/gameplay/player.gd
+@@ -215,8 +215,8 @@
+   for part:MeshInstance3D in holder.find_children("*","MeshInstance3D",true,false):
+    part.layers=2
+  viewmodel_fill=OmniLight3D.new();viewmodel_fill.name="ViewmodelBounce";camera.add_child(viewmodel_fill)
+- viewmodel_fill.position=Vector3(0,.22,-.42);viewmodel_fill.light_color=Color("#d7e1e9")
+- viewmodel_fill.omni_range=1.6;viewmodel_fill.omni_attenuation=1.7;viewmodel_fill.light_energy=.56
++ viewmodel_fill.position=Vector3(0,.27,-.58);viewmodel_fill.light_color=Color("#d7e1e9")
++ viewmodel_fill.omni_range=1.6;viewmodel_fill.omni_attenuation=1.7;viewmodel_fill.light_energy=.30
+  viewmodel_fill.light_cull_mask=2;viewmodel_fill.shadow_enabled=false
+  _avatar_world_yaw=rotation.y
+  set_perspective(camera_mode)
+@@ -233,30 +233,51 @@
+  if fold_pose!=null:ok=fold_pose.set_mobile(low) and ok
+  return ok
+ 
+-func set_gear_render_profile(low:bool)->bool:
++# V90 isolated compatibility: do not partially switch the support hand before
++# validating the primary profile. Skin and rigid geometry paths must agree.
++func _set_gear_aux_profile(low:bool)->bool:
++ var before:=support_mobile
+  if not _set_support_profile(low):return false
++ if fold_wrist!=null and not fold_wrist.set_mobile(low):
++  if support_mobile!=before:_set_support_profile(before)
++  return false
+  if is_instance_valid(support_gear):Budget.apply_actor(support_gear,low)
+- if fold_wrist!=null and not fold_wrist.set_mobile(low):return false
++ return true
++
++func set_gear_render_profile(low:bool)->bool:
+  if not gear_authored or not is_instance_valid(gear_model):return false
+- if gear_mobile==low:return true
++ if gear_mobile==low:return _set_gear_aux_profile(low)
+  var path:=GEAR_MOBILE if low else GEAR_FULL
+  var pack:=load(path) as PackedScene if ResourceLoader.exists(path,"PackedScene") else null
+  if pack==null:return false
+  var source:=pack.instantiate() as Node3D
+  if source==null:return false
+  var swaps:Array[Dictionary]=[]
+- for n in gear_model.find_children("*","MeshInstance3D",true,false):
++ var live_meshes:=gear_model.find_children("*","MeshInstance3D",true,false)
++ var references:=source.find_children("*","MeshInstance3D",true,false)
++ if live_meshes.is_empty() or live_meshes.size()!=references.size():
++  source.free();push_warning("Gauntlet profile mesh set mismatch");return false
++ for n:MeshInstance3D in live_meshes:
+   var relative:=gear_model.get_path_to(n)
+   var reference:=source.get_node_or_null(relative) as MeshInstance3D
+   if reference==null or reference.mesh==null:
+    source.free();push_warning("Gauntlet profile mesh mismatch: "+str(relative));return false
+   var old_box:AABB=n.mesh.get_aabb()
+-  var new_box:=reference.mesh.get_aabb()
++  var new_box:AABB=reference.mesh.get_aabb()
+   if old_box.position.distance_to(new_box.position)>.0001 or old_box.size.distance_to(new_box.size)>.0001:
+    source.free();push_warning("Gauntlet atlas bounds mismatch: "+str(relative));return false
++  if (n.skin==null)!=(reference.skin==null):
++   source.free();push_warning("Gauntlet profile skin mismatch");return false
++  if n.skin!=null:
++   if n.skeleton!=reference.skeleton or n.skin.get_bind_count()!=reference.skin.get_bind_count():
++    source.free();push_warning("Gauntlet profile skeleton mismatch");return false
++   for i in n.skin.get_bind_count():
++    if n.skin.get_bind_name(i)!=reference.skin.get_bind_name(i) or n.skin.get_bind_bone(i)!=reference.skin.get_bind_bone(i) or not n.skin.get_bind_pose(i).is_equal_approx(reference.skin.get_bind_pose(i)):
++     source.free();push_warning("Gauntlet profile bind mismatch");return false
+   swaps.append({"node":n,"mesh":reference.mesh})
+- if swaps.size()!=11:
+-  source.free();push_warning("Gauntlet atlas expected 11 rigid nodes");return false
++ if swaps.size()!=live_meshes.size():
++  source.free();return false
++ if not _set_gear_aux_profile(low):source.free();return false
+  for entry in swaps:
+   var part:MeshInstance3D=entry.node
+   for index in part.mesh.get_surface_count():part.set_surface_override_material(index,null)
+@@ -276,15 +297,27 @@
+  var src:Node3D=(load(path) as PackedScene).instantiate() as Node3D
+  if src==null:return false
+  var swaps:Array[Dictionary]=[]
+- for n:MeshInstance3D in support_model.find_children("*","MeshInstance3D",true,false):
++ var live_meshes:=support_model.find_children("*","MeshInstance3D",true,false)
++ var references:=src.find_children("*","MeshInstance3D",true,false)
++ if live_meshes.is_empty() or live_meshes.size()!=references.size():
++  src.free();push_warning("Support profile mesh set mismatch");return false
++ for n:MeshInstance3D in live_meshes:
+   var reference:=src.get_node_or_null(support_model.get_path_to(n)) as MeshInstance3D
+   if reference==null or reference.mesh==null:
+    src.free();return false
+   var a:=n.mesh.get_aabb();var b:=reference.mesh.get_aabb()
+   if a.position.distance_to(b.position)>.0001 or a.size.distance_to(b.size)>.0001:
+    src.free();return false
++  if (n.skin==null)!=(reference.skin==null):
++   src.free();return false
++  if n.skin!=null:
++   if n.skeleton!=reference.skeleton or n.skin.get_bind_count()!=reference.skin.get_bind_count():
++    src.free();return false
++   for i in n.skin.get_bind_count():
++    if n.skin.get_bind_name(i)!=reference.skin.get_bind_name(i) or n.skin.get_bind_bone(i)!=reference.skin.get_bind_bone(i) or not n.skin.get_bind_pose(i).is_equal_approx(reference.skin.get_bind_pose(i)):
++     src.free();return false
+   swaps.append({"node":n,"mesh":reference.mesh})
+- if swaps.size()!=12:
++ if swaps.size()!=live_meshes.size():
+   src.free();return false
+  for entry in swaps:
+   var part:MeshInstance3D=entry.node
+@@ -420,18 +453,29 @@
+  if health<=0:
+   active=false;downed.emit()
+ 
++# V91 visual-only recovery from interrupted hand gestures. The combat cast,
++# damage, cooldown, energy, camera and ability dispatch never wait for a blend.
++func _hand_visual_blend(anim:AnimationPlayer,wanted:String,normal:float)->float:
++ var current:=str(anim.current_animation)
++ if current.is_empty() or current.to_lower().ends_with("idle") or current==wanted or not anim.is_playing():return normal
++ var active_clip:=anim.get_animation(current)
++ if active_clip==null or active_clip.length<=0.0:return normal
++ var phase:=anim.current_animation_position/active_clip.length
++ if phase>.12 and phase<.88:return .09 if reduced_motion else .12
++ return normal
++
+ func _play_gear(wanted:String)->void:
+  if not gear_animation:return
+  for clip in gear_animation.get_animation_list():
+   if str(clip).to_lower().ends_with(wanted.to_lower()):
+-   if gear_animation.current_animation!=clip or not gear_animation.is_playing():gear_animation.play(clip,0.03)
++   if gear_animation.current_animation!=clip or not gear_animation.is_playing():gear_animation.play(clip,_hand_visual_blend(gear_animation,str(clip),.030))
+    return
+ 
+ func _play_support(wanted:String)->void:
+  if not support_animation:return
+  for clip in support_animation.get_animation_list():
+   if str(clip).to_lower().ends_with(wanted.to_lower()):
+-   if support_animation.current_animation!=clip or not support_animation.is_playing():support_animation.play(clip,.035)
++   if support_animation.current_animation!=clip or not support_animation.is_playing():support_animation.play(clip,_hand_visual_blend(support_animation,str(clip),.035))
+    return
+ 
+ func animate_attack(kind:String="arc")->void:

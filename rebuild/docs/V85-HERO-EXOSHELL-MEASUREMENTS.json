@@ -1,0 +1,92 @@
+{
+  "joint_nodes": 30,
+  "animation_clips": 6,
+  "exact_channels": 66,
+  "base": {
+    "surfaces": 45,
+    "triangles": 26896
+  },
+  "new": {
+    "surfaces": 47,
+    "triangles": 83048
+  },
+  "mobile": {
+    "source_sha256": "b13d0ff5d05456078756cb0247e9fd4919098406cd5e160db35add92b3d6b386",
+    "mobile_sha256": "e28aa5ef54002d34b1eca48f787c2a4a7e80dc8d88023f8b853a0fe9cdb001da",
+    "source_bytes": 3674236,
+    "mobile_bytes": 3567960,
+    "triangles": 83048,
+    "vertices": 74819,
+    "source_surfaces": 47,
+    "mobile_surfaces": 20,
+    "animation_channels": 66
+  },
+  "mobile_validation": {
+    "checks": 358,
+    "passed": 358,
+    "failed": [],
+    "triangles": 83048
+  },
+  "scope": "local candidate only; no phone performance or art acceptance",
+  "rejected_first_fit": {
+    "triangles": 80608,
+    "reason": "patchy armor due radial shell intersections visible in actual studio frames"
+  },
+  "actual_fit_report": "{'radial_samples': 11088, 'radial_adjusted': 9148, 'max_adjustment': 0.07200000739097596}",
+  "native_regression": [
+    {
+      "name": "player_reforge_gate",
+      "exit": 0,
+      "seconds": 1.4,
+      "errors": [],
+      "summary": "PLAYER_REFORGE_GATE 67/67"
+    },
+    {
+      "name": "tpp_cast_gate",
+      "exit": 0,
+      "seconds": 2.1,
+      "errors": [],
+      "summary": "TPP_CAST_GATE 26/26"
+    },
+    {
+      "name": "cast_contact_gate",
+      "exit": 0,
+      "seconds": 1.5,
+      "errors": [],
+      "summary": "CAST_CONTACT_GATE 22/22"
+    },
+    {
+      "name": "ready_cast_gate",
+      "exit": 0,
+      "seconds": 1.7,
+      "errors": [],
+      "summary": "READY_CAST_GATE 23/23"
+    }
+  ],
+  "native_gate_passed": 138,
+  "captures": {
+    "base/helmet.png": "7367cd57b95e3c923059bfd025fc8b276abeec56c4bbb1576ee619aa4948da1d",
+    "base/quarter.png": "51cc2b39d30c99e1b33a8beb9947fdbb278e45635f0e9442563fe7d441ffc31b",
+    "base/rear.png": "53080fa11162badeb9b54110eb8c6fd160990ea770e3f0625e257345ff1c8dfe",
+    "base/front.png": "b4251ad62265e5dc1aa41c96dadb663d87879b4146a1b7c2afcdc263316a9466",
+    "final/helmet.png": "adc621e55646f3df03c3e62cb7cba2a5a1366c118602838e7bbef53a61a21b9f",
+    "final/quarter.png": "93eb8221a900001f17abb51833067ec4716382486837269a45ef62e2bb2ac4ce",
+    "final/rear.png": "26294353950c64b8dc3b88f965d18db04e5d3fdb0caebe49bc07e76ae9c3d185",
+    "final/front.png": "8988a885656745c052fd0ecdde1b5243fdabab0350c67b02abd3eece0f092f12",
+    "engine-base/fpp_contact.png": "949b617a40d6487b503a97dd3114913647cad5885231e0a995034b937e8c05dc",
+    "engine-base/fpp_idle.png": "811729ebe04d72d247f10ab027b91518cae92544069f537c21afde60cd65de93",
+    "engine-base/tpp_contact.png": "47182cf5d89db92dab299c898976d8972cc487cec88bd5a930f176a3a0669a4d",
+    "engine-base/tpp_moving.png": "dc62139538e1574459221f60666981ff9685814361d8fadc3695ebdd2e60f793",
+    "engine-base/inspection_rear.png": "df07c3a7274e7810dfb8b72138ce159ffa6fde2188864ee5ccc78ea5b8dc0059",
+    "engine-base/inspection_front.png": "2aa1712b3772f6df7f9e8a40934906b0d72fa1e21cbe83e82c630208f85376b1",
+    "engine-base/tpp_idle.png": "82ff977fe05ee941c26b04d07c225492759f47bf643c09858dd606e5adec8e42",
+    "engine-final/fpp_contact.png": "fb544738415a067f5ce36a9de623a5f2e05f15401e567907fe2476c517443b8b",
+    "engine-final/fpp_idle.png": "5d2c905e674327ad33944083c564bd2c81676507275786688fa41410d2f1b338",
+    "engine-final/tpp_contact.png": "2811d107ca47a3d389f418cd6feafed2a58213d27e3b6cbcd5977c413111642f",
+    "engine-final/tpp_moving.png": "3386fe2b94aed9e0442636580347ab7367cf67671409c1b202a27f282180ccf5",
+    "engine-final/inspection_rear.png": "92d75b96f875e525e470af775d856d6299514dde7c53805c3d825d83668e62aa",
+    "engine-final/inspection_front.png": "6fdb18c7ebc501dc3edbc904354b5eebf75b5a71f3c80a63e8ff1cb13a675c6b",
+    "engine-final/tpp_idle.png": "0f571d1e1e6b5b0843c36dd453eda36379618eb82b065eb3bcf5a81f3f0038ad"
+  },
+  "decision": "Reject visual adoption: hero is darker than baseline on orbital deck, silhouette still mannequin-like, no FPP redesign yet, geometry substantially heavier. Production GLBs remain V84."
+}

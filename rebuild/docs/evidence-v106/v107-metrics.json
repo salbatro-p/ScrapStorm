@@ -1,0 +1,191 @@
+{
+  "source_sha256": "0c10ae547a6eb8aa4b1f378fd7837a6d046aea596cac8882903646d7d2390721",
+  "caps": {
+    "L": {
+      "actual_rays": 1632,
+      "misses": 0,
+      "vertices": 1632,
+      "faces": 1550,
+      "minimum_axial_offset_mm": 4.0000000000000036
+    },
+    "R": {
+      "actual_rays": 1632,
+      "misses": 0,
+      "vertices": 1632,
+      "faces": 1550,
+      "minimum_axial_offset_mm": 4.0000000000000036
+    }
+  },
+  "pelvic_actual_pose_ray_hits": 9555,
+  "pelvic_changed_vertices": 132,
+  "pelvic_max_offset_mm": 20.91711152791977,
+  "pelvic_candidates_before": {
+    "0": 5,
+    "12": 5,
+    "24": 5,
+    "36": 101,
+    "48": 5
+  },
+  "pelvic_candidates_after": {
+    "0": 5,
+    "12": 5,
+    "24": 5,
+    "36": 120,
+    "48": 5
+  },
+  "motion_samples": [
+    {
+      "frame": 0,
+      "max_base_rigid_edge_change_m": 1.2560042034204244e-08,
+      "selected_overlap_triangle_candidates": {
+        "L": {
+          "cap_lining": 174,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 270
+        },
+        "R": {
+          "cap_lining": 222,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 249
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "max_base_rigid_edge_change_m": 9.786072743822594e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 6,
+      "max_base_rigid_edge_change_m": 1.5629002869665953e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 9,
+      "max_base_rigid_edge_change_m": 2.1781642670082313e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 12,
+      "max_base_rigid_edge_change_m": 2.8126166715103373e-08,
+      "selected_overlap_triangle_candidates": {
+        "L": {
+          "cap_lining": 174,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 270
+        },
+        "R": {
+          "cap_lining": 552,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 249
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "max_base_rigid_edge_change_m": 1.3162248818643363e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 18,
+      "max_base_rigid_edge_change_m": 1.3814755256413846e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 21,
+      "max_base_rigid_edge_change_m": 2.2219517156751856e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 24,
+      "max_base_rigid_edge_change_m": 1.3984650742981941e-08,
+      "selected_overlap_triangle_candidates": {
+        "L": {
+          "cap_lining": 255,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 270
+        },
+        "R": {
+          "cap_lining": 673,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 249
+        }
+      }
+    },
+    {
+      "frame": 27,
+      "max_base_rigid_edge_change_m": 2.4707413726066108e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 30,
+      "max_base_rigid_edge_change_m": 2.569022870824167e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 33,
+      "max_base_rigid_edge_change_m": 1.3800866699442693e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 36,
+      "max_base_rigid_edge_change_m": 1.2560042034204244e-08,
+      "selected_overlap_triangle_candidates": {
+        "L": {
+          "cap_lining": 174,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 270
+        },
+        "R": {
+          "cap_lining": 225,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 249
+        }
+      }
+    },
+    {
+      "frame": 39,
+      "max_base_rigid_edge_change_m": 1.2560042034204244e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 42,
+      "max_base_rigid_edge_change_m": 1.2560042034204244e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 45,
+      "max_base_rigid_edge_change_m": 1.2560042034204244e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 48,
+      "max_base_rigid_edge_change_m": 1.2560042034204244e-08,
+      "selected_overlap_triangle_candidates": {
+        "L": {
+          "cap_lining": 174,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 270
+        },
+        "R": {
+          "cap_lining": 222,
+          "cap_front_thorax": 0,
+          "cap_rear_thorax": 0,
+          "cap_upper_arm": 249
+        }
+      }
+    }
+  ],
+  "max_base_rigid_edge_change_m": 2.8126166715103373e-08,
+  "art_accepted": false,
+  "gameplay_changed": false
+}

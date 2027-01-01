@@ -1,0 +1,149 @@
+{
+  "source_v106_sha256": "0c10ae547a6eb8aa4b1f378fd7837a6d046aea596cac8882903646d7d2390721",
+  "parts": {
+    "V108 contoured clavicle front": {
+      "rays": 1647,
+      "misses": 0,
+      "faces": 1560
+    },
+    "V108 contoured clavicle back": {
+      "rays": 1647,
+      "misses": 0,
+      "faces": 1560
+    },
+    "V108 lateral thigh L": {
+      "rays": 1632,
+      "misses": 0,
+      "faces": 1550
+    },
+    "V108 lateral thigh R": {
+      "rays": 1632,
+      "misses": 0,
+      "faces": 1550
+    }
+  },
+  "pelvic_support_hits": 776,
+  "pelvic_vertices_moved": 776,
+  "pelvic_max_displacement_mm": 68.87586833818582,
+  "pose_samples": [
+    {
+      "frame": 0,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {
+        "V108 contoured clavicle front": 2,
+        "V108 contoured clavicle back": 0,
+        "V108 lateral thigh L": 515,
+        "V108 lateral thigh R": 535,
+        "V106 pelvic shell front": 0
+      }
+    },
+    {
+      "frame": 3,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 6,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 9,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 12,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {
+        "V108 contoured clavicle front": 2,
+        "V108 contoured clavicle back": 0,
+        "V108 lateral thigh L": 243,
+        "V108 lateral thigh R": 0,
+        "V106 pelvic shell front": 0
+      }
+    },
+    {
+      "frame": 15,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 18,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 21,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 24,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {
+        "V108 contoured clavicle front": 1,
+        "V108 contoured clavicle back": 0,
+        "V108 lateral thigh L": 0,
+        "V108 lateral thigh R": 0,
+        "V106 pelvic shell front": 0
+      }
+    },
+    {
+      "frame": 27,
+      "rigid_edge_delta_m": 1.971232932440614e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 30,
+      "rigid_edge_delta_m": 1.2909991048415392e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 33,
+      "rigid_edge_delta_m": 2.015031355662167e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 36,
+      "rigid_edge_delta_m": 2.0480384832488596e-08,
+      "body_overlap_triangle_candidates": {
+        "V108 contoured clavicle front": 2,
+        "V108 contoured clavicle back": 0,
+        "V108 lateral thigh L": 0,
+        "V108 lateral thigh R": 0,
+        "V106 pelvic shell front": 18
+      }
+    },
+    {
+      "frame": 39,
+      "rigid_edge_delta_m": 2.015031355662167e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 42,
+      "rigid_edge_delta_m": 1.2909991048415392e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 45,
+      "rigid_edge_delta_m": 1.9702693837553298e-08,
+      "body_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 48,
+      "rigid_edge_delta_m": 1.715909181410069e-08,
+      "body_overlap_triangle_candidates": {
+        "V108 contoured clavicle front": 2,
+        "V108 contoured clavicle back": 0,
+        "V108 lateral thigh L": 515,
+        "V108 lateral thigh R": 535,
+        "V106 pelvic shell front": 0
+      }
+    }
+  ],
+  "max_edge_delta_m": 2.0480384832488596e-08,
+  "art_accepted": false,
+  "runtime_changed": false,
+  "v107_not_used": true
+}

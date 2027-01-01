@@ -1,0 +1,16 @@
+{
+  "source_sha256": "47a30b3d2da16c440e83a6a0b198fed61e6ef27e7069c7ec25597864daa9c501",
+  "mesh_vertices": 14835,
+  "mesh_faces": 18864,
+  "native_UV_loops": 56592,
+  "regional_palette_corner_count": 56592,
+  "projected_telemetry_actual_hits": {
+    "chest_telemetry": 15,
+    "left_shoulder_telemetry": 12
+  },
+  "source_normalized_height_m": 1.8,
+  "actual_renders": 3,
+  "art_accepted": false,
+  "rigged": false,
+  "gameplay_changed": false
+}

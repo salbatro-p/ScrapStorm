@@ -1,0 +1,150 @@
+{
+  "vertices": 14835,
+  "edges": 33056,
+  "bones": 17,
+  "samples": 17,
+  "rows": [
+    {
+      "frame": 0,
+      "finite": true,
+      "p99_edge_ratio": 1.0000020161886871,
+      "max_edge_ratio": 1.0000090835326763,
+      "over_2": 0,
+      "max_vertex_displacement_m": 1.3374777936202467e-07
+    },
+    {
+      "frame": 3,
+      "finite": true,
+      "p99_edge_ratio": 1.0304488247969485,
+      "max_edge_ratio": 1.4807454219242524,
+      "over_2": 0,
+      "max_vertex_displacement_m": 0.053156284961770627
+    },
+    {
+      "frame": 6,
+      "finite": true,
+      "p99_edge_ratio": 1.112885195619791,
+      "max_edge_ratio": 2.880341532978049,
+      "over_2": 33,
+      "max_vertex_displacement_m": 0.18479494377863392
+    },
+    {
+      "frame": 9,
+      "finite": true,
+      "p99_edge_ratio": 1.2262461333549393,
+      "max_edge_ratio": 4.861743184094695,
+      "over_2": 93,
+      "max_vertex_displacement_m": 0.3489350330022977
+    },
+    {
+      "frame": 12,
+      "finite": true,
+      "p99_edge_ratio": 1.3303938094987446,
+      "max_edge_ratio": 6.921581867609025,
+      "over_2": 152,
+      "max_vertex_displacement_m": 0.49914784665054823
+    },
+    {
+      "frame": 15,
+      "finite": true,
+      "p99_edge_ratio": 1.4476894072866069,
+      "max_edge_ratio": 8.65593132861263,
+      "over_2": 202,
+      "max_vertex_displacement_m": 0.6069111860573339
+    },
+    {
+      "frame": 18,
+      "finite": true,
+      "p99_edge_ratio": 1.6465088003734902,
+      "max_edge_ratio": 9.974868019569248,
+      "over_2": 260,
+      "max_vertex_displacement_m": 0.6758654682961857
+    },
+    {
+      "frame": 21,
+      "finite": true,
+      "p99_edge_ratio": 1.8659671758441696,
+      "max_edge_ratio": 10.832363129829291,
+      "over_2": 308,
+      "max_vertex_displacement_m": 0.7144348217397731
+    },
+    {
+      "frame": 24,
+      "finite": true,
+      "p99_edge_ratio": 1.9482261274649255,
+      "max_edge_ratio": 11.139807161121709,
+      "over_2": 327,
+      "max_vertex_displacement_m": 0.7270798890956552
+    },
+    {
+      "frame": 27,
+      "finite": true,
+      "p99_edge_ratio": 1.7834759348866236,
+      "max_edge_ratio": 9.35114473731912,
+      "over_2": 275,
+      "max_vertex_displacement_m": 0.6392959289167297
+    },
+    {
+      "frame": 30,
+      "finite": true,
+      "p99_edge_ratio": 1.384612599988476,
+      "max_edge_ratio": 5.852095256911264,
+      "over_2": 130,
+      "max_vertex_displacement_m": 0.3883436613759118
+    },
+    {
+      "frame": 33,
+      "finite": true,
+      "p99_edge_ratio": 1.2490397866519545,
+      "max_edge_ratio": 3.3302678600684996,
+      "over_2": 32,
+      "max_vertex_displacement_m": 0.22724245859228365
+    },
+    {
+      "frame": 36,
+      "finite": true,
+      "p99_edge_ratio": 1.2593100939068547,
+      "max_edge_ratio": 2.8877564334458437,
+      "over_2": 21,
+      "max_vertex_displacement_m": 0.26856507138952396
+    },
+    {
+      "frame": 39,
+      "finite": true,
+      "p99_edge_ratio": 1.216019803170418,
+      "max_edge_ratio": 2.5565396170133075,
+      "over_2": 8,
+      "max_vertex_displacement_m": 0.22724246155251623
+    },
+    {
+      "frame": 42,
+      "finite": true,
+      "p99_edge_ratio": 1.1228912623875493,
+      "max_edge_ratio": 1.8504352414369356,
+      "over_2": 0,
+      "max_vertex_displacement_m": 0.13537013830676378
+    },
+    {
+      "frame": 45,
+      "finite": true,
+      "p99_edge_ratio": 1.0363736868802274,
+      "max_edge_ratio": 1.2205583254827939,
+      "over_2": 0,
+      "max_vertex_displacement_m": 0.042469171287258335
+    },
+    {
+      "frame": 48,
+      "finite": true,
+      "p99_edge_ratio": 1.0000020161886871,
+      "max_edge_ratio": 1.0000090835326763,
+      "over_2": 0,
+      "max_vertex_displacement_m": 1.3374777936202467e-07
+    }
+  ],
+  "max_p99": 1.9482261274649255,
+  "max_ratio": 11.139807161121709,
+  "max_count_over_2": 327,
+  "native_actions": 1,
+  "art_accepted": false,
+  "runtime_changed": false
+}

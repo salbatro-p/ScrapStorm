@@ -1,0 +1,87 @@
+{
+  "variants": [
+    {
+      "variant": "v105",
+      "file_sha256": "63a182d2692c415fbd2338e61e4ccdf88a4e1ec021176c720c162275c77aff1d",
+      "skin_vertices": 14835,
+      "skin_edges": 33056,
+      "native_bones": 17,
+      "skin_coordinates_sha256": "2208da0d5a30d8d16535dbbeb05ea89cbfe4506007b64089047bfa87470e23fc",
+      "skin_edges_sha256": "3e67b6ef97e6d383ec2c666b486c1cf9fc5a36bbc474d071e9145e7fe2cd94e9",
+      "native_weights_sha256": "3b631f77d29b36dcff672c3edf9cfc0ad52b5ed038e2690826ed562b7d701542",
+      "weight_sum_max_error": 1.4901161193847656e-07,
+      "native_action_sha256": "32f767bf0c6c2bdf790a7b336441e240ba61c8359813678e8130ef50cd59637f",
+      "pose_matrices_sha256": "58146f2cfd24b8f422d7fbca2cf22eda0c9acdb432960f4aaaa51c150d20fe70",
+      "native_action_curves": 51,
+      "native_action_keys": 255
+    },
+    {
+      "variant": "v106",
+      "file_sha256": "0c10ae547a6eb8aa4b1f378fd7837a6d046aea596cac8882903646d7d2390721",
+      "skin_vertices": 14835,
+      "skin_edges": 33056,
+      "native_bones": 17,
+      "skin_coordinates_sha256": "2208da0d5a30d8d16535dbbeb05ea89cbfe4506007b64089047bfa87470e23fc",
+      "skin_edges_sha256": "3e67b6ef97e6d383ec2c666b486c1cf9fc5a36bbc474d071e9145e7fe2cd94e9",
+      "native_weights_sha256": "3b631f77d29b36dcff672c3edf9cfc0ad52b5ed038e2690826ed562b7d701542",
+      "weight_sum_max_error": 1.4901161193847656e-07,
+      "native_action_sha256": "32f767bf0c6c2bdf790a7b336441e240ba61c8359813678e8130ef50cd59637f",
+      "pose_matrices_sha256": "58146f2cfd24b8f422d7fbca2cf22eda0c9acdb432960f4aaaa51c150d20fe70",
+      "native_action_curves": 51,
+      "native_action_keys": 255
+    },
+    {
+      "variant": "v107",
+      "file_sha256": "b62c6a11df1d87235d94f8778d836ddd4cc5d0cc1d9e529697919af5978f8f36",
+      "skin_vertices": 14835,
+      "skin_edges": 33056,
+      "native_bones": 17,
+      "skin_coordinates_sha256": "2208da0d5a30d8d16535dbbeb05ea89cbfe4506007b64089047bfa87470e23fc",
+      "skin_edges_sha256": "3e67b6ef97e6d383ec2c666b486c1cf9fc5a36bbc474d071e9145e7fe2cd94e9",
+      "native_weights_sha256": "3b631f77d29b36dcff672c3edf9cfc0ad52b5ed038e2690826ed562b7d701542",
+      "weight_sum_max_error": 1.4901161193847656e-07,
+      "native_action_sha256": "32f767bf0c6c2bdf790a7b336441e240ba61c8359813678e8130ef50cd59637f",
+      "pose_matrices_sha256": "58146f2cfd24b8f422d7fbca2cf22eda0c9acdb432960f4aaaa51c150d20fe70",
+      "native_action_curves": 51,
+      "native_action_keys": 255
+    },
+    {
+      "variant": "v108",
+      "file_sha256": "9e9fc60f66cb66846377151fb128f871b7e8edc636c6cdd411c64c701f228722",
+      "skin_vertices": 14835,
+      "skin_edges": 33056,
+      "native_bones": 17,
+      "skin_coordinates_sha256": "2208da0d5a30d8d16535dbbeb05ea89cbfe4506007b64089047bfa87470e23fc",
+      "skin_edges_sha256": "3e67b6ef97e6d383ec2c666b486c1cf9fc5a36bbc474d071e9145e7fe2cd94e9",
+      "native_weights_sha256": "3b631f77d29b36dcff672c3edf9cfc0ad52b5ed038e2690826ed562b7d701542",
+      "weight_sum_max_error": 1.4901161193847656e-07,
+      "native_action_sha256": "32f767bf0c6c2bdf790a7b336441e240ba61c8359813678e8130ef50cd59637f",
+      "pose_matrices_sha256": "58146f2cfd24b8f422d7fbca2cf22eda0c9acdb432960f4aaaa51c150d20fe70",
+      "native_action_curves": 51,
+      "native_action_keys": 255
+    }
+  ],
+  "exact_compared_to_v105": {
+    "v106": {
+      "skin_coordinates_sha256": true,
+      "skin_edges_sha256": true,
+      "native_weights_sha256": true,
+      "native_action_sha256": true,
+      "pose_matrices_sha256": true
+    },
+    "v107": {
+      "skin_coordinates_sha256": true,
+      "skin_edges_sha256": true,
+      "native_weights_sha256": true,
+      "native_action_sha256": true,
+      "pose_matrices_sha256": true
+    },
+    "v108": {
+      "skin_coordinates_sha256": true,
+      "skin_edges_sha256": true,
+      "native_weights_sha256": true,
+      "native_action_sha256": true,
+      "pose_matrices_sha256": true
+    }
+  }
+}

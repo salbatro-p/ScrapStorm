@@ -1,0 +1,314 @@
+{
+  "replayed_source_sha256": "f2d476c3a6139348e307482614735914782391ddeb41b04273a216675d98a025",
+  "replayed_v105_sha256": "63a182d2692c415fbd2338e61e4ccdf88a4e1ec021176c720c162275c77aff1d",
+  "native_source_vertices": 14835,
+  "native_source_faces": 18864,
+  "rig_bones": 17,
+  "parts": {
+    "V106 anterior sculpted thorax": {
+      "actual_ray_supports": 2052,
+      "misses": 0,
+      "verts": 2052,
+      "faces": 1960,
+      "min_axial_offset_mm": 3.520243775098603,
+      "max_axial_offset_mm": 27.98748721588312
+    },
+    "V106 posterior service thorax": {
+      "actual_ray_supports": 2052,
+      "misses": 0,
+      "verts": 2052,
+      "faces": 1960,
+      "min_axial_offset_mm": 3.231190620535701,
+      "max_axial_offset_mm": 19.903528028366896
+    },
+    "V106 waist lower front": {
+      "actual_ray_supports": 784,
+      "misses": 0,
+      "verts": 784,
+      "faces": 720,
+      "min_axial_offset_mm": 3.394120362260125,
+      "max_axial_offset_mm": 12.833045706191745
+    },
+    "V106 waist lower rear": {
+      "actual_ray_supports": 784,
+      "misses": 0,
+      "verts": 784,
+      "faces": 720,
+      "min_axial_offset_mm": 3.932022866664248,
+      "max_axial_offset_mm": 10.942042268007949
+    },
+    "V106 waist middle front": {
+      "actual_ray_supports": 784,
+      "misses": 0,
+      "verts": 784,
+      "faces": 720,
+      "min_axial_offset_mm": 3.246289498669702,
+      "max_axial_offset_mm": 11.115773593692438
+    },
+    "V106 waist middle rear": {
+      "actual_ray_supports": 784,
+      "misses": 0,
+      "verts": 784,
+      "faces": 720,
+      "min_axial_offset_mm": 3.394120362260125,
+      "max_axial_offset_mm": 9.539024218179925
+    },
+    "V106 waist upper front": {
+      "actual_ray_supports": 784,
+      "misses": 0,
+      "verts": 784,
+      "faces": 720,
+      "min_axial_offset_mm": 3.246289498669702,
+      "max_axial_offset_mm": 12.784575968707454
+    },
+    "V106 waist upper rear": {
+      "actual_ray_supports": 784,
+      "misses": 0,
+      "verts": 784,
+      "faces": 720,
+      "min_axial_offset_mm": 3.8115739124042483,
+      "max_axial_offset_mm": 9.52900133554585
+    },
+    "V106 pelvic shell front": {
+      "actual_ray_supports": 2052,
+      "misses": 0,
+      "verts": 2052,
+      "faces": 1960,
+      "min_axial_offset_mm": 3.431793457372198,
+      "max_axial_offset_mm": 16.50031876762366
+    },
+    "V106 pelvic shell rear": {
+      "actual_ray_supports": 2052,
+      "misses": 0,
+      "verts": 2052,
+      "faces": 1960,
+      "min_axial_offset_mm": 3.814137152720096,
+      "max_axial_offset_mm": 12.463715561477711
+    },
+    "V106 thigh L front": {
+      "actual_ray_supports": 1440,
+      "misses": 0,
+      "verts": 1440,
+      "faces": 1364,
+      "min_axial_offset_mm": 3.5518486337215576,
+      "max_axial_offset_mm": 22.450823850512226
+    },
+    "V106 thigh L back": {
+      "actual_ray_supports": 1440,
+      "misses": 0,
+      "verts": 1440,
+      "faces": 1364,
+      "min_axial_offset_mm": 3.2644321843692676,
+      "max_axial_offset_mm": 17.93482267320963
+    },
+    "V106 thigh R front": {
+      "actual_ray_supports": 1440,
+      "misses": 0,
+      "verts": 1440,
+      "faces": 1364,
+      "min_axial_offset_mm": 3.5518486337215576,
+      "max_axial_offset_mm": 23.449943795038646
+    },
+    "V106 thigh R back": {
+      "actual_ray_supports": 1440,
+      "misses": 0,
+      "verts": 1440,
+      "faces": 1364,
+      "min_axial_offset_mm": 3.2644321843692676,
+      "max_axial_offset_mm": 18.39676529975001
+    },
+    "V106 shield status housing": {
+      "actual_ray_supports": 21,
+      "misses": 0,
+      "verts": 21,
+      "faces": 15
+    },
+    "V106 amber rescue status inlay": {
+      "actual_ray_supports": 21,
+      "misses": 0,
+      "verts": 21,
+      "faces": 15
+    },
+    "V106 cyan status bar": {
+      "actual_ray_supports": 12,
+      "misses": 0,
+      "verts": 12,
+      "faces": 9
+    }
+  },
+  "old_hidden_not_deleted": [
+    "V104 rigid chest",
+    "V104 rigid spine",
+    "V104 rigid pelvis",
+    "V104 rigid thigh.L",
+    "V104 rigid thigh.R",
+    "chest telemetry",
+    "left shoulder telemetry"
+  ],
+  "motion_samples": [
+    {
+      "frame": 0,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {
+        "V106 anterior sculpted thorax": 0,
+        "V106 posterior service thorax": 0,
+        "V106 waist lower front": 0,
+        "V106 waist lower rear": 0,
+        "V106 waist middle front": 0,
+        "V106 waist middle rear": 0,
+        "V106 waist upper front": 0,
+        "V106 waist upper rear": 0,
+        "V106 pelvic shell front": 5,
+        "V106 pelvic shell rear": 0,
+        "V106 thigh L front": 0,
+        "V106 thigh L back": 0,
+        "V106 thigh R front": 0,
+        "V106 thigh R back": 0
+      }
+    },
+    {
+      "frame": 3,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 6,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 9,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 12,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {
+        "V106 anterior sculpted thorax": 0,
+        "V106 posterior service thorax": 0,
+        "V106 waist lower front": 0,
+        "V106 waist lower rear": 0,
+        "V106 waist middle front": 0,
+        "V106 waist middle rear": 0,
+        "V106 waist upper front": 0,
+        "V106 waist upper rear": 0,
+        "V106 pelvic shell front": 5,
+        "V106 pelvic shell rear": 0,
+        "V106 thigh L front": 0,
+        "V106 thigh L back": 0,
+        "V106 thigh R front": 0,
+        "V106 thigh R back": 0
+      }
+    },
+    {
+      "frame": 15,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 18,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 21,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 24,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {
+        "V106 anterior sculpted thorax": 0,
+        "V106 posterior service thorax": 0,
+        "V106 waist lower front": 0,
+        "V106 waist lower rear": 0,
+        "V106 waist middle front": 0,
+        "V106 waist middle rear": 0,
+        "V106 waist upper front": 0,
+        "V106 waist upper rear": 0,
+        "V106 pelvic shell front": 5,
+        "V106 pelvic shell rear": 0,
+        "V106 thigh L front": 0,
+        "V106 thigh L back": 0,
+        "V106 thigh R front": 0,
+        "V106 thigh R back": 0
+      }
+    },
+    {
+      "frame": 27,
+      "max_rigid_base_edge_change_m": 3.319275701518798e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 30,
+      "max_rigid_base_edge_change_m": 2.568616701281723e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 33,
+      "max_rigid_base_edge_change_m": 2.5644278159320244e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 36,
+      "max_rigid_base_edge_change_m": 3.1079654752574903e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {
+        "V106 anterior sculpted thorax": 0,
+        "V106 posterior service thorax": 0,
+        "V106 waist lower front": 0,
+        "V106 waist lower rear": 0,
+        "V106 waist middle front": 0,
+        "V106 waist middle rear": 0,
+        "V106 waist upper front": 0,
+        "V106 waist upper rear": 0,
+        "V106 pelvic shell front": 101,
+        "V106 pelvic shell rear": 0,
+        "V106 thigh L front": 0,
+        "V106 thigh L back": 0,
+        "V106 thigh R front": 0,
+        "V106 thigh R back": 0
+      }
+    },
+    {
+      "frame": 39,
+      "max_rigid_base_edge_change_m": 2.5644278159320244e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 42,
+      "max_rigid_base_edge_change_m": 2.568616701281723e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 45,
+      "max_rigid_base_edge_change_m": 3.3304284260959882e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {}
+    },
+    {
+      "frame": 48,
+      "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+      "selected_candidate_triangle_pairs_vs_lining": {
+        "V106 anterior sculpted thorax": 0,
+        "V106 posterior service thorax": 0,
+        "V106 waist lower front": 0,
+        "V106 waist lower rear": 0,
+        "V106 waist middle front": 0,
+        "V106 waist middle rear": 0,
+        "V106 waist upper front": 0,
+        "V106 waist upper rear": 0,
+        "V106 pelvic shell front": 5,
+        "V106 pelvic shell rear": 0,
+        "V106 thigh L front": 0,
+        "V106 thigh L back": 0,
+        "V106 thigh R front": 0,
+        "V106 thigh R back": 0
+      }
+    }
+  ],
+  "total_actual_ray_supports": 18726,
+  "max_rigid_base_edge_change_m": 3.5044799354122524e-09,
+  "gameplay_changed": false,
+  "art_accepted": false
+}

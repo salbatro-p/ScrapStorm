@@ -1,0 +1,150 @@
+{
+  "vertices": 14835,
+  "edges": 33056,
+  "bones": 17,
+  "samples": 17,
+  "rows": [
+    {
+      "frame": 0,
+      "finite": true,
+      "p99_edge_ratio": 1.0000014493446545,
+      "max_edge_ratio": 1.0000119571313464,
+      "over_2": 0,
+      "max_vertex_displacement_m": 1.3374777936202467e-07
+    },
+    {
+      "frame": 3,
+      "finite": true,
+      "p99_edge_ratio": 1.0485991327309647,
+      "max_edge_ratio": 1.566155331674789,
+      "over_2": 0,
+      "max_vertex_displacement_m": 0.05350684509238262
+    },
+    {
+      "frame": 6,
+      "finite": true,
+      "p99_edge_ratio": 1.2010567410782778,
+      "max_edge_ratio": 3.259528125930046,
+      "over_2": 16,
+      "max_vertex_displacement_m": 0.1855534627659847
+    },
+    {
+      "frame": 9,
+      "finite": true,
+      "p99_edge_ratio": 1.4521992781929947,
+      "max_edge_ratio": 5.51692202821239,
+      "over_2": 91,
+      "max_vertex_displacement_m": 0.34916408550091427
+    },
+    {
+      "frame": 12,
+      "finite": true,
+      "p99_edge_ratio": 1.7284962499082197,
+      "max_edge_ratio": 8.087766135539074,
+      "over_2": 234,
+      "max_vertex_displacement_m": 0.4991477884362797
+    },
+    {
+      "frame": 15,
+      "finite": true,
+      "p99_edge_ratio": 1.9938031812107042,
+      "max_edge_ratio": 10.52998570256217,
+      "over_2": 330,
+      "max_vertex_displacement_m": 0.6069111860573339
+    },
+    {
+      "frame": 18,
+      "finite": true,
+      "p99_edge_ratio": 2.2709609344718324,
+      "max_edge_ratio": 12.525074520211971,
+      "over_2": 433,
+      "max_vertex_displacement_m": 0.6758654682961857
+    },
+    {
+      "frame": 21,
+      "finite": true,
+      "p99_edge_ratio": 2.4429591327594093,
+      "max_edge_ratio": 13.817745839320603,
+      "over_2": 521,
+      "max_vertex_displacement_m": 0.7144408602701348
+    },
+    {
+      "frame": 24,
+      "finite": true,
+      "p99_edge_ratio": 2.544807037828012,
+      "max_edge_ratio": 14.280042231483973,
+      "over_2": 564,
+      "max_vertex_displacement_m": 0.7271222653644754
+    },
+    {
+      "frame": 27,
+      "finite": true,
+      "p99_edge_ratio": 2.2571635467058937,
+      "max_edge_ratio": 11.899380637805024,
+      "over_2": 430,
+      "max_vertex_displacement_m": 0.639415790843792
+    },
+    {
+      "frame": 30,
+      "finite": true,
+      "p99_edge_ratio": 1.6651590232795475,
+      "max_edge_ratio": 6.702244932927722,
+      "over_2": 187,
+      "max_vertex_displacement_m": 0.39054034616935523
+    },
+    {
+      "frame": 33,
+      "finite": true,
+      "p99_edge_ratio": 1.2290053899630176,
+      "max_edge_ratio": 3.6771952771723524,
+      "over_2": 31,
+      "max_vertex_displacement_m": 0.227136228808448
+    },
+    {
+      "frame": 36,
+      "finite": true,
+      "p99_edge_ratio": 1.184695337425312,
+      "max_edge_ratio": 4.206044548444264,
+      "over_2": 46,
+      "max_vertex_displacement_m": 0.2684406727532378
+    },
+    {
+      "frame": 39,
+      "finite": true,
+      "p99_edge_ratio": 1.1536287008411001,
+      "max_edge_ratio": 3.6284005172749603,
+      "over_2": 32,
+      "max_vertex_displacement_m": 0.22713625615042346
+    },
+    {
+      "frame": 42,
+      "finite": true,
+      "p99_edge_ratio": 1.087294055700714,
+      "max_edge_ratio": 2.408568532124093,
+      "over_2": 2,
+      "max_vertex_displacement_m": 0.1353057755426761
+    },
+    {
+      "frame": 45,
+      "finite": true,
+      "p99_edge_ratio": 1.0261959896449426,
+      "max_edge_ratio": 1.3375872502322887,
+      "over_2": 0,
+      "max_vertex_displacement_m": 0.04244874323234609
+    },
+    {
+      "frame": 48,
+      "finite": true,
+      "p99_edge_ratio": 1.0000014493446545,
+      "max_edge_ratio": 1.0000119571313464,
+      "over_2": 0,
+      "max_vertex_displacement_m": 1.3374777936202467e-07
+    }
+  ],
+  "max_p99": 2.544807037828012,
+  "max_ratio": 14.280042231483973,
+  "max_count_over_2": 564,
+  "native_actions": 1,
+  "art_accepted": false,
+  "runtime_changed": false
+}

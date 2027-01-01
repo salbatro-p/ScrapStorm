@@ -1,0 +1,3856 @@
+{
+  "source_only": true,
+  "art_accepted": false,
+  "geometry": {
+    "new": {
+      "source_sha256": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99",
+      "output_sha256": "2e6e493b856d177950897e74e2bc63e9ffe0d5804de2c60c2d2b13f6d43c65d4",
+      "rebuilt": {
+        "Head": {
+          "pieces": [
+            {
+              "name": "angular graphite cranial core",
+              "verts": 98,
+              "tris": 192,
+              "closed_piece": true
+            },
+            {
+              "name": "crown brow blade",
+              "verts": 34,
+              "tris": 64,
+              "closed_piece": true
+            },
+            {
+              "name": "slanted optical recess -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "recess signal -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "cut cheek plate -1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "swept temple body -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "slanted optical recess 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "recess signal 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "cut cheek plate 1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "swept temple body 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "structural divided chin keel",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 374,
+          "tris": 704,
+          "bounds": [
+            [
+              -0.12619022314125994,
+              1.54,
+              -0.16474
+            ],
+            [
+              0.12619022314125994,
+              1.788,
+              0.128
+            ]
+          ]
+        },
+        "Torso": {
+          "pieces": [
+            {
+              "name": "recessed thorax frame",
+              "verts": 130,
+              "tris": 256,
+              "closed_piece": true
+            },
+            {
+              "name": "suspended ceramic thorax shield -1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "slim upper-chest service panel -1",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib -1-0",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib -1-1",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib -1-2",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "vertical rear shoulder spine shield -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "suspended ceramic thorax shield 1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "slim upper-chest service panel 1",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib 1-0",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib 1-1",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib 1-2",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "vertical rear shoulder spine shield 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "axial chest brace",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "vertical telemetry key",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "rear sealed column",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 464,
+          "tris": 864,
+          "bounds": [
+            [
+              -0.211,
+              0.935,
+              -0.177676
+            ],
+            [
+              0.211,
+              1.535,
+              0.22011
+            ]
+          ]
+        },
+        "heroRig": {
+          "pieces": [
+            {
+              "name": "pelvis carbon core",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "tapered lateral hip panel -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "tapered lateral hip panel 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "central hip plate",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 156,
+          "tris": 296,
+          "bounds": [
+            [
+              -0.179,
+              0.786,
+              -0.13792000000000001
+            ],
+            [
+              0.179,
+              0.975,
+              0.133
+            ]
+          ]
+        },
+        "Arm.L": {
+          "pieces": [
+            {
+              "name": "upper arm support",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "articulated shoulder cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper-arm blade",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 134,
+          "tris": 256,
+          "bounds": [
+            [
+              -0.372,
+              1.144,
+              -0.10056999999999999
+            ],
+            [
+              -0.174,
+              1.451,
+              0.082
+            ]
+          ]
+        },
+        "Forearm.L": {
+          "pieces": [
+            {
+              "name": "forearm graphite core",
+              "verts": 98,
+              "tris": 192,
+              "closed_piece": true
+            },
+            {
+              "name": "forearm forward shield",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "small service strip",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 142,
+          "tris": 272,
+          "bounds": [
+            [
+              -0.076,
+              -0.217,
+              -0.09272999999999999
+            ],
+            [
+              0.076,
+              0.057,
+              0.06899999999999999
+            ]
+          ]
+        },
+        "Leg.L": {
+          "pieces": [
+            {
+              "name": "femur graphite housing",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "long tapered thigh blade",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper thigh inset",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 130,
+          "tris": 248,
+          "bounds": [
+            [
+              -0.20600000000000002,
+              0.494,
+              -0.1065275
+            ],
+            [
+              -0.011999999999999997,
+              0.838,
+              0.11199999999999999
+            ]
+          ]
+        },
+        "Shin.L": {
+          "pieces": [
+            {
+              "name": "shin graphite housing",
+              "verts": 114,
+              "tris": 224,
+              "closed_piece": true
+            },
+            {
+              "name": "shaped greave guard",
+              "verts": 34,
+              "tris": 64,
+              "closed_piece": true
+            },
+            {
+              "name": "separate patella cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "thin shin indicator",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 196,
+          "tris": 376,
+          "bounds": [
+            [
+              -0.08,
+              -0.373,
+              -0.09758571428571428
+            ],
+            [
+              0.08,
+              0.072,
+              0.094
+            ]
+          ]
+        },
+        "Arm.R": {
+          "pieces": [
+            {
+              "name": "upper arm support",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "articulated shoulder cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper-arm blade",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 134,
+          "tris": 256,
+          "bounds": [
+            [
+              0.174,
+              1.144,
+              -0.10056999999999999
+            ],
+            [
+              0.372,
+              1.451,
+              0.082
+            ]
+          ]
+        },
+        "Forearm.R": {
+          "pieces": [
+            {
+              "name": "forearm graphite core",
+              "verts": 98,
+              "tris": 192,
+              "closed_piece": true
+            },
+            {
+              "name": "forearm forward shield",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "small service strip",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 142,
+          "tris": 272,
+          "bounds": [
+            [
+              -0.076,
+              -0.217,
+              -0.09272999999999999
+            ],
+            [
+              0.076,
+              0.057,
+              0.06899999999999999
+            ]
+          ]
+        },
+        "Leg.R": {
+          "pieces": [
+            {
+              "name": "femur graphite housing",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "long tapered thigh blade",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper thigh inset",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 130,
+          "tris": 248,
+          "bounds": [
+            [
+              0.011999999999999997,
+              0.494,
+              -0.1065275
+            ],
+            [
+              0.20600000000000002,
+              0.838,
+              0.11199999999999999
+            ]
+          ]
+        },
+        "Shin.R": {
+          "pieces": [
+            {
+              "name": "shin graphite housing",
+              "verts": 114,
+              "tris": 224,
+              "closed_piece": true
+            },
+            {
+              "name": "shaped greave guard",
+              "verts": 34,
+              "tris": 64,
+              "closed_piece": true
+            },
+            {
+              "name": "separate patella cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "thin shin indicator",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "vertices": 196,
+          "tris": 376,
+          "bounds": [
+            [
+              -0.08,
+              -0.373,
+              -0.09758571428571428
+            ],
+            [
+              0.08,
+              0.072,
+              0.094
+            ]
+          ]
+        }
+      },
+      "closed_pieces": 57,
+      "triangles": 4168,
+      "original_nodes_exact": true,
+      "original_animation_channels_exact": 66,
+      "existing_hand_foot_meshes_unchanged": true,
+      "scope": "isolated whole-body hard surface art, existing hands/feet intentionally unchanged; not a gameplay merge"
+    },
+    "fitted": {
+      "source_sha256": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99",
+      "output_sha256": "d97a34cdc4d2732dd5158f85dd32bec0a2fb7afa9f0b26845836bc9fa6d00ad7",
+      "rebuilt": {
+        "Head": {
+          "pieces": [
+            {
+              "name": "angular graphite cranial core",
+              "verts": 98,
+              "tris": 192,
+              "closed_piece": true
+            },
+            {
+              "name": "crown brow blade",
+              "verts": 34,
+              "tris": 64,
+              "closed_piece": true
+            },
+            {
+              "name": "slanted optical recess -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "recess signal -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "cut cheek plate -1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "swept temple body -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "slanted optical recess 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "recess signal 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "cut cheek plate 1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "swept temple body 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "structural divided chin keel",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "crown brow blade",
+              "outline_hits": 7,
+              "outline_vertices": 8,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            },
+            {
+              "piece": "slanted optical recess -1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 1,
+              "max_outline_shift_m": 0.013818298177186824
+            },
+            {
+              "piece": "recess signal -1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 6,
+              "max_outline_shift_m": 0.00789629678876191
+            },
+            {
+              "piece": "cut cheek plate -1",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            },
+            {
+              "piece": "swept temple body -1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.003975442806021463
+            },
+            {
+              "piece": "slanted optical recess 1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.014673300892133031
+            },
+            {
+              "piece": "recess signal 1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 6,
+              "max_outline_shift_m": 0.009227511514912298
+            },
+            {
+              "piece": "cut cheek plate 1",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            },
+            {
+              "piece": "swept temple body 1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.004007056886335898
+            },
+            {
+              "piece": "structural divided chin keel",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.00535606992179793
+            }
+          ],
+          "vertices": 374,
+          "tris": 704,
+          "bounds": [
+            [
+              -0.12619022314125994,
+              1.54,
+              -0.16474
+            ],
+            [
+              0.12619022314125994,
+              1.788,
+              0.128
+            ]
+          ]
+        },
+        "Torso": {
+          "pieces": [
+            {
+              "name": "recessed thorax frame",
+              "verts": 146,
+              "tris": 288,
+              "closed_piece": true
+            },
+            {
+              "name": "suspended ceramic thorax shield -1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "slim upper-chest service panel -1",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib -1-0",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib -1-1",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib -1-2",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "vertical rear shoulder spine shield -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "suspended ceramic thorax shield 1",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "slim upper-chest service panel 1",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib 1-0",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib 1-1",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "floating abdominal rib 1-2",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            },
+            {
+              "name": "vertical rear shoulder spine shield 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "axial chest brace",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "vertical telemetry key",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            },
+            {
+              "name": "rear sealed column",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "suspended ceramic thorax shield -1",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.013838150611531704
+            },
+            {
+              "piece": "slim upper-chest service panel -1",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.004979395316420383
+            },
+            {
+              "piece": "floating abdominal rib -1-0",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.010429298823529273
+            },
+            {
+              "piece": "floating abdominal rib -1-1",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.02438122295424849
+            },
+            {
+              "piece": "floating abdominal rib -1-2",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 4,
+              "max_outline_shift_m": 0.03615102906714195
+            },
+            {
+              "piece": "vertical rear shoulder spine shield -1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.015263157894736753
+            },
+            {
+              "piece": "suspended ceramic thorax shield 1",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.014217051149985945
+            },
+            {
+              "piece": "slim upper-chest service panel 1",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.006425764984666844
+            },
+            {
+              "piece": "floating abdominal rib 1-0",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.010458451476590521
+            },
+            {
+              "piece": "floating abdominal rib 1-1",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.024489681620915024
+            },
+            {
+              "piece": "floating abdominal rib 1-2",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 4,
+              "max_outline_shift_m": 0.0363050945216875
+            },
+            {
+              "piece": "vertical rear shoulder spine shield 1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 3,
+              "max_outline_shift_m": 0.015263157894736753
+            },
+            {
+              "piece": "axial chest brace",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.005371873899673636
+            },
+            {
+              "piece": "vertical telemetry key",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            },
+            {
+              "piece": "rear sealed column",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.0386579993410494
+            }
+          ],
+          "vertices": 480,
+          "tris": 896,
+          "bounds": [
+            [
+              -0.211,
+              0.935,
+              -0.177676
+            ],
+            [
+              0.211,
+              1.53,
+              0.22011
+            ]
+          ]
+        },
+        "heroRig": {
+          "pieces": [
+            {
+              "name": "pelvis carbon core",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "tapered lateral hip panel -1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "tapered lateral hip panel 1",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "central hip plate",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "tapered lateral hip panel -1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.009858980031552719
+            },
+            {
+              "piece": "tapered lateral hip panel 1",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.010173438269100662
+            },
+            {
+              "piece": "central hip plate",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            }
+          ],
+          "vertices": 156,
+          "tris": 296,
+          "bounds": [
+            [
+              -0.179,
+              0.786,
+              -0.13792000000000001
+            ],
+            [
+              0.179,
+              0.975,
+              0.133
+            ]
+          ]
+        },
+        "Arm.L": {
+          "pieces": [
+            {
+              "name": "upper arm support",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "articulated shoulder cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper-arm blade",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "articulated shoulder cap",
+              "outline_hits": 4,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.018364567579852827
+            },
+            {
+              "piece": "upper-arm blade",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 5,
+              "max_outline_shift_m": 0.031357614083107326
+            }
+          ],
+          "vertices": 134,
+          "tris": 256,
+          "bounds": [
+            [
+              -0.372,
+              1.144,
+              -0.10056999999999999
+            ],
+            [
+              -0.174,
+              1.451,
+              0.082
+            ]
+          ]
+        },
+        "Forearm.L": {
+          "pieces": [
+            {
+              "name": "forearm graphite core",
+              "verts": 98,
+              "tris": 192,
+              "closed_piece": true
+            },
+            {
+              "name": "forearm forward shield",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "small service strip",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "forearm forward shield",
+              "outline_hits": 5,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 4,
+              "max_outline_shift_m": 0.018061951856106036
+            },
+            {
+              "piece": "small service strip",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.002715287361951697
+            }
+          ],
+          "vertices": 142,
+          "tris": 272,
+          "bounds": [
+            [
+              -0.076,
+              -0.217,
+              -0.09272999999999999
+            ],
+            [
+              0.076,
+              0.057,
+              0.06899999999999999
+            ]
+          ]
+        },
+        "Leg.L": {
+          "pieces": [
+            {
+              "name": "femur graphite housing",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "long tapered thigh blade",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper thigh inset",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "long tapered thigh blade",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 6,
+              "max_outline_shift_m": 0.0213333333333332
+            },
+            {
+              "piece": "upper thigh inset",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.004573202378516823
+            }
+          ],
+          "vertices": 130,
+          "tris": 248,
+          "bounds": [
+            [
+              -0.20600000000000002,
+              0.494,
+              -0.1065275
+            ],
+            [
+              -0.011999999999999997,
+              0.838,
+              0.11199999999999999
+            ]
+          ]
+        },
+        "Shin.L": {
+          "pieces": [
+            {
+              "name": "shin graphite housing",
+              "verts": 114,
+              "tris": 224,
+              "closed_piece": true
+            },
+            {
+              "name": "shaped greave guard",
+              "verts": 34,
+              "tris": 64,
+              "closed_piece": true
+            },
+            {
+              "name": "separate patella cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "thin shin indicator",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "shaped greave guard",
+              "outline_hits": 8,
+              "outline_vertices": 8,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            },
+            {
+              "piece": "separate patella cap",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 5,
+              "max_outline_shift_m": 0.002848598130841147
+            },
+            {
+              "piece": "thin shin indicator",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.001325233644859809
+            }
+          ],
+          "vertices": 196,
+          "tris": 376,
+          "bounds": [
+            [
+              -0.08,
+              -0.373,
+              -0.09758571428571428
+            ],
+            [
+              0.08,
+              0.072,
+              0.094
+            ]
+          ]
+        },
+        "Arm.R": {
+          "pieces": [
+            {
+              "name": "upper arm support",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "articulated shoulder cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper-arm blade",
+              "verts": 22,
+              "tris": 40,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "articulated shoulder cap",
+              "outline_hits": 4,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.018348833705613462
+            },
+            {
+              "piece": "upper-arm blade",
+              "outline_hits": 5,
+              "outline_vertices": 5,
+              "outline_positive_shifts": 5,
+              "max_outline_shift_m": 0.03139694876870568
+            }
+          ],
+          "vertices": 134,
+          "tris": 256,
+          "bounds": [
+            [
+              0.174,
+              1.144,
+              -0.10056999999999999
+            ],
+            [
+              0.372,
+              1.451,
+              0.082
+            ]
+          ]
+        },
+        "Forearm.R": {
+          "pieces": [
+            {
+              "name": "forearm graphite core",
+              "verts": 98,
+              "tris": 192,
+              "closed_piece": true
+            },
+            {
+              "name": "forearm forward shield",
+              "verts": 26,
+              "tris": 48,
+              "closed_piece": true
+            },
+            {
+              "name": "small service strip",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "forearm forward shield",
+              "outline_hits": 6,
+              "outline_vertices": 6,
+              "outline_positive_shifts": 5,
+              "max_outline_shift_m": 0.014068034840711282
+            },
+            {
+              "piece": "small service strip",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.002933494961899703
+            }
+          ],
+          "vertices": 142,
+          "tris": 272,
+          "bounds": [
+            [
+              -0.076,
+              -0.217,
+              -0.09272999999999999
+            ],
+            [
+              0.076,
+              0.057,
+              0.06899999999999999
+            ]
+          ]
+        },
+        "Leg.R": {
+          "pieces": [
+            {
+              "name": "femur graphite housing",
+              "verts": 82,
+              "tris": 160,
+              "closed_piece": true
+            },
+            {
+              "name": "long tapered thigh blade",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "upper thigh inset",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "long tapered thigh blade",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 6,
+              "max_outline_shift_m": 0.021333333333333423
+            },
+            {
+              "piece": "upper thigh inset",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.004579478760959761
+            }
+          ],
+          "vertices": 130,
+          "tris": 248,
+          "bounds": [
+            [
+              0.011999999999999997,
+              0.494,
+              -0.1065275
+            ],
+            [
+              0.20600000000000002,
+              0.838,
+              0.11199999999999999
+            ]
+          ]
+        },
+        "Shin.R": {
+          "pieces": [
+            {
+              "name": "shin graphite housing",
+              "verts": 114,
+              "tris": 224,
+              "closed_piece": true
+            },
+            {
+              "name": "shaped greave guard",
+              "verts": 34,
+              "tris": 64,
+              "closed_piece": true
+            },
+            {
+              "name": "separate patella cap",
+              "verts": 30,
+              "tris": 56,
+              "closed_piece": true
+            },
+            {
+              "name": "thin shin indicator",
+              "verts": 18,
+              "tris": 32,
+              "closed_piece": true
+            }
+          ],
+          "surface_fit": [
+            {
+              "piece": "shaped greave guard",
+              "outline_hits": 8,
+              "outline_vertices": 8,
+              "outline_positive_shifts": 0,
+              "max_outline_shift_m": 0.0
+            },
+            {
+              "piece": "separate patella cap",
+              "outline_hits": 7,
+              "outline_vertices": 7,
+              "outline_positive_shifts": 5,
+              "max_outline_shift_m": 0.002848598130841147
+            },
+            {
+              "piece": "thin shin indicator",
+              "outline_hits": 4,
+              "outline_vertices": 4,
+              "outline_positive_shifts": 2,
+              "max_outline_shift_m": 0.001325233644859809
+            }
+          ],
+          "vertices": 196,
+          "tris": 376,
+          "bounds": [
+            [
+              -0.08,
+              -0.373,
+              -0.09758571428571428
+            ],
+            [
+              0.08,
+              0.072,
+              0.094
+            ]
+          ]
+        }
+      },
+      "closed_pieces": 57,
+      "triangles": 4200,
+      "original_nodes_exact": true,
+      "original_animation_channels_exact": 66,
+      "existing_hand_foot_meshes_unchanged": true,
+      "scope": "isolated whole-body hard surface art, existing hands/feet intentionally unchanged; not a gameplay merge"
+    }
+  },
+  "pose_audits": {
+    "base": {
+      "poses": 19,
+      "mesh_parts": {
+        "Head": {
+          "vertices": 2767,
+          "triangles": 3372
+        },
+        "heroRig": {
+          "vertices": 1238,
+          "triangles": 1080
+        },
+        "Leg.L": {
+          "vertices": 581,
+          "triangles": 650
+        },
+        "Foot.L": {
+          "vertices": 941,
+          "triangles": 1184
+        },
+        "Shin.L": {
+          "vertices": 1266,
+          "triangles": 1550
+        },
+        "Leg.R": {
+          "vertices": 581,
+          "triangles": 650
+        },
+        "Foot.R": {
+          "vertices": 941,
+          "triangles": 1184
+        },
+        "Shin.R": {
+          "vertices": 1266,
+          "triangles": 1550
+        },
+        "Arm.L": {
+          "vertices": 426,
+          "triangles": 470
+        },
+        "Forearm.L": {
+          "vertices": 2553,
+          "triangles": 3056
+        },
+        "Hand.L": {
+          "vertices": 1932,
+          "triangles": 2028
+        },
+        "Arm.R": {
+          "vertices": 424,
+          "triangles": 470
+        },
+        "Forearm.R": {
+          "vertices": 1208,
+          "triangles": 1512
+        },
+        "Hand.R": {
+          "vertices": 1932,
+          "triangles": 2028
+        },
+        "Torso": {
+          "vertices": 5963,
+          "triangles": 6112
+        }
+      },
+      "max_pairs": {
+        "Head/Torso": 245,
+        "Torso/heroRig": 138,
+        "Torso/Arm.L": 97,
+        "Torso/Arm.R": 98,
+        "Forearm.L/Hand.L": 50,
+        "Forearm.R/Hand.R": 50,
+        "Hand.L/Torso": 0,
+        "Hand.R/Torso": 0,
+        "heroRig/Leg.L": 553,
+        "heroRig/Leg.R": 484
+      },
+      "rows": [
+        {
+          "clip": "rest",
+          "time": 0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": {
+            "Head": {
+              "min": [
+                -0.1487198919057846,
+                1.5329999923706055,
+                -0.16842499375343323
+              ],
+              "max": [
+                0.1487198919057846,
+                1.7860000133514404,
+                0.14949999749660492
+              ]
+            },
+            "Leg.R": {
+              "min": [
+                0.007000000216066837,
+                0.47999998927116394,
+                -0.12227948009967804
+              ],
+              "max": [
+                0.23241131007671356,
+                0.8650000095367432,
+                0.12109962850809097
+              ]
+            },
+            "heroRig": {
+              "min": [
+                -0.22025999426841736,
+                0.7799999713897705,
+                -0.15449999272823334
+              ],
+              "max": [
+                0.22025999426841736,
+                0.9940000176429749,
+                0.154229998588562
+              ]
+            },
+            "Arm.R": {
+              "min": [
+                0.16500000655651093,
+                1.1349999904632568,
+                -0.11560770124197006
+              ],
+              "max": [
+                0.38709428906440735,
+                1.4470000267028809,
+                0.11525513976812363
+              ]
+            },
+            "Forearm.L": {
+              "min": [
+                -0.4165874421596527,
+                0.9279999732971191,
+                -0.10794539749622345
+              ],
+              "max": [
+                -0.22327999770641327,
+                1.2024999856948853,
+                0.07199999690055847
+              ]
+            },
+            "Torso": {
+              "min": [
+                -0.23480159044265747,
+                0.9300000071525574,
+                -0.1850000023841858
+              ],
+              "max": [
+                0.23480159044265747,
+                1.562000036239624,
+                0.2985000014305115
+              ]
+            },
+            "Hand.R": {
+              "min": [
+                0.29171252250671387,
+                0.7994999885559082,
+                -0.06499999761581421
+              ],
+              "max": [
+                0.39500001072883606,
+                0.9350000023841858,
+                0.03099999949336052
+              ]
+            },
+            "Arm.L": {
+              "min": [
+                -0.38710999488830566,
+                1.1349999904632568,
+                -0.11544900387525558
+              ],
+              "max": [
+                -0.16500000655651093,
+                1.4470000267028809,
+                0.11544900387525558
+              ]
+            },
+            "Leg.L": {
+              "min": [
+                -0.21699999272823334,
+                0.47999998927116394,
+                -0.12227948009967804
+              ],
+              "max": [
+                0.005515089724212885,
+                0.8650000095367432,
+                0.12109962850809097
+              ]
+            },
+            "Forearm.R": {
+              "min": [
+                0.22341255843639374,
+                0.9279999732971191,
+                -0.11100000143051147
+              ],
+              "max": [
+                0.4167200028896332,
+                1.2024999856948853,
+                0.07199999690055847
+              ]
+            },
+            "Hand.L": {
+              "min": [
+                -0.39500001072883606,
+                0.7994999885559082,
+                -0.06499999761581421
+              ],
+              "max": [
+                -0.29171252250671387,
+                0.9350000023841858,
+                0.03099999949336052
+              ]
+            }
+          }
+        },
+        {
+          "clip": "Idle",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Idle",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 150,
+            "Torso/heroRig": 136,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Idle",
+          "time": 2.0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 0.5,
+          "pairs": {
+            "Head/Torso": 130,
+            "Torso/heroRig": 121,
+            "Torso/Arm.L": 97,
+            "Torso/Arm.R": 80,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.36666667461395264,
+          "pairs": {
+            "Head/Torso": 153,
+            "Torso/heroRig": 135,
+            "Torso/Arm.L": 94,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 50,
+            "Forearm.R/Hand.R": 50,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.7333333492279053,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 141,
+            "Torso/heroRig": 134,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 0.699999988079071,
+          "pairs": {
+            "Head/Torso": 140,
+            "Torso/heroRig": 122,
+            "Torso/Arm.L": 97,
+            "Torso/Arm.R": 98,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 366,
+            "heroRig/Leg.R": 307
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 1.399999976158142,
+          "pairs": {
+            "Head/Torso": 223,
+            "Torso/heroRig": 127,
+            "Torso/Arm.L": 97,
+            "Torso/Arm.R": 94,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 373,
+            "heroRig/Leg.R": 318
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 155,
+            "Torso/heroRig": 138,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 0.5,
+          "pairs": {
+            "Head/Torso": 155,
+            "Torso/heroRig": 138,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 155,
+            "Torso/heroRig": 138,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 372,
+            "heroRig/Leg.R": 299
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 245,
+            "Torso/heroRig": 127,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 553,
+            "heroRig/Leg.R": 403
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.23999999463558197,
+          "pairs": {
+            "Head/Torso": 245,
+            "Torso/heroRig": 127,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 415,
+            "heroRig/Leg.R": 484
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.47999998927116394,
+          "pairs": {
+            "Head/Torso": 245,
+            "Torso/heroRig": 127,
+            "Torso/Arm.L": 95,
+            "Torso/Arm.R": 96,
+            "Forearm.L/Hand.L": 46,
+            "Forearm.R/Hand.R": 46,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 553,
+            "heroRig/Leg.R": 403
+          },
+          "bounds": null
+        }
+      ],
+      "scope": "actual exported animation sample triangle overlap diagnostics, not metric depth or gameplay collision. Internal adjacent mechanical overlap may be intentional."
+    },
+    "new": {
+      "poses": 19,
+      "mesh_parts": {
+        "Head": {
+          "vertices": 374,
+          "triangles": 704
+        },
+        "heroRig": {
+          "vertices": 156,
+          "triangles": 296
+        },
+        "Leg.L": {
+          "vertices": 130,
+          "triangles": 248
+        },
+        "Foot.L": {
+          "vertices": 941,
+          "triangles": 1184
+        },
+        "Shin.L": {
+          "vertices": 196,
+          "triangles": 376
+        },
+        "Leg.R": {
+          "vertices": 130,
+          "triangles": 248
+        },
+        "Foot.R": {
+          "vertices": 941,
+          "triangles": 1184
+        },
+        "Shin.R": {
+          "vertices": 196,
+          "triangles": 376
+        },
+        "Arm.L": {
+          "vertices": 134,
+          "triangles": 256
+        },
+        "Forearm.L": {
+          "vertices": 142,
+          "triangles": 272
+        },
+        "Hand.L": {
+          "vertices": 1932,
+          "triangles": 2028
+        },
+        "Arm.R": {
+          "vertices": 134,
+          "triangles": 256
+        },
+        "Forearm.R": {
+          "vertices": 142,
+          "triangles": 272
+        },
+        "Hand.R": {
+          "vertices": 1932,
+          "triangles": 2028
+        },
+        "Torso": {
+          "vertices": 464,
+          "triangles": 864
+        }
+      },
+      "max_pairs": {
+        "Head/Torso": 28,
+        "Torso/heroRig": 90,
+        "Torso/Arm.L": 105,
+        "Torso/Arm.R": 109,
+        "Forearm.L/Hand.L": 51,
+        "Forearm.R/Hand.R": 53,
+        "Hand.L/Torso": 0,
+        "Hand.R/Torso": 0,
+        "heroRig/Leg.L": 172,
+        "heroRig/Leg.R": 172
+      },
+      "rows": [
+        {
+          "clip": "rest",
+          "time": 0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": {
+            "Hand.L": {
+              "min": [
+                -0.39500001072883606,
+                0.7994999885559082,
+                -0.06499999761581421
+              ],
+              "max": [
+                -0.29171252250671387,
+                0.9350000023841858,
+                0.03099999949336052
+              ]
+            },
+            "Torso": {
+              "min": [
+                -0.210999995470047,
+                0.9350000023841858,
+                -0.1776760071516037
+              ],
+              "max": [
+                0.210999995470047,
+                1.534999966621399,
+                0.2201099991798401
+              ]
+            },
+            "Leg.R": {
+              "min": [
+                0.012000000104308128,
+                0.49399998784065247,
+                -0.10652749985456467
+              ],
+              "max": [
+                0.20600000023841858,
+                0.8379999995231628,
+                0.1120000034570694
+              ]
+            },
+            "Arm.R": {
+              "min": [
+                0.17399999499320984,
+                1.1440000534057617,
+                -0.10057000070810318
+              ],
+              "max": [
+                0.3720000088214874,
+                1.4509999752044678,
+                0.0820000022649765
+              ]
+            },
+            "Forearm.R": {
+              "min": [
+                0.23399999737739563,
+                0.9279999732971191,
+                -0.09872999787330627
+              ],
+              "max": [
+                0.38600000739097595,
+                1.2020000219345093,
+                0.06300000101327896
+              ]
+            },
+            "Leg.L": {
+              "min": [
+                -0.20600000023841858,
+                0.49399998784065247,
+                -0.10652749985456467
+              ],
+              "max": [
+                -0.012000000104308128,
+                0.8379999995231628,
+                0.1120000034570694
+              ]
+            },
+            "Arm.L": {
+              "min": [
+                -0.3720000088214874,
+                1.1440000534057617,
+                -0.10057000070810318
+              ],
+              "max": [
+                -0.17399999499320984,
+                1.4509999752044678,
+                0.0820000022649765
+              ]
+            },
+            "Head": {
+              "min": [
+                -0.12619023025035858,
+                1.5399999618530273,
+                -0.16473999619483948
+              ],
+              "max": [
+                0.12619023025035858,
+                1.7879999876022339,
+                0.12800000607967377
+              ]
+            },
+            "heroRig": {
+              "min": [
+                -0.17900000512599945,
+                0.7860000133514404,
+                -0.13792000710964203
+              ],
+              "max": [
+                0.17900000512599945,
+                0.9750000238418579,
+                0.13300000131130219
+              ]
+            },
+            "Hand.R": {
+              "min": [
+                0.29171252250671387,
+                0.7994999885559082,
+                -0.06499999761581421
+              ],
+              "max": [
+                0.39500001072883606,
+                0.9350000023841858,
+                0.03099999949336052
+              ]
+            },
+            "Forearm.L": {
+              "min": [
+                -0.38600000739097595,
+                0.9279999732971191,
+                -0.09872999787330627
+              ],
+              "max": [
+                -0.23399999737739563,
+                1.2020000219345093,
+                0.06300000101327896
+              ]
+            }
+          }
+        },
+        {
+          "clip": "Idle",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Idle",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 102,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Idle",
+          "time": 2.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 0.5,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 69,
+            "Torso/Arm.L": 102,
+            "Torso/Arm.R": 98,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.36666667461395264,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 90,
+            "Torso/Arm.L": 105,
+            "Torso/Arm.R": 109,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 51,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.7333333492279053,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 0.699999988079071,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 100,
+            "Torso/Arm.R": 102,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 97,
+            "heroRig/Leg.R": 95
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 1.399999976158142,
+          "pairs": {
+            "Head/Torso": 28,
+            "Torso/heroRig": 66,
+            "Torso/Arm.L": 104,
+            "Torso/Arm.R": 108,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 0.5,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 99,
+            "heroRig/Leg.R": 99
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 82,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 172,
+            "heroRig/Leg.R": 61
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.23999999463558197,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 82,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 63,
+            "heroRig/Leg.R": 172
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.47999998927116394,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 82,
+            "Torso/Arm.L": 101,
+            "Torso/Arm.R": 103,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 172,
+            "heroRig/Leg.R": 61
+          },
+          "bounds": null
+        }
+      ],
+      "scope": "actual exported animation sample triangle overlap diagnostics, not metric depth or gameplay collision. Internal adjacent mechanical overlap may be intentional."
+    },
+    "fitted": {
+      "poses": 19,
+      "mesh_parts": {
+        "Head": {
+          "vertices": 374,
+          "triangles": 704
+        },
+        "heroRig": {
+          "vertices": 156,
+          "triangles": 296
+        },
+        "Leg.L": {
+          "vertices": 130,
+          "triangles": 248
+        },
+        "Foot.L": {
+          "vertices": 941,
+          "triangles": 1184
+        },
+        "Shin.L": {
+          "vertices": 196,
+          "triangles": 376
+        },
+        "Leg.R": {
+          "vertices": 130,
+          "triangles": 248
+        },
+        "Foot.R": {
+          "vertices": 941,
+          "triangles": 1184
+        },
+        "Shin.R": {
+          "vertices": 196,
+          "triangles": 376
+        },
+        "Arm.L": {
+          "vertices": 134,
+          "triangles": 256
+        },
+        "Forearm.L": {
+          "vertices": 142,
+          "triangles": 272
+        },
+        "Hand.L": {
+          "vertices": 1932,
+          "triangles": 2028
+        },
+        "Arm.R": {
+          "vertices": 134,
+          "triangles": 256
+        },
+        "Forearm.R": {
+          "vertices": 142,
+          "triangles": 272
+        },
+        "Hand.R": {
+          "vertices": 1932,
+          "triangles": 2028
+        },
+        "Torso": {
+          "vertices": 480,
+          "triangles": 896
+        }
+      },
+      "max_pairs": {
+        "Head/Torso": 10,
+        "Torso/heroRig": 76,
+        "Torso/Arm.L": 99,
+        "Torso/Arm.R": 101,
+        "Forearm.L/Hand.L": 51,
+        "Forearm.R/Hand.R": 53,
+        "Hand.L/Torso": 0,
+        "Hand.R/Torso": 0,
+        "heroRig/Leg.L": 145,
+        "heroRig/Leg.R": 145
+      },
+      "rows": [
+        {
+          "clip": "rest",
+          "time": 0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": {
+            "Hand.R": {
+              "min": [
+                0.29171252250671387,
+                0.7994999885559082,
+                -0.06499999761581421
+              ],
+              "max": [
+                0.39500001072883606,
+                0.9350000023841858,
+                0.03099999949336052
+              ]
+            },
+            "Forearm.L": {
+              "min": [
+                -0.38600000739097595,
+                0.9279999732971191,
+                -0.09872999787330627
+              ],
+              "max": [
+                -0.23399999737739563,
+                1.2020000219345093,
+                0.06300000101327896
+              ]
+            },
+            "Arm.R": {
+              "min": [
+                0.17399999499320984,
+                1.1440000534057617,
+                -0.10057000070810318
+              ],
+              "max": [
+                0.3720000088214874,
+                1.4509999752044678,
+                0.0820000022649765
+              ]
+            },
+            "Leg.L": {
+              "min": [
+                -0.20600000023841858,
+                0.49399998784065247,
+                -0.10652749985456467
+              ],
+              "max": [
+                -0.012000000104308128,
+                0.8379999995231628,
+                0.1120000034570694
+              ]
+            },
+            "Head": {
+              "min": [
+                -0.12619023025035858,
+                1.5399999618530273,
+                -0.16473999619483948
+              ],
+              "max": [
+                0.12619023025035858,
+                1.7879999876022339,
+                0.12800000607967377
+              ]
+            },
+            "heroRig": {
+              "min": [
+                -0.17900000512599945,
+                0.7860000133514404,
+                -0.13792000710964203
+              ],
+              "max": [
+                0.17900000512599945,
+                0.9750000238418579,
+                0.13300000131130219
+              ]
+            },
+            "Forearm.R": {
+              "min": [
+                0.23399999737739563,
+                0.9279999732971191,
+                -0.09872999787330627
+              ],
+              "max": [
+                0.38600000739097595,
+                1.2020000219345093,
+                0.06300000101327896
+              ]
+            },
+            "Hand.L": {
+              "min": [
+                -0.39500001072883606,
+                0.7994999885559082,
+                -0.06499999761581421
+              ],
+              "max": [
+                -0.29171252250671387,
+                0.9350000023841858,
+                0.03099999949336052
+              ]
+            },
+            "Torso": {
+              "min": [
+                -0.210999995470047,
+                0.9350000023841858,
+                -0.1776760071516037
+              ],
+              "max": [
+                0.210999995470047,
+                1.5299999713897705,
+                0.2201099991798401
+              ]
+            },
+            "Leg.R": {
+              "min": [
+                0.012000000104308128,
+                0.49399998784065247,
+                -0.10652749985456467
+              ],
+              "max": [
+                0.20600000023841858,
+                0.8379999995231628,
+                0.1120000034570694
+              ]
+            },
+            "Arm.L": {
+              "min": [
+                -0.3720000088214874,
+                1.1440000534057617,
+                -0.10057000070810318
+              ],
+              "max": [
+                -0.17399999499320984,
+                1.4509999752044678,
+                0.0820000022649765
+              ]
+            }
+          }
+        },
+        {
+          "clip": "Idle",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Idle",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Idle",
+          "time": 2.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 0.5,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 69,
+            "Torso/Arm.L": 99,
+            "Torso/Arm.R": 81,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Attack",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.36666667461395264,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 76,
+            "Torso/Arm.L": 97,
+            "Torso/Arm.R": 95,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 51,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Stagger",
+          "time": 0.7333333492279053,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 61,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 0.699999988079071,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 90,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 88,
+            "heroRig/Leg.R": 86
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Death",
+          "time": 1.399999976158142,
+          "pairs": {
+            "Head/Torso": 10,
+            "Torso/heroRig": 66,
+            "Torso/Arm.L": 99,
+            "Torso/Arm.R": 101,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 81,
+            "heroRig/Leg.R": 81
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 0.5,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "Walk",
+          "time": 1.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 64,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 87,
+            "heroRig/Leg.R": 87
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.0,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 62,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 145,
+            "heroRig/Leg.R": 57
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.23999999463558197,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 62,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 59,
+            "heroRig/Leg.R": 145
+          },
+          "bounds": null
+        },
+        {
+          "clip": "StrideRun",
+          "time": 0.47999998927116394,
+          "pairs": {
+            "Head/Torso": 0,
+            "Torso/heroRig": 62,
+            "Torso/Arm.L": 92,
+            "Torso/Arm.R": 92,
+            "Forearm.L/Hand.L": 51,
+            "Forearm.R/Hand.R": 53,
+            "Hand.L/Torso": 0,
+            "Hand.R/Torso": 0,
+            "heroRig/Leg.L": 145,
+            "heroRig/Leg.R": 57
+          },
+          "bounds": null
+        }
+      ],
+      "scope": "actual exported animation sample triangle overlap diagnostics, not metric depth or gameplay collision. Internal adjacent mechanical overlap may be intentional."
+    }
+  },
+  "surface_audits": {
+    "new": {
+      "scope": "true ray support cap and final bevel 4 samples/triangle, not an exhaustive mesh penetration test",
+      "parts": [
+        {
+          "owner": "Head",
+          "plate": "crown brow blade",
+          "probes": 96,
+          "supported": 96,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006072044471006344
+        },
+        {
+          "owner": "Head",
+          "plate": "slanted optical recess -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 5,
+          "worst_signed_clearance_m": -0.0034638243999712826
+        },
+        {
+          "owner": "Head",
+          "plate": "recess signal -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 1,
+          "worst_signed_clearance_m": -0.0011118188214398472
+        },
+        {
+          "owner": "Head",
+          "plate": "cut cheek plate -1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.00790706383158557
+        },
+        {
+          "owner": "Head",
+          "plate": "swept temple body -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": -0.00013966470060899905
+        },
+        {
+          "owner": "Head",
+          "plate": "slanted optical recess 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 9,
+          "worst_signed_clearance_m": -0.004585767616027581
+        },
+        {
+          "owner": "Head",
+          "plate": "recess signal 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 13,
+          "worst_signed_clearance_m": -0.002139066951064139
+        },
+        {
+          "owner": "Head",
+          "plate": "cut cheek plate 1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.007921292694006876
+        },
+        {
+          "owner": "Head",
+          "plate": "swept temple body 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": -0.00014401662523144676
+        },
+        {
+          "owner": "Head",
+          "plate": "structural divided chin keel",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.010865861391529896
+        },
+        {
+          "owner": "Torso",
+          "plate": "suspended ceramic thorax shield -1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 33,
+          "worst_signed_clearance_m": -0.017291488067326055
+        },
+        {
+          "owner": "Torso",
+          "plate": "slim upper-chest service panel -1",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 45,
+          "worst_signed_clearance_m": -0.010369659909995166
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib -1-0",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.007933607311682689
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib -1-1",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 32,
+          "worst_signed_clearance_m": -0.022527446404857376
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib -1-2",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 48,
+          "worst_signed_clearance_m": -0.034946125164798336
+        },
+        {
+          "owner": "Torso",
+          "plate": "vertical rear shoulder spine shield -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 27,
+          "worst_signed_clearance_m": -0.016545643283608413
+        },
+        {
+          "owner": "Torso",
+          "plate": "suspended ceramic thorax shield 1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 33,
+          "worst_signed_clearance_m": -0.0172910695291979
+        },
+        {
+          "owner": "Torso",
+          "plate": "slim upper-chest service panel 1",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 47,
+          "worst_signed_clearance_m": -0.010367432743626726
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib 1-0",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.007942738375421587
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib 1-1",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 32,
+          "worst_signed_clearance_m": -0.02253103079309593
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib 1-2",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 48,
+          "worst_signed_clearance_m": -0.03495969732408011
+        },
+        {
+          "owner": "Torso",
+          "plate": "vertical rear shoulder spine shield 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 27,
+          "worst_signed_clearance_m": -0.016545643283608413
+        },
+        {
+          "owner": "Torso",
+          "plate": "axial chest brace",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0039300762600391614
+        },
+        {
+          "owner": "Torso",
+          "plate": "vertical telemetry key",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.020825720282584337
+        },
+        {
+          "owner": "Torso",
+          "plate": "rear sealed column",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 23,
+          "worst_signed_clearance_m": -0.03570702158361183
+        },
+        {
+          "owner": "heroRig",
+          "plate": "tapered lateral hip panel -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 21,
+          "worst_signed_clearance_m": -0.00967938247897604
+        },
+        {
+          "owner": "heroRig",
+          "plate": "tapered lateral hip panel 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 20,
+          "worst_signed_clearance_m": -0.009679036217693393
+        },
+        {
+          "owner": "heroRig",
+          "plate": "central hip plate",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0070829134866420285
+        },
+        {
+          "owner": "Arm.L",
+          "plate": "articulated shoulder cap",
+          "probes": 84,
+          "supported": 77,
+          "below_support_gt_1mm": 13,
+          "worst_signed_clearance_m": -0.003605785037382625
+        },
+        {
+          "owner": "Arm.L",
+          "plate": "upper-arm blade",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 49,
+          "worst_signed_clearance_m": -0.014495249558068024
+        },
+        {
+          "owner": "Forearm.L",
+          "plate": "forearm forward shield",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 42,
+          "worst_signed_clearance_m": -0.009563307242672514
+        },
+        {
+          "owner": "Forearm.L",
+          "plate": "small service strip",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.004967934690407683
+        },
+        {
+          "owner": "Leg.L",
+          "plate": "long tapered thigh blade",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 28,
+          "worst_signed_clearance_m": -0.013091435268410723
+        },
+        {
+          "owner": "Leg.L",
+          "plate": "upper thigh inset",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006256920926218268
+        },
+        {
+          "owner": "Shin.L",
+          "plate": "shaped greave guard",
+          "probes": 96,
+          "supported": 96,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.011331127697691734
+        },
+        {
+          "owner": "Shin.L",
+          "plate": "separate patella cap",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.007152647614243557
+        },
+        {
+          "owner": "Shin.L",
+          "plate": "thin shin indicator",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006201753490347239
+        },
+        {
+          "owner": "Arm.R",
+          "plate": "articulated shoulder cap",
+          "probes": 84,
+          "supported": 77,
+          "below_support_gt_1mm": 14,
+          "worst_signed_clearance_m": -0.0036661694477281292
+        },
+        {
+          "owner": "Arm.R",
+          "plate": "upper-arm blade",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 49,
+          "worst_signed_clearance_m": -0.014495249558068024
+        },
+        {
+          "owner": "Forearm.R",
+          "plate": "forearm forward shield",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 45,
+          "worst_signed_clearance_m": -0.009563307242672514
+        },
+        {
+          "owner": "Forearm.R",
+          "plate": "small service strip",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.004967934690407683
+        },
+        {
+          "owner": "Leg.R",
+          "plate": "long tapered thigh blade",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 28,
+          "worst_signed_clearance_m": -0.013088887856571252
+        },
+        {
+          "owner": "Leg.R",
+          "plate": "upper thigh inset",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006256920926218268
+        },
+        {
+          "owner": "Shin.R",
+          "plate": "shaped greave guard",
+          "probes": 96,
+          "supported": 96,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.011331127697691734
+        },
+        {
+          "owner": "Shin.R",
+          "plate": "separate patella cap",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.007152647614243557
+        },
+        {
+          "owner": "Shin.R",
+          "plate": "thin shin indicator",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006201753490347239
+        }
+      ],
+      "total_probes": 3132,
+      "supported": 3118,
+      "below_support_gt_1mm": 744,
+      "worst_signed_clearance_m": -0.03570702158361183
+    },
+    "fitted": {
+      "scope": "true ray support cap and final bevel 4 samples/triangle, not an exhaustive mesh penetration test",
+      "parts": [
+        {
+          "owner": "Head",
+          "plate": "crown brow blade",
+          "probes": 96,
+          "supported": 96,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006072044471006344
+        },
+        {
+          "owner": "Head",
+          "plate": "slanted optical recess -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.001270544722396183
+        },
+        {
+          "owner": "Head",
+          "plate": "recess signal -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0024551319417756012
+        },
+        {
+          "owner": "Head",
+          "plate": "cut cheek plate -1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.00790706383158557
+        },
+        {
+          "owner": "Head",
+          "plate": "swept temple body -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0006698336453271891
+        },
+        {
+          "owner": "Head",
+          "plate": "slanted optical recess 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": -0.00019935712939400663
+        },
+        {
+          "owner": "Head",
+          "plate": "recess signal 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0023809015872079953
+        },
+        {
+          "owner": "Head",
+          "plate": "cut cheek plate 1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.007921292694006876
+        },
+        {
+          "owner": "Head",
+          "plate": "swept temple body 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0006771044654833025
+        },
+        {
+          "owner": "Head",
+          "plate": "structural divided chin keel",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.010865861391529896
+        },
+        {
+          "owner": "Torso",
+          "plate": "suspended ceramic thorax shield -1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 17,
+          "worst_signed_clearance_m": -0.011888084832790025
+        },
+        {
+          "owner": "Torso",
+          "plate": "slim upper-chest service panel -1",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 3,
+          "worst_signed_clearance_m": -0.0026695694675913373
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib -1-0",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.005777954669432761
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib -1-1",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 12,
+          "worst_signed_clearance_m": -0.007068311230106206
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib -1-2",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 18,
+          "worst_signed_clearance_m": -0.009488580269139346
+        },
+        {
+          "owner": "Torso",
+          "plate": "vertical rear shoulder spine shield -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.008295716874886283
+        },
+        {
+          "owner": "Torso",
+          "plate": "suspended ceramic thorax shield 1",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 15,
+          "worst_signed_clearance_m": -0.010975445139676854
+        },
+        {
+          "owner": "Torso",
+          "plate": "slim upper-chest service panel 1",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 3,
+          "worst_signed_clearance_m": -0.0025180104737180242
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib 1-0",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.005772335073705781
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib 1-1",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 12,
+          "worst_signed_clearance_m": -0.0069865313362134085
+        },
+        {
+          "owner": "Torso",
+          "plate": "floating abdominal rib 1-2",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 18,
+          "worst_signed_clearance_m": -0.009475483433408094
+        },
+        {
+          "owner": "Torso",
+          "plate": "vertical rear shoulder spine shield 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.008295716874886394
+        },
+        {
+          "owner": "Torso",
+          "plate": "axial chest brace",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.003850405713929028
+        },
+        {
+          "owner": "Torso",
+          "plate": "vertical telemetry key",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.020825720282584337
+        },
+        {
+          "owner": "Torso",
+          "plate": "rear sealed column",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 3,
+          "worst_signed_clearance_m": -0.002102117594226849
+        },
+        {
+          "owner": "heroRig",
+          "plate": "tapered lateral hip panel -1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 13,
+          "worst_signed_clearance_m": -0.006362945771002382
+        },
+        {
+          "owner": "heroRig",
+          "plate": "tapered lateral hip panel 1",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 13,
+          "worst_signed_clearance_m": -0.0065961454091110205
+        },
+        {
+          "owner": "heroRig",
+          "plate": "central hip plate",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0070829134866420285
+        },
+        {
+          "owner": "Arm.L",
+          "plate": "articulated shoulder cap",
+          "probes": 84,
+          "supported": 77,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.003605785037382625
+        },
+        {
+          "owner": "Arm.L",
+          "plate": "upper-arm blade",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0019051993580003757
+        },
+        {
+          "owner": "Forearm.L",
+          "plate": "forearm forward shield",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 14,
+          "worst_signed_clearance_m": -0.0036234072782580506
+        },
+        {
+          "owner": "Forearm.L",
+          "plate": "small service strip",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0021441241278675194
+        },
+        {
+          "owner": "Leg.L",
+          "plate": "long tapered thigh blade",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 2,
+          "worst_signed_clearance_m": -0.0031672559528435063
+        },
+        {
+          "owner": "Leg.L",
+          "plate": "upper thigh inset",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.003950997008973667
+        },
+        {
+          "owner": "Shin.L",
+          "plate": "shaped greave guard",
+          "probes": 96,
+          "supported": 96,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.011331127697691734
+        },
+        {
+          "owner": "Shin.L",
+          "plate": "separate patella cap",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.007152647614243557
+        },
+        {
+          "owner": "Shin.L",
+          "plate": "thin shin indicator",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006201753490347239
+        },
+        {
+          "owner": "Arm.R",
+          "plate": "articulated shoulder cap",
+          "probes": 84,
+          "supported": 77,
+          "below_support_gt_1mm": 6,
+          "worst_signed_clearance_m": -0.0036661694477281292
+        },
+        {
+          "owner": "Arm.R",
+          "plate": "upper-arm blade",
+          "probes": 60,
+          "supported": 60,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.0019965934898906745
+        },
+        {
+          "owner": "Forearm.R",
+          "plate": "forearm forward shield",
+          "probes": 72,
+          "supported": 72,
+          "below_support_gt_1mm": 7,
+          "worst_signed_clearance_m": -0.005134825697550305
+        },
+        {
+          "owner": "Forearm.R",
+          "plate": "small service strip",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.002144124127867464
+        },
+        {
+          "owner": "Leg.R",
+          "plate": "long tapered thigh blade",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 2,
+          "worst_signed_clearance_m": -0.0031687989097517466
+        },
+        {
+          "owner": "Leg.R",
+          "plate": "upper thigh inset",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.003950405074014562
+        },
+        {
+          "owner": "Shin.R",
+          "plate": "shaped greave guard",
+          "probes": 96,
+          "supported": 96,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.011331127697691734
+        },
+        {
+          "owner": "Shin.R",
+          "plate": "separate patella cap",
+          "probes": 84,
+          "supported": 84,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.007152647614243557
+        },
+        {
+          "owner": "Shin.R",
+          "plate": "thin shin indicator",
+          "probes": 48,
+          "supported": 48,
+          "below_support_gt_1mm": 0,
+          "worst_signed_clearance_m": 0.006201753490347239
+        }
+      ],
+      "total_probes": 3132,
+      "supported": 3118,
+      "below_support_gt_1mm": 188,
+      "worst_signed_clearance_m": -0.011888084832790025
+    }
+  },
+  "import_probe": {
+    "v95": "V95_IMPORT {\"clips\":[\"Idle\",\"Attack\",\"Stagger\",\"Death\",\"Walk\",\"StrideRun\"],\"finite_transforms\":270,\"meshes\":15,\"sample_times\":18,\"tracks\":90}",
+    "v96": "V95_IMPORT {\"clips\":[\"Idle\",\"Attack\",\"Stagger\",\"Death\",\"Walk\",\"StrideRun\"],\"finite_transforms\":270,\"meshes\":15,\"sample_times\":18,\"tracks\":90}"
+  },
+  "renders": {
+    "base/helmet.png": {
+      "sha256": "1df438a20ccac370446d45c7140c2e10e75e2325b7a7a7e9fd8a528942dbe320",
+      "bytes": 703087
+    },
+    "base/front.png": {
+      "sha256": "3c7d287c45347cbc50cdd0a318c7b9880f7ac4cbaaf69436bd18439665de5643",
+      "bytes": 692393
+    },
+    "new/helmet.png": {
+      "sha256": "e3474a778d11c4cab1c2b258fa2f90a91347e5b544635fe2bca1f22deccc20ad",
+      "bytes": 713603
+    },
+    "new/front.png": {
+      "sha256": "8dd347bb5f87ade52d3b1ffef1d00e1f08b8bc11b28a8cd4f0682db10edb3de1",
+      "bytes": 688142
+    },
+    "fitted/helmet.png": {
+      "sha256": "9be7b6c5fef005f141e854d9026ea873b8a9eb03a7e20eea04c95f5d2336b2d0",
+      "bytes": 711537
+    },
+    "fitted/front.png": {
+      "sha256": "59afadbd8bfa89dbdb62f3a0f7dbd3f2e03e64cecee262c0c68085fa08d0692c",
+      "bytes": 692096
+    }
+  },
+  "v95_probe_environment_note": "default user-data/log directory permission errors, import probe itself exited 0; isolated XDG paths used for V96 and probe exited 0 without those errors",
+  "comparison": {
+    "sha256": "e3d6a6f6243d5770d70e1f53ffbc8e9a704dd3af10a0829c8da3cde0e1fb5dc0",
+    "bytes": 301154,
+    "external_upload": false
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "source_sha256": "0fb9f94a2dba759886643498e29d3c4c330c29010b7299c523d544215ef5afae",
+  "plates": {
+    "V103 rigid head": 971,
+    "V103 rigid chest": 1946,
+    "V103 rigid upper_arm.L": 816,
+    "V103 rigid forearm.L": 306,
+    "V103 rigid spine": 983,
+    "V103 rigid thigh.R": 1297,
+    "V103 rigid foot.R": 705,
+    "V103 rigid shin.R": 674,
+    "V103 rigid thigh.L": 1267,
+    "V103 rigid foot.L": 684,
+    "V103 rigid shin.L": 639,
+    "V103 rigid pelvis": 187,
+    "V103 rigid upper_arm.R": 843,
+    "V103 rigid forearm.R": 339
+  },
+  "skin_vertices": 14835,
+  "weight_max_error": 2.220446049250313e-16,
+  "luma_percentiles": [
+    0.16557735204696655,
+    0.3917211517691612,
+    0.7612200975418091,
+    0.8313726186752319,
+    0.8453160524368286
+  ],
+  "pose_samples": [
+    {
+      "frame": 0,
+      "skin_p99": 1.0000018548292688,
+      "skin_max": 1.0000106578685413,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0
+    },
+    {
+      "frame": 3,
+      "skin_p99": 1.0211884488107694,
+      "skin_max": 1.1104864404402717,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0.010202415290626762
+    },
+    {
+      "frame": 6,
+      "skin_p99": 1.07269516993427,
+      "skin_max": 1.390148235798242,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0.037599746843152294
+    },
+    {
+      "frame": 9,
+      "skin_p99": 1.1360328242550437,
+      "skin_max": 1.7556275890229613,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0.07588952157112822
+    },
+    {
+      "frame": 12,
+      "skin_p99": 1.1799093609962756,
+      "skin_max": 2.1169259668755744,
+      "skin_over2": 3,
+      "rigid_edge_delta_m": 0.11459351469987897
+    },
+    {
+      "frame": 15,
+      "skin_p99": 1.1717731506339784,
+      "skin_max": 2.3989366078456,
+      "skin_over2": 21,
+      "rigid_edge_delta_m": 0.14608718633968118
+    },
+    {
+      "frame": 18,
+      "skin_p99": 1.1959065712437054,
+      "skin_max": 2.5930352273489308,
+      "skin_over2": 38,
+      "rigid_edge_delta_m": 0.16825300159203213
+    },
+    {
+      "frame": 21,
+      "skin_p99": 1.2549297447603522,
+      "skin_max": 2.7070711252346853,
+      "skin_over2": 50,
+      "rigid_edge_delta_m": 0.1817297111827198
+    },
+    {
+      "frame": 24,
+      "skin_p99": 1.2979508282448997,
+      "skin_max": 2.7435785245735382,
+      "skin_over2": 56,
+      "rigid_edge_delta_m": 0.18672976300839794
+    },
+    {
+      "frame": 27,
+      "skin_p99": 1.2388337771521643,
+      "skin_max": 2.4635945397281445,
+      "skin_over2": 28,
+      "rigid_edge_delta_m": 0.1580169601528897
+    },
+    {
+      "frame": 30,
+      "skin_p99": 1.1737514894137526,
+      "skin_max": 1.967814059455272,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0.09642854943444615
+    },
+    {
+      "frame": 33,
+      "skin_p99": 1.1746974554625411,
+      "skin_max": 2.031881280044355,
+      "skin_over2": 1,
+      "rigid_edge_delta_m": 0.047359920109875824
+    },
+    {
+      "frame": 36,
+      "skin_p99": 1.1974467734479475,
+      "skin_max": 2.2728068468339355,
+      "skin_over2": 2,
+      "rigid_edge_delta_m": 0.03704385172878236
+    },
+    {
+      "frame": 39,
+      "skin_p99": 1.1656080947884682,
+      "skin_max": 2.031881280044355,
+      "skin_over2": 1,
+      "rigid_edge_delta_m": 0.030406401854902357
+    },
+    {
+      "frame": 42,
+      "skin_p99": 1.0950998758071913,
+      "skin_max": 1.5327769245630631,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0.016434568739792987
+    },
+    {
+      "frame": 45,
+      "skin_p99": 1.0288703043132525,
+      "skin_max": 1.1241425914261034,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0.004284379972992115
+    },
+    {
+      "frame": 48,
+      "skin_p99": 1.0000018548292688,
+      "skin_max": 1.0000106578685413,
+      "skin_over2": 0,
+      "rigid_edge_delta_m": 0
+    }
+  ],
+  "worst_skin_p99": 1.2979508282448997,
+  "worst_skin_ratio": 2.7435785245735382,
+  "worst_skin_over2": 56,
+  "max_rigid_edge_delta_m": 0.18672976300839794,
+  "art_accepted": false
+}

@@ -1,0 +1,22 @@
+{
+  "v106-rescue-panels.blend": {
+    "sha256": "0c10ae547a6eb8aa4b1f378fd7837a6d046aea596cac8882903646d7d2390721",
+    "size_bytes": 10932393
+  },
+  "v108-fitted-collar-thighs.blend": {
+    "sha256": "9e9fc60f66cb66846377151fb128f871b7e8edc636c6cdd411c64c701f228722",
+    "size_bytes": 11416353
+  },
+  "v109-semantic-rescue-helmet.blend": {
+    "sha256": "5a8563d6c9abfc44657002613e0b150255813e2e55feab28d509a97ab827a7ac",
+    "size_bytes": 11456557
+  },
+  "v110-swept-shoulder-collar.blend": {
+    "sha256": "a2778c3e4455f5f01d682e1d898d014fec1d05bb52b1a16cca9be95a011ab1f0",
+    "size_bytes": 12509985
+  },
+  "prior_branch": {
+    "commit": "065be433a3afd94a9de760f79b4df9a540bce5eb",
+    "report": "rebuild/docs/V106-V108-NATIVE-RESCUE-PANEL-STUDY.md"
+  }
+}

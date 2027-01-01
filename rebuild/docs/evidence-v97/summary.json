@@ -1,0 +1,309 @@
+{
+  "source_hero_sha256": "9a5e28b3983e1f7e351e917e4be0057692a20311e5629025da868a25c7b64e99",
+  "restored_v96_sha256": "d97a34cdc4d2732dd5158f85dd32bec0a2fb7afa9f0b26845836bc9fa6d00ad7",
+  "actual_source_model_sha256": "47a30b3d2da16c440e83a6a0b198fed61e6ef27e7069c7ec25597864daa9c501",
+  "renders": {
+    "v100-front.png": "36cc9a66adec72675c94e9d85bacf688dc4d3274a8cfb6f722e5ea7cc7feb9f0",
+    "v101-pose-36.png": "39d48e15bcfbb89aa6aa6fa8ce7bb396168b6b4424c106829d0d4cc724791457",
+    "source-positive.png": "88cd0ec884b3d6a74793928dc8bb14ff387495454d09ad44a90efa6cffdb930f",
+    "v102-pose-12.png": "06ea53ff173ca62d9a4391dd78f44704e45f072ac742df68bb50366007885e20",
+    "v101-pose-12.png": "70c6b794cc2a3529d8c1871ff236a8e2b1bc460426c4a817bab360d43e8b8c3d",
+    "v100-quarter.png": "9332bf941a100ea20db768713b737e8adcfdd687ee3385c1828095b3cda66f62",
+    "v102-pose-24.png": "67c8623065ea66501fa5ae94f1f4cd8f944e7d9bb67f55b58541ae1ba260a850",
+    "source-close.png": "a7f000b581e7c61136363b8c5c0986b61b3fa9297a6aa6177dbe30c4f94bce1c",
+    "v102-pose-36.png": "7d50b2a5d092bd48be88c2873ba4bb4b290f6291e185141105f8355bff17bb90",
+    "v100-helmet.png": "79a0b465d16ebc3863338e1fe10ff969b9d5767340a6f75cdaa9337d96757fbc",
+    "source-negative.png": "abd29d257b3d4dc0df4a5f2127d8831d8de39aa762c63615195a1e1ed02d8130",
+    "v101-pose-24.png": "fbba42036c5abdd662ccfa0f655722cc00d566b2712aea68e3144fff0a2214fa",
+    "v99/rear-hq.png": "4f60acb358b0ca56a48a119e4be510e6e0d9087883933ca26e7d2ce92bf178eb",
+    "v99/helmet.png": "614780b7ea9091370160bd2ee91393e8dd40b31f2976af7ed52646d286217dff",
+    "v99/attack-hq-corrected.png": "cc69e9e2e4b0f0b0ac1e9da0d0412307e03fb99d29b4bebc480e9fd3579e50cf",
+    "v99/helmet-hq.png": "3c2d92078f6027e34e00c511124d18038318cfe50588a62b2ee544a3f1119dd3",
+    "v99/front-hq.png": "bf56526e9029eae6eff2fbecaee216d51777df0b12d8d627603ccc7d1d620ab1",
+    "v99/front.png": "da84545295f5eeba3248f487a86d4503ac9171efab40c200cbc2b89feb693191",
+    "v99/attack-hq.png": "a09151ce2d9a3dfc4d9ccf2092796a5b91d0ae45f0b9407e2fb807010af707cd",
+    "v98/helmet.png": "f4aef1dfbb4f2c1d30605cf49ba28b45205a6856cf092ef416a98c907d2ba9c6",
+    "v98/front.png": "23293fef4e70f9dc66eced16a2881ed513e13f4ef60f8df18b5e94c2728732ac",
+    "v97/helmet.png": "02a6ceac5054fe5c51cbcecc9ebf42a31d5b233a16e6734db175f9c4d87472b8",
+    "v97/front.png": "fda5efcc5861ea33bc8ac242b130c1a3a10c2c81f1d109d3e4afffdc73f9ea8c",
+    "v96/rear-hq.png": "977e469a137d9d2b4a6e38229b47654d67b974d853274d2314b9cd51aacfdae7",
+    "v96/helmet.png": "553a8a0963fba9e32495ea13690cb1d5e3af9f0d44b3c9bbde5054ecddd31d64",
+    "v96/attack-hq-corrected.png": "c2bf68affe87802b710bbc025cb02a3e73784367a84003ae5cb4bfcbde6ffb09",
+    "v96/helmet-hq.png": "054c84b954981a2504bf031257f9f96ade4d2194dba9104165b5775be9e6d80c",
+    "v96/front-hq.png": "c36f2d026fbe977b1acfb3173c638f2ff30c6b70813ef3e1c7f1c789fa4d7089",
+    "v96/front.png": "ef85c915438ff9c9f03a51c4333750d709ae205e67775ad102f4dc3a4782fd1b",
+    "v96/attack-hq.png": "6a426797e15bed4b1257cbef9a3d577a0524439256069e5cffe98a123ed99120",
+    "base/helmet.png": "459aec6ded28b9dad21ee3f57dcf95477db1bae2314ddc29176b3e883ca8535b",
+    "base/front.png": "1adca0210d3c524cf5f5abeac0db3deeaecf828a7179014e859cf33f94b4b4f8"
+  },
+  "comparison": {
+    "bytes": 64198,
+    "sha256": "d54e7438f5818805b1733244f0f916564f1088379739769d26097392b4442157"
+  },
+  "godot": {
+    "V98": "{\"clips\":[\"Idle\",\"Attack\",\"Stagger\",\"Death\",\"Walk\",\"StrideRun\"],\"finite_transforms\":270,\"meshes\":15,\"sample_times\":18,\"tracks\":90}",
+    "V99": "{\"clips\":[\"Idle\",\"Attack\",\"Stagger\",\"Death\",\"Walk\",\"StrideRun\"],\"finite_transforms\":270,\"meshes\":15,\"sample_times\":18,\"tracks\":90}"
+  },
+  "corrected_attack": {
+    "frame": 12,
+    "Arm.R_quaternion": [
+      0.934127151966095,
+      -0.3509982228279114,
+      0.060706976801157,
+      0.022810829803347588
+    ],
+    "same_both": true
+  },
+  "v96": {
+    "poses": 19,
+    "points_per_direction": 384,
+    "max_consensus_inside_beyond_1mm": {
+      "Head/Torso": [
+        0,
+        0
+      ],
+      "Torso/heroRig": [
+        18,
+        55
+      ],
+      "Torso/Arm.L": [
+        6,
+        40
+      ],
+      "Torso/Arm.R": [
+        6,
+        41
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "max_nearest_depth_mm": {
+      "Head/Torso": [
+        0,
+        0
+      ],
+      "Torso/heroRig": [
+        47.59424924850464,
+        53.21048945188522
+      ],
+      "Torso/Arm.L": [
+        30.209580436348915,
+        31.974472105503082
+      ],
+      "Torso/Arm.R": [
+        32.90059417486191,
+        34.92419794201851
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "total_vote_disagreement": 9150
+  },
+  "v97": {
+    "poses": 19,
+    "points_per_direction": 384,
+    "max_consensus_inside_beyond_1mm": {
+      "Head/Torso": [
+        0,
+        0
+      ],
+      "Torso/heroRig": [
+        19,
+        55
+      ],
+      "Torso/Arm.L": [
+        6,
+        40
+      ],
+      "Torso/Arm.R": [
+        7,
+        41
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "max_nearest_depth_mm": {
+      "Head/Torso": [
+        0,
+        0
+      ],
+      "Torso/heroRig": [
+        49.01212453842163,
+        53.21048945188522
+      ],
+      "Torso/Arm.L": [
+        28.94662506878376,
+        31.974472105503082
+      ],
+      "Torso/Arm.R": [
+        28.368331491947174,
+        34.92419794201851
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "total_vote_disagreement": 8667
+  },
+  "v98": {
+    "poses": 19,
+    "points_per_direction": 384,
+    "max_consensus_inside_beyond_1mm": {
+      "Head/Torso": [
+        11,
+        4
+      ],
+      "Torso/heroRig": [
+        28,
+        54
+      ],
+      "Torso/Arm.L": [
+        7,
+        45
+      ],
+      "Torso/Arm.R": [
+        14,
+        48
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "max_nearest_depth_mm": {
+      "Head/Torso": [
+        9.745265357196331,
+        9.007605724036694
+      ],
+      "Torso/heroRig": [
+        48.93909394741058,
+        53.08907851576805
+      ],
+      "Torso/Arm.L": [
+        32.82297030091286,
+        34.591298550367355
+      ],
+      "Torso/Arm.R": [
+        36.01985052227974,
+        36.86190769076347
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "total_vote_disagreement": 5014
+  },
+  "v99": {
+    "poses": 19,
+    "points_per_direction": 384,
+    "max_consensus_inside_beyond_1mm": {
+      "Head/Torso": [
+        9,
+        3
+      ],
+      "Torso/heroRig": [
+        30,
+        54
+      ],
+      "Torso/Arm.L": [
+        14,
+        56
+      ],
+      "Torso/Arm.R": [
+        13,
+        63
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "max_nearest_depth_mm": {
+      "Head/Torso": [
+        9.645120240747929,
+        9.189463220536709
+      ],
+      "Torso/heroRig": [
+        48.74008893966675,
+        53.08907851576805
+      ],
+      "Torso/Arm.L": [
+        40.898799896240234,
+        42.3271618783474
+      ],
+      "Torso/Arm.R": [
+        39.31864723563194,
+        43.75588893890381
+      ],
+      "Hand.L/Torso": [
+        0,
+        0
+      ],
+      "Hand.R/Torso": [
+        0,
+        0
+      ]
+    },
+    "total_vote_disagreement": 4930
+  },
+  "v101": {
+    "vertices": 14835,
+    "edges": 33056,
+    "bones": 17,
+    "samples": 17,
+    "max_p99": 2.544807037828012,
+    "max_ratio": 14.280042231483973,
+    "max_count_over_2": 564,
+    "native_actions": 1,
+    "art_accepted": false,
+    "runtime_changed": false
+  },
+  "v102": {
+    "vertices": 14835,
+    "edges": 33056,
+    "bones": 17,
+    "samples": 17,
+    "max_p99": 1.9482261274649255,
+    "max_ratio": 11.139807161121709,
+    "max_count_over_2": 327,
+    "native_actions": 1,
+    "art_accepted": false,
+    "runtime_changed": false
+  }
+}

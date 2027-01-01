@@ -1,0 +1,138 @@
+{
+  "actual_new_renders": 8,
+  "prior_actual_matched_renders_reused": 3,
+  "renders": [
+    {
+      "variant": "v106",
+      "view": "front",
+      "filename": "v106-front.png",
+      "sha256": "37827ab67337f34202606dce972b9cf4fbc711725a9799a1923e24259c6f4e10",
+      "bytes": 418834,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": true
+    },
+    {
+      "variant": "v106",
+      "view": "quarter",
+      "filename": "v106-quarter.png",
+      "sha256": "b92a78a41195c3d4fa71e5490d955475673f12de19c99cf2cc3cec1654992343",
+      "bytes": 418612,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": true
+    },
+    {
+      "variant": "v106",
+      "view": "pose24",
+      "filename": "v106-pose24.png",
+      "sha256": "a9e9799c106045478cbcb67de28b79306c7a9af7b60e0f6320478696572f7cd1",
+      "bytes": 412929,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": true
+    },
+    {
+      "variant": "v109",
+      "view": "front",
+      "filename": "v109-front.png",
+      "sha256": "ca7d36a9b703cd8f71a0ecb352a6ae337fe76d149543cc96eccbc574c6eb267a",
+      "bytes": 432287,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v109",
+      "view": "quarter",
+      "filename": "v109-quarter.png",
+      "sha256": "6affa732766b2622410b47427a119ed86248414b93778111e90b1266dcbd47bb",
+      "bytes": 431950,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v109",
+      "view": "head",
+      "filename": "v109-head.png",
+      "sha256": "197e0c5620c0bc9069a834b0e90a2156590f46d67c7acdb7108650b6537a39a4",
+      "bytes": 541213,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v109",
+      "view": "pose24",
+      "filename": "v109-pose24.png",
+      "sha256": "106c55e5be3651a6ce8313a1bccc59dea2bd1d4440ca85ef8608f1c868e2d914",
+      "bytes": 426087,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v110",
+      "view": "front",
+      "filename": "v110-front.png",
+      "sha256": "39bf0aa783e42ad3c6d91dcfceca84999153bb32861300d866886739fd40ebd0",
+      "bytes": 433375,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v110",
+      "view": "quarter",
+      "filename": "v110-quarter.png",
+      "sha256": "349e8e3bb05ea1e49ba716e06ab9715fbd842c488b1f06b77c10c21ba64888d3",
+      "bytes": 433084,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v110",
+      "view": "head",
+      "filename": "v110-head.png",
+      "sha256": "75d43d3a68c59e4f55d48c31527a90f5120b7bdb286e8d8da6013fd232bf979f",
+      "bytes": 551181,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    },
+    {
+      "variant": "v110",
+      "view": "pose24",
+      "filename": "v110-pose24.png",
+      "sha256": "fefcb526d3947431c89889005244ff3645d64c770ca60e61a3b05bf2fbb7b3de",
+      "bytes": 427460,
+      "size": [
+        480,
+        640
+      ],
+      "prior_render_reused": false
+    }
+  ]
+}

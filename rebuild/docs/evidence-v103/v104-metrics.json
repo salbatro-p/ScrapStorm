@@ -1,0 +1,163 @@
+{
+  "plates": {
+    "V104 rigid head": {
+      "faces": 970,
+      "discarded_micro_faces": 1,
+      "retained_components": 5
+    },
+    "V104 rigid chest": {
+      "faces": 1945,
+      "discarded_micro_faces": 1,
+      "retained_components": 6
+    },
+    "V104 rigid upper_arm.L": {
+      "faces": 811,
+      "discarded_micro_faces": 5,
+      "retained_components": 1
+    },
+    "V104 rigid forearm.L": {
+      "faces": 301,
+      "discarded_micro_faces": 5,
+      "retained_components": 2
+    },
+    "V104 rigid spine": {
+      "faces": 983,
+      "discarded_micro_faces": 0,
+      "retained_components": 3
+    },
+    "V104 rigid thigh.R": {
+      "faces": 1297,
+      "discarded_micro_faces": 0,
+      "retained_components": 1
+    },
+    "V104 rigid foot.R": {
+      "faces": 705,
+      "discarded_micro_faces": 0,
+      "retained_components": 1
+    },
+    "V104 rigid shin.R": {
+      "faces": 671,
+      "discarded_micro_faces": 3,
+      "retained_components": 2
+    },
+    "V104 rigid thigh.L": {
+      "faces": 1267,
+      "discarded_micro_faces": 0,
+      "retained_components": 1
+    },
+    "V104 rigid foot.L": {
+      "faces": 684,
+      "discarded_micro_faces": 0,
+      "retained_components": 1
+    },
+    "V104 rigid shin.L": {
+      "faces": 633,
+      "discarded_micro_faces": 6,
+      "retained_components": 2
+    },
+    "V104 rigid pelvis": {
+      "faces": 184,
+      "discarded_micro_faces": 3,
+      "retained_components": 6
+    },
+    "V104 rigid upper_arm.R": {
+      "faces": 842,
+      "discarded_micro_faces": 1,
+      "retained_components": 1
+    },
+    "V104 rigid forearm.R": {
+      "faces": 339,
+      "discarded_micro_faces": 0,
+      "retained_components": 2
+    }
+  },
+  "pose_samples": [
+    {
+      "frame": 0,
+      "max_rigid_world_edge_delta_m": 2.9188674456614994e-08,
+      "max_transform_orthogonality_error": 9.704380907749055e-07
+    },
+    {
+      "frame": 3,
+      "max_rigid_world_edge_delta_m": 3.38881774725186e-08,
+      "max_transform_orthogonality_error": 1.0042124679587872e-06
+    },
+    {
+      "frame": 6,
+      "max_rigid_world_edge_delta_m": 2.799340226983249e-08,
+      "max_transform_orthogonality_error": 9.991024817468386e-07
+    },
+    {
+      "frame": 9,
+      "max_rigid_world_edge_delta_m": 2.8428108908573613e-08,
+      "max_transform_orthogonality_error": 1.1704905045206715e-06
+    },
+    {
+      "frame": 12,
+      "max_rigid_world_edge_delta_m": 2.803421952218832e-08,
+      "max_transform_orthogonality_error": 1.3403384322430156e-06
+    },
+    {
+      "frame": 15,
+      "max_rigid_world_edge_delta_m": 3.676338333064022e-08,
+      "max_transform_orthogonality_error": 1.4264040879563566e-06
+    },
+    {
+      "frame": 18,
+      "max_rigid_world_edge_delta_m": 4.4108674192300246e-08,
+      "max_transform_orthogonality_error": 1.8076749492834665e-06
+    },
+    {
+      "frame": 21,
+      "max_rigid_world_edge_delta_m": 3.7059689081409e-08,
+      "max_transform_orthogonality_error": 1.974808982119214e-06
+    },
+    {
+      "frame": 24,
+      "max_rigid_world_edge_delta_m": 3.87710787225215e-08,
+      "max_transform_orthogonality_error": 2.103221827587376e-06
+    },
+    {
+      "frame": 27,
+      "max_rigid_world_edge_delta_m": 3.8969419760559454e-08,
+      "max_transform_orthogonality_error": 1.6260908777265826e-06
+    },
+    {
+      "frame": 30,
+      "max_rigid_world_edge_delta_m": 2.9277048257947413e-08,
+      "max_transform_orthogonality_error": 1.2258260984054914e-06
+    },
+    {
+      "frame": 33,
+      "max_rigid_world_edge_delta_m": 2.78352033505902e-08,
+      "max_transform_orthogonality_error": 8.908698672094317e-07
+    },
+    {
+      "frame": 36,
+      "max_rigid_world_edge_delta_m": 2.830127810576899e-08,
+      "max_transform_orthogonality_error": 9.704380907749055e-07
+    },
+    {
+      "frame": 39,
+      "max_rigid_world_edge_delta_m": 3.176429906603939e-08,
+      "max_transform_orthogonality_error": 9.873684696515284e-07
+    },
+    {
+      "frame": 42,
+      "max_rigid_world_edge_delta_m": 3.004089189906356e-08,
+      "max_transform_orthogonality_error": 9.739656040563816e-07
+    },
+    {
+      "frame": 45,
+      "max_rigid_world_edge_delta_m": 3.012697529641839e-08,
+      "max_transform_orthogonality_error": 9.789637998025569e-07
+    },
+    {
+      "frame": 48,
+      "max_rigid_world_edge_delta_m": 2.9188674456614994e-08,
+      "max_transform_orthogonality_error": 9.704380907749055e-07
+    }
+  ],
+  "max_rigid_edge_delta_m": 4.4108674192300246e-08,
+  "art_accepted": false
+}

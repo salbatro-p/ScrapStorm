@@ -1,0 +1,58 @@
+{
+  "source_robot_sha256": "47a30b3d2da16c440e83a6a0b198fed61e6ef27e7069c7ec25597864daa9c501",
+  "source_robot_bytes": 2283832,
+  "prior_source_scripts_sha256": {
+    "build_saqr_v100_native_study.py": "7e10cf4489ef05abcbf9f92bb534801125cd4ff9aa24e5341092ded56ef6216f",
+    "build_saqr_v102_pose.py": "c844cda1b89e44f4642e28adc7de4b312afac95000f9101a6eebb931d0bad817",
+    "build_v103.py": "4b8e31e857298150ec811c38180448a18c3c8249f196f3b71c8a76184f38c1ef",
+    "build_v104.py": "20aa81e8e886593a1e4523a92970f27945f4bce2ccb44e77371d726e32578d50",
+    "build_v105.py": "064cd21720c6454e032b38d019b16fe323588e9850d72c42be25c7eafe4812f2"
+  },
+  "historical_metrics_comparison": {
+    "103": {
+      "all_equal_fields": [
+        "plates",
+        "skin_vertices",
+        "weight_max_error",
+        "luma_percentiles",
+        "pose_samples",
+        "worst_skin_p99",
+        "worst_skin_ratio",
+        "worst_skin_over2",
+        "max_rigid_edge_delta_m",
+        "art_accepted"
+      ],
+      "difference_fields": {
+        "source_sha256": {
+          "historical": "0fb9f94a2dba759886643498e29d3c4c330c29010b7299c523d544215ef5afae",
+          "replayed": "f2d476c3a6139348e307482614735914782391ddeb41b04273a216675d98a025"
+        }
+      }
+    },
+    "104": {
+      "all_equal_fields": [
+        "plates",
+        "pose_samples",
+        "max_rigid_edge_delta_m",
+        "art_accepted"
+      ],
+      "difference_fields": {}
+    },
+    "105": {
+      "all_equal_fields": [
+        "parts",
+        "pose_samples",
+        "max_edge_delta_m",
+        "art_accepted",
+        "runtime_changed"
+      ],
+      "difference_fields": {
+        "source_v104_sha256": {
+          "historical": "1aec4cae26cc4e3cebea03c3df20193d664f792d93202d7c68b5da11baedcbc9",
+          "replayed": "bfd27b2f13559ae243e22734542b973f448d3bdab789eadd8c52507424441498"
+        }
+      }
+    }
+  },
+  "historical_render_calls_omitted_in_replay": true
+}

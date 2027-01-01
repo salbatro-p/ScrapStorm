@@ -1,0 +1,521 @@
+{
+  "source_sha256": "5a8563d6c9abfc44657002613e0b150255813e2e55feab28d509a97ab827a7ac",
+  "parts": {
+    "V110 refined open-neck rescue helmet": {
+      "actual_reprojection_hits": 1097,
+      "unsupported_profile_unchanged": 247,
+      "max_radial_change_mm": 8.232338688558743,
+      "removed_neck_faces": 97
+    },
+    "V110 optical inset L": {
+      "actual_shell_ray_hits": 180,
+      "misses": 0
+    },
+    "V110 optical inset R": {
+      "actual_shell_ray_hits": 180,
+      "misses": 0
+    },
+    "V110 vent inset L0": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V110 vent inset L1": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V110 vent inset L2": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V110 vent inset R0": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V110 vent inset R1": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V110 vent inset R2": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V110 upper semantic thigh L": {
+      "source_v109_vertices": 1952,
+      "retained_upper_vertices": 1098,
+      "removed_lower_faces": 840,
+      "trim_z_min_m": 0.65
+    },
+    "V110 upper semantic thigh R": {
+      "source_v109_vertices": 1952,
+      "retained_upper_vertices": 1098,
+      "removed_lower_faces": 840,
+      "trim_z_min_m": 0.65
+    },
+    "V110 isolated contoured collar front": {
+      "actual_prior_v108_vertex_count": 1647,
+      "prior_actual_rays": 1647,
+      "new_casts": 0,
+      "v108_sha256": "9e9fc60f66cb66846377151fb128f871b7e8edc636c6cdd411c64c701f228722",
+      "retrieved_only_collar": true
+    },
+    "V110 isolated contoured collar rear": {
+      "actual_prior_v108_vertex_count": 1647,
+      "prior_actual_rays": 1647,
+      "new_casts": 0,
+      "v108_sha256": "9e9fc60f66cb66846377151fb128f871b7e8edc636c6cdd411c64c701f228722",
+      "retrieved_only_collar": true
+    },
+    "V110 native swept shoulder cap L": {
+      "semantic_faces": 605,
+      "actual_pose_ray_hits": 11754,
+      "pose_ray_misses": {
+        "0": 14,
+        "6": 14,
+        "12": 14,
+        "18": 14,
+        "24": 14,
+        "30": 14,
+        "36": 14,
+        "42": 14,
+        "48": 14
+      },
+      "measured_point_cloud_envelope_fallbacks": {
+        "0": 14,
+        "6": 14,
+        "12": 14,
+        "18": 14,
+        "24": 14,
+        "30": 14,
+        "36": 14,
+        "42": 14,
+        "48": 14
+      },
+      "rest_uncovered_samples": 0,
+      "actual_max_pose_envelope_above_rest_mm": 8.59081745147705,
+      "native_pose_frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "base_vertices": 1320,
+      "faces": 1242
+    }
+  },
+  "motion_samples": [
+    {
+      "frame": 0,
+      "rigid_base_edge_delta_m": 4.6536390001933325e-09,
+      "selected_overlap_triangle_candidates": {
+        "V110 refined open-neck rescue helmet": {
+          "lining": 0
+        },
+        "V110 optical inset L": {
+          "lining": 0
+        },
+        "V110 optical inset R": {
+          "lining": 0
+        },
+        "V110 vent inset L0": {
+          "lining": 0
+        },
+        "V110 vent inset L1": {
+          "lining": 0
+        },
+        "V110 vent inset L2": {
+          "lining": 0
+        },
+        "V110 vent inset R0": {
+          "lining": 0
+        },
+        "V110 vent inset R1": {
+          "lining": 0
+        },
+        "V110 vent inset R2": {
+          "lining": 0
+        },
+        "V110 upper semantic thigh L": {
+          "lining": 0,
+          "V106 thigh L front": 0,
+          "V106 thigh L back": 96,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V110 upper semantic thigh R": {
+          "lining": 0,
+          "V106 thigh R front": 0,
+          "V106 thigh R back": 100,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V110 isolated contoured collar front": {
+          "lining": 2,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 isolated contoured collar rear": {
+          "lining": 0,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 395,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 native swept shoulder cap L": {
+          "lining": 19,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V105 upper_arm.L": 0,
+          "V110 isolated contoured collar front": 0,
+          "V110 isolated contoured collar rear": 0
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "rigid_base_edge_delta_m": 4.537092231429729e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 6,
+      "rigid_base_edge_delta_m": 4.608041661788298e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 9,
+      "rigid_base_edge_delta_m": 4.552441901749249e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 12,
+      "rigid_base_edge_delta_m": 4.786693962206823e-09,
+      "selected_overlap_triangle_candidates": {
+        "V110 refined open-neck rescue helmet": {
+          "lining": 0
+        },
+        "V110 optical inset L": {
+          "lining": 0
+        },
+        "V110 optical inset R": {
+          "lining": 0
+        },
+        "V110 vent inset L0": {
+          "lining": 0
+        },
+        "V110 vent inset L1": {
+          "lining": 0
+        },
+        "V110 vent inset L2": {
+          "lining": 0
+        },
+        "V110 vent inset R0": {
+          "lining": 0
+        },
+        "V110 vent inset R1": {
+          "lining": 0
+        },
+        "V110 vent inset R2": {
+          "lining": 0
+        },
+        "V110 upper semantic thigh L": {
+          "lining": 0,
+          "V106 thigh L front": 0,
+          "V106 thigh L back": 96,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V110 upper semantic thigh R": {
+          "lining": 0,
+          "V106 thigh R front": 0,
+          "V106 thigh R back": 100,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V110 isolated contoured collar front": {
+          "lining": 2,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 isolated contoured collar rear": {
+          "lining": 0,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 395,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 native swept shoulder cap L": {
+          "lining": 19,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V105 upper_arm.L": 0,
+          "V110 isolated contoured collar front": 0,
+          "V110 isolated contoured collar rear": 0
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "rigid_base_edge_delta_m": 4.264469354031686e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 18,
+      "rigid_base_edge_delta_m": 3.433353976123321e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 21,
+      "rigid_base_edge_delta_m": 4.619222995425054e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 24,
+      "rigid_base_edge_delta_m": 3.1084496469879763e-09,
+      "selected_overlap_triangle_candidates": {
+        "V110 refined open-neck rescue helmet": {
+          "lining": 0
+        },
+        "V110 optical inset L": {
+          "lining": 0
+        },
+        "V110 optical inset R": {
+          "lining": 0
+        },
+        "V110 vent inset L0": {
+          "lining": 0
+        },
+        "V110 vent inset L1": {
+          "lining": 0
+        },
+        "V110 vent inset L2": {
+          "lining": 0
+        },
+        "V110 vent inset R0": {
+          "lining": 0
+        },
+        "V110 vent inset R1": {
+          "lining": 0
+        },
+        "V110 vent inset R2": {
+          "lining": 0
+        },
+        "V110 upper semantic thigh L": {
+          "lining": 0,
+          "V106 thigh L front": 0,
+          "V106 thigh L back": 96,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V110 upper semantic thigh R": {
+          "lining": 0,
+          "V106 thigh R front": 0,
+          "V106 thigh R back": 100,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V110 isolated contoured collar front": {
+          "lining": 1,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 isolated contoured collar rear": {
+          "lining": 0,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 395,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 native swept shoulder cap L": {
+          "lining": 20,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V105 upper_arm.L": 0,
+          "V110 isolated contoured collar front": 0,
+          "V110 isolated contoured collar rear": 0
+        }
+      }
+    },
+    {
+      "frame": 27,
+      "rigid_base_edge_delta_m": 4.9692301367504355e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 30,
+      "rigid_base_edge_delta_m": 3.5963968738825236e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 33,
+      "rigid_base_edge_delta_m": 4.4061631461478346e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 36,
+      "rigid_base_edge_delta_m": 4.6536390001933325e-09,
+      "selected_overlap_triangle_candidates": {
+        "V110 refined open-neck rescue helmet": {
+          "lining": 0
+        },
+        "V110 optical inset L": {
+          "lining": 0
+        },
+        "V110 optical inset R": {
+          "lining": 0
+        },
+        "V110 vent inset L0": {
+          "lining": 0
+        },
+        "V110 vent inset L1": {
+          "lining": 0
+        },
+        "V110 vent inset L2": {
+          "lining": 0
+        },
+        "V110 vent inset R0": {
+          "lining": 0
+        },
+        "V110 vent inset R1": {
+          "lining": 0
+        },
+        "V110 vent inset R2": {
+          "lining": 0
+        },
+        "V110 upper semantic thigh L": {
+          "lining": 0,
+          "V106 thigh L front": 0,
+          "V106 thigh L back": 96,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V110 upper semantic thigh R": {
+          "lining": 0,
+          "V106 thigh R front": 0,
+          "V106 thigh R back": 100,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V110 isolated contoured collar front": {
+          "lining": 2,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 isolated contoured collar rear": {
+          "lining": 0,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 395,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 native swept shoulder cap L": {
+          "lining": 19,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V105 upper_arm.L": 0,
+          "V110 isolated contoured collar front": 0,
+          "V110 isolated contoured collar rear": 0
+        }
+      }
+    },
+    {
+      "frame": 39,
+      "rigid_base_edge_delta_m": 4.6536390001933325e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 42,
+      "rigid_base_edge_delta_m": 4.6536390001933325e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 45,
+      "rigid_base_edge_delta_m": 4.6536390001933325e-09,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 48,
+      "rigid_base_edge_delta_m": 4.6536390001933325e-09,
+      "selected_overlap_triangle_candidates": {
+        "V110 refined open-neck rescue helmet": {
+          "lining": 0
+        },
+        "V110 optical inset L": {
+          "lining": 0
+        },
+        "V110 optical inset R": {
+          "lining": 0
+        },
+        "V110 vent inset L0": {
+          "lining": 0
+        },
+        "V110 vent inset L1": {
+          "lining": 0
+        },
+        "V110 vent inset L2": {
+          "lining": 0
+        },
+        "V110 vent inset R0": {
+          "lining": 0
+        },
+        "V110 vent inset R1": {
+          "lining": 0
+        },
+        "V110 vent inset R2": {
+          "lining": 0
+        },
+        "V110 upper semantic thigh L": {
+          "lining": 0,
+          "V106 thigh L front": 0,
+          "V106 thigh L back": 96,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V110 upper semantic thigh R": {
+          "lining": 0,
+          "V106 thigh R front": 0,
+          "V106 thigh R back": 100,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V110 isolated contoured collar front": {
+          "lining": 2,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 isolated contoured collar rear": {
+          "lining": 0,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 395,
+          "V110 refined open-neck rescue helmet": 0
+        },
+        "V110 native swept shoulder cap L": {
+          "lining": 19,
+          "V106 anterior sculpted thorax": 0,
+          "V106 posterior service thorax": 0,
+          "V105 upper_arm.L": 0,
+          "V110 isolated contoured collar front": 0,
+          "V110 isolated contoured collar rear": 0
+        }
+      }
+    }
+  ],
+  "max_rigid_edge_delta_m": 4.9692301367504355e-09,
+  "art_accepted": false,
+  "runtime_changed": false,
+  "shoulder_candidate_refusal": "('excessive pose envelope', 'R', 20, 54, 0.04814201593399048)"
+}

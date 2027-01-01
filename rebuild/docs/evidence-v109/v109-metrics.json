@@ -1,0 +1,277 @@
+{
+  "source_sha256": "0c10ae547a6eb8aa4b1f378fd7837a6d046aea596cac8882903646d7d2390721",
+  "parts": {
+    "V109 semantic thigh shell L": {
+      "semantic_source_faces": 1578,
+      "historical_unrestricted_rays": 1632,
+      "historical_wrong_owner_hits": 71,
+      "historical_unrestricted_misses": 65,
+      "semantic_historical_hits": 1567,
+      "semantic_historical_misses": 65,
+      "max_wrong_target_axial_difference_mm": 232.51432180404663,
+      "maximum_semantic_x_m": 0.215329110622406,
+      "new_true_ray_hits": 1952,
+      "new_misses": 0,
+      "new_faces": 1860,
+      "section_scan_probes": 3872,
+      "section_width_mm_minmax": [
+        32.48279569892472,
+        106.71397849462365
+      ],
+      "native_owner": "thigh.L"
+    },
+    "V109 semantic thigh shell R": {
+      "semantic_source_faces": 1595,
+      "historical_unrestricted_rays": 1632,
+      "historical_wrong_owner_hits": 77,
+      "historical_unrestricted_misses": 48,
+      "semantic_historical_hits": 1584,
+      "semantic_historical_misses": 48,
+      "max_wrong_target_axial_difference_mm": 233.0610156059265,
+      "maximum_semantic_x_m": 0.21613097190856934,
+      "new_true_ray_hits": 1952,
+      "new_misses": 0,
+      "new_faces": 1860,
+      "section_scan_probes": 3872,
+      "section_width_mm_minmax": [
+        35.76075268817205,
+        106.71397849462365
+      ],
+      "native_owner": "thigh.R"
+    },
+    "V109 forged rescue helmet crown and face": {
+      "original_head_owner_faces": 1367,
+      "actual_ray_hits": 1103,
+      "authored_profile_no_hit": 241,
+      "min_actual_support_clearance_mm": 8.000000000000007,
+      "native_head_not_deleted": true,
+      "vertices": 1344,
+      "faces": 1250
+    },
+    "V109 optical inset L": {
+      "actual_shell_ray_hits": 180,
+      "misses": 0
+    },
+    "V109 optical inset R": {
+      "actual_shell_ray_hits": 180,
+      "misses": 0
+    },
+    "V109 vent inset L0": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V109 vent inset L1": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V109 vent inset L2": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V109 vent inset R0": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V109 vent inset R1": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    },
+    "V109 vent inset R2": {
+      "actual_shell_ray_hits": 24,
+      "misses": 0
+    }
+  },
+  "hidden_not_deleted": [
+    "V104 rigid head"
+  ],
+  "motion_samples": [
+    {
+      "frame": 0,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {
+        "V109 semantic thigh shell L": {
+          "lining": 583,
+          "V106 thigh L front": 43,
+          "V106 thigh L back": 545,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V109 semantic thigh shell R": {
+          "lining": 740,
+          "V106 thigh R front": 31,
+          "V106 thigh R back": 556,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V109 forged rescue helmet crown and face": {
+          "lining": 126
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 6,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 9,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 12,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {
+        "V109 semantic thigh shell L": {
+          "lining": 583,
+          "V106 thigh L front": 43,
+          "V106 thigh L back": 545,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V109 semantic thigh shell R": {
+          "lining": 740,
+          "V106 thigh R front": 31,
+          "V106 thigh R back": 556,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V109 forged rescue helmet crown and face": {
+          "lining": 132
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 18,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 21,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 24,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {
+        "V109 semantic thigh shell L": {
+          "lining": 583,
+          "V106 thigh L front": 43,
+          "V106 thigh L back": 545,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V109 semantic thigh shell R": {
+          "lining": 740,
+          "V106 thigh R front": 31,
+          "V106 thigh R back": 556,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V109 forged rescue helmet crown and face": {
+          "lining": 130
+        }
+      }
+    },
+    {
+      "frame": 27,
+      "rigid_base_edge_delta_m": 2.273934107677178e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 30,
+      "rigid_base_edge_delta_m": 2.0371736533797424e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 33,
+      "rigid_base_edge_delta_m": 2.46286557537001e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 36,
+      "rigid_base_edge_delta_m": 2.556187433944146e-08,
+      "selected_overlap_triangle_candidates": {
+        "V109 semantic thigh shell L": {
+          "lining": 583,
+          "V106 thigh L front": 43,
+          "V106 thigh L back": 545,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V109 semantic thigh shell R": {
+          "lining": 740,
+          "V106 thigh R front": 31,
+          "V106 thigh R back": 556,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V109 forged rescue helmet crown and face": {
+          "lining": 126
+        }
+      }
+    },
+    {
+      "frame": 39,
+      "rigid_base_edge_delta_m": 2.46286557537001e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 42,
+      "rigid_base_edge_delta_m": 2.0371736533797424e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 45,
+      "rigid_base_edge_delta_m": 2.2718105258112686e-08,
+      "selected_overlap_triangle_candidates": {}
+    },
+    {
+      "frame": 48,
+      "rigid_base_edge_delta_m": 2.155190553798647e-08,
+      "selected_overlap_triangle_candidates": {
+        "V109 semantic thigh shell L": {
+          "lining": 583,
+          "V106 thigh L front": 43,
+          "V106 thigh L back": 545,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.L": 0
+        },
+        "V109 semantic thigh shell R": {
+          "lining": 740,
+          "V106 thigh R front": 31,
+          "V106 thigh R back": 556,
+          "V106 pelvic shell front": 0,
+          "V106 pelvic shell rear": 0,
+          "V105 shin.R": 0
+        },
+        "V109 forged rescue helmet crown and face": {
+          "lining": 126
+        }
+      }
+    }
+  ],
+  "max_rigid_edge_delta_m": 2.556187433944146e-08,
+  "art_accepted": false,
+  "runtime_changed": false
+}

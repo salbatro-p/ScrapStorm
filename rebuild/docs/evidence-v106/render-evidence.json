@@ -1,0 +1,126 @@
+{
+  "actual_render_count": 20,
+  "source": "actual native Blender Cycles renders 480x640 at 16 samples",
+  "files": {
+    "baseline-v105-back.png": {
+      "sha256": "286752dd2a6a950ef2d4d24f150ed134060426c070bc525a60f35ce8078b8fc3",
+      "width": 480,
+      "height": 640,
+      "bytes": 410014
+    },
+    "baseline-v105-front.png": {
+      "sha256": "04d74617b84ab82ba194036627d65429c29eadcd4f1e4162ed27a6819d034be3",
+      "width": 480,
+      "height": 640,
+      "bytes": 425176
+    },
+    "baseline-v105-pose24.png": {
+      "sha256": "7dbeb2964954e047ceddb52be6024adb962c496d8fbc14a5a2264f968c3a3587",
+      "width": 480,
+      "height": 640,
+      "bytes": 420543
+    },
+    "baseline-v105-pose36.png": {
+      "sha256": "c6c2e18dfcdbde590d341ded5b5e4ce2c27cac2c0c8d1272f4646d1c6baf3d75",
+      "width": 480,
+      "height": 640,
+      "bytes": 423251
+    },
+    "baseline-v105-quarter.png": {
+      "sha256": "f2255d75acdf2bf8378ce01b529cd082c4aff4dd89d29c51e9c441d1bf39de3a",
+      "width": 480,
+      "height": 640,
+      "bytes": 424968
+    },
+    "baseline-v105-torso.png": {
+      "sha256": "e912e9df13826cab625889ef2e3aca3cc14f60a671e1b606bdc223a5c0461682",
+      "width": 480,
+      "height": 640,
+      "bytes": 537620
+    },
+    "v106-back.png": {
+      "sha256": "4c7dad257435894623d9f553f0671c11a64f8218999444dd2f63f3f1a63d63db",
+      "width": 480,
+      "height": 640,
+      "bytes": 408427
+    },
+    "v106-front.png": {
+      "sha256": "37827ab67337f34202606dce972b9cf4fbc711725a9799a1923e24259c6f4e10",
+      "width": 480,
+      "height": 640,
+      "bytes": 418834
+    },
+    "v106-pose24.png": {
+      "sha256": "a9e9799c106045478cbcb67de28b79306c7a9af7b60e0f6320478696572f7cd1",
+      "width": 480,
+      "height": 640,
+      "bytes": 412929
+    },
+    "v106-pose36.png": {
+      "sha256": "f6d4583ad200b416944e3c76792659b7c49f2fb9da107f7392b36abd46aa3737",
+      "width": 480,
+      "height": 640,
+      "bytes": 416853
+    },
+    "v106-quarter.png": {
+      "sha256": "b92a78a41195c3d4fa71e5490d955475673f12de19c99cf2cc3cec1654992343",
+      "width": 480,
+      "height": 640,
+      "bytes": 418612
+    },
+    "v106-torso.png": {
+      "sha256": "2a2c4230f3fc14a08bf2be30c7c67fcfc930d2caa7adf7f53f83f304dedd4e57",
+      "width": 480,
+      "height": 640,
+      "bytes": 523183
+    },
+    "v107-front.png": {
+      "sha256": "75c1672181e14896add1e7d430251181538bb76b3a745a434acd881234169db5",
+      "width": 480,
+      "height": 640,
+      "bytes": 420305
+    },
+    "v107-pose24.png": {
+      "sha256": "35421a72c7891b24d75373a1bf55fbda80ba15ad3ca83a9170232f836756053c",
+      "width": 480,
+      "height": 640,
+      "bytes": 414413
+    },
+    "v108-back.png": {
+      "sha256": "75beff40d855d7369b911e51b5a8f4f00a0ffa068faad7cc3625e1ab9e05706f",
+      "width": 480,
+      "height": 640,
+      "bytes": 413462
+    },
+    "v108-front.png": {
+      "sha256": "734637a180f04dd73230ad17e34d95e3285a6cb0e141ed1597fd662534ce84ac",
+      "width": 480,
+      "height": 640,
+      "bytes": 425774
+    },
+    "v108-pose24.png": {
+      "sha256": "900aaecb34efbf1b4f6a213f074708f562f1da3a556dcfcaba40ecc76920001e",
+      "width": 480,
+      "height": 640,
+      "bytes": 419137
+    },
+    "v108-pose36.png": {
+      "sha256": "87236a02b03d9c6640c5bf376c617619bd55f55af4eb1ddf21221ab8ae17f05c",
+      "width": 480,
+      "height": 640,
+      "bytes": 422565
+    },
+    "v108-quarter.png": {
+      "sha256": "49c2bb2f895cd0baa98550890da23e517e8840889faadebf8b2bbf3aeab16ff8",
+      "width": 480,
+      "height": 640,
+      "bytes": 423656
+    },
+    "v108-torso.png": {
+      "sha256": "16f66b44cb49d9e8bec77ea351d318ada9f76cd1bbfe86a72fa98274f61e5dc9",
+      "width": 480,
+      "height": 640,
+      "bytes": 528072
+    }
+  }
+}

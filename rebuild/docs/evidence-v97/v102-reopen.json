@@ -1,0 +1,16 @@
+{
+  "vertices": 14835,
+  "faces": 18864,
+  "uv_loop_sha256": "e07b1db45581d0d161d38df0134a57d2ad8027dea8ccac9dca7511dc076fac92",
+  "uv_loops": 56592,
+  "bones": 17,
+  "all_vertices_weighted": true,
+  "max_weight_sum_error": 1.1920928955078125e-07,
+  "armature_modifier": true,
+  "action_name": "V102 native body study rigAction",
+  "frame_range": [
+    0.0,
+    48.0
+  ],
+  "rigged_diagnostic_not_game": true
+}
